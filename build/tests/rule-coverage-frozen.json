@@ -1,0 +1,82 @@
+{
+  "_comment": "The frozen censuses rule_coverage.py ratchets against, and the doctrine targets it records. THE RULE, stated here as tests/lexicon-baseline.json and tests/xref-allowlist.json state theirs: a site listed below is a KNOWN, RULED site — it prints FROZEN and is exit-neutral. A site NOT listed FAILS and exits nonzero. A listed site that has VANISHED prints SHRUNK — informational, exit-neutral, and a prompt to shorten the row in the same commit that fixed it. The tool fails only on GROWTH. It must never be satisfiable by deleting a name (R-0803-482): `seasonmark` was once censused as dead code on a `seasonmark(` grep and is in fact live at 24 call sites in 10 files, all of them content-block calls. Landed with the tool under HANDOFF-CODE-COVERAGE-FINAL section 4, authority R-0803-482 / R-0803-484(3) / R-0803-485(6) / R-0803-486(3).",
+  "_keyed_by": "FILE IDENTITY, and within a file the AR-3 unit ids at each site. LINE NUMBERS BELOW ARE ADVISORY, never the anchor (R-0803-484(1)): three of one order's anchor sets drifted the day a single four-line comment was inserted above them, and this wave moved two more. Rows are SPLIT PER FILE deliberately (R-0803-484(3)) so a partial fix cannot close a whole class — fixing one file drops that row to SHRUNK and leaves the others enforcing.",
+  "_how_to_change": "A row shrinks or disappears in the SAME COMMIT as the ruling that fixed its sites, with the ruling id written into `ruling`. A row may not GROW without a ruling id: growth is what this file exists to refuse.",
+
+  "P13": {
+    "_rule": "An AR-3 unit id whose @occasion names a volume that does not COMPILE the file the id lives in. Volume attribution is census.closure(), never the path (R-0803-482): shacharit/amidah.typ is morning-only, shared/torah-service-body.typ is machzor + morning and not evening.",
+    "_rulings": ["AR-3", "R-0803-470", "R-0803-484(3)", "R-0803-485(6)"],
+    "_total": 19,
+    "_note": "NINETEEN sites in THREE files. Two rows were frozen at the 2026-08-19 coverage sitting; the third was measured in the same wave and is frozen here for the first time. None of the three is fixed: an id is a stable external handle (AR-3), so renaming one is a data-model decision with web-reader consequences and belongs to R-0803-470's thread, not to a coverage sweep.",
+    "rows": {
+      "content/rosh-hashanah/awakening-rh.typ": {
+        "count": 9,
+        "occasion": "@shabbat-shacharit",
+        "compiled_by": ["shirei-tshuvah"],
+        "ruling": "R-0803-485(6)",
+        "ids": [
+          "awakening.hareini@shabbat-shacharit",
+          "awakening.modeh-ani@shabbat-shacharit",
+          "awakening.mah-tovu@shabbat-shacharit",
+          "awakening.asher-yatzar@shabbat-shacharit",
+          "awakening.elohai-nshamah@shabbat-shacharit",
+          "awakening.birchot-hashachar@shabbat-shacharit",
+          "awakening.birkot-hatorah@shabbat-shacharit",
+          "awakening.eilu-dvarim@shabbat-shacharit",
+          "awakening.chatzi-kaddish@shabbat-shacharit"
+        ],
+        "lines_advisory": [19, 30, 44, 64, 76, 89, 159, 179, 212],
+        "why": "The machzor's FORKED Awakening. This file is compiled by shirei-tshuvah alone, and every id in it names @shabbat-shacharit — the morning volume, which does not compile it. The ids were inherited when the section was forked from the morning book and they were never re-occasioned. THE THIRD ROW, and the reason rows are split: at the sitting the class was reported as ten sites in two files; this file's nine were measured afterwards and take the class to nineteen. Freezing it here is what stops the next reader from believing ten was the number."
+      },
+      "content/shacharit/concluding.typ": {
+        "count": 4,
+        "occasion": "@shabbat-maariv",
+        "compiled_by": ["shabbat-shacharit"],
+        "ruling": "R-0803-470",
+        "ids": [
+          "concluding.aleinu@shabbat-maariv",
+          "concluding.mourners-kaddish@shabbat-maariv",
+          "concluding.kaddish-shalem@shabbat-maariv",
+          "concluding.adon-olam@shabbat-maariv"
+        ],
+        "lines_advisory": [9, 28, 53, 76],
+        "why": "The morning volume's Concluding section, whose ids name the EVENING volume. Same cause in reverse: the morning book was built from the evening one and the four Concluding units kept their evening occasions. One of these ids is load-bearing outside the book — concluding.adon-olam@shabbat-maariv is what volumes.json's folio allowlist names folio 94 by."
+      },
+      "content/shacharit/amidah.typ": {
+        "count": 6,
+        "occasion": "@shabbat-maariv",
+        "compiled_by": ["shabbat-shacharit"],
+        "ruling": "R-0803-470",
+        "ids": [
+          "amidah.we-open-our-lips@shabbat-maariv",
+          "amidah.avot-vimahot@shabbat-maariv",
+          "amidah.gvurot@shabbat-maariv",
+          "amidah.avodah@shabbat-maariv",
+          "amidah.modim@shabbat-maariv",
+          "amidah.elohai-ntzor@shabbat-maariv"
+        ],
+        "lines_advisory": [5, 12, 30, 112, 122, 177],
+        "why": "The morning Amidah, same class as concluding.typ above and the same cause. R-0803-484(8) settled a separate question about this file (the quietly-bowing line at :148) and deliberately did NOT settle these ids."
+      }
+    }
+  },
+
+  "known_open": [
+    {
+      "id": "machzor-folio-33",
+      "predicate": "P2b/doctrine",
+      "ruling": "R-0803-486(3)",
+      "doctrine": "R-0803-485(1)",
+      "volume": "shirei-tshuvah",
+      "folio": 33,
+      "phys_licensed": 39,
+      "identity": "the Erev Ma'ariv Concluding section opener, stranded alone on its own leaf: the title 'Concluding', the Hebrew סִיּוּם, and the gold rule, with nothing beneath them. The section's first unit, econcluding.kaddish-shalem@rh1-maariv, starts on the leaf AFTER it (phys 40).",
+      "measured": {"body_ink_pct": 0.79, "sheet_ink_pct": 1.27, "at": "2026-08-19, live licensed lane, tools/furniture_scan.py + tools/ink_gate.py"},
+      "status": "DEFERRED, NOT FIXED, and NOT A GATE FAIL TODAY — 0.79% body ink is ABOVE the 0.5% ink band, and the page is not an allowlisted exception. It is a DOCTRINE TARGET, recorded here so it cannot be forgotten and cannot be mistaken for a clean page.",
+      "why_deferred": "Every measured fix re-blanks the Un'taneh Tokef verso. The bind (kaddish-shalem's newpage: param set false at its one call site) fixes this leaf outright — the opener and Kaddish Shalem share it at 11.72% body ink — but its one-page saving flips the parity downstream and takes phys 137 back to 0.00%, and four block-level compensations failed both constraints at once: no block in that span is small enough to fill the leaf without flipping the parity. R-0803-486(4) records the finding behind it: the UT verso's filled state is parity-coupled to ALL upstream machzor content, so the queued Mishkan swap will re-deal this whole span regardless.",
+      "rides_with": "ONE post-Mishkan page order (R-0803-486(3),(4)), RE-DERIVED 2026-08-21 at HANDOFF-CODE-LAYOUT-2's closing tree: two of its four items are CLOSED and this row had not followed. (1) THIS LEAF still stands, measured at 206pp. (2) The morning volume's two ruled blank leaves are GONE -- R-0803-503 gave Yigdal the machzor's compressed arrangement, phys 101 filled and phys 115's blank eliminated with kiddush.typ byte-untouched, and both the furniture census and volumes.json's folioAllowlist now derive EMPTY for that volume. (3) The UT verso re-check is DONE: at this parity the leaf does not materialize at all, which R-0803-494(2) permits either way and no wave re-tunes. (4) R-0803-472(5)'s stranded-opener guard redesign is STILL OPEN, and this leaf is still its only live instance.",
+      "guard_note": "R-0803-472(5) exists to prevent exactly this defect and is UNREACHABLE CODE: it breaks a stranded opener to a recto only when the section's first unit pins a verso, and R-0803-473(1)/-472(8) cleared every non-false spread pin in the corpus. P9 requires those pins to stay cleared (48 · 85 · 94, zero non-false), so the guard cannot be revived by restoring a pin — it needs a new mechanism.",
+      "instruments": "The ink gate and the furniture gate are what catch a flip in this span. Neither excuses this page: it is above both bands, which is precisely why it needs a written record instead of an allowlist entry."
+    }
+  ]
+}

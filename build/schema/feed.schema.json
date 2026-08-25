@@ -1,0 +1,188 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://shireishabbat.dev/schema/feed.schema.json",
+  "title": "Shirei Shabbat web-reader feed",
+  "description": "Canonical contract for feed.json, as emitted by build/tools/extract_feed.py from a `typst query <ss-feed>` dump of an instrumented volume. CI validates real output against this schema with full jsonschema; build/tools/validate_feed.py is a stdlib-only structural subset of these same invariants for the local zero-network check.sh gate.",
+  "type": "object",
+  "required": [
+    "schemaVersion", "volume", "title", "printing", "license",
+    "sections", "units", "pageIndex"
+  ],
+  "properties": {
+    "schemaVersion": { "type": "integer", "const": 1 },
+    "volume": { "type": "string" },
+    "title": {
+      "description": "Plain string in real volumes.json-backed output; extract_feed.py's fallback default is an {en,he} object, so both shapes are accepted.",
+      "oneOf": [
+        { "type": "string" },
+        {
+          "type": "object",
+          "required": ["en", "he"],
+          "properties": {
+            "en": { "type": "string" },
+            "he": { "type": "string" }
+          }
+        }
+      ]
+    },
+    "printing": {
+      "type": "object",
+      "required": ["gitSha", "pages", "builtAt"],
+      "properties": {
+        "gitSha": { "type": "string" },
+        "pages": { "type": "integer" },
+        "builtAt": { "type": "string" }
+      }
+    },
+    "license": {
+      "type": "object",
+      "required": ["spdx"],
+      "properties": {
+        "spdx": { "type": "string" },
+        "attribution": { "type": "string" }
+      }
+    },
+    "sections": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/section" }
+    },
+    "units": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/unit" }
+    },
+    "front": {
+      "description": "Content blocks emitted before the first unit — e.g. shacharit's Tallit blessing, a quiet note set before Modeh Ani per ruling SH-26 (see DECISIONS-LOG 2026-07-12 GATE-1). Kept separate from `units` so the manifest<->units bijection stays exact. Omitted entirely when empty (volumes that open on a unit have no `front` key).",
+      "type": "array",
+      "items": { "$ref": "#/$defs/block" }
+    },
+    "pageIndex": {
+      "description": "folio number (as a string key) -> ordered list of {unit, block} locators.",
+      "type": "object",
+      "additionalProperties": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": ["unit", "block"],
+          "properties": {
+            "unit": { "type": "string" },
+            "block": { "type": "integer", "minimum": 0 }
+          },
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "$defs": {
+    "section": {
+      "type": "object",
+      "required": ["idx"],
+      "properties": {
+        "idx": { "type": "integer", "minimum": 0 },
+        "en": { "type": ["string", "null"] },
+        "he": { "type": ["string", "null"] },
+        "blurb": { "type": ["string", "null"] },
+        "cue": { "type": ["string", "null"] },
+        "epithet": { "type": ["string", "null"] },
+        "folio": { "type": ["integer", "null"] }
+      }
+    },
+    "unit": {
+      "type": "object",
+      "required": ["id", "name", "section", "blocks"],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9-]+(\\.[a-z0-9-]+)?@[a-z0-9-]+$"
+        },
+        "name": { "type": "string" },
+        "section": { "type": "integer", "minimum": 0 },
+        "caption": { "type": "string" },
+        "folios": {
+          "type": "array",
+          "items": { "type": "integer" }
+        },
+        "blocks": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/block" }
+        }
+      }
+    },
+    "block": {
+      "type": "object",
+      "required": ["type"],
+      "properties": {
+        "type": {
+          "enum": [
+            "stanza", "trope", "english", "rubric",
+            "chatimah", "seasonal", "display", "section-head"
+          ]
+        },
+        "he": { "type": "string" },
+        "bare": { "type": "string", "description": "Hebrew with nikud/te'amim stripped." },
+        "tr": { "type": "string" },
+        "en": {
+          "description": "Plain string for most block types; an array of spans for types whose English carries inline em/strong/footnote (e.g. display).",
+          "$ref": "#/$defs/spanOrString"
+        },
+        "text": {
+          "description": "rubric's English body; always a span array (convert_span is applied even to a bare string).",
+          "$ref": "#/$defs/spanArray"
+        },
+        "footnote": { "$ref": "#/$defs/spanArray" },
+        "label": { "type": "string" },
+        "verse": { "type": "string", "description": "Verse join key; equals label when both are present." },
+        "cue": { "type": "string" },
+        "occasion": { "type": "string" },
+        "gold": { "type": "boolean" },
+        "folio": { "type": "integer" },
+        "phys": { "type": "integer" },
+        "marks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["type", "label"],
+            "properties": {
+              "type": { "type": "string" },
+              "label": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    "spanOrString": {
+      "oneOf": [
+        { "type": "string" },
+        { "$ref": "#/$defs/spanArray" }
+      ]
+    },
+    "spanArray": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/span" }
+    },
+    "span": {
+      "type": "object",
+      "oneOf": [
+        {
+          "required": ["t"],
+          "properties": { "t": { "type": "string" } },
+          "additionalProperties": false
+        },
+        {
+          "required": ["em"],
+          "properties": { "em": { "$ref": "#/$defs/spanArray" } },
+          "additionalProperties": false
+        },
+        {
+          "required": ["strong"],
+          "properties": { "strong": { "$ref": "#/$defs/spanArray" } },
+          "additionalProperties": false
+        },
+        {
+          "required": ["footnote"],
+          "properties": { "footnote": { "$ref": "#/$defs/spanArray" } },
+          "additionalProperties": false
+        }
+      ]
+    }
+  }
+}

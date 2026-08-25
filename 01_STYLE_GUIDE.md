@@ -1,11 +1,17 @@
-# Style Guide — Shirei Shabbat Siddur
+# Style Guide — the Shirei Tfilah books
 
+> **Scope:** this is the voice bible for **every volume** in the family — *Shirei
+> Shabbat* (Friday night), *Shirei Shabbat · Shabbat Morning*, and *Shirei Tshuvah*
+> (the Rosh Hashanah machzor). One voice across all of them is the point: a line of
+> English in the machzor must be indistinguishable from a line of English in the
+> evening book. Where a rule is volume-specific it says so.
+>
 > **How to read this file:** the voice, translation, and transliteration rules below are
 > canonical and the reason this file ships. Two sections are historical and no longer
 > describe the pipeline: the "Content file format" (a retired markdown/front-matter flow)
 > and "Typesetting notes (Phase 0…)". Author units as `.typ` files that begin with
-> `#import "../book.typ": *` — see `FORK-YOUR-OWN.md`, not those sections. (The book's
-> earlier working name was "Shir Shabbat"; it is now **Shirei Shabbat**.)
+> `#import "../book.typ": *` — see `FORK-YOUR-OWN.md`, not those sections. (The first
+> book's earlier working name was "Shir Shabbat"; it is now **Shirei Shabbat**.)
 
 Derived from Daniel's June 2026 draft. Every new section must be indistinguishable in voice
 from the existing ones. When in doubt, reread the draft sections, then imitate.
@@ -32,7 +38,7 @@ from the existing ones. When in doubt, reread the draft sections, then imitate.
 ## Translation voice — the heart of the book
 
 - **Divine name in English is flexible** (SETTLED, superseding the old HaShem-only rule): HaShem, the One, the Holy One, the Eternal, Source of all being, and the like. Never "the Lord," never "King." Epithets are always **capitalized** ("Source of the universe"), and repeats within one prayer agree. Never "Adonai" in the English (that belongs to transliteration only).
-- Liberation language: *y'shuah* → "liberation" (not "salvation"). "Shout to the rock of our liberation."
+- Rescue language: *y'shuah* → "rescue" / "saving help" (warm, concrete; never "salvation"). "Shout to the rock of our rescue."
 - Non-hierarchical, embodied, present-tense energy: "we'll dance and delight in you," "Hurry, dear one — the time is here."
 - Em-dashes for breath and rhythm. Sentence fragments welcome. Lowercase intimacy over liturgical formality.
 - Kavod may stay untranslated when translation would flatten it ("all of it cries: kavod").
@@ -40,11 +46,48 @@ from the existing ones. When in doubt, reread the draft sections, then imitate.
 - Second person for God is intimate but **reverently capitalized — You / Your / Yourself** (SETTLED 2026-07-03), not the majestic "Thou."
 - **Shabbat**, never "Sabbath," in the book's own voice; "Sabbath" only inside a quoted published rendering.
 
+## The house lexicon
+
+Some English words carry a church in them. They are not wrong about the Hebrew so much as wrong
+about whose book this is. **These words do not appear in this siddur** — not in translations, not in
+footnotes, not in rubrics, not in rail captions (R-0803-31, Daniel, 2026-08-03):
+
+**Bible · biblical · scripture · scriptural · worship · Sabbath · Psalter · hymn · eternal life ·
+Lord**
+
+Say **Tanakh** or **Torah**, not Bible or scripture. Say **Shabbat**, never Sabbath — including
+inside quoted psalm superscriptions, which this book already renders *"for the day of Shabbat."*
+Say **Tehillim** or *the psalms*, not the Psalter. Say **song**, or **piyyut** where the form is
+what is being taught, not hymn. For *ha'avodah* in the blessings after the Haftarah, say
+**the offering** (R-0803-32). For *chayei olam nata b'tocheinu*, say **"planted eternity within
+us"** (R-0803-39). *Adonai Tz'va'ot* is never Englished as "Lord of Hosts" or any martial
+equivalent. It prints in Hebrew in the Hebrew column and is rendered "Source of all
+being" in the English — the Kedushah's gold line is the model, and every other locus
+follows it. (R-0803-33, restated R-0803-314.)
+
+**Words that stay, ruled deliberately — do not sweep them.** *priest · altar · sanctuary · redeem ·
+idol · pilgrim · kneel · sin · congregation · soul · spirit · heaven · glory*, and *grace* where it
+renders **chen**. Each of these carries an actual Hebrew concept — kohen, mizbe'ach, mikdash, ga'al,
+avodah zarah, aliyah regel, kara, chet. Removing them would be the opposite mistake.
+
+**The King James register also stays** (R-0803-36) — *hallowed*, *Behold*, *from everlasting to
+everlasting*. Biblical cadence inside a translation is not the same defect as church vocabulary in
+the book's own voice.
+
+**The test for a borderline word is whether it is used in a Jewish way** (R-0803-37). *Clergy*,
+*choir*, *creed* and *grace* are not banned — but *clergy* is the wrong word for **kohanim**, and
+a *creed* is not what **emunah** means.
+
+> Gated by `build/tools/lexicon_scan.py`, baselined in `build/tests/lexicon-baseline.json`: the hits
+> that predate the ruling are recorded and reported, anything new fails the build. Loci that quote a
+> banned word *in order to refuse it* — the three front matters that promise not to say "Lord" —
+> live in `build/tests/lexicon-allowlist.json`.
+
 ## Hebrew conventions
 
 - Fully pointed (with nikud) throughout; the divine name is set as **יְיָ** (SETTLED, superseding the draft's יְהוָה).
 - Source: Sefaria via MCP; record the ref (e.g., `Psalms 96`) in the content file frontmatter.
-- Maqaf, sof pasuq, and cantillation: no ta'amim; keep maqaf as Sefaria gives it.
+- Maqaf, sof pasuq, and cantillation: ta'amim on chanted biblical verses only (the Sh'ma line, V'ahavta & tzitzit, the Mi Chamocha verses, V'shamru, the standalone Vayechulu and the Kiddush Vayechulu, Birkat Kohanim); everywhere else, none — the Vayechulu embedded in the silent Amidah stays plain. Keep maqaf as Sefaria gives it.
 - Any deliberate deviation from the traditional text (e.g., imahot in the Amidah) is flagged in the content file with a `variant:` note.
 
 ## Transliteration conventions (match the draft)
@@ -56,14 +99,23 @@ from the existing ones. When in doubt, reread the draft sections, then imitate.
 
 ### v8 style sheet (adopted 2026-07-06, copyeditor pass — canonical)
 
-- **Accents: mark the stressed syllable of every polysyllabic transliterated word** (final or not). Never accented: *Adonai*, *Shabbat/haShabbat*, and proper names of books/holidays in English contexts. (The front-matter sentence was rewritten to match: "an accent mark shows you the stressed syllable; most Hebrew words land on the last one.")
-- **Canonical spellings:** `Yisra'él` · `Barúch` (incl. *haKadósh barúch hu* and the Bar'chu response) · `atá` · `ashér` · `echád` · `olám` · `gadól` · `elohím` · `Shabbat / haShabbat` (capitalized, double-b, never accented) · `boréi p'rí hagáfen` · `va'éd`.
-- **Final ה after tsere/segol → -éh with the h:** `Oséh shalóm`, `aséh`, `m'chayéh`, `ma'aséh`, `r'tzéh`, `yihyéh`, `Ha'oséh`, `oséh féle`. Aramaic mapik forms keep -éh (`sh'méh`, `malchutéh`).
-- **Definite article closed up** (`hashalom`, `hasharét`, `hakól`); apostrophe only to separate vowels (`ha'olám`, `ha'áretz`). No hyphens. **Vav-conjunction closed** (`ushmá`, `ulzamér`, `uvó'u`).
-- **One apostrophe glyph in print — curly `'`**: string-argument apostrophes/quotes are normalized so rail, titles, translit, and prose all match the smart-quoted content blocks.
+- **No stress accents** (2026-07-09, supersedes the v8 "mark the stressed syllable" rule): transliteration carries no acute marks anywhere — `Baruch`, `Eloheinu`, `l'olam`, `malchuto`, `Adonai`, `echad`, `mitzrayim`. The rendered-sample gate found a combining acute unreliable in Libertinus Serif and full bold too loud in running text, so Daniel ruled a cleaner page over the newcomer stress cue. (The front-matter "how to use" sentence that explained the accent mark was removed with this change.)
+- **Canonical spellings:** `Yisra'el` · `Baruch` (incl. *haKadosh baruch hu* and the Bar'chu response) · `ata` · `asher` · `echad` · `olam` · `gadol` · `elohim` · `Shabbat / haShabbat` (capitalized, double-b, never accented) · `borei p'ri hagafen` · `va'ed`.
+- **Final ה after tsere/segol → -eh (final h kept, no accent):** `Oseh shalom`, `aseh`, `m'chayeh`, `ma'aseh`, `r'tzeh`, `yihyeh`, `Ha'oseh`, `oseh fele`, `noteh`, `n'kaveh`, `m'tzaveh`, `yoreh`, `yifteh` — standardizing the old inconsistency where `note`/`n'kave` dropped the h. Aramaic mapik forms keep -eh (`sh'meh`, `malchuteh`). **Proper names are excepted and take their received English spelling** (`Moshe`, never `Mosheh`) — named here because the rule as written would otherwise catch all 13 of them, and did, the first time the class was censused properly (R-0803-173).
+- **Bare tsere resolves by suffix rule (RH-1CD-5, Daniel 2026-07-27 — supersedes TASH-2's blanket form):** `־ֵנוּ` → **-einu** (`Eloheinu`, `malkeinu`, `moshi'einu`, `rachameinu`); **"e" everywhere else** (`ken`, `emet`, `sefer`, `keloheinu`). Every already-ruled title keeps its spelling, *Hayom T'am'tzeinu* included. **Named lexical keeps** — spellings that do *not* conform down to the default: **`chein` / `l'chein`** (לְחֵן, "for grace"), and the **`-eit`/`-eim` root — `meitim`, `hameit`** (RH-1CD-18a, 2026-07-29), named *because* the book prints *m'chayeih hakol / m'chayeih meitim* side by side and the most-scrutinized phrase in the volume is not re-spelled to satisfy a default. Where one text prints both systems, the stragglers conform **up** to the keep, never the keep down (Un'taneh Tokef's `-ei` forms — `yikarei`, `tinasei`, `yishakeit`, `porei'ach` — verified already conformant, 2026-07-29).
+- **A silent unpointed alef takes no separating apostrophe (RH-1CD-18c, Daniel 2026-07-29):** כַּאדוֹנֵינוּ → `kadoneinu` · כַאדוֹנֵינוּ → `chadoneinu` · לַאדוֹנֵינוּ → `ladoneinu`. The patach sits on the prefix letter and the alef carries no vowel, so there is nothing for an apostrophe to separate — and this is what the same stanza already does at `keloheinu` / `cheloheinu` / `leloheinu`. Reverses `planning/shacharit/panels/PANEL-spec-concluding.md` item 2-6, which had read the apostrophe as carrying the pointing's a-vowel; **logged as a deliberate reversal** (RH-1CD-13: at any Hebrew/transliteration contradiction the Hebrew is the authority). The apostrophe still separates two *sounded* vowels (`ha'aretz`, `bo'achem`).
+- **Definite article closed up** (`hashalom`, `hasharet`, `hakol`); apostrophe only to separate vowels (`ha'olam`, `ha'aretz`). No hyphens. **Vav-conjunction closed** (`ushma`, `ulzamer`, `uvo'u`).
+- **One apostrophe glyph in transliteration — curly `’` (U+2019)**: transliteration arguments, unit
+  and section names, and rail furniture all carry the curly glyph, matching what Typst's smartquotes
+  already produce inside content blocks. Swept corpus-wide 2026-08-04 (R-0803-64) and held by
+  `apostrophe_census.py` in `check.sh`. **English prose is deliberately not swept** — possessives and
+  contractions are a separate editorial question, unruled as of 2026-08-04 — so prose still mixes both
+  glyphs. Note the glyph named in the backticks above is the curly one; this line once printed the
+  straight U+0027 while asserting the rule, and asserted it in the present tense before any sweep had
+  been performed.
 - **Hebrew terms in English prose: italic** (`#emph[…]` / `_…_`), never `*…*` (which renders bold). Gloss pattern: *term*, "gloss."
 - **Citations: bare parenthetical** — "(Berakhot 17a)", "(Numbers 6:24–26)", en-dash ranges; prose may say "the Talmud teaches… (Berakhot 21b)" but never "(Talmud, Berakhot 12b)".
-- **Naming (R2):** the Amidah section opener is titled **T'filah** (תְּפִלָּה); the rail tab, unit list, and eyebrows keep **Amidah**; the opener blurb glosses the two-name scheme.
+- **Naming (Wave 4 · D1, 2026-07-08):** the Amidah section opener is titled **Amidah** (עֲמִידָה) everywhere — tab, rail, unit list, eyebrows, and opener all agree; the opener blurb glosses T'filah as the traditional alternate name.
 
 ## Content file format
 

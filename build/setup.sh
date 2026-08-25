@@ -12,6 +12,9 @@ if [ ! -x /tmp/typst-bin/typst ]; then
 fi
 # regenerate the Mi Shebeirach selector (private licensed unit if present, else placeholder)
 bash select-mi-shebeirach.sh
+# regenerate the reading-translation selector (private licensed RJPS translations
+# if present, else the committed public excerpts) — R-0803-194, WAVE-SH
+bash select-reading-translations.sh
 /tmp/typst-bin/typst --version
 echo "fonts: $(ls fonts | wc -l) files in $(pwd)/fonts"
 echo "ready. compile (from repo root): /tmp/typst-bin/typst compile --font-path build/fonts build/typst/shirei-shabbat-FULL.typ out.pdf"

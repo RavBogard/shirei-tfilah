@@ -1,0 +1,10 @@
+{
+  "_what": "Loci where a word from the house lexicon (01_STYLE_GUIDE.md §'The house lexicon', R-0803-31) appears IN ORDER TO REFUSE OR HISTORICISE IT. These are not violations; they are the book saying out loud which words it does not use. Checked by build/tools/lexicon_scan.py, which excludes them from tests/lexicon-baseline.json entirely.",
+  "_discipline": "An entry here claims the word is doing the opposite of what the ban is about. If you cannot point at the sentence and read it as a refusal, fix the text instead. Seeded by HANDOFF-LEXICON-GATE-2026-08-03 §4.4; each of the three was verified to print a refusal before being listed.",
+  "_keying": "`<file>:<term>` allows that term anywhere in the file; `<file>:<line>:<term>` pins one line. Prefer the file form -- these three passages get reworded and a pinned line would go stale on an edit that changed nothing about the ruling. Underscore-prefixed keys are documentation.",
+  "_stale": "lexicon_scan.py does not report unused entries. Delete one the moment its passage goes away.",
+
+  "build/typst/content/shabbat/frontmatter.typ:Lord": "The evening 'How to use this siddur' spread naming the royal-court images this book declines: 'king, lord, master -- our English reaches for what we believe those words were always pointing at.' The word is the subject of the sentence, not its voice.",
+  "build/typst/content/shacharit/frontmatter.typ:Lord": "The Shabbat-morning front matter on rendering the Name: '...we do not render it \"Lord\"...'. Quoted and refused in the same breath.",
+  "build/typst/content/rosh-hashanah/frontmatter.typ:Lord": "The machzor front matter: 'genderless, and you will not find \"Lord\" here.' A promise to the reader, which is why the word has to print."
+}

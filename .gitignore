@@ -18,20 +18,66 @@
 # NOTE: .gitignore does not untrack files that are already committed. The matching
 # `git rm -r --cached` pass (and the fresh-history publish step) lives in
 # PUBLISH-CHECKLIST.md.
+#
+# THIS FILE IS NOT THE PUBLIC/PRIVATE BOUNDARY (MEMO-3, 2026-07-24). Several
+# private lanes are deliberately TRACKED in this private repo — `planning/`,
+# `.claude/`, `AGENTS.md`, `.agents/` — and the public repo has an unrelated,
+# curated history, so nothing here prevents them from reaching it. The boundary is
+# enforced instead by `build/tools/export-scan.sh` (forbidden paths + private
+# content markers) and the `build/tools/hooks/pre-push` guard; install both with
+# `bash build/tools/install-hooks.sh`. Add a new private lane to BOTH places.
 
 # ---- internal process directories -------------------------------------------
 worklog/
-research/
-critiques/
+# research/ is TRACKED as of R-0803-149 (Daniel, 2026-08-09). The converter that
+# generates shipped Hebrew (research/rh-cov-additions-sources/mam_to_house.py) was
+# never in version control, which is how a circular validation — rules derived FROM
+# the defective output they were then checked against — survived in it unnoticed
+# and cost Psalm 100 its seven maqafim and its qamats qatan (H-1 / R-0803-145).
+# Not a boundary change: research/ is already a forbidden path in export-scan.sh
+# (and so behind the pre-push guard), and it must STAY out of the curated public
+# copy — vendor quote sheets and press strategy are in there.
+critiques/*
+# (contents-glob, not `critiques/`, so git still descends and the negation below
+#  can fire — an excluded DIRECTORY is never re-entered.)
+# ...except the RH review campaign's pipeline, which is TRACKED on purpose: the
+# rulings queue and findings feed the Aug 7 print decision, and an untracked file
+# on this mount is a file we can lose ("git is the arbiter of truth"). This is not
+# a boundary change — critiques/ remains a forbidden path in export-scan.sh, the
+# same way tracked-but-private planning/ and .claude/ are.
+!critiques/rh-campaign/
+!critiques/rh-campaign/**
+# ...and the Phase-2 gauntlet's pipeline, tracked for exactly the same reason
+# (R-0803-103; planning/CAMPAIGN-GAUNTLET-PHASE2.md §2 pre-flight names this
+# requirement in its own words: "findings on an untracked mount path are one bad
+# sync from gone"). Same boundary: critiques/ stays forbidden in export-scan.sh.
+!critiques/phase2/
+!critiques/phase2/**
 design-lab/
 proofs/
+.claude/worktrees/
+
+# ---- render-diff pixel-identity baseline (durable per-machine, not shipped) --
+build/.rdiff/
 
 # ---- internal process docs (repo root) --------------------------------------
 # Glob forms so future session docs (V9, V10…) can't leak the way a literal
 # V8-only list would. (Dry-run 2026-07-07 caught V8-SESSION-STATUS.md slipping
 # through the earlier explicit list.)
 HANDOFF-*.md
-RUN-V*-PROMPT.md
+# ...except the two live RH-campaign work orders, TRACKED on purpose (Daniel,
+# 2026-07-26), for the same reason `critiques/rh-campaign/` is: the standing
+# mission brief and the nikud work order carry the Aug 7 print decision, and an
+# untracked file on this mount is a file we can lose. Not a boundary change —
+# `HANDOFF-*.md` stays a forbidden path in export-scan.sh, so neither can ever
+# reach the public remote.
+!HANDOFF-RH-REVIEW-CAMPAIGN.md
+!HANDOFF-NIKUD-RESTORATION.md
+# ...and the third, on the same reasoning (2026-07-26): it carries the four ruled-in
+# RH-CMP-COV-1 additions and Daniel's two open placement gates.
+!HANDOFF-RH-COV-ADDITIONS.md
+RUN-*-PROMPT.md
+STATUS.md
 REVISION-PLAN-*.md
 *SESSION-STATUS*.md
 StartHere.md
@@ -46,10 +92,31 @@ DROP_IN_KICKOFF.md
 # ---- the private Mi Shebeirach setting + its build-generated selector -------
 # mi-shebeirach-local.typ  = the Friedman/Setel unit, licensed to CRC only
 # mi-shebeirach.typ        = one-line selector written by build/setup.sh / check.sh
-build/typst/content/mi-shebeirach-local.typ
-build/typst/content/mi-shebeirach.typ
+# (basename-anchored so content namespacing / future moves can't un-ignore them —
+#  ARCH W1 2026-07-09 moved these under content/shared/; the placeholder is NOT ignored)
+**/mi-shebeirach-local.typ
+**/mi-shebeirach.typ
+**/mi-shebeirach-verses-local.typ
+**/mi-shebeirach-verses.typ
+
+# ---- the licensed reading translations (RJPS 2023) + their generated selector ----
+# reading-translations-local.typ = THE JPS TANAKH: Gender-Sensitive Edition text
+#   (JPS 2023, CC BY-NC via Sefaria) — licensed lane per R-0803-194; never committed
+# reading-translations.typ       = one-line selector written by build/select-reading-translations.sh
+#   (the -public fallback IS committed, like the Mi Shebeirach placeholder)
+**/reading-translations-local.typ
+**/reading-translations.typ
+
+# R-0803-105 says licensed text lives ONLY in gitignored files. The measurement
+# vehicle for the RH-READY wave carries the Friedman/Setel English refrain as a
+# string literal, and it sits in planning/, where all eight of its sibling
+# edits_*.py ARE tracked -- so precedent alone would have committed the lyric.
+# Ignored so it cannot be staged. (Cowork: a licensed-carrying script should be
+# named *-local.py from the start; this line is the retrofit.)
+planning/edits_rh_ready.py
 
 # ---- build outputs & scratch -------------------------------------------------
+dist/
 out*.pdf
 out*.png
 *.tmp
@@ -59,6 +126,8 @@ build/latex/*.log
 build/latex/*.aux
 build/latex/*.err
 build/latex/*.png
+__pycache__/
+*.pyc
 
 # ---- stray sandbox write-test artifacts --------------------------------------
 .wtest
@@ -74,3 +143,12 @@ publish-kit/
 EDITIONS-ARCHITECTURE.md
 RESUME-V8-PROMPT.md
 RUN-PUBLISH-PROMPT.md
+
+# v1.1 decision brief (working aid)
+build/typst/_decision-brief*.typ
+out-brief-*.png
+
+# ---- per-machine draft build artifacts (never shipped, never committed) -------
+# These sat UNTRACKED-but-not-ignored for weeks; a single `git add -A` stages 2MB
+# of build output. Ignoring them makes that mistake impossible.
+*-DRAFT.pdf

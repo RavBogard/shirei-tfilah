@@ -1,5 +1,5 @@
 name: "Report a correction"
-description: "Flag a typo, a Hebrew/nikud error, a translation or transliteration issue, or a layout problem in the book."
+description: "Flag a typo, a Hebrew/nikud error, a translation or transliteration issue, or a layout problem in any of the Shirei Tfilah books."
 title: "[correction] "
 labels: ["correction"]
 body:
@@ -8,9 +8,20 @@ body:
       value: |
         Thank you for helping make the book more accurate. For open-ended questions
         or discussion (rather than a specific fix), please use
-        [Discussions](https://github.com/RavBogard/shirei-shabbat-siddur/discussions)
+        [Discussions](https://github.com/RavBogard/shirei-tfilah/discussions)
         instead. Hebrew is sacred text — the more precisely you can point to the
         problem, the faster it can be verified against Sefaria and fixed.
+  - type: dropdown
+    id: volume
+    attributes:
+      label: Which book?
+      options:
+        - "Shirei Shabbat — Friday night (Kabbalat Shabbat & Ma'ariv)"
+        - "Shirei Shabbat · Shabbat Morning (Shacharit & the Torah service)"
+        - "Shirei Tshuvah — the Rosh Hashanah machzor"
+        - "More than one / not sure"
+    validations:
+      required: true
   - type: dropdown
     id: kind
     attributes:

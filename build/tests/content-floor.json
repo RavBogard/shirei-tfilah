@@ -1,0 +1,26 @@
+{
+  "_note": [
+    "MEMO-2 (2026-07-24) content floor. Per volume, the unit count and Hebrew codepoint",
+    "count that the extracted feed must never fall BELOW. Growth is always allowed and is",
+    "reported; a drop fails the gate, because the only way a drafted book loses Hebrew is",
+    "a dropped #include, a bad surgical edit, or a mis-wired manifest.",
+    "Hebrew is measured exactly as check.sh CHECK 7 measures it (U+0590-05FF plus the",
+    "U+FB1D-FB4F presentation forms), so the two gates' numbers are comparable.",
+    "Raise a floor deliberately after a verified wave:",
+    "  python3 tools/content_gate.py --slug <slug> --feed <feed.json> \\",
+    "      --floors tests/content-floor.json --required tests/required-units.json --update",
+    "Recorded 2026-07-24 at commit e6ec5ef (gate green)."
+  ],
+  "shabbat-maariv": {
+    "units": 48,
+    "hebrewCodepoints": 38287
+  },
+  "shirei-tshuvah": {
+    "units": 125,
+    "hebrewCodepoints": 107819
+  },
+  "shabbat-shacharit": {
+    "units": 94,
+    "hebrewCodepoints": 92630
+  }
+}

@@ -1,0 +1,72 @@
+#!/usr/bin/env bash
+# pre-push — MEMO-3 public/private boundary guard.
+#
+# Installed via:  git config core.hooksPath build/tools/hooks
+#
+# Two rules, both from liturgy-map/DECISIONS-LOG.md [MEMO-TRIAGE] 2026-07-24 (MEMO-3):
+#   1. `main` may NEVER be pushed to the public repo. main is the private working
+#      branch; the public repo has an unrelated, curated history. There is no
+#      override — a curated sync pushes a purpose-built ref, never main.
+#   2. Any other ref headed for public must be explicitly acknowledged
+#      (SIDDUR_PUBLIC_SYNC=1) and must pass build/tools/export-scan.sh.
+#
+# Pushes to any non-public remote are untouched.
+
+set -uo pipefail
+
+remote_name="${1:-}"
+remote_url="${2:-}"
+repo_root="$(git rev-parse --show-toplevel)"
+scan="$repo_root/build/tools/export-scan.sh"
+zero='0000000000000000000000000000000000000000'
+
+is_public=0
+# Both names: the public repo was renamed shirei-shabbat-siddur -> shirei-tfilah on
+# 2026-08-25, and GitHub 301s the old path forever — so a remote configured before the
+# rename still resolves, and must still be caught.
+case "$remote_url" in *shirei-shabbat-siddur*|*shirei-tfilah*) is_public=1 ;; esac
+case "$remote_name" in public) is_public=1 ;; esac
+
+[ "$is_public" -eq 1 ] || exit 0
+
+# HOOK-1 / R-0803-165: git hands the ref list on STDIN, and every child spawned in the
+# loop below inherits it — including `export-scan.sh` at the foot. A child that reads
+# stdin to EOF ends the loop after the FIRST ref, and every failure path here is an
+# `exit 1`, so truncation can only ever produce a false ACCEPT. On a multi-ref push
+# whose first ref passes, rule 1 — main may NEVER reach public — would simply never run
+# for main. Proved on a real push: with a stdin-reading scan, `git push public
+# curated:curated main:main` lands BOTH refs and exits 0. So the list is read whole
+# before any child runs, and the body is detached from stdin. Same shape as
+# BUILDPDFS-1 / R-0803-162, adapted: fd 9 is not available because git owns fd 0.
+# `export-scan.sh` reads no stdin today. This does not depend on that staying true.
+_refs=()
+while IFS= read -r _line; do _refs+=("$_line"); done
+[ "${#_refs[@]}" -gt 0 ] || exit 0
+for _line in "${_refs[@]}"; do
+  read -r local_ref local_sha remote_ref remote_sha <<<"$_line"
+  [ -n "${local_ref:-}" ] || continue
+  [ "$local_sha" = "$zero" ] && continue   # branch deletion — not a content leak
+
+  if [ "$local_ref" = "refs/heads/main" ]; then
+    echo "" >&2
+    echo "pre-push: REFUSED — main -> PUBLIC ($remote_url)." >&2
+    echo "  main is the PRIVATE working branch; the public repo has an unrelated," >&2
+    echo "  curated history. Build a curated export ref and push that instead." >&2
+    echo "  (MEMO-3, 2026-07-24. No override exists for this rule.)" >&2
+    exit 1
+  fi
+
+  if [ "${SIDDUR_PUBLIC_SYNC:-}" != "1" ]; then
+    echo "" >&2
+    echo "pre-push: REFUSED — push to PUBLIC ($remote_url) not acknowledged." >&2
+    echo "  Re-run with SIDDUR_PUBLIC_SYNC=1 once you have verified the export set." >&2
+    exit 1
+  fi
+
+  if ! bash "$scan" "$local_sha" >&2; then
+    echo "pre-push: REFUSED — export scan failed for $local_ref." >&2
+    exit 1
+  fi
+done </dev/null
+
+exit 0

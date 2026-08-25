@@ -1,6 +1,6 @@
 # Build every volume of Shirei Tfilah and publish the PDFs.
-# The set of volumes is declared in build/volumes.json; every job below fans
-# out over it, so adding a book is a one-line edit to that file.
+# Currently three books: Shirei Shabbat (Friday night), Shirei Shabbat · Shabbat
+# Morning, and Shirei Tshuvah (the Rosh Hashanah machzor) — see build/volumes.json.
 #
 # Zero-network BUILD by design: the Typst binary is vendored in build/tools/
 # (setup.sh unpacks it with tar/xz, both preinstalled on ubuntu-latest) and
@@ -10,6 +10,14 @@
 # AR-5 (2026-07-09): the set of volumes is declared ONCE in build/volumes.json.
 # A `volumes` job reads it and every downstream job fans out over it as a matrix,
 # so adding a book is a one-line edit to that JSON — no workflow change.
+#
+# web-reader Phase-2 (2026-07-10): every job that produces PDFs also emits a
+# third distribution form, feed.json — the structured web-reader feed extracted
+# via `typst query <ss-feed>` (build/tools/extract_feed.py), schema-validated
+# with full jsonschema against build/schema/feed.schema.json, and golden-diffed
+# (build/tools/diff-golden.sh). CI's checkout has no gitignored licensed Mi
+# Shebeirach file, so every feed CI emits is the public placeholder — matching
+# the Rights ruling that ALL public feeds are placeholder-only.
 #
 # Triggers:
 #   • push to main            → build + integrity gate every volume, then publish
@@ -78,14 +86,66 @@ jobs:
         run: |
           mkdir -p dist
           pdf="${{ matrix.volume.pdf }}"
-          /tmp/typst-bin/typst compile --font-path build/fonts \
+          /tmp/typst-bin/typst compile --ignore-system-fonts --font-path build/fonts \
             "build/${{ matrix.volume.entry }}" "dist/$pdf"
-          python3 build/impose_letter.py "dist/$pdf" "dist/${pdf%.pdf}-print-letter.pdf"
+          python3 build/impose_letter.py "dist/$pdf" "dist/${pdf%.pdf}-print-letter.pdf" "${{ matrix.volume.title }}"
+          # PB-1 / R-0803-150..154: the press form. Stamp and gate are mandatory —
+          # an unstamped bleed file declares nothing about where the trim is. Both
+          # tools are stdlib-only (R-0803-157), so this job installs nothing new.
+          /tmp/typst-bin/typst compile --ignore-system-fonts --input bleed=1 --font-path build/fonts \
+            "build/${{ matrix.volume.entry }}" "dist/${pdf%.pdf}-press.pdf"
+          python3 build/tools/bleed_postprocess.py "dist/${pdf%.pdf}-press.pdf"
+          python3 build/tools/bleed_gate.py "dist/${pdf%.pdf}-press.pdf"
+
+      # Third distribution form: the web-reader feed. CI checks out clean (no
+      # gitignored mi-shebeirach-local.typ), so build/check.sh's earlier
+      # `select-mi-shebeirach.sh` already left the public placeholder active —
+      # every feed CI produces is placeholder-only, matching the Rights ruling.
+      - name: Install feed validation tooling (jsonschema; publish-support only)
+        run: python3 -m pip install --quiet jsonschema
+
+      - name: Emit feed.json (third distribution form)
+        run: |
+          # public feed is placeholder-only (Rights ruling) — force it explicitly, don't rely on checkout state.
+          # R-0803-269: BOTH selectors, as build/check.sh:130-140 does. content/shared/torah-service-body.typ
+          # includes mi-shebeirach-verses.typ directly, so forcing mi-shebeirach.typ alone leaves the machzor
+          # and Shacharit feeds on whatever the verses selector happens to point at.
+          printf '#include "mi-shebeirach-placeholder.typ"\n' > build/typst/content/shared/mi-shebeirach.typ
+          printf '#include "mi-shebeirach-verses-public.typ"\n' > build/typst/content/shared/mi-shebeirach-verses.typ
+          grep -qx '#include "mi-shebeirach-placeholder.typ"' build/typst/content/shared/mi-shebeirach.typ || { echo "FAIL: could not force placeholder Mi Shebeirach for the public feed"; exit 1; }
+          grep -qx '#include "mi-shebeirach-verses-public.typ"' build/typst/content/shared/mi-shebeirach-verses.typ || { echo "FAIL: could not force public Mi Shebeirach verses for the public feed"; exit 1; }
+          slug="${{ matrix.volume.slug }}"
+          pdf="${{ matrix.volume.pdf }}"
+          pages=$(python3 -c "from pypdf import PdfReader; print(len(PdfReader('dist/$pdf').pages))")
+          python3 build/tools/extract_feed.py \
+            --entry "build/${{ matrix.volume.entry }}" --slug "$slug" \
+            --volume-json build/volumes.json \
+            --git-sha "${GITHUB_SHA::7}" --pages "$pages" \
+            --built-at "$(date -u +%Y-%m-%dT%H:%M:%SZ)" \
+            --typst /tmp/typst-bin/typst --font-path build/fonts \
+            --out "dist/${slug}-feed.json"
+
+      - name: Validate feed.json against the full JSON Schema (jsonschema)
+        run: |
+          python3 -c "
+          import json, jsonschema
+          feed = json.load(open('dist/${{ matrix.volume.slug }}-feed.json', encoding='utf-8'))
+          schema = json.load(open('build/schema/feed.schema.json', encoding='utf-8'))
+          jsonschema.validate(feed, schema)
+          print('jsonschema OK')
+          "
+
+      # The committed golden fixture currently covers the one shipped volume;
+      # guard so a future second volume in build/volumes.json doesn't spuriously
+      # diff against shabbat-maariv's golden.
+      - name: Golden diff (feed matches the committed fixture)
+        if: matrix.volume.slug == 'shabbat-maariv'
+        run: bash build/tools/diff-golden.sh
 
       - name: Short SHA for the artifact name
         run: echo "SHORT_SHA=${GITHUB_SHA::7}" >> "$GITHUB_ENV"
 
-      - name: Upload PDFs artifact (screen + Letter home-print)
+      - name: Upload PDFs + feed artifact (screen, Letter home-print, feed.json)
         uses: actions/upload-artifact@v4
         with:
           name: ${{ matrix.volume.slug }}-${{ env.SHORT_SHA }}
@@ -116,9 +176,59 @@ jobs:
           jq -c '.[]' build/volumes.json | while IFS= read -r row; do
             entry=$(echo "$row" | jq -r .entry)
             pdf=$(echo "$row" | jq -r .pdf)
-            /tmp/typst-bin/typst compile --font-path build/fonts "build/$entry" "_site/$pdf"
-            python3 build/impose_letter.py "_site/$pdf" "_site/${pdf%.pdf}-print-letter.pdf"
+            vtitle=$(echo "$row" | jq -r .title)
+            /tmp/typst-bin/typst compile --ignore-system-fonts --font-path build/fonts "build/$entry" "_site/$pdf"
+            python3 build/impose_letter.py "_site/$pdf" "_site/${pdf%.pdf}-print-letter.pdf" "$vtitle"
           done
+
+      # Third distribution form, published alongside the PDFs. CI's checkout has
+      # no gitignored mi-shebeirach-local.typ, so the public placeholder Mi
+      # Shebeirach is what every published feed carries (Rights ruling).
+      - name: Emit each volume's feed.json into the site
+        run: |
+          # public feed is placeholder-only (Rights ruling) — force it explicitly, don't rely on checkout state.
+          # R-0803-269: BOTH selectors, as build/check.sh:130-140 does. content/shared/torah-service-body.typ
+          # includes mi-shebeirach-verses.typ directly, so forcing mi-shebeirach.typ alone leaves the machzor
+          # and Shacharit feeds on whatever the verses selector happens to point at.
+          printf '#include "mi-shebeirach-placeholder.typ"\n' > build/typst/content/shared/mi-shebeirach.typ
+          printf '#include "mi-shebeirach-verses-public.typ"\n' > build/typst/content/shared/mi-shebeirach-verses.typ
+          grep -qx '#include "mi-shebeirach-placeholder.typ"' build/typst/content/shared/mi-shebeirach.typ || { echo "FAIL: could not force placeholder Mi Shebeirach for the public feed"; exit 1; }
+          grep -qx '#include "mi-shebeirach-verses-public.typ"' build/typst/content/shared/mi-shebeirach-verses.typ || { echo "FAIL: could not force public Mi Shebeirach verses for the public feed"; exit 1; }
+          jq -c '.[]' build/volumes.json | while IFS= read -r row; do
+            slug=$(echo "$row" | jq -r .slug)
+            entry=$(echo "$row" | jq -r .entry)
+            pdf=$(echo "$row" | jq -r .pdf)
+            pages=$(python3 -c "from pypdf import PdfReader; print(len(PdfReader('_site/$pdf').pages))")
+            python3 build/tools/extract_feed.py \
+              --entry "build/$entry" --slug "$slug" \
+              --volume-json build/volumes.json \
+              --git-sha "${GITHUB_SHA::7}" --pages "$pages" \
+              --built-at "$(date -u +%Y-%m-%dT%H:%M:%SZ)" \
+              --typst /tmp/typst-bin/typst --font-path build/fonts \
+              --out "_site/${slug}-feed.json"
+            python3 build/tools/validate_feed.py "_site/${slug}-feed.json"
+          done
+
+      - name: Write feeds.json (web-reader volume index) into the site
+        run: |
+          python3 - <<'PY'
+          import json
+          vols = json.load(open("build/volumes.json", encoding="utf-8"))
+          idx = []
+          for v in vols:
+              slug, pdf = v["slug"], v["pdf"]
+              letter = (pdf[:-4] if pdf.endswith(".pdf") else pdf) + "-print-letter.pdf"
+              idx.append({
+                  "slug": slug,
+                  "title": v.get("title", slug),
+                  "title_he": v.get("title_he", ""),
+                  "feed": f"{slug}-feed.json",
+                  "pdf": pdf,
+                  "printLetter": letter,
+              })
+          with open("_site/feeds.json", "w", encoding="utf-8") as fh:
+              json.dump(idx, fh, ensure_ascii=False, indent=2, sort_keys=True)
+          PY
       - name: Write the landing page (one card per volume)
         run: |
           python3 - <<'PY' > _site/index.html
@@ -127,7 +237,9 @@ jobs:
           cards = []
           for v in vols:
               pdf = v["pdf"]
+              slug = v["slug"]
               letter = (pdf[:-4] if pdf.endswith(".pdf") else pdf) + "-print-letter.pdf"
+              feed = f"{slug}-feed.json"
               cards.append(
                   '<article class="card">'
                   f'<div class="he">{html.escape(v.get("title_he",""))}</div>'
@@ -135,6 +247,8 @@ jobs:
                   f'<p>{html.escape(v.get("blurb",""))}</p>'
                   f'<p><a class="btn" href="{html.escape(pdf)}">Read on screen (7×10 PDF)</a>'
                   f'<a class="btn" href="{html.escape(letter)}">Print at home (US Letter)</a></p>'
+                  f'<p class="muted">Read on your phone — coming soon (web reader, Phase 3). '
+                  f'Integrators: <a href="{html.escape(feed)}">raw feed.json</a>.</p>'
                   '</article>')
           first_pdf = html.escape(vols[0]["pdf"]) if vols else ""
           print(f"""<!doctype html><html lang="en"><head><meta charset="utf-8">
@@ -150,6 +264,7 @@ jobs:
             .he{{font-size:1.5rem;color:#8a6d1f}}
             h2{{margin:.3rem 0;font-size:1.3rem}}
             p{{margin:.5rem auto;color:#4a4a52}}
+            .muted{{font-size:.85rem;color:#8a8a92}}
             a.btn{{display:inline-block;margin:.4rem;padding:.55rem 1.05rem;border:1px solid #8a6d1f;border-radius:8px;color:#8a6d1f;text-decoration:none}}
             iframe{{display:block;width:100%;height:80vh;border:0;border-top:1px solid #e6e1d5;margin-top:1rem}}
           </style></head>
@@ -157,7 +272,7 @@ jobs:
           <header>
             <h1>Shirei Tfilah &middot; &#1513;&#1460;&#1473;&#1497;&#1512;&#1461;&#1497;&#32;&#1514;&#1456;&#1468;&#1508;&#1460;&#1500;&#1464;&#1468;&#1492;</h1>
             <p>Complete, sung prayerbooks from Central Reform Congregation, St. Louis. These pages always show the latest builds.</p>
-            <p><a class="btn" href="https://github.com/RavBogard/shirei-shabbat-siddur">Source &amp; how to fork</a></p>
+            <p><a class="btn" href="https://github.com/RavBogard/shirei-tfilah">Source &amp; how to fork</a></p>
           </header>
           <section class="cards">
           {''.join(cards)}
@@ -199,20 +314,45 @@ jobs:
             exit 1
           fi
           entry=$(echo "$row" | jq -r .entry)
+          slug=$(echo "$row" | jq -r .slug)
           title=$(echo "$row" | jq -r .title)
           out="${title// /-}-${tag}.pdf"
           letter="${out%.pdf}-print-letter.pdf"
-          /tmp/typst-bin/typst compile --font-path build/fonts "build/$entry" "$out"
-          python3 build/impose_letter.py "$out" "$letter"
+          feed="${out%.pdf}-feed.json"
+          /tmp/typst-bin/typst compile --ignore-system-fonts --font-path build/fonts "build/$entry" "$out"
+          python3 build/impose_letter.py "$out" "$letter" "$title"
+          press="${out%.pdf}-press.pdf"
+          /tmp/typst-bin/typst compile --ignore-system-fonts --input bleed=1 --font-path build/fonts "build/$entry" "$press"
+          python3 build/tools/bleed_postprocess.py "$press"
+          python3 build/tools/bleed_gate.py "$press"
+          echo "REL_PRESS=$press" >> "$GITHUB_ENV"
+          pages=$(python3 -c "from pypdf import PdfReader; print(len(PdfReader('$out').pages))")
+          # public feed is placeholder-only (Rights ruling) — force it explicitly, don't rely on checkout state.
+          # R-0803-269: BOTH selectors, as build/check.sh:130-140 does. content/shared/torah-service-body.typ
+          # includes mi-shebeirach-verses.typ directly, so forcing mi-shebeirach.typ alone leaves the machzor
+          # and Shacharit feeds on whatever the verses selector happens to point at.
+          printf '#include "mi-shebeirach-placeholder.typ"\n' > build/typst/content/shared/mi-shebeirach.typ
+          printf '#include "mi-shebeirach-verses-public.typ"\n' > build/typst/content/shared/mi-shebeirach-verses.typ
+          grep -qx '#include "mi-shebeirach-placeholder.typ"' build/typst/content/shared/mi-shebeirach.typ || { echo "FAIL: could not force placeholder Mi Shebeirach for the public feed"; exit 1; }
+          grep -qx '#include "mi-shebeirach-verses-public.typ"' build/typst/content/shared/mi-shebeirach-verses.typ || { echo "FAIL: could not force public Mi Shebeirach verses for the public feed"; exit 1; }
+          python3 build/tools/extract_feed.py \
+            --entry "build/$entry" --slug "$slug" \
+            --volume-json build/volumes.json \
+            --git-sha "${tag}" --pages "$pages" \
+            --built-at "$(date -u +%Y-%m-%dT%H:%M:%SZ)" \
+            --typst /tmp/typst-bin/typst --font-path build/fonts \
+            --out "$feed"
+          python3 build/tools/validate_feed.py "$feed"
           echo "REL_PDF=$out" >> "$GITHUB_ENV"
           echo "REL_LETTER=$letter" >> "$GITHUB_ENV"
+          echo "REL_FEED=$feed" >> "$GITHUB_ENV"
           echo "REL_TITLE=$title" >> "$GITHUB_ENV"
-      - name: Create the release and attach the PDFs
+      - name: Create the release and attach the PDFs + feed
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release create "${GITHUB_REF_NAME}" \
-            "${REL_PDF}" "${REL_LETTER}" \
+            "${REL_PDF}" "${REL_PRESS}" "${REL_LETTER}" "${REL_FEED}" \
             --repo "${GITHUB_REPOSITORY}" \
             --title "${REL_TITLE} ${GITHUB_REF_NAME}" \
-            --notes "Compiled siddur PDFs for ${GITHUB_REF_NAME}, built from the vendored zero-network Typst toolchain in this repo. Two forms: the screen/reading PDF (true 7×10 trim) and a US-Letter home-print imposition with crop marks (print double-sided, cut on the marks). The healing prayer prints the public classical-formula placeholder (see FORK-YOUR-OWN.md §6)."
+            --notes "Compiled siddur PDFs for ${GITHUB_REF_NAME}, built from the vendored zero-network Typst toolchain in this repo. Four forms: the screen/reading PDF (true 7×10 trim), a press PDF (7.25×10.25 with a 0.125″ bleed and a declared 7×10 TrimBox — for a print shop, not for reading), a US-Letter home-print imposition with crop marks (print double-sided, cut on the marks), and feed.json (the structured web-reader feed, schema at build/schema/feed.schema.json) so overlay/API consumers can pin this printing. The healing prayer prints the public classical-formula placeholder (see FORK-YOUR-OWN.md §6) in every form, including the feed."

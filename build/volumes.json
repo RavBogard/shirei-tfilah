@@ -6,6 +6,65 @@
     "title": "Shirei Shabbat",
     "title_he": "שִׁירֵי שַׁבָּת",
     "blurb": "A complete, sung Friday-night siddur — Kabbalat Shabbat & Ma'ariv — from Central Reform Congregation, St. Louis.",
-    "tag_prefix": "shabbat"
+    "tag_prefix": "shabbat",
+    "feed": {
+      "pageAllowance": 7,
+      "folioAllowlist": [],
+      "folioAllowlistWhy": "EMPTY at 76pp, and the emptiness is the finding — re-derived folio by folio by running check 5's own formula with the list EMPTY (the method WAVE-F's §3.3 ordered, because a printed FAIL line cannot show a folio the old list already excused). THIS VOLUME NOW HAS NO UNCLAIMED FOLIO AT ALL, for the first time in the file's history. WAVE-F ruled two — 44 (phys 50) before amidah.meein-sheva and 51 (phys 57) before concluding.aleinu — and described both as live compaction debt that a later pass should give back. R-0803-472(8) gave them back by deleting their cause instead of compacting around it: the three `true` verso pins (Me'ein Sheva, Aleinu, Kiddush) were what forced both leaves, and with the pins cleared the volume is 76pp with zero furniture-only pages. Both lanes of this volume measure 76pp, so this holds licensed and public alike.",
+      "miId": "concluding.mi-shebeirach-healing@shabbat-maariv"
+    },
+    "license": "CC-BY-NC-SA-4.0",
+    "attribution": "Central Reform Congregation, St. Louis · Rabbi Daniel Bogard. CC BY-NC-SA 4.0."
+  },
+  {
+    "slug": "shirei-tshuvah",
+    "entry": "typst/shirei-tshuvah-FULL.typ",
+    "pdf": "shirei-tshuvah.pdf",
+    "title": "Shirei Tshuvah",
+    "title_he": "שִׁירֵי תְּשׁוּבָה",
+    "blurb": "A machzor for Rosh Hashanah, both days — evening and morning, Mincha, Tashlich and Havdalah — volume 3 of the Shirei Tfilah family, from Central Reform Congregation, St. Louis.",
+    "tag_prefix": "tshuvah",
+    "feed": {
+      "pageAllowance": 10,
+      "folioAllowlist": [
+        41,
+        81,
+        82,
+        104,
+        124,
+        128,
+        132
+      ],
+      "folioAllowlistWhy": {
+        "_": "SEVEN entries at 202 public pages (the licensed lane is 204), RE-DERIVED 2026-08-24 at HANDOFF-CODE-PRE-PRINT-2 P4 by the WAVE-F 3.3 method with the list EMPTIED first — the only method that can show a folio an existing list already excuses, and the method that has twice caught a stale entry excusing a folio under a DIFFERENT identity. With the committed list in place the gate reported two unclaimed folios; with it emptied it reported SEVEN, which is the real population. EVERY ENTRY IS NAMED BY IDENTITY AND NONE IS NETTED. FIVE ARE THE SAME IDENTITIES AS the 2026-08-24 READ-WAVE-2 derivation at exactly the same numbers — 82, 104, 124, 128, 132 — because the −1 above them and the +1 at folio 81 cancel precisely between folio 80 and folio 83. ONE IS THE SAME IDENTITY RENUMBERED: 42→41, the Shacharit section-opener leaf, −1 from R-0803-520(2) taking `newpage: true` off Tik'u vaChodesh and R-0803-520(3) moving V'shamru out of the evening service to the back. AND ONE IS A RETURN, WHICH IS THE FINDING OF THIS DERIVATION: folio 81 (physical 87), the R-0803-494(2) parity leaf before amidah.untaneh-tokef@rh-shacharit, MATERIALIZES AGAIN. The previous derivation recorded that it had vanished at 203pp and said R-0803-494(2) permits the leaf either way; at this pagination it is back, and furniture_scan measures it at 0.00% body ink and rules it RULED PAPER BY IDENTITY against the row already standing in tests/furniture-allowlist.json. It is the one blank leaf in this list. THE OTHER SIX CARRY INK AND ARE NOT BLANK PAPER. pageAllowance stays 10, RE-DERIVED not assumed: max folio 192 = 202 pages − 10 (the previous entry's claim that it stays at 9 was prose left behind by its own wave — the committed value was already 10 and is unchanged).",
+        "41": "the Shacharit section-opener leaf — the Rosh Hashanah Morning lockup sets its title here while the SECTION mark lands on the folio after it, so no unit block starts on it. Sits after ekiddush.kiddush@rh1-maariv (folio 40, physical 46) and before awakening.hineni@rh-shacharit (folio 42, physical 48). Was 42; −1, the page Tik'u vaChodesh stopped buying (R-0803-520(2)) net of V'shamru leaving the evening service for the addendum (R-0803-520(3)). Carries ink: 2.75% body at physical 47.",
+        "81": "THE R-0803-494(2) PARITY LEAF, RETURNED — blank paper before amidah.untaneh-tokef@rh-shacharit, physical 87, measured at 0.00% body ink and ruled RULED PAPER BY IDENTITY by furniture_scan against the row already in tests/furniture-allowlist.json. The identity is not new; its MATERIALIZATION is. The previous derivation recorded this same leaf as gone at 203pp and left the question open because R-0803-494(2) permits it either way and no wave re-tunes it. At 204pp it is back, and it is the +1 that cancels this wave's −1 for every folio from 82 onward. This is the ONLY blank leaf in this list.",
+        "82": "the who-shall-live display's off-grid leaf — the transliteration alone at full page measure, set outside the ordinary block helpers, so no feed block starts on it while its facing page claims a folio. INSIDE amidah.untaneh-tokef@rh-shacharit, physical 88, 3.33% body ink. UNMOVED at 82: the −1 above it and the returning parity leaf's +1 cancel exactly here, which is why the folios from 82 onward did not renumber at all this wave.",
+        "104": "chanted Torah Hebrew, set by the reading()/rd() helper, which is not feed-instrumented — EXCLUDED BY DESIGN (R-0803-381), not a debt. INSIDE torah.torah-reading-day-1@rh1. Was 112 at 203pp, 110 at 203pp before that, 154 at 243pp.",
+        "124": "the Malchuyot sounding seam: after shofar.malchuyot@rh-shacharit and before shofar.hayom-harat-olam@malchuyot. It carries the sounding call itself (Tekiah · Shevarim–Teruah · Tekiah), set by seasonmark/ritual rather than as a feed block. Was 132; −8.",
+        "128": "the Zichronot sounding seam: after shofar.zichronot@rh-shacharit and before shofar.hayom-harat-olam@zichronot, carrying its own sounding call. Was 136; −8.",
+        "132": "the Shofarot sounding seam: after shofar.shofarot@rh-shacharit and before shofar.hayom-harat-olam@shofarot, carrying its own sounding call. Was 140; −8. THIS IS THE KEY THE OLD FILE DID NOT HAVE: the three seams shared one combined key \"133,137,141\", which the read-wave renumbered in prose but which still collided by number with the new Malchuyot seam. Each seam now has its own key, named by the unit it follows."
+      },
+      "miId": "torah.mi-shebeirach-healing@rh-shacharit"
+    },
+    "license": "CC-BY-NC-SA-4.0",
+    "attribution": "Central Reform Congregation, St. Louis · Rabbi Daniel Bogard. CC BY-NC-SA 4.0."
+  },
+  {
+    "slug": "shabbat-shacharit",
+    "entry": "typst/shirei-shabbat-SHACHARIT.typ",
+    "pdf": "shirei-shabbat-shacharit.pdf",
+    "title": "Shirei Shabbat · Shabbat Morning",
+    "title_he": "שִׁירֵי שַׁבָּת",
+    "blurb": "A complete, sung Shabbat-morning siddur — Shacharit & the Torah service — from Central Reform Congregation, St. Louis. The morning companion to the Friday-night Shirei Shabbat.",
+    "tag_prefix": "shabbat-shacharit",
+    "feed": {
+      "pageAllowance": 8,
+      "folioAllowlist": [],
+      "folioAllowlistWhy": "EMPTY at 151pp, re-derived 2026-08-21 at HANDOFF-CODE-LAYOUT-2's closing tree with the list empty per WAVE-F section 3.3. BOTH ENTRIES RETIRE, and they retire because their cause was removed rather than because they were excused: R-0803-503 gave Yigdal the machzor's compressed arrangement, which took the volume 153 → 151, FILLED phys 101 (folio 94, the blank leaf before concluding.yigdal) and eliminated phys 115 (folio 108, the cup-in-hand pagebreak(to:\"even\") leaf) — with content/shacharit/kiddush.typ byte-untouched, and Kiddusha Rabbah still opening on an even physical page. TWO INDEPENDENT INSTRUMENTS AGREE at this tree: tools/furniture_scan.py reports 0 pages below the 0.5% body-ink band, and this list derives EMPTY. This volume now has no unclaimed folio and no furniture-only page at all. Both lanes measure 151pp.",
+      "miId": "torah.mi-shebeirach-healing@shabbat-shacharit"
+    },
+    "license": "CC-BY-NC-SA-4.0",
+    "attribution": "Central Reform Congregation, St. Louis · Rabbi Daniel Bogard. CC BY-NC-SA 4.0."
   }
 ]
