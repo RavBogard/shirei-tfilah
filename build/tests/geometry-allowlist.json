@@ -1,16 +1,13 @@
 {
-  "_comment": "Exemptions for the two page-geometry gates wired by R-0803-407 (P2a, 2026-08-17): tools/footnote_tail_gate.py (R-0803-252.3a) and tools/overflow.py (R-0803-324/-332). Both gates were finished weeks ago and could not run in check.sh's interpreter until tools/pdfspans.py existed. Arming them found real defects, and the remedy for every one of them is a PAGE — text or a break — which is Daniel's, never the executor's. So they were listed here, by name, with what they were; the gate FAILS on anything not listed. THIS FILE IS NOW EMPTY OF EXEMPTIONS, which was the whole point of keeping it shrinking.",
-  "footnote_tail": {
-    "_keyed_by": "a substring of the offending line — NOT a folio. Two reasons, both learned here: the licensed and public lanes differ by four machzor pages (the JPS reading translations), so one number is always wrong in one of the two environments and CI builds the public lane; and every wave repaginates, so a number that was right rots without any gate noticing. A text fingerprint is lane-independent and fails in the right direction: move the defect and it stays exempt, CHANGE the text and the gate speaks up again. Kept as the rule for the next entry, if there ever is one.",
-    "_note": "EMPTY, and that is the finding. R-0803-451's footnote-tail fix set closed every finding this gate has ever reported, and this block is DELETED rather than shrunk because its own retire_when said it must be. Verified with an empty exemption file on all three volumes at 78 / 267 / 154 pages: footnote-tail/orphan OK x3.",
-    "_what_closed_what": [
-      "The Mincha Ashrei OUTLIVES — fixed AT SOURCE by R-0803-450(3)'s class rule: every consolidated flow-mode English paragraph grp() emits is atomic, so the defect cannot recur in that helper. Zero pages.",
-      "The Tashlich TAIL (the Micah note) — closed by R-0803-451's FIX-R (the ritual label takes a terminal stop) and FIX-N (footnote entries become genuinely atomic). NOT by shortening the note: probed at 606, 546, 455 and 347 characters, the block opened mid-sentence at every size, so R-0803-450(2)'s trim stands on prose merit and never was a geometry fix. This is recorded because the earlier prediction — that 54 to 91 characters would clear it — was measured WRONG, and the wrong prediction is more useful kept than deleted.",
-      "The Genesis-21 OUTLIVES at the Day-2 reading — closed by R-0803-451's FIX-O1 (the Akedah opens its own page). It was never named by any exemption, any ruling or any comment; it was found by arming the gate and reported by the executor that found it."
-    ]
-  },
-  "overflow": {
-    "_keyed_by": "physical page",
-    "_note": "EMPTY, and that is the finding: all three volumes are clean at this tree — no glyph within 12pt of the trim, none outside it. The three loci that motivated the instrument (machzor phys 173 and 248, morning phys 42) were fixed by the R-0803-324 vertical bound on the ritual() helper -- since DELETED with the whole margin channel by R-0803-480 -- and by the R-0803-332 caption bound, which outlives it and is the half of that pair still doing the work. This gate now guards that fix from regressing."
-  }
+ "footnote_tail": {
+  "_keyed_by": "a substring of the offending line — NOT a folio. Two reasons, both learned here: the licensed and public lanes differ by four machzor pages (the JPS reading translations), so one number is always wrong in one of the two environments and CI builds the public lane; and every wave repaginates, so a number that was right rots without any gate noticing. A text fingerprint is lane-independent and fails in the right direction: move the defect and it stays exempt, CHANGE the text and the gate speaks up again. Kept as the rule for the next entry, if there ever is one.",
+  "_what_closed_what": [
+   "The Mincha Ashrei OUTLIVES — fixed AT SOURCE by R-0803-450(3)'s class rule: every consolidated flow-mode English paragraph grp() emits is atomic, so the defect cannot recur in that helper. Zero pages.",
+   "The Tashlich TAIL (the Micah note) — closed by R-0803-451's FIX-R (the ritual label takes a terminal stop) and FIX-N (footnote entries become genuinely atomic). NOT by shortening the note: probed at 606, 546, 455 and 347 characters, the block opened mid-sentence at every size, so R-0803-450(2)'s trim stands on prose merit and never was a geometry fix. This is recorded because the earlier prediction — that 54 to 91 characters would clear it — was measured WRONG, and the wrong prediction is more useful kept than deleted.",
+   "The Genesis-21 OUTLIVES at the Day-2 reading — closed by R-0803-451's FIX-O1 (the Akedah opens its own page). It was never named by any exemption, any ruling or any comment; it was found by arming the gate and reported by the executor that found it."
+  ]
+ },
+ "overflow": {
+  "_keyed_by": "physical page"
+ }
 }

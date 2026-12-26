@@ -30,24 +30,32 @@
 // R-0803-268 mechanics: one gap value for the whole page (was six 12pts).
 #let CGAP = 9pt
 #let colophon(
-  title: [#emph[Shirei Shabbat — Songs of Shabbat]],
+  title: [#emph[Shirei Shabbat] (#emph[Songs of Shabbat])],
   made: [was created by Rabbi Daniel Bogard of Central
     Reform Congregation, St. Louis: liturgy curated and arranged, translations,
     transliterations, teaching notes, and design.],
   series: none,
-  // R-0803-... / V11-16 (P2-CRC-MZ-514): the volume may name what it
+
   // stands on. none-defaulted, so #colophon() is still a no-op in the evening.
   standing-on: none,
   printing: none,
+  gap: CGAP,
+  lead: 0.78em,
+  care: none,
+  thanks: none,
+  home: none,
+  art-credit: none,
+  ragged: false,
   healing-via: "mi-shebeirach",
-  // R-0803-278 (Daniel, 2026-08-14): the book names itself. Default "siddur" keeps both
+  licensed-hedge: true,
+
   // siddurim byte-identical; the machzor passes "machzor" so its sources sentence and
   // its making paragraph both say what the reader is holding.
   self-noun: "siddur",
-  making-open: [This is — as far as we can tell — the first siddur that was coded rather
+  making-open: [This is, as far as we can tell, the first siddur that was coded rather
     than merely edited.],
   making-close: [build a siddur of their own from it],
-  // R-0803-254 / W1-1 (2026-08-14), disposing Wave-0 return items 2 and 3. The sources
+
   // sentence used to be a whole prose string each volume hand-wrote, and in the licensed
   // lane it said "Translations and transliterations are original to this siddur" on the
   // same page as a paragraph crediting the Mi Shebeirach to Debbie Friedman and Drorah
@@ -57,11 +65,15 @@
   //   sources-lead   — the volume's own Hebrew-provenance sentence.
   //   sources-except — carve-outs the volume knows about (e.g. the machzor's RJPS
   //                    readings). The healing carve-out is NOT passed: it is derived.
-  // The hedge follows R-0803-194's precedent: "in licensed printings", so one printed
+
   // sentence is true of both lanes without either lane naming the other's contents.
   sources-lead: [Hebrew texts follow the Masoretic text and standard siddurim, verified against
     Sefaria, with emendations this book names where they occur.],
   sources-except: (),
+  sources-both: (),
+  grant-except: auto,
+  making-trim: false,
+  ai-gloss: true,
 ) = {
   // V4/V5: the last service's rail stops here.
   railoff.update(true)
@@ -69,17 +81,17 @@
   v(0.3in)
   eyebrow("Colophon"); v(10pt)
   line(length:100%, stroke:1pt+GOLD); v(16pt)
-  set par(leading:0.78em, justify:true)
-  text(size:10.5pt)[
+  set par(leading: lead, justify: not ragged)
+  text(size:if LPMODE {16pt} else {10.5pt})[
     #title #made Communities are welcome to adapt this
-    book for their own use under CC BY-NC-SA 4.0 — adaptations must retain this credit.
-    #if sources-except.len() > 0 [The Torah and Haftarah translations are not covered by
+    book for their own use under CC BY-NC-SA 4.0; adaptations must retain this credit.
+    #if grant-except != auto [#grant-except] else if sources-except.len() > 0 [The Torah and Haftarah translations are not covered by
       that grant; they remain under their own license (see below) and must be cleared
       separately, or replaced.]
   ]
-  if standing-on != none { v(CGAP); text(size:10.5pt)[#standing-on] }
-  if series != none { v(12pt); text(size:10.5pt)[#series] }
-  v(CGAP)
+  if standing-on != none { v(gap); text(size:if LPMODE {16pt} else {10.5pt})[#standing-on] }
+  if series != none { v(12pt); text(size:if LPMODE {16pt} else {10.5pt})[#series] }
+  v(gap)
   {
     // The healing carve-out is derived, never declared — same rule as the paragraph below.
     let excepts = sources-except
@@ -87,41 +99,59 @@
       excepts.push([the words of the Mi Shebeirach for healing, by Debbie Friedman and
         Drorah Setel])
     }
-    text(size:10.5pt)[
+    text(size:if LPMODE {16pt} else {10.5pt})[
       #sources-lead Translations and transliterations are original to this #self-noun#{
-        if excepts.len() > 0 {
-          [ — except ] + excepts.join([; ], last: [; and ]) + [, in licensed printings]
+        if sources-both.len() > 0 {
+          [, except ] + sources-both.join([; ], last: [; and ]) + if excepts.len() > 0 {
+            (if licensed-hedge { [; and, in licensed printings, ] } else { [; and ] }) + excepts.join([; ], last: [; and ])
+          }
+        } else if excepts.len() > 0 {
+          [, except ] + excepts.join([; ], last: [; and ]) + [, in licensed printings]
         }
       }.
     ]
   }
-  v(CGAP)
+  v(gap)
   if healing-lane(healing-via) == "licensed" {
-    text(size:10.5pt)[
+    text(size:if LPMODE {16pt} else {10.5pt})[
       The prayer for healing is sung to the Mi Shebeirach of Debbie Friedman and Drorah
       Setel (written 1987; © 1988), printed here by license. That setting is not covered
       by the CC BY-NC-SA grant above and may not be reproduced under it.
     ]
   } else {
-    text(size:10.5pt)[
+    text(size:if LPMODE {16pt} else {10.5pt})[
       The prayer for healing prints the classical Mi Shebeirach. Many communities sing it
       instead to the setting of Debbie Friedman and Drorah Setel (written 1987; © 1988),
       which is under copyright and is not printed here; it may be licensed from its rights
       holders, or a community may set its own words in its place.
     ]
   }
-  v(CGAP)
-  text(size:10.5pt)[
+  v(gap)
+  text(size:if LPMODE {16pt} else {10.5pt})[
     Set in David Libre and Ezra SIL (Hebrew) and Libertinus Serif (English), each under
     the SIL Open Font License.
   ]
-  v(CGAP)
-  // R-0803-268 (Daniel, 2026-08-14, amending R-0803-257): not a hushed disclosure —
-  // one proud, factual paragraph, and the text of record is Daniel's own
+  if art-credit != none { v(gap); text(size:if LPMODE {16pt} else {10.5pt})[#art-credit] }
+  v(gap)
+
+
   // (DRAFT-PACKET-ADDENDUM.md §2R). It replaces the old "Typeset in Typst…" block
   // whole; Typst is still credited, inside the sentence that explains what it is.
   // Wrapping and the #emph on the URL are the only Code decisions here.
-  text(size:10.5pt)[
+  if making-trim {
+  text(size:if LPMODE {16pt} else {10.5pt})[
+    #making-open Every page of it lives as source code in a typesetting language called
+    Typst, compiled fresh every time a single word changes. Rabbi Daniel Bogard made every
+    decision in these pages (liturgy, translation, Hebrew) and read every page; his
+    partner in the coding was Claude#if ai-gloss [, an AI,] else [,] which drafted, checked, measured, typeset, and
+    kept the minutes of every ruling. #if home == none [The complete source and the record of every decision
+    are public, at #emph[github.com/RavBogard/shirei-shabbat-siddur], where anyone may
+    read how this book was made, send corrections, or #making-close.] else [The complete source and
+    the record of every decision are public. Begin at #emph[#home], where anyone may read how this
+    book was made or #making-close.]
+  ]
+  } else {
+  text(size:if LPMODE {16pt} else {10.5pt})[
     #making-open Every page of it — the Hebrew, the transliteration, the translations,
     the gold lines — lives as source code in a typesetting
     language called Typst, and the whole book is compiled from that source the way
@@ -131,9 +161,12 @@
     Fable 5 and Opus models), which drafted, checked, measured, typeset, and kept the
     minutes of every ruling. All of it is public: the complete source, and the record of
     every decision and its reasons, live at
-    #emph[github.com/RavBogard/shirei-shabbat-siddur] — where anyone may read how this
+    #emph[github.com/RavBogard/shirei-shabbat-siddur], where anyone may read how this
     book was made, send corrections, or #making-close.
   ]
-  if printing != none { v(12pt); text(size:10.5pt)[#printing] }
+  }
+  if thanks != none { v(gap); text(size:if LPMODE {16pt} else {10.5pt})[#thanks] }
+  if care != none { v(gap); text(size:if LPMODE {16pt} else {10.5pt})[#care] }
+  if printing != none { v(gap + 3pt); text(size:if LPMODE {16pt} else {10.5pt})[#printing] }
   v(1fr)
 }

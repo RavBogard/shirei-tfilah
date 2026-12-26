@@ -316,12 +316,52 @@ def analyze(doc, marks):
                               "head": cur_first[:70], "class": "outlives"})
 
     # ---- H. HEADING-ORPHAN ----
+    # R-0904-corpus-cw-91: A HEADING-ORPHAN IS A WITHIN-UNIT PROPERTY, the same sentence
+    # R-0904-corpus-cw-90 (a) wrote for severance_gate.py's translation pairs, owed to this
+    # gate for the same reason. This check had NO unit attribution at all: it saw a heading
+    # as the last line of a page and convicted, whatever came next. So Friday's
+    # `amidah.please-be-seated` -- the LAST unit in its file, whose entire content is one
+    # rubric line and which therefore has no body to be separated from -- was convicted
+    # against the OPENING PARAGRAPH OF ROSH CHODESH, a different unit in a different file.
+    # No placement can close that gap: setting `newpage` on it cleared this line only by
+    # pushing the rubric to a page where the foot-of-page condition stopped holding, and
+    # cost the volume a leaf (56 -> 57pp) for nothing.
+    #
+    # The attribution walks the feed's `unit` marks in document order, exactly as
+    # translation_severances() does. A heading is an orphan only when the paragraph missing
+    # beneath it is ITS OWN unit's. When the next page's first content opens a DIFFERENT
+    # unit, the turn is ordinary and the finding does not fire. Taught, not exempted
+    # (rule (y)): this volume ends more than one unit in a bare rubric line, and a guard
+    # satisfied once at one folio is not a guard.
+    unit_at_end_of, unit_at_first_content = {}, {}
+    cur_unit = None
+    for m in marks:
+        t = m.get("type")
+        if t == "unit":
+            cur_unit = m.get("id") or m.get("name")
+            continue
+        if t in ("section", "section-list"):
+            continue
+        phys = m.get("phys")
+        if phys is None:
+            continue
+        unit_at_first_content.setdefault(phys, cur_unit)   # first CONTENT mark on the page
+        unit_at_end_of[phys] = cur_unit                    # …and the last one
+
     heading_orphans = []
     for i in range(n):
         h = last_content_heading(doc[i])
-        if h:
-            heading_orphans.append({"phys": i + 1, "folio": i + 1 - offset,
-                                    "heading": h, "class": "heading-orphan"})
+        if not h:
+            continue
+        here = unit_at_end_of.get(i + 1)
+        nxt = unit_at_first_content.get(i + 2)
+        # Only a heading whose own unit continues overleaf is separated from its body.
+        # `here is None` means the feed told us nothing about this page — convict, as
+        # before, rather than let a silence excuse a page.
+        if here is not None and nxt is not None and here != nxt:
+            continue
+        heading_orphans.append({"phys": i + 1, "folio": i + 1 - offset,
+                                "heading": h, "unit": here, "class": "heading-orphan"})
 
     return offset, tails, pushed, outlives, heading_orphans
 

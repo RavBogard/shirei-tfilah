@@ -17,7 +17,7 @@ cd "$(dirname "$0")/.."          # -> build/
 
 golden="tests/golden/shabbat-maariv-feed.golden.json"
 fresh="$(mktemp /tmp/shabbat-maariv-feed.fresh.XXXXXX.json)"
-trap 'rm -f "$fresh"; bash select-mi-shebeirach.sh >/dev/null 2>&1 || true' EXIT
+trap 'rm -f "$fresh" "$fresh.pdf"; bash select-mi-shebeirach.sh >/dev/null 2>&1 || true' EXIT
 
 [ -x /tmp/typst-bin/typst ] || bash setup.sh
 # R-0803-269: force the public lane on BOTH selectors, exactly as check.sh:130-140 does.
@@ -34,11 +34,33 @@ if ! grep -qx '#include "mi-shebeirach-verses-public.typ"' typst/content/shared/
   exit 1
 fi
 
+# THE PAGE COUNT IS MEASURED, NOT CARRIED (2026-09-20, R-0920-code-10). This line read
+# `--pages 72` as a literal. The Friday-night volume is 75 pages and has been for some
+# time, so every fresh feed this script built differed from the golden on exactly that
+# field and the comparison could never pass. Nothing noticed, because the only lane that
+# runs it is CI's `build` job -- which had not executed since 2026-08-30 (R-0919-code-4),
+# and before that ran the gate first and failed there. check.sh's own golden arm passes
+# the count it measured from its own compile, which is why the gate stayed green over a
+# script that could not.
+#
+# Measuring keeps the comparison honest in the direction it is meant to be honest: the
+# GOLDEN still carries the ruled page count, so a wave that repaginates the book makes
+# this diff fail on the `pages` line and demands a deliberate regold -- which is the
+# workflow this file's own header describes.
+"${TYPST:-/tmp/typst-bin/typst}" compile --font-path fonts \
+  typst/shirei-shabbat-FULL.typ "$fresh.pdf"
+pages=$(python3 tools/pdftext.py --count "$fresh.pdf")
+rm -f "$fresh.pdf"
+case "$pages" in ''|*[!0-9]*)
+  echo "diff-golden: could not measure the page count of the forced-public compile" >&2
+  exit 1 ;;
+esac
+
 python3 tools/extract_feed.py \
   --entry typst/shirei-shabbat-FULL.typ \
   --slug shabbat-maariv \
   --volume-json volumes.json \
-  --git-sha GOLDEN --pages 72 --built-at GOLDEN \
+  --git-sha GOLDEN --pages "$pages" --built-at GOLDEN \
   --typst /tmp/typst-bin/typst --font-path fonts \
   --out "$fresh"
 

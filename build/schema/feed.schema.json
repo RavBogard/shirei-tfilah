@@ -27,11 +27,30 @@
     },
     "printing": {
       "type": "object",
-      "required": ["gitSha", "pages", "builtAt"],
+      "required": ["gitSha", "pages", "builtAt", "source"],
       "properties": {
-        "gitSha": { "type": "string" },
+        "gitSha": {
+          "description": "DEPRECATED by R-0919-audit-18, removed in the round-trip's step 5. Same value as printing.source.gitSha; kept until every consumer in both repos moves in one wave.",
+          "type": "string"
+        },
         "pages": { "type": "integer" },
-        "builtAt": { "type": "string" }
+        "builtAt": { "type": "string" },
+        "source": {
+          "description": "Written by build/tools/extract_feed.py and by nothing else: what this repo printed. The reader writes `printing.carry` beside it and never touches this (R-0919-audit-18).",
+          "type": "object",
+          "required": ["gitSha", "builtAt", "lane", "pages"],
+          "properties": {
+            "gitSha": { "type": "string" },
+            "builtAt": { "type": "string" },
+            "lane": { "enum": ["public", "licensed"] },
+            "pages": { "type": "integer" }
+          },
+          "additionalProperties": false
+        },
+        "carry": {
+          "description": "Written by the reader's sync and by nothing else. Absent in this repo's output; declared here because the schema is the contract both repos read. `edits: 0` is the reader's claim that it did not hand-author on top of the build.",
+          "type": "object"
+        }
       }
     },
     "license": {
@@ -97,6 +116,48 @@
         "name": { "type": "string" },
         "section": { "type": "integer", "minimum": 0 },
         "caption": { "type": "string" },
+        "standalone": { "type": "boolean", "description": "Keep this unit on its own reader screen even when another unit shares its printed folio." },
+        "render": { "type": "string", "description": "How this unit is set beside its translation. Declared in the book's _generator/book.json (imported volumes) or its volumes.json entry (native volumes) — never authored into a built feed (R-0919-audit-18)." },
+        "companionOf": { "type": "string", "description": "The AR-3 id of the unit this one accompanies. Written as a stem in the declaration and resolved to an id by extract_feed.py, which refuses a stem that names two recurrences." },
+        "companionRole": { "type": "string", "description": "How this unit accompanies `companionOf` — e.g. 'preparation', 'song', 'interpretation'. ONE DECLARATION with `companionOf`: a role with no target is a hard error in the extractor (R-0919-audit-18)." },
+        "group": { "type": ["string", "null"], "description": "Names a printed spread (e.g. 'bm-morning-p20') — a fact about pagination, which only the compile knows. An EXPLICIT null on a unit in no group, which is a different statement from an omitted key." },
+        "shortName": { "type": "string", "description": "This unit's name in a narrow column. Omitted rather than nulled when there is none." },
+        "renderStructure": {
+          "description": "The shape the reader gives this unit. `kind` chooses the renderer; `groups`/`rows` are block counts and `head`/`tail`/`refrain` block indices within the unit. Adopted from the reader's authored values by R-0919-audit-18 and emitted from source from that point on. The kind list also lives in extract_feed.py, which refuses an unknown one at extraction rather than letting the reader fall back silently.",
+          "type": "object",
+          "required": ["kind"],
+          "properties": {
+            "kind": { "enum": ["litany", "paired-passages", "paragraphs", "parallel-passages", "refrain-song", "section-close", "section-opening", "section-opening-call", "section-start", "service-event", "short-prayer", "short-sequence", "source-lines", "stanza-groups", "threshold", "title-page"] },
+            "groups": { "type": "array", "items": { "type": "integer" } },
+            "rows": { "description": "Either a per-row block count (short-sequence, litany) or a single row width (parallel-passages).", "oneOf": [{ "type": "integer" }, { "type": "array", "items": { "type": "integer" } }] },
+            "head": { "type": "integer" },
+            "tail": { "type": "integer" },
+            "refrain": { "type": "integer" },
+            "refrainGroups": { "type": "array", "items": { "type": "integer" } }
+          },
+          "additionalProperties": false
+        },
+        "renderSegments": {
+          "description": "Optional coordinated reading segments. Joining each language array must exactly reproduce that language's original block text; consumers fall back to the original blocks if the correspondence fails.",
+          "type": "object",
+          "required": ["he", "tr", "en"],
+          "properties": {
+            "he": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+            "tr": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+            "en": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+            "folios": { "type": "array", "minItems": 1, "items": { "type": "integer" }, "description": "Printed folio for each coordinated segment." }
+          },
+          "additionalProperties": false
+        },
+        "sourceBoundaries": {
+          "description": "Pointer-only source-owned intra-block boundaries. Consumers resolve derived selectable blocks from the canonical English block.",
+          "type": "object",
+          "required": ["en"],
+          "properties": {
+            "en": {"type": "array", "minItems": 1, "items": {"type": "object", "required": ["block", "endAfter"], "properties": {"block": {"type": "integer", "minimum": 0}, "endAfter": {"type": "string", "minLength": 1}}, "additionalProperties": false}}
+          },
+          "additionalProperties": false
+        },
         "folios": {
           "type": "array",
           "items": { "type": "integer" }
@@ -114,7 +175,7 @@
         "type": {
           "enum": [
             "stanza", "trope", "english", "rubric",
-            "chatimah", "seasonal", "display", "section-head"
+            "chatimah", "seasonal", "display"
           ]
         },
         "he": { "type": "string" },

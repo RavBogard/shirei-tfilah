@@ -1,15 +1,6 @@
 {
- "_comment": "R-0803-502(4) — the FROZEN point-first population. The house order is vowel-then-dagesh; these are the occurrences that predate the check. F-19: they are recorded, never rewritten. Anything not listed here is NEWLY LANDED and fails.",
+ "_comment": "R-0803-502(4) — the FROZEN point-first population. The house order is vowel-then-dagesh; these are the occurrences that predate the check. F-19: they are recorded, never rewritten. Anything not listed here is NEWLY LANDED and fails. Re-frozen deliberately 2026-08-29 (Wave-A item 9, R-0803-594(5)): the prior freeze's population (shofar.typ, concluding-body.typ) had already been fixed to the house order by a later wave and no longer matched the tree, so it emptied on this re-freeze rather than being carried forward stale.",
  "_keyed_by": "file plus the exact cluster, with a count. Not line numbers: a line rots at the next edit and a cluster does not.",
- "_house_order_clusters_at_freeze": 9429,
- "population": {
-  "typst/content/rosh-hashanah/shofar.typ": {
-   "גְּ": 1,
-   "צֵּ": 1
-  },
-  "typst/content/shared/concluding-body.typ": {
-   "כַּ": 1,
-   "כֹּ": 1
-  }
- }
+ "_house_order_clusters_at_freeze": 10508,
+ "population": {}
 }

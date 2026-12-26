@@ -31,15 +31,33 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."          # -> build/
 
-slug="${1:?usage: regold-feed.sh <slug> [--write] [--create]   (slug from volumes.json)}"
+slug="${1:?usage: regold-feed.sh <slug> [--write] [--create] [--absorb <key>]...   (slug from volumes.json)}"
 write=0
 create=0
-for a in "${@:2}"; do
+# --absorb <key>, repeatable: the top-level fields this fixture is deliberately taking
+# on. Passed through to normalize_feed.py, which keeps them instead of refusing them.
+# ABSORPTION LIVES HERE, IN THE WRITER, AND NEVER IN check.sh (R-0903-corpus-cw-21 §4):
+# a checker that can be told to expect a key has stopped measuring it. The proof that an
+# absorption was intended is the one-line diff below, which is also the licensing
+# control -- see the 2026-08-04 header note on what hides in a large re-gold diff.
+absorb=()
+absorb_names=""
+args=("${@:2}")
+i=0
+while [ "$i" -lt "${#args[@]}" ]; do
+  a="${args[$i]}"
   case "$a" in
     --write)  write=1 ;;
     --create) create=1 ;;
+    --absorb)
+      i=$((i + 1))
+      [ "$i" -lt "${#args[@]}" ] || { echo "regold-feed: --absorb needs a key name" >&2; exit 64; }
+      absorb+=(--absorb "${args[$i]}")
+      absorb_names="${absorb_names:+$absorb_names, }${args[$i]}"
+      ;;
     *) echo "regold-feed: unknown flag $a" >&2; exit 64 ;;
   esac
+  i=$((i + 1))
 done
 
 golden="tests/golden/$slug-feed.golden.json"
@@ -86,7 +104,27 @@ fi
 
 work="/tmp/regold-$slug"
 rm -rf "$work"; mkdir -p "$work"
-cp -a . "$work/build"
+# On Windows, `cp -a .` can spend minutes copying generated PDFs and other ignored
+# workspace residue even though the isolated proof needs only the tracked source tree.
+# The archive mode keeps the same isolation boundary while refusing a dirty build tree:
+# it can therefore never silently omit a declaration being re-baselined.
+case "${REGOLD_COPY_METHOD:-copy}" in
+  copy)
+    cp -a . "$work/build"
+    ;;
+  git-archive)
+    git -C .. diff-index --quiet HEAD -- build || {
+      echo "regold-feed: git-archive mode requires a build/ tree committed at HEAD." >&2
+      echo "  Commit or use the default copy method; archive mode must not omit local declarations." >&2
+      exit 1
+    }
+    git -C .. archive --format=tar HEAD build | tar -xf - -C "$work"
+    ;;
+  *)
+    echo "regold-feed: unknown REGOLD_COPY_METHOD '$REGOLD_COPY_METHOD'" >&2
+    exit 64
+    ;;
+esac
 cd "$work/build"
 
 # 1. Toolchain FIRST. setup.sh regenerates the selector and prefers the licensed file,
@@ -147,7 +185,7 @@ echo "regold-feed: $slug compiled at $pages pages"
 
 python3 tools/extract_feed.py \
   --entry "$entry" --slug "$slug" --volume-json volumes.json \
-  --git-sha GOLDEN --pages "$pages" --built-at GOLDEN \
+  --git-sha GOLDEN --pages "$pages" --built-at GOLDEN --lane public \
   --typst /tmp/typst-bin/typst --font-path fonts --out /tmp/regold-$slug-raw.json
 
 # 4. Assert the placeholder text IS in the feed. Positive assertion, no denylist.
@@ -170,9 +208,13 @@ echo "regold-feed: guard OK — placeholder text present in the extracted feed"
 #    checker normalized differently by one space, the gate would fail on a clean
 #    tree and re-baselining would launder the very drift it exists to catch. One
 #    implementation, two callers -- tools/normalize_feed.py.
-python3 tools/normalize_feed.py "$template" "/tmp/regold-$slug-raw.json" "/tmp/regold-$slug-new.json"
+python3 tools/normalize_feed.py "$template" "/tmp/regold-$slug-raw.json" \
+  "/tmp/regold-$slug-new.json" ${absorb[@]+"${absorb[@]}"}
 
 echo
+if [ -n "$absorb_names" ]; then
+  echo "=== absorbing top-level key(s) BY NAME: $absorb_names ==="
+fi
 if [ ! -f "$golden" ]; then
   echo "=== NEW fixture — no prior golden to diff against ==="
   golden_for_diff=/dev/null

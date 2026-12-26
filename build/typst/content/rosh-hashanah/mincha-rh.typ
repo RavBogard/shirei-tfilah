@@ -20,7 +20,7 @@
 #let mincha-rh() = [
 // Ashrei — the same psalm the morning sang, opening the afternoon.
 // R-0803-211 (2026-08-11): Ashrei design rework — verse-flow setting — WAVE-MIN.
-#ashrei(sec: "Mincha", id: "mincha.ashrei@rh1-mincha", flow: true)
+#ashrei(sec: "Mincha", id: "mincha.ashrei@rh1-mincha", flow: true, amos-virgin: false, gold-seals: true)
 
 // RH-SHAB-3: when Day 1 falls on Shabbat, Shabbat-afternoon Mincha carries a
 // Torah reading it otherwise lacks — read after Ashrei and before the Chatzi
@@ -32,12 +32,18 @@
 // Chatzi Kaddish — here it closes Ashrei and opens the way to the afternoon Amidah.
 #chatzi-kaddish(sec: "Mincha", id: "mincha.chatzi-kaddish@rh1-mincha",
   note: [The Chatzi (Half) Kaddish marks a seam in the service; here it closes Ashrei and opens
-    the way to the silent Amidah of the afternoon. Though famous as a mourner’s prayer, the
-    Kaddish names no death: it is everyday Aramaic, at heart a communal yearning for a world made whole.])
+    the way to the silent Amidah of the afternoon.])
 
 // The seven-blessing HHD Amidah — the SAME as the morning, MINUS Un'taneh Tokef
 // (its home is the morning Kedushah only, RH-MIN-5), sealed with Sim Shalom.
-#amidah-silent-rh(sec: "Mincha", stem: "mincha.", occ: "@rh1-mincha", show-ut: false, kedushah-note: true)
+#amidah-silent-rh(sec: "Mincha", stem: "mincha.", occ: "@rh1-mincha", show-ut: false, kedushah-note: true,
+  rtzei-note: [_R’tzei_ is where the Temple service was spliced onto prayer: the _Tur_
+  places it on the logic that once prayer has come, service comes with it (_Orach Chayim_
+  120, on Isaiah 56:7). Most Ashkenazi texts continue with _v’ishei Yisrael_, “and the
+  fire-offerings of Israel,” a clause this book does not print, as most Reform and much
+  Conservative practice does not. The blessing is also the designated site for insertions:
+  _Shabbat_ 24a assigns the added paragraph for New Moon and festival days to this blessing,
+  and requires the _Amidah_ repeated if it was left out.])
 
 // Avinu Malkeinu — repeated at Mincha (RH-MIN-3), the same sung set. `ark: true` is
 // passed explicitly: RH-CMP-COV-2-4 gave up the MORNING's ark-opening (the Torah
@@ -50,12 +56,24 @@
 // RH-1B-11 (#45/#32): the shared default names Friday night and Me'ein Sheva —
 // false at Mincha. Same note the machzor's Ma'ariv passes; both placements run
 // Kaddish Shalem → Aleinu, so one wording is true at both.
-#kaddish-shalem(sec: "Mincha", id: "mincha.kaddish-shalem@rh1-mincha",
+#kaddish-shalem(sec: "Mincha", id: "mincha.kaddish-shalem@rh1-mincha", titkabel-page: true,
   note: [Kaddish comes in sizes. The Half-Kaddish marks a seam; this, the Full Kaddish, seals a whole service of prayer — its distinctive sentence, titkabel, dares to ask that everything just prayed be received. Here it closes the Amidah's arc before Aleinu turns us toward home.])
 // R-0803-206 (2026-08-11): Mi-3 mirror — the same bow-mark + interleave the other Aleinus carry — WAVE-MIN.
-#aleinu-plain(sec: "Mincha", id: "mincha.aleinu@rh1-mincha", bow-mark: true, interleave: true)
+#aleinu-plain(sec: "Mincha", id: "mincha.aleinu@rh1-mincha", bow-mark: true, interleave: true,
+  none-else: false, censors-note: false)
 // R-0803-206 (2026-08-11): Mi-4 — translations under their Aramaic — WAVE-MIN.
-#mourners-kaddish(sec: "Mincha", id: "mincha.mourners-kaddish@rh1-mincha", interleave: true)
+#mourners-kaddish(sec: "Mincha", id: "mincha.mourners-kaddish@rh1-mincha", interleave: true,
+  rise-note: false, hide-notes: true,
+  p4-newleaf: true,   // ROUND-13 delta (b): the Y'hei sh'lama seam — same repair Wave A made at the morning printing
+  note-mid: [The Kaddish began in the study house, not at the grave: _Sifrei Devarim_ 306
+  already knows a congregation answering _y’he sh’meh raba m’varach_ to a teacher, and
+  _Sotah_ 49a says the world holds together on that response after a lesson in _aggadah_.
+  Its assignment to mourners is first documented in thirteenth-century Ashkenaz, in the
+  _Or Zarua_ and _Machzor Vitry_, carried by a legend in which Rabbi Akiva teaches a dead
+  man’s son to lead the congregation in praise. The eleven-month custom trims the twelve
+  months _Eduyot_ 2:10 assigns to the judgment of the wicked, so that a full year would not
+  read as a verdict on one’s parent.])
 // R-0803-258 3d.3: Mincha has no Adon Olam, so the blessing is the service’s last word.
-#birkat-kohanim-close(sec: "Mincha", id: "mincha.birkat-kohanim@rh1-mincha")
+#birkat-kohanim-close(sec: "Mincha", id: "mincha.birkat-kohanim@rh1-mincha",
+  gold-all-verses: true, three-names: true, trim-crc: true)
 ]

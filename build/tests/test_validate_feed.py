@@ -15,7 +15,12 @@ def _minimal_feed():
         "schemaVersion": 1,
         "volume": "shabbat-maariv",
         "title": "Shirei Shabbat",
-        "printing": {"gitSha": "abc123", "pages": 72, "builtAt": "2026-07-10"},
+        # Two stamps (R-0919-audit-18): the flat three are the deprecated form kept until
+        # the round-trip's step 5, `source` is the producer's half, and the validator
+        # holds them to agreeing while both exist.
+        "printing": {"gitSha": "abc123", "pages": 72, "builtAt": "2026-07-10",
+                     "source": {"gitSha": "abc123", "pages": 72,
+                                "builtAt": "2026-07-10", "lane": "public"}},
         "license": {"spdx": "CC-BY-NC-SA-4.0", "attribution": ""},
         "sections": [
             {"idx": 0, "en": "Welcoming Shabbat", "he": "קַבָּלַת שַׁבָּת",
@@ -47,7 +52,6 @@ def _minimal_feed():
                 "caption": "c",
                 "folios": [1],
                 "blocks": [
-                    {"type": "section-head", "en": "Welcoming Shabbat", "folio": 1, "phys": 1},
                     {"type": "display", "he": "שְׁמַע", "bare": "שמע",
                      "en": [{"t": "Listen"}], "tr": "Sh'ma", "folio": 1, "phys": 1},
                     {"type": "chatimah", "he": "אֵל", "bare": "אל", "tr": "El",
@@ -164,6 +168,70 @@ class TestValidateFeedInvalid(unittest.TestCase):
             errors,
         )
         self.assertFalse(any("unknown type None" in e for e in errors), errors)
+
+
+class TestTranslates(unittest.TestCase):
+    """The structural half of the declared English/Hebrew correspondence.
+
+    HANDOFF-CODE-CORPUS-TRANSLATION-PAIRS (2026-09-14). Unit 0 of the minimal feed is
+    already the shape: a stanza carrying he+tr, then an English. Every negative below is
+    a way the wrong English could end up bound to the wrong Hebrew on a screen in front
+    of a congregation, which is the failure the declaration exists to prevent.
+    """
+
+    def _feed(self, translates, block=1, unit=0):
+        feed = copy.deepcopy(_minimal_feed())
+        feed["units"][unit]["blocks"][block]["translates"] = translates
+        return feed
+
+    def test_absent_is_legal_and_is_the_whole_corpus_today(self):
+        self.assertEqual(validate(copy.deepcopy(_minimal_feed())), [])
+
+    def test_well_formed_claim_passes(self):
+        self.assertEqual(validate(self._feed([0])), [])
+
+    def test_out_of_range_index_is_reported(self):
+        self.assertTrue(any("out of range" in e for e in validate(self._feed([0, 9]))))
+
+    def test_descending_or_repeated_indices_are_reported(self):
+        feed = copy.deepcopy(_minimal_feed())
+        feed["units"][0]["blocks"].insert(1, {"type": "stanza", "he": "ב", "bare": "ב",
+                                              "tr": "Bet", "folio": 2, "phys": 8})
+        feed["units"][0]["blocks"][2]["translates"] = [1, 0]
+        self.assertTrue(any("ascending distinct" in e for e in validate(feed)))
+
+    def test_a_claim_reaching_past_another_english_is_reported(self):
+        # Indices need not be contiguous — a rubric between two passages is fine — but an
+        # English between them would mean two Englishes rendering the same Hebrew.
+        feed = copy.deepcopy(_minimal_feed())
+        blocks = feed["units"][0]["blocks"]
+        blocks.insert(2, {"type": "stanza", "he": "ב", "bare": "ב", "tr": "Bet",
+                          "folio": 2, "phys": 8})
+        blocks[1]["translates"] = [0, 2]        # reaches past itself to the far passage
+        self.assertTrue(any("set between" in e for e in validate(feed)), validate(feed))
+
+    def test_target_without_he_and_tr_is_reported(self):
+        # blocks[2] of unit 0 is a rubric: English, not a passage.
+        errors = validate(self._feed([2]))
+        self.assertTrue(any("does not point at a record" in e for e in errors), errors)
+
+    def test_two_englishes_cannot_claim_the_same_record(self):
+        feed = copy.deepcopy(_minimal_feed())
+        blocks = feed["units"][0]["blocks"]
+        blocks[1]["translates"] = [0]
+        blocks.insert(2, {"type": "english", "en": "Beloved, again", "translates": [0],
+                          "folio": 2, "phys": 8})
+        self.assertTrue(any("already claimed by" in e for e in validate(feed)))
+
+    def test_only_an_english_block_may_declare_it(self):
+        errors = validate(self._feed([0], block=0))
+        self.assertTrue(any("only a type:'english' block" in e for e in errors), errors)
+
+    def test_empty_or_non_integer_list_is_reported(self):
+        for bad in ([], "0", [0.5], [None]):
+            with self.subTest(bad=bad):
+                self.assertTrue(any("non-empty array of integers" in e
+                                    for e in validate(self._feed(bad))))
 
 
 if __name__ == "__main__":

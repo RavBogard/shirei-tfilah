@@ -27,7 +27,14 @@
 // Shabbat — Day 1 falls only Mon/Tue/Thu/Shabbat — so on night 2 both were dead text.
 // ============================================================================
 
-#let candle-blessing(full-note: true, night: 1) = [
+#let CANDLE-PRACTICE-NOTE = [On Shabbat we light first and then bless with covered eyes, so the blessing can come "before" a
+    flame that is already burning; on a festival, where carrying fire is permitted and only striking
+    new fire is not, many keep their eyes open and light from a flame kept burning since before the
+    holiday. When the festival falls on Friday night, the words in parentheses gather Shabbat into the
+    blessing — and that year the candles are kindled before sunset, as on every Friday. Most follow with #emph[Shehecheyanu] — gratitude for having reached this season at all; it is
+    set in full at the Kiddush, on p. #folio-of("ekiddush.kiddush@rh1-maariv"). On the second night the lights are kindled from a flame already burning, and the blessing is said without the Shabbat words.]
+
+#let candle-blessing(full-note: true, night: 1, note: auto) = [
 // shb(s) prints s on the FIRST night only — the only night of Rosh Hashanah that can
 // be Shabbat (Day 1 falls Mon/Tue/Thu/Shabbat, so night 2 is never erev Shabbat).
 #let shb(s) = if night == 1 { s } else { "" }
@@ -37,15 +44,10 @@
 #stanza(condnote: if night == 1 { [When the festival falls on Shabbat, add the words in parentheses.] } else { none }, "Baruch ata Adonai Eloheinu melech ha’olam, asher kid’shanu b’mitzvotav v’tzivanu l’hadlik ner shel " + shb("(Shabbat v’shel) ") + "yom tov.",
   "בָּרוּךְ אַתָּה יְיָ אֱלֹהֵינוּ מֶלֶךְ הָעוֹלָם, אֲשֶׁר קִדְּשָׁנוּ בְּמִצְוֹתָיו וְצִוָּנוּ לְהַדְלִיק נֵר שֶׁל " + shb("(שַׁבָּת וְשֶׁל) ") + "יוֹם טוֹב.")
 #if full-note [
-  #engn("Blessed are You, Eternal our God, Source of the universe, who calls us toward holiness as we kindle the lights of " + shb("(Shabbat and of) ") + "the festival day.",
-    [On Shabbat we light first and then bless with covered eyes, so the blessing can come "before" a
-    flame that is already burning; on a festival, where carrying fire is permitted and only striking
-    new fire is not, many keep their eyes open and light from a flame kept burning since before the
-    holiday. When the festival falls on Friday night, the words in parentheses gather Shabbat into the
-    blessing — and that year the candles are kindled before sunset, as on every Friday. Most follow with #emph[Shehecheyanu] — gratitude for having reached this season at all; it is
-    set in full at the Kiddush, on p. #folio-of("ekiddush.kiddush@rh1-maariv"). On the second night the lights are kindled from a flame already burning, and the blessing is said without the Shabbat words.])
+  #engn(translates: 2, "Blessed are You, Eternal our God, Source of the universe, who calls us toward holiness as we kindle the lights of " + shb("(Shabbat and of) ") + "the festival day.",
+    if note == auto { CANDLE-PRACTICE-NOTE } else { note })
 ] else [
-  #eng("Blessed are You, Eternal our God, Source of the universe, who calls us toward holiness as we kindle the lights of " + shb("(Shabbat and of) ") + "the festival day.")
+  #eng(translates: 2, "Blessed are You, Eternal our God, Source of the universe, who calls us toward holiness as we kindle the lights of " + shb("(Shabbat and of) ") + "the festival day.")
 ]
 // R-0803-207 (2026-08-11): with Ma'ariv Day 2 cut, the second night's kindling (which
 // this function already renders byte-identically via the `night: 2` call — full-note:

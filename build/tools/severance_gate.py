@@ -74,7 +74,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 # Read off the built pages, not invented: startprayer()'s English title sets at 18pt and
 # its Hebrew at 19pt (book.typ, the lockup grid); nothing else in the body uses either.
 HDR_SIZE_LO, HDR_SIZE_HI = 17.5, 19.5
-BODY_SIZE_LO, BODY_SIZE_HI = 9.0, 12.5     # translation (10.5) / transliteration (11.0)
+BODY_SIZE_LO, BODY_SIZE_HI = 9.0, 15.0     # translation (10.5), transliteration (11), Hebrew (14.5)
 BODY_X_LO, BODY_X_HI = 50.0, 420.0         # main column; excludes the fixed side rail
 FOOTER_Y = 655.0                           # running head / folio band, every volume
 RULE_WIDTH = 105.84                        # the footnote separator's exact stroked width
@@ -136,6 +136,36 @@ def spans_in(page, size_lo, size_hi, y_lo=-1.0, y_hi=1e9, x_lo=-1.0, x_hi=1e9):
     return out
 
 
+# R-0904-corpus-cw-90 (b). A PLATE IS A BODY, measured where it is DRAWN.
+# The bar is deliberately coarse: a plate that is a unit's whole body occupies the body
+# column and is at least an inch each way. A hairline rule, a ritual mark, a footer
+# ornament is none of those, so none of them can excuse an orphaned header.
+PLATE_MIN_H = 72.0          # 1 inch — a body, not an ornament
+PLATE_MIN_W = 72.0
+
+
+def page_plate_below(page, hdr_y, cutoff):
+    """True when an XObject is placed below this header, inside the body column.
+
+    NO try/except HERE, deliberately. The first cut of this wrapped the call and returned
+    False on any failure, and the reader — `pdfspans`, a vendored pure-python geometry
+    reader, not PyMuPDF — had no such method at all, so the gate went on convicting the
+    plate page and said nothing about why. That is the same silent-no-op class this wave's
+    other half is fixing in `assemble.py`. A reader that cannot answer this question must
+    raise, so the next person meets the cause instead of the symptom.
+    """
+    for place in page.get_xobject_placements():
+        r = place["rect"]
+        if r.y1 <= hdr_y or r.y0 >= cutoff:
+            continue                                   # not beneath this header
+        if r.height < PLATE_MIN_H or r.width < PLATE_MIN_W:
+            continue                                   # an ornament, not a body
+        if r.x1 <= BODY_X_LO or r.x0 >= BODY_X_HI:
+            continue                                   # outside the body column
+        return True
+    return False
+
+
 def unit_header_orphans(doc, offset):
     """Class U. A unit header whose page carries no body beneath it."""
     findings = []
@@ -164,6 +194,17 @@ def unit_header_orphans(doc, offset):
         # the ink gate and the furniture census cleared the orphaned Modim page. Require real
         # words beneath the header, not a numeral.
         below = [b for b in below if len(re.sub(r"[^0-9A-Za-z\u0590-\u05FF]", "", b[2])) >= 3]
+        # R-0904-corpus-cw-90 (b), THE RASTER-BODY CLASS: A PLATE IS A BODY. This check
+        # reads text spans, and a unit whose whole body is a `pageimage()` raster -- the
+        # hand-lettered Shalom spiral, whose five phrases exist on the page only as
+        # lettering inside the artwork -- has no spans at all. Header plus plate on ONE
+        # phys is not an orphan, and convicting it would be the gate reporting its own
+        # blindness. An exemption was considered and REFUSED: the gate is taught instead,
+        # so this holds for every plate in every volume rather than for one fenced slug.
+        # `get_image_info()` reports where art is DRAWN on this page; `get_images()`
+        # reports a shared xref on every page of the book and cannot answer the question.
+        if not below and page_plate_below(page, hdr_y, cutoff):
+            continue
         if not below:
             findings.append({"phys": i + 1, "folio": i + 1 - offset,
                              "heading": hdr_text.strip(), "class": "unit-header-orphan"})
@@ -198,6 +239,13 @@ def translation_severances(marks):
         t = m.get("type")
         if t == "unit":
             cur_unit = m.get("id") or m.get("name")
+            # R-0904-corpus-cw-90 (a): A SEVERANCE IS A WITHIN-UNIT PROPERTY. `last_he` was
+            # cleared only after a pair was emitted, so Hebrew at the end of unit A paired
+            # with the first English of unit B and the finding named unit B -- which no
+            # placement of unit B can ever clear. Friday's `mourners-kaddish.kavannah` has
+            # no Hebrew at all and was convicted against the previous unit's last stanza.
+            # A unit boundary ends any pending pair.
+            last_he = None
         phys = m.get("phys")
         if phys is None:
             continue
@@ -275,7 +323,19 @@ def main():
     for e in (x.strip() for x in a.exempt_severance_units.split(",")):
         if not e:
             continue
-        if "=" not in e or not re.match(r"^R-\d{3,4}-\d+", e.split("=", 1)[1].strip()):
+        # THE ID VOCABULARY WIDENED, THE PROPERTY DID NOT (R-0904-corpus-cw-86 §f4). This
+        # read `^R-\d{3,4}-\d+` -- the OLD global id shape -- and ids have been LANE-SCOPED
+        # since R-0901-vision-3: `R-<MMDD>-<lane>-<n>`. So no ruling minted since
+        # 2026-09-01 could grant a severance exemption on ANY volume: the entry did not
+        # match, and this gate does not ignore an unmatched entry, it prints
+        # S/exempt-unruled and exits 2. That is this file's defect and it is owed to the
+        # file regardless of which volume found it. The optional group admits the lane
+        # segment; the TRAILING ELEMENT IS STILL REQUIRED TO BE A NUMBER, so
+        # `R-0904-corpus-cw` is still refused, and the bare-unit refusal is the clause to
+        # the left of this one and is untouched -- that refusal is the whole property this
+        # assert exists for.
+        if "=" not in e or not re.match(r"^R-\d{3,4}-(?:[a-z][a-z0-9-]*-)?\d+",
+                                        e.split("=", 1)[1].strip()):
             print(f"   FAIL severance[{a.slug}] S/exempt-unruled — {e!r} names no ruling. "
                   f"An exemption is written unit=R-MMDD-nnn; a bare unit is refused.")
             sys.exit(2)

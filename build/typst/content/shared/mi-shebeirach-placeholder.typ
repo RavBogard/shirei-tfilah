@@ -11,9 +11,9 @@
 // rights holders and put it in your own local file, or make this text your own.
 #startprayer("Mi Shebeirach", "מִי שֶׁבֵּרַךְ", sec: "Concluding", newpage: true, id: "concluding.mi-shebeirach-healing@shabbat-maariv")
 // R-0803-471(3): individual practice -> footnote, never an instruction on the page.
-#stanza(condnote: [We name, aloud or in our hearts, those in need of healing.], "Mi shebeirach avoteinu v’imoteinu, Avraham v’Sara, Yitzchak v’Rivka, Ya’akov, Rachel v’Le’a, Bilha v’Zilpa, hu y’varech virape et kol hacholim.",
-  "מִי שֶׁבֵּרַךְ אֲבוֹתֵינוּ וְאִמּוֹתֵינוּ, אַבְרָהָם וְשָׂרָה, יִצְחָק וְרִבְקָה, יַעֲקֹב, רָחֵל וְלֵאָה, בִּלְהָה וְזִלְפָּה, הוּא יְבָרֵךְ וִירַפֵּא אֶת כָּל הַחוֹלִים.")
+#stanza(condnote: [We name, aloud or in our hearts, those in need of healing.], "Mi shebeirach imoteinu va’avoteinu, Sara, Rivka, Le’a, Rachel, Bilha v’Zilpa, Avraham, Yitzchak v’Ya’akov, hu y’varech virape et kol hacholim.",
+  "מִי שֶׁבֵּרַךְ אִמּוֹתֵינוּ וַאֲבוֹתֵינוּ, שָׂרָה, רִבְקָה, לֵאָה, רָחֵל, בִּלְהָה וְזִלְפָּה, אַבְרָהָם, יִצְחָק וְיַעֲקֹב, הוּא יְבָרֵךְ וִירַפֵּא אֶת כָּל הַחוֹלִים.")
 #stanza("V’yishlach lahem m’heira r’fua sh’leima, r’fuat hanefesh ur’fuat haguf, v’nomar: Amen.",
   "וְיִשְׁלַח לָהֶם מְהֵרָה רְפוּאָה שְׁלֵמָה, רְפוּאַת הַנֶּפֶשׁ וּרְפוּאַת הַגּוּף, וְנֹאמַר: אָמֵן.")
-#engn-near("May the One who blessed our fathers and our mothers — Abraham and Sarah, Isaac and Rebecca, Jacob, Rachel and Leah, Bilhah and Zilpah — bless and heal all who are in need of healing. Send them, swiftly, r'fuah sh'leimah, a complete healing — healing of the spirit and healing of the body — and let us say together: Amen.",
-  [What stands here is the classical formula — a blessing once spoken over individuals at the Torah, turned toward the whole community's care for its own. Many communities sing this moment to the beloved Mi Shebeirach of Debbie Friedman and Drorah Setel; a note on that setting is at the back of the book.])
+#engn-near(translates: (1, 2), "May the One who blessed our mothers and our fathers, Sarah, Rebecca, Leah, Rachel, Bilhah and Zilpah, Abraham, Isaac and Jacob, bless and heal all who are in need of healing. Send them, swiftly, r’fuah sh’leimah, a complete healing, healing of the spirit and healing of the body, and let us say together: Amen.",
+  [The words here are the classical formula: a blessing once spoken over individuals at the Torah, turned toward the whole community’s care for its own. Many communities sing this moment to the Mi Shebeirach of Debbie Friedman and Drorah Setel; a note on that setting is at the back of the book.])

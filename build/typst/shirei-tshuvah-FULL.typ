@@ -8,6 +8,11 @@
 #import "editions/shirei-tshuvah.typ": EDITION, SERVICE-LABELS
 #show: book.with(edition: EDITION)
 
+// ============================ THE METEG SWEEP ================================
+#show regex("\u{05BD}"): it => context {
+  if text.font == "ezra sil" { it } else { [] }
+}
+
 // R-0803-505(1) (Daniel, 2026-08-21): THE LEAVES KEEP THE NAME WHOLE. At 34pt the title
 // lockups broke "Rosh Hashanah" across two lines on three of the five leaves. The fix is
 // a non-breaking space, applied HERE AT THE CONSUMER and nowhere else: R-0803-501(1)'s
@@ -57,11 +62,9 @@
 // the morning call below uses the defaults (show-ut:true), so morning is byte-identical.
 #import "content/rosh-hashanah/amidah-silent-rh.typ": amidah-silent-rh
 #import "content/rosh-hashanah/concluding-rh.typ": avinu-malkeinu as avinu-malkeinu-rh
-// Wave 3: Mincha (all-reuse) + Tashlich (new).
 #import "content/rosh-hashanah/mincha-rh.typ": mincha-rh
-#import "content/rosh-hashanah/tashlich-rh.typ": tashlich-rh
 // C1/C2 (RH-CMP-COV-003): ONE candle blessing, called on both nights.
-#import "content/rosh-hashanah/candles-rh.typ": candle-blessing
+#import "content/rosh-hashanah/candles-rh.typ": candle-blessing, CANDLE-PRACTICE-NOTE
 // R-0803-204 (2026-08-11): Kaddish Shalem now called directly in this doc — the morning's
 // Full Kaddish moved out of concluding-rh.typ to directly after Avinu Malkeinu — WAVE-SH.
 #import "content/shared/kaddish-shalem.typ": kaddish-shalem
@@ -73,35 +76,35 @@
 #start-pagination()
 
 // ================= 0 · EREV MA'ARIV · DAY 1 (threshold + l'shana tova greeting) =================
-#sectionopener(0, leaflabel(SERVICE-LABELS.erev), "מַעֲרִיב לְעֶרֶב רֹאשׁ הַשָּׁנָה",
+#sectionopener(0, leaflabel(SERVICE-LABELS.erev), "עֶרֶב רֹאשׁ הַשָּׁנָה",
   [The new year begins at nightfall. The evening service of — #emph[Yom HaZikaron], the Day of
    Remembrance — opens here — the Sh'ma and its blessings, the festival Amidah, the concluding prayers, and
    Kiddush for the new year.],
-  ("Candle Lighting","Shehecheyanu"),   // R-0803-513(1): the second unit, RN-1
+  ("Candle Lighting","Shehecheyanu"),
   epithet: [the year turns at dusk],
   id: "erev-maariv@rh1-maariv",
   compact: true,
   bare: true,
-  // R-0803-405: the one opener title that keeps the stacked heading. On one row its
+
   // transliteration wraps to three lines beside its Hebrew and the block measures
   // 108.58pt — worse than the 108.25pt it costs stacked — so the exception saves the
   // page nothing and costs the title its shape. Stacked here is byte-identical to
   // every build before V3b. R-394's standalone opener page supersedes this in Wave D.
-  // R-0803-394(2): the standalone opener leaf supersedes R-0803-405's onerow:false
+
   // stacked fallback — this title no longer sets in flow at all.
-  titleleaf: true)  // R-0803-188 (2026-08-11): opener reduced to bare heading — WAVE-M1.
-#startprayer("The First Evening", "מַעֲרִיב", sec: "Candle Lighting", unit: "Candle Lighting", id: "erev-maariv.in-preparation@rh1-maariv")
+  titleleaf: true)
+#startprayer("Candle Lighting", "הַדְלָקַת נֵרוֹת", sec: "Candle Lighting", unit: "Candle Lighting", id: "erev-maariv.in-preparation@rh1-maariv")
 // R-0803-472(4): the last posture instruction in the corpus. R-0803-471(3) took 73 of these
 // out of content/; this one lived in the entry file and survived the sweep.
 #stanza("L’shana tova tikatevu.",
   "לְשָׁנָה טוֹבָה תִּכָּתֵבוּ", label: "A blessing for the new year")
-#eng("May you be written for a good year.")
+#eng(translates: 1, "May you be written for a good year.")
 
 // RH-CMP-COV-003 (ruled IN by RH-CMP-COV-1, "both nights"): festival candle-lighting.
 // Called bare — no #startprayer of its own — so it lives inside this threshold unit and
 // needs no manifest entry. BEFORE the Kabbalat Shabbat alternate on purpose: in the
 // years when Day 1 is Friday night, the candles are kindled first.
-#candle-blessing()
+#candle-blessing(note: [On the year's first night we bless the light, and then the time itself — that we have been kept alive to reach this season.])
 
 // R-0803-513(1) (Daniel, RN-1, 2026-08-24): "Shehecheyanu should be there too, with a
 // note about it." The blessing is NOT retyped -- Hebrew, transliteration and English are
@@ -110,9 +113,9 @@
 // ONE PAGE is a hard bar here: this unit and the threshold unit above it share folio 2.
 #startprayer("Shehecheyanu", "שֶׁהֶחֱיָנוּ", sec: "Candle Lighting", id: "erev-maariv.shehecheyanu@rh1-maariv")
 #stanza("Baruch ata Adonai, Eloheinu melech ha’olam, shehecheyanu v’kiy’manu v’higi’anu lazman hazeh.",
-  "בָּרוּךְ אַתָּה יְיָ אֱלֹהֵינוּ מֶלֶךְ הָעוֹלָם, שֶׁהֶחֱיָנוּ וְקִיְּמָנוּ וְהִגִּיעָנוּ לַזְּמַן הַזֶּה.")
-#engn("Blessed are You, Eternal our God, Source of the universe, who has kept us alive, sustained us, and brought us to this moment.",
-  [On the year's first night we bless the light, and then the time itself — that we have been kept alive to reach this season.])
+  "בָּרוּךְ אַתָּה יְיָ, אֱלֹהֵינוּ מֶלֶךְ הָעוֹלָם, שֶׁהֶחֱיָנוּ וְקִיְּמָנוּ וְהִגִּיעָנוּ לַזְּמַן הַזֶּה.")
+#engn(translates: 1, "Blessed are You, Eternal our God, Source of the universe, who has kept us alive, sustained us, and brought us to this moment.",
+  CANDLE-PRACTICE-NOTE)
 
 // R-0803-195 (2026-08-11): Psalms 92-93 (Kabbalat Shabbat lead-in) cut per ruling Q-2 — WAVE-M1.
 // The RH-SHAB-2 bracketed alternate (#include "content/rosh-hashanah/kabbalat-shabbat-rh.typ")
@@ -131,7 +134,7 @@
   epithet: [one God: evening, love, the sea, and sleep in peace],
   id: "emaariv-shma@rh1-maariv",
   compact: true,
-  bare: true)  // R-0803-188 (2026-08-11): opener reduced to bare heading — WAVE-M1.
+  bare: true)
 #maariv-rh()
 
 // ================= 2 · MA'ARIV · THE FESTIVAL AMIDAH (Day 1) =================
@@ -148,11 +151,11 @@
    blessings, prayed silently: the ancestors and the plea to be remembered for
    life; the holiness of the day, where holy God becomes holy Sovereign; the coronation of
    _Uv'chein_; and the evening's plea for peace.],
-  ("The Silent Amidah","Avot v’Imahot","G’vurot","K’dushat HaShem","Uv’chein","K’dushat HaYom","Avodah","Modim","Shalom Rav","Elohai N’tzor"),
+  ("The Amidah","Imahot v’Avot","G’vurot","K’dushat HaShem","Uv’chein","K’dushat HaYom","Avodah","Modim","Shalom Rav","Elohai N’tzor"),
   epithet: [standing close, each in our own silence],
   id: "emamidah@rh1-maariv",
   compact: true,
-  bare: true)  // R-0803-188 (2026-08-11): opener reduced to bare heading — WAVE-M1.
+  bare: true)
 #amidah-maariv-rh()
 
 // R-0803-512 (Daniel, 2026-08-24, READ-WAVE-2): the Me'ein Sheva complex MOVES to the
@@ -172,7 +175,7 @@
   epithet: [sealing the prayer, and out into the year],
   id: "econcluding@rh1-maariv",
   compact: true,
-  bare: true)  // R-0803-188 (2026-08-11): opener reduced to bare heading — WAVE-M1 (M-12, folio 33).
+  bare: true)
 #concluding-maariv-rh(psalm27: "full")
 
 // ================= 4 · MA'ARIV · KIDDUSH (Day 1) =================
@@ -186,7 +189,7 @@
   epithet: [the cup, the day, and Shehecheyanu],
   id: "ekiddush@rh1-maariv",
   compact: true,
-  bare: true)  // R-0803-188 (2026-08-11): opener reduced to bare heading — WAVE-M1 (M-15).
+  bare: true)
 #kiddush-maariv-rh()
 
 // ================= MORNING TITLE LEAF (R-0803-198) =================
@@ -205,18 +208,19 @@
 #unit-mark((sec: 5, unit: -1, cap: ""))
 #xref-anchor("shacharit-divider@rh-shacharit")
 #{
-  // R-0803-471(13): this leaf is a title page and carries no sidebar. R-0803-458(1) reached
+
   // sectionopener's titleleaf arm and this leaf is hand-built here, so it was the one page in
   // the corpus that kept the accordion beside a bare lockup. Same mechanism, same scope: a
   // page set-rule inside the block the pagebreaks already bound.
   set page(background: none)
+  set page(footer: page-footer(folio: false))
   set align(center)
   v(1fr)
   text(font:"David Libre", lang:"he", dir:rtl, size:44pt, weight:"bold", fill:GOLD)[שַׁחֲרִית]
   v(12pt)
   text(size:28pt, weight:"bold", fill:TWID)[#leafglue(SERVICE-LABELS.shacharit)]
   v(22pt); line(length:28%, stroke:1pt+GOLD); v(20pt)
-  text(size:10.5pt, style:"italic", fill:MUT)[The world is born again this morning — and we with it.]
+  text(size:10.5pt, style:"italic", fill:MUT)[The world is born anew this morning, and us with it.]
   v(1fr)
   v(0.4in)
 }
@@ -229,16 +233,16 @@
 // (moved here from the Shofar Service — the leader's own prayer at the threshold of the
 // day), then Hareini (moved from the movement's tail), Modeh Ani gains the feminine form,
 // and Hineh Mah Tov / Lev Tahor / Hodu are cut. Tallit stays a front-block — WAVE-SH.
-#sectionopener(5, "Awakening", "בִּרְכוֹת הַשַּׁחַר",
+#sectionopener(5, "Morning Blessings", "בִּרְכוֹת הַשַּׁחַר",
   [The morning gathers slowly. We wrap ourselves in the tallit, wake body and soul with the
    morning blessings, study a first word of Torah, and begin to warm the room — the shared morning
    liturgy of every day, blessing the plain gift of a working morning before a single great word.],
-  // R-0803-488(1) / MK-24: "Chatzi Kaddish" struck — it moves to close P'sukei D'zimra.
+
   ("Hineni","Hareini","Modah / Modeh Ani","Mah Tovu","Asher Yatzar","Elohai N’shamah","Birchot HaShachar","Birkot HaTorah","Eilu D’varim"),
   epithet: [waking body and soul, blessing the plain morning],
   id: "awakening@rh-shacharit",
   compact: true,
-  bare: true)  // R-0803-188 (2026-08-11): opener reduced to bare heading — WAVE-SH.
+  bare: true)
 // R-0803-198 (2026-08-11): Hineni MOVED here from the Shofar Service (was before
 // shofar.typ) — the first Awakening unit. R-0803-444(8) (2026-08-17): its id is now
 // awakening.hineni@rh-shacharit, no longer the stale shofar. stem — WAVE-SH.
@@ -253,7 +257,7 @@
 #[
 #set block(spacing: 8pt)
 #set par(spacing: 8pt)
-#hineni(pointer: [The leader’s full meditation is at the back — p. #folio-of("backmatter.hineni-full-text@rh-hineni").])
+#hineni()
 #include "content/shared/tallit.typ"
 ]
 #import "content/rosh-hashanah/awakening-rh.typ": chatzi-kaddish
@@ -268,12 +272,12 @@
 // RH-specific HaMelech — the reader lifts Shochein Ad (just sung) into the coronation
 // entrance that begins the High Holy Day morning — and Yishtabach seals (R-0803-130).
 #sectionopener(6, "P’sukei D’zimra", "פְּסוּקֵי דְּזִמְרָה",
-  // R-0803-488(6) / MK-02: the blurb and the epithet are REPLACED, not left to wait. Both
+
   // are dead text under bare: true and both had become false — the old blurb promised
   // "psalms and praises" where three psalms remain, and named the reader lifting a single
-  // word "out of the daily psalms", which was Shochein Ad, now cut. R-0803-456(6)'s
+
   // precedent is to cut rather than let a stale string wait for someone to un-bare an
-  // opener. Both replacements are composed and ride Daniel's veto register, each named.
+
   [Three psalms and the blessings that frame them, carrying us from waking into prayer. Then
    the reader walks in on a single word — #emph[HaMelech], "the Sovereign" — and the
    coronation morning begins.],
@@ -281,7 +285,7 @@
   epithet: [three psalms, and the coronation lift],
   id: "psukei@rh-shacharit",
   compact: true,
-  bare: true)  // R-0803-188 (2026-08-11): opener reduced to bare heading — WAVE-SH.
+  bare: true)
 // R-0803-472(3): THE STANDFIRST GOES. R-0803-456(2) added it as the one call site of a new
 // device; R-0803-471(1) then retired the whole category of section-level prose above the
 // liturgy, and Daniel named this instance directly: "'verses of song: psalms and praises'
@@ -305,7 +309,11 @@
 #import "content/rosh-hashanah/hamelech.typ": hamelech-entrance, hamelech-runin
 #import "content/shared/psukei-reserve.typ": baruch-sheamar, hodu-davids-song, mizmor-shir, ashrei, psalm-146, psalm-147, psalm-148, psalm-149, psalm-150, yehi-chevod, az-yashir, nishmat-kol-chai, shochein-ad, yishtabach, psalm-100, psalm-91, psalm-92, psalm-93, psalm-84
 
-#baruch-sheamar(interleave: true, abridge: true)  // R-0803-200: the opt-in interleaved English. R-0803-487(1): MHN's abridgment — WAVE-MK.
+#[
+#set block(spacing: 4pt)
+#set par(spacing: 4pt)
+#baruch-sheamar(interleave: true, abridge: true, tzitzit-mark: false, seal-note: false, gold-seals: true)
+]
 
 // R-0803-487(1) / MK-06: Psalm 121:1-2 — MHN's addition, and NEW TO THIS BOOK. Not
 // traditionally part of the verses of song; here because Mishkan HaNefesh puts it here.
@@ -317,9 +325,17 @@
 // pulls the line back. Not one word of text changes, and nothing outside the pair sees
 // the set rules. Ashrei's three pages stand, accepted (RN-10); Baruch She'amar is
 // already one page and is untouched.
+//
+//
+//
+//
+//
+//
+//
+//
 #[
-#set block(spacing: 9pt)
-#set par(spacing: 9pt)
+#set block(spacing: 3.5pt)
+#set par(spacing: 3.5pt)
 #include "content/rosh-hashanah/psalm-121-rh.typ"
 
 // R-0803-487(1) / MK-07: the SECOND, ABRIDGED appearance of Psalm 27 — vv. 1 and 4, MHN's
@@ -330,16 +346,22 @@
 // the v14 season footnote at that seat and no second copy here (R-0803-489(2)).
 #psalm-27(sec: "P’sukei D’zimra", id: "psukei.psalm-27@rh-shacharit",
   verses: ("1", "4"), newpage: false)
-]   // R-0803-513(9): close the Psalm 121 + Psalm 27 compaction scope
+]
 
 // R-0803-211 (2026-08-11): Ashrei design rework — verse-flow setting — WAVE-MIN.
-#ashrei(flow: true)
+#ashrei(flow: true, amos-virgin: false, gold-seals: true,
+  seal-note2: [The note above gives the Talmud’s account of the missing _nun_. There is a
+  manuscript wrinkle behind it: the great Psalms scroll from Qumran cave 11 carries Psalm
+  145 with a _nun_ line in the gap — “faithful is God in words, and gracious in all deeds.”
+  Scholars disagree whether it is original and later lost or a scribe’s repair of a hole he
+  could see. Either way the Talmud inherited a text that already had the gap, and read the
+  gap as mercy.])
 
 // R-0803-514(1) (Daniel, RN-10, 2026-08-24): this volume takes the verse-flow setting --
 // each English line under the verse it renders. The all-Hebrew-then-all-English wall
 // retires here and nowhere else; both Shabbat volumes keep the default and are
 // byte-identical, verified against their feed goldens.
-#psalm-150(flow: true)
+#psalm-150(flow: true, newpage: true, pairs: true)
 
 // R-0803-489(2) / MK-25: the entrance, then its run-in as YISHTABACH'S PRELUDE — so B'fi
 // y'sharim is filed under Yishtabach, MHN's attribution. Same words, same order; the header
@@ -347,11 +369,17 @@
 // HaEl b'taatzumot uzecha is NOT added (R-0803-489(1), MK-08 = zero edits).
 // Nishmat's body is cut in full by not calling nishmat-kol-chai, above — our HaMelech does
 // not descend from Nishmat, so nothing else is required.
-#yishtabach(abridge: true, prelude: hamelech-entrance() + hamelech-runin())
-                    // R-0803-487(1): the opening words + the FULL chatimah; the fifteen
+#pagebreak()
+#[
+#set block(spacing: 3pt)
+#set par(spacing: 3pt)
+#yishtabach(abridge: true, seal-note: false, imahot: true, join-k2: true, no-dash: true, gold-seals: true,
+  prelude: hamelech-entrance() + hamelech-runin(), pair-offset: 3)   // the prelude sets three passages
+]
+
                     // synonyms print in ENGLISH ONLY. The pairing-convention break is the
                     // one place in three volumes where the two columns do not correspond —
-                    // MHN's choice, adopted by ruling, and NAMED on Daniel's veto list.
+
 
 // R-0803-488(1) / MK-24: the Chatzi Kaddish MOVED here from the end of the Awakening —
 // MHN's placement in full, closing P'sukei D'zimra and handing to Bar'chu. Its text, its
@@ -367,20 +395,20 @@
 // every other caller, including Shabbat Shacharit, where it is still true. Only the seat
 // clause changes — the teaching sentence after it is the shipped bytes, unaltered.
 #chatzi-kaddish(sec: "P’sukei D’zimra", id: "psukei.chatzi-kaddish@rh-shacharit",
-  note: [The Chatzi (Half) Kaddish marks a seam in the service; here it closes P'sukei D'zimra, the psalms of praise, and hands us to Bar'chu. Though famous as a mourner’s prayer, the Kaddish names no death: it is everyday Aramaic, at heart a communal yearning for a world made whole.])
+  note: [The Chatzi (Half) Kaddish marks a seam in the service; here it closes P'sukei D'zimra, the psalms of praise, and hands us to Bar'chu.])
 
 // ================= 7 · SH'MA & ITS BLESSINGS =================
 #sectionopener(7, "Sh’ma & Its Blessings", "שְׁמַע וּבִרְכוֹתֶיהָ",
   [The heart of the morning: Israel's watchword of God's oneness, wrapped in blessings for the One
    who forms light, who loves us through Torah, and who redeems. We rise for Bar'chu and move
    through creation, revelation, and redemption to the Sh'ma itself.],
-  // R-0803-488(5) / MK-17: the new peer, in print order. The blurb above ("creation,
+
   // revelation, and redemption") stays true and is not touched.
   ("Bar’chu","Yotzer Or","Ahavah Rabbah","The Sh’ma","V’ahavta","Emet v’Yatziv","Mi Chamocha"),
   epithet: [one God: light, love, freedom],
   id: "shma@rh-shacharit",
   compact: true,
-  bare: true)  // R-0803-188 (2026-08-11): opener reduced to bare heading — WAVE-SH.
+  bare: true)
 #include "content/rosh-hashanah/shma-blessings.typ"
 
 // ================= 8 · THE AMIDAH =================
@@ -393,13 +421,13 @@
    We pray it silently: the ancestors and the plea to be remembered for life;
    the holiness of the day, where holy God becomes holy Sovereign; the coronation of _Uv'chein_;
    and — in the reader's repetition — #emph[Un'taneh Tokef], the still center of the morning.],
-  // R-0803-204 (2026-08-11): "Kaddish Shalem" appended — the Full Kaddish now seals the
+
   // morning Amidah directly after Avinu Malkeinu (moved out of the Concluding) — WAVE-SH.
-  ("The Silent Amidah","Avot v’Imahot","G’vurot","K’dushat HaShem","Uv’chein","Un’taneh Tokef","K’dushah","K’dushat HaYom","Avodah","Modim","Sim Shalom","Elohai N’tzor","Avinu Malkeinu","Kaddish Shalem"),
+  ("The Amidah","Imahot v’Avot","G’vurot","K’dushat HaShem","Un’taneh Tokef","K’dushah","Uv’chein","K’dushat HaYom","Avodah","Modim","Sim Shalom","Elohai N’tzor","Avinu Malkeinu","Kaddish Shalem"),
   epithet: [standing close, each in our own silence],
   id: "amidah@rh-shacharit",
   compact: true,
-  bare: true)  // R-0803-188 (2026-08-11): opener reduced to bare heading — WAVE-SH.
+  bare: true)
 // Un'taneh Tokef now renders inside amidah-silent-rh.typ (GATE-4a — the Kedushah
 // of K'dushat HaShem, before K'dushat HaYom); no longer a standalone include here.
 // Called as a function (Wave 3, UT-optional) — morning uses the defaults.
@@ -415,10 +443,18 @@
 // concluding.kaddish-shalem@rh-shacharit → amidah.kaddish-shalem@rh-shacharit (section
 // move; not in required-units) and the note is RECOMPOSED for the new position — both
 // flagged for Daniel — WAVE-SH.
-#kaddish-shalem(sec: "The Amidah", id: "amidah.kaddish-shalem@rh-shacharit", note: [Kaddish comes in sizes. The Half-Kaddish marks a seam; this, the Full Kaddish, seals the morning's Amidah — its distinctive sentence, _titkabel_, dares to ask that everything just prayed be received — before the Torah is taken out.])
+#kaddish-shalem(sec: "The Amidah", id: "amidah.kaddish-shalem@rh-shacharit", titkabel-page: true,
+  leila-note: [During the Ten Days the Kaddish doubles one word: _l’eila_ becomes _l’eila
+  ul’eila_, above and beyond every blessing. The _Arukh HaShulchan_ (_Orach Chayim_ 56:6)
+  notes that the addition is paid for — _min kol birkhata_ contracts to _mikol birkhata_ —
+  because a fixed word-count is being preserved. Sephardi rites double without the
+  conjunction, _l’eila l’eila_. Nothing rides on getting it right: unlike _haMelech
+  hakadosh_, which sends the one praying back to the start of the _Amidah_, an omitted
+  _ul’eila_ is simply omitted.],
+  note: [Kaddish comes in sizes. The Half-Kaddish marks a seam; this, the Full Kaddish, seals the morning's Amidah — its distinctive sentence, _titkabel_, dares to ask that everything just prayed be received — before the Torah is taken out.])
 
 // ================= 9 · THE TORAH SERVICE =================
-#sectionopener(9, "The Torah Service", "סֵדֶר קְרִיאַת הַתּוֹרָה",
+#sectionopener(9, "Torah Service", "סֵדֶר קְרִיאַת הַתּוֹרָה", gutter: 18pt,
   [We sing the ark open, name the ways of mercy three times, and carry the Torah out through the
    room — the Sh'ma to a raised scroll, and a procession close enough to reach. The
    reading is the one place the two days part: Day 1, Isaac is born and Ishmael is heard in the
@@ -426,21 +462,21 @@
    stops the knife. The prophets answer with a mother's weeping and the promise the children come home.],
   // RH-1CD-2: the ark-opening and procession set. This list must match the manifest's
   // Torah-Service `units` and the document order inside torah-service-rh.typ.
-  // R-0803-202c (2026-08-11): "B’rich Sh’meih" removed — the unit is cut from
+
   // torah-service-rh.typ (parallel WAVE-SH edit) — WAVE-SH.
   ("Ein Kamocha","Vay’hi Binso’a",
-   "Taking Out the Torah",
+   "The Thirteen Attributes",
    "Sh’ma","L’cha Adonai HaGedulah",
-   // R-0803-247 / P2-SHATZ-MZ-519 — kept in sync with the manifest's units list.
+
    "Called to the Torah","Blessing Before the Torah",
    "Torah Reading · Day 1","Torah Reading · Day 2","Blessing After the Torah",
-   "Mi Shebeirach","V’zot HaTorah",
+   "Mi Shebeirach","Hagbah",
    "Haftarah Blessing","Haftarah · Day 1","Haftarah · Day 2",
-   "Blessings After the Haftarah","Y’halelu","Eitz Chayim"),
+   "Blessings After the Haftarah","Y’halelu","Uv’nucho Yomar","Eitz Chayim"),
   epithet: [the ways of mercy, and the story we do not look away from],
   id: "torah@rh-shacharit",
   compact: true,
-  bare: true)  // R-0803-188 (2026-08-11): opener reduced to bare heading — WAVE-SH.
+  bare: true)
 #include "content/rosh-hashanah/torah-service-rh.typ"
 
 // ================= 10 · THE SHOFAR SERVICE =================
@@ -460,8 +496,8 @@
 // R-0803-473(3): the pagebreak(to: "even") that stood here is DELETED — same void premise
 // as its sibling in shofar.typ. R-0803-473(2) keeps the shofar service whole and in one
 // place; only the forced leaf parity goes.
-#sectionopener(10, "The Shofar Service", "סֵדֶר תְּקִיעַת שׁוֹפָר",
-  // R-0803-198 (2026-08-11): Hineni moved to the Awakening (the leader's own prayer at
+#sectionopener(10, "The Shofar Service", "סֵדֶר תְּקִיעַת שׁוֹפָר", gutter: 8pt,
+
   // the morning's threshold) — its item, include and the blurb's closing sentence
   // ("The one who leads walks in first, singing Hineni.") removed here — WAVE-SH.
   [Three times we sound the shofar, and three times we say why. First that we are not what the
@@ -473,7 +509,7 @@
   epithet: [our smallness, our obligation, the world still coming],
   id: "shofar@rh-musaf",
   compact: true,
-  bare: true)  // R-0803-188 (2026-08-11): opener reduced to bare heading — WAVE-SH.
+  bare: true)
 #include "content/rosh-hashanah/shofar.typ"
 
 // ================= 11 · CONCLUDING =================
@@ -483,13 +519,13 @@
    the great bow of Aleinu — the sovereignty-song that was born on this very day — hold our dead in
    the community's arms, and (on the second day) bless a new fruit and the moment of arriving. Adon
    Olam and Yigdal carry us out as gently as the day drew us in.],
-  // R-0803-204 (2026-08-11): "Kaddish Shalem" removed — the Full Kaddish moved to the
+
   // Amidah section, directly after Avinu Malkeinu — WAVE-SH.
   ("Hayom T’am’tzeinu","Ein Keloheinu","Aleinu","Mourner’s Kaddish","Shehecheyanu","Birkat Kohanim","Adon Olam","Yigdal"),
   epithet: [asking, singing, bowing, remembering — and into the year],
   id: "concluding@rh-shacharit",
   compact: true,
-  bare: true)  // R-0803-188 (2026-08-11): opener reduced to bare heading — WAVE-SH.
+  bare: true)
 #include "content/rosh-hashanah/concluding-rh.typ"
 
 // ================= 12 · MINCHA · DAY 1 =================
@@ -500,21 +536,20 @@
 // separate back-of-book section (RH-MIN-2), not part of this flow.
 // R-0803-251.5 / P2-CRC-MZ-517 -- see the note in the manifest’s _services.
 #sectionopener(12, leafglue(SERVICE-LABELS.mincha), "מִנְחָה לְרֹאשׁ הַשָּׁנָה",
-  [The same service both afternoons. On the first day we continue to the water for Tashlich;
-   on the second, the day is let go with Havdalah. We gather again — Ashrei, and the silent Amidah of #emph[Yom
+  [The same service both afternoons; on the second, the day is let go with Havdalah. We gather again — Ashrei, and the silent Amidah of #emph[Yom
    HaZikaron], the Day of Remembrance (its seven blessings, without the morning's Un'taneh Tokef) —
    and #emph[Avinu Malkeinu] again, this time before the open ark. Then the day turns toward the
    second evening.],
-  ("Ashrei","Chatzi Kaddish","The Silent Amidah","Avot v’Imahot","G’vurot","K’dushat HaShem","Uv’chein","K’dushah","K’dushat HaYom","Avodah","Modim","Sim Shalom","Elohai N’tzor","Avinu Malkeinu","Kaddish Shalem","Aleinu","Mourner’s Kaddish","Birkat Kohanim"),
+  ("Ashrei","Chatzi Kaddish","The Amidah","Imahot v’Avot","G’vurot","K’dushat HaShem","K’dushah","Uv’chein","K’dushat HaYom","Avodah","Modim","Sim Shalom","Elohai N’tzor","Avinu Malkeinu","Kaddish Shalem","Aleinu","Mourner’s Kaddish","Birkat Kohanim"),
   epithet: [the day leans toward evening],
   id: "mincha@rh1-mincha",
   compact: true,
   bare: true,
-  // R-0803-501(3) (Daniel, 2026-08-21): the full centered title-leaf
+
   // treatment Erev Ma'ariv and Shacharit already carry -- one look, five
   // services. `compact`/`bare` stay beneath it inert, as on the Erev leaf.
-  titleleaf: true, leafsize: 28pt)  // R-0803-188 (2026-08-11): opener reduced to bare heading — WAVE-MIN.
-                                    // R-0803-513(14): 28pt, matching the hand-built Shacharit leaf.
+  titleleaf: true, leafsize: 28pt)
+
 #mincha-rh()
 
 // R-0803-207 (2026-08-11): Ma'ariv Day 2 (formerly sectionopeners 13-16 — Sh'ma &
@@ -559,55 +594,17 @@
   id: "havdalah@rh-havdalah",
   compact: true,
   bare: true,
-  // R-0803-501(3) (Daniel, 2026-08-21): the full centered title-leaf
+
   // treatment Erev Ma'ariv and Shacharit already carry -- one look, five
   // services. `compact`/`bare` stay beneath it inert, as on the Erev leaf.
-  titleleaf: true)  // R-0803-208 / R-0803-188 (2026-08-11): Havdalah as its own liturgy, bare heading — WAVE-M2H.
+  titleleaf: true)
 #include "content/rosh-hashanah/havdalah-rh.typ"
 
-// ================= 14 · TASHLICH · DAY 1 (back-of-book, RH-MIN-2) =================
-// A standalone back-of-book section: the RH-afternoon ritual at living water.
-// Micah 7:18-20 (chanted, ta'amim) + Ps 118:5-9 (reused verbatim from Hallel).
-// Its own service ("Tashlich · Day 1") so the rail names it; used at the first
-// afternoon, kept at the back as a standalone.
-#sectionopener(14, leaflabel(SERVICE-LABELS.tashlich), "תַּשְׁלִיךְ",
-  [Standing beside living water, on the afternoon of the first day, we let go of the year's weight.
-   We read Micah's promise — that God casts all our sins into the depths of the sea — and Hallel's
-   cry from the narrow place, answered by the wide-open. Then the current takes what we are done carrying.],
-  ("Tashlich",),
-  epithet: [the year's weight, given to moving water],
-  id: "tashlich@rh1-tashlich",
-  compact: true,
-  bare: true,
-  // R-0803-501(3) (Daniel, 2026-08-21): the full centered title-leaf
-  // treatment Erev Ma'ariv and Shacharit already carry -- one look, five
-  // services. `compact`/`bare` stay beneath it inert, as on the Erev leaf.
-  titleleaf: true)  // R-0803-188 (2026-08-11): remaining opener reduced to bare heading — WAVE-M2H.
-#tashlich-rh()
-
-// ============ 15 · HINENI · FULL TEXT (back-of-book, R-0803-491(3)) ============
-// E3 of the gathering sitting: the service prints Hineni's first and last stanza; the
-// whole meditation is here, for whoever leads. Same source, `mode: "full"` — not one
-// Hebrew byte is duplicated. Single-unit section on the Tashlich/Havdalah pattern, so
-// R-0803-471(2) suppresses the duplicate unit header and this opener's lockup titles
-// the page. The closing English prints WITHOUT the teaching footnote: that note prints
-// once, in the service, where a reader meets the prayer.
-#sectionopener(15, "Hineni · Full Text", "הִנְנִי",
-  [The whole of the prayer the one who leads says before leading — set here in full,
-   because the service keeps only its opening and its seal. It is nobody's obligation but
-   the leader's, and nobody's business but theirs; it is printed so it can be prayed.],
-  ("Hineni · Full Text",),
-  epithet: [the prayer before the praying],
-  id: "hineni-full-text@rh-hineni",
-  compact: true,
-  bare: true)
-// newpage: FALSE, deliberately, and for the same reason census item 15 exists: this is a
-// single-unit section whose header is suppressed by R-0803-471(2), so a page break here
-// would leave the opener alone on its leaf. Measured: with newpage true the opener took
-// phys 202 by itself. The text starts under the opener's lockup instead.
-#hineni(mode: "full", sec: "Hineni · Full Text", unit: "Hineni · Full Text", id: "backmatter.hineni-full-text@rh-hineni", newpage: false)
-
-// ================= 16 · WHEN ROSH HASHANAH FALLS ON SHABBAT (addendum) =================
+// ====== 14 · TASHLICH — CUT FROM THE BOOK (R3 batch 2 item 4, Daniel 2026-08-27) ======
+//
+// ====== 15 · HINENI · FULL TEXT — CUT (same ruling) ======
+//
+// ================= 14 · SHABBAT ADDITIONS (addendum) =================
 // R-0803-512 (Daniel, 2026-08-24, READ-WAVE-2), amended by R-0803-519(4) and R-0803-520(3):
 // the FIVE Shabbat-conditional blocks leave the evening service and gather here, V’shamru
 // FIRST, in service order. Built on the Hineni-Full-Text pattern (section 15
@@ -621,7 +618,7 @@
 // THE HEADING, THE BLURB, THE EPITHET AND THE FOUR CAPTION ROWS ARE COMPOSED and ride
 // Daniel's veto register. The Hebrew is not composed pointing: kesheChal and baShabbat are
 // Kitzur Shulchan Arukh 120:6's own pointed bytes, and Rosh Hashanah is this book's own.
-#sectionopener(16, "When Rosh Hashanah Falls on Shabbat", "כְּשֶׁחַל רֹאשׁ הַשָּׁנָה בַּשַׁבָּת",
+#sectionopener(14, "Shabbat Additions", none, onerow: true,
   [Five blocks of the evening liturgy belong only to the years when Rosh Hashanah touches
    Shabbat — three when the first night falls on it, two when the second night follows it. They
    are gathered here so the service reads straight through in the years they are not said, and
@@ -636,15 +633,21 @@
 #meein-sheva-rh()
 #vatodieinu-rh()
 #kiddush-vayechulu-rh()
-#yaknehaz-rh()
+#[
+#set block(spacing: 10pt)
+#set par(spacing: 10pt)
+#pagebreak(weak: true)
+#yaknehaz-rh(hare-note: false)
+]
 
 #import "content/shared/colophon.typ": colophon
 #colophon(
+  making-trim: true,
   printing: context ss-edition.get().printing.full,
-  // R-0803-194 (2026-08-11): amended so the colophon stays true once the
+
   // Torah/Haftarah readings can print the full licensed RJPS translation
   // (reading-translations-local.typ) — WAVE-SH.
-  // R-0803-254 / W1-1: the sentence is now COMPOSED in shared/colophon.typ. This volume
+
   // declares only what it knows — the RJPS readings — and the healing carve-out is
   // DERIVED from the verses selector below, so the two cannot drift apart again.
   sources-lead: [Hebrew texts follow the Masoretic text and standard siddurim, with
@@ -656,13 +659,9 @@
     Congregation, St. Louis: liturgy curated and arranged, translations,
     transliterations, teaching notes, and design.],
   series: [One of the #emph[Shirei Tfilah] books, adapted from #emph[Shirei Shabbat].],
-  standing-on: [This book stands on Central Reform Congregation’s 2008 High Holy Day machzor
-    and on the people who made this congregation’s prayer — Rabbi Susan Talve, who founded CRC
-    and taught it how to pray these days, and Bonia Shur, whose music CRC commissioned and
-    still sings.],
-  // R-0803-242 item 1: the machzor's healing text arrives through the VERSES selector
+
   // (shared/torah-service-body.typ), so the colophon reads that selector's state.
-  // R-0803-278: the machzor names itself, and its making paragraph takes the two
+
   // approved substitutions — the family sentence at the open, the general noun at the close.
   self-noun: "machzor",
   making-open: [This machzor, and the siddur family it belongs to, are — as far as we can
@@ -721,7 +720,7 @@
 #{
   set align(center)
   v(1fr)
-  context text(size:9.5pt, tracking:3pt, fill:GOLDD, weight:"bold")[#upper(ss-edition.get().series)]
+  context text(size:9.5pt, tracking:3pt, fill:GOLDD, weight:"bold")[#upper(ss-edition.get().at("footer-series"))]
   v(16pt)
   context text(font:"David Libre", lang:"he", dir:rtl, size:36pt, weight:"bold", fill:GOLD)[#ss-edition.get().title.he]
   v(13pt)
@@ -731,6 +730,8 @@
   v(7pt)
   text(size:10.5pt, style:"italic", fill:MUT)[A machzor for Rosh Hashanah]
   v(1fr)
+  text(size:9pt, style:"italic", fill:MUT)[Rabbi Daniel Bogard, editor]
+  v(4pt)
   text(size:9pt, style:"italic", fill:MUT)[Central Reform Congregation, St. Louis.]
   v(0.5in)
 }
@@ -797,7 +798,7 @@ pagebreak()
   set page(background: none, footer: none)
   set align(center)
   v(1fr)
-  context text(size:9.5pt, tracking:3pt, fill:GOLDD, weight:"bold")[#upper(ss-edition.get().series)]
+  context text(size:9.5pt, tracking:3pt, fill:GOLDD, weight:"bold")[#upper(ss-edition.get().at("footer-series"))]
   v(16pt)
   context text(font:"David Libre", lang:"he", dir:rtl, size:36pt, weight:"bold", fill:GOLD)[#ss-edition.get().title.he]
   v(13pt)
@@ -807,6 +808,8 @@ pagebreak()
   v(7pt)
   text(size:10.5pt, style:"italic", fill:MUT)[A machzor for Rosh Hashanah]
   v(1fr)
+  text(size:9pt, style:"italic", fill:MUT)[Rabbi Daniel Bogard, editor]
+  v(4pt)
   text(size:9pt, style:"italic", fill:MUT)[Central Reform Congregation, St. Louis.]
   v(0.5in)
 }

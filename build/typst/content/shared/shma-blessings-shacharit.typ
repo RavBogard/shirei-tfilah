@@ -42,32 +42,45 @@
 #let morning-shma-blessings(
   sec: "Sh’ma & Its Blessings",
   id-stem: "shabbat-shacharit",
+  declare-pairs: none,
   yotzer: "shabbat",
   gold-seals: false,
+  gold-run: false,
+  imahot: true,               // item 55 — v'imoteinu in Ahavah Rabbah (folio 61)
+  emet-no-dash: false,        // item 60 — the dash after "True" dies in the ENGLISH ONLY
+  shma-hide-markers: false,   // item 58 — folio 63's two footnote markers go invisible
+  shma-second-par-note: true, // item 59 — folio 64 loses the "first paragraph, above" note
   emet-unit: true,
   // HANDOFF-CODE-LAYOUT §1 census item 6 (2026-08-20): the machzor's Mi Chamocha
   // shared a page with Emet v'Yatziv and is ruled to start fresh. Defaulted FALSE,
   // because shacharit/shma-blessings.typ takes this same emet-unit: true branch and
   // its Mi Chamocha already starts fresh — the order says do not touch it.
   mi-chamocha-newpage: false,
+  mi-chamocha-at-song: false,
+  shma-head-lift: 0pt,
+  shma-pair-spacing: 13pt,
+  shma-jps: false,
   vahavta-name: "V’ahavta & Tzitzit",
   vahavta-slug: "vahavta-tzitzit",
   interleave: false,
-  // R-0803-488(3) / MK-14: true = print Emet v'Yatziv's central block = SHIPPED BYTES.
+
   // false takes MHN's cut -- Al avoteinu / Al harishonim / chok v'lo ya'avor (all three
   // inside one stanza), the whole Emet she'atah hu stanza, the whole Ezrat avoteinu stanza,
   // and the plague narrative inside Mimitzrayim g'altanu. Every English block that renders
   // dropped Hebrew is gated with it, so `interleave:` needs no separate handling: the
   // bindings themselves go empty, and BOTH emission orders inherit the gate.
   emet-central: true,
-  // R-0803-489(2) / MK-26: `none` emits the SHIPPED Or chadash note, so both Shabbat
+
   // volumes stay byte-identical; the machzor passes an amended note. Our note read as
   // though Reform's settled instinct were to cut the line -- true of the Union Prayer Book
   // and Gates of Repentance, FALSE of the current CCAR machzor, whose selection this wave
   // has just adopted. A falsified note is a ruled defect class, and the string is shared by
   // three volumes, so it is gated rather than edited.
   or-chadash-note: none,
+  kuma-note: none,
 ) = [
+#let tp(sh, rh) = if declare-pairs == "shabbat" { sh } else if declare-pairs == "rh" { rh } else { none }
+#assert(declare-pairs in (none, "shabbat", "rh"), message: "morning-shma-blessings(): declare-pairs names a caller's segmentation — none, \"shabbat\" or \"rh\"")
 #assert(yotzer in ("shabbat", "weekday-yomtov", "both", "mhn"), message: "morning-shma-blessings(): unknown yotzer track \"" + yotzer + "\"")
 #let seal = if gold-seals { chatimah } else { sealn }
 
@@ -77,17 +90,17 @@
   "בָּרְכוּ אֶת יְיָ הַמְבֹרָךְ.")
 #stanza("Baruch Adonai ham’vorach l’olam va’ed.",
   "בָּרוּךְ יְיָ הַמְבֹרָךְ לְעוֹלָם וָעֶד.", label: "All")
-#eng("Bless the Eternal, Source of blessing.")
-#engn("Blessed is the Eternal, Source of blessing, now and forever.",
+#eng(translates: tp(1, 1), "Bless the Eternal, Source of blessing.")
+#engn(translates: tp(2, 2), "Blessed is the Eternal, Source of blessing, now and forever.",
   [Bar’chu is the formal call to public prayer — the moment the gathering becomes a community. The Talmud teaches that these words require a minyan — a person praying alone cannot say them (Mishnah Megillah 4:3 and Megillah 23b: ein por’sin al Sh’ma with fewer than ten); Berakhot 21b makes the same point about the individual and the K’dushah.])
 
 #startprayer("Yotzer Or", "יוֹצֵר אוֹר", sec: sec, id: "shma.yotzer-or@" + id-stem)
 #stanza("Baruch ata Adonai, Eloheinu melech ha’olam, yotzer or uvore choshech, oseh shalom uvore et hakol.",
-  "בָּרוּךְ אַתָּה יְיָ אֱלֹהֵינוּ מֶלֶךְ הָעוֹלָם, יוֹצֵר אוֹר וּבוֹרֵא חֹשֶׁךְ, עֹשֶׂה שָׁלוֹם וּבוֹרֵא אֶת הַכֹּל.")
+  "בָּרוּךְ אַתָּה יְיָ, אֱלֹהֵינוּ מֶלֶךְ הָעוֹלָם, יוֹצֵר אוֹר וּבוֹרֵא חֹשֶׁךְ, עֹשֶׂה שָׁלוֹם וּבוֹרֵא אֶת הַכֹּל.")
 // ---- the Yotzer Or fork (MM-3): each run is bound once and placed once, so no
 //      line of liturgy is written twice and each branch controls only ORDER ----
 #let open-en = [   // the opening b’rachah’s English — common to both tracks
-#eng("Blessed are You, Eternal our God, Source of the universe, who forms light and creates dark, who makes peace and creates all things.")
+#eng(translates: tp(1, 1), "Blessed are You, Eternal our God, Source of the universe, who forms light and creates dark, who makes peace and creates all things.")
 ]
 // MK-10 (K3): the weekday Hame'ir stanza's shipped literals, SPLIT after Psalms 104:24 --
 // which is where MHN's cut lands, and (because our text sets Mah rabu ma'asecha inside the
@@ -122,13 +135,13 @@
 #let TB-EN-B = "Be blessed, our Deliverer, for the splendor of the work of Your hands; and for the lights of light that You made — let them glorify You, Selah."
 #let sh-he = [   // Shabbat track: Hakol yoducha + the Shabbat Hame’ir
 #stanza("Hakol yoducha, v’hakol y’shab’chucha, v’hakol yom’ru ein kadosh k’Adonai. Hakol y’rom’mucha sela, yotzer hakol. Ha’El hapoteach b’chol yom daltot sha’arei mizrach, uvokea chalonei rakia, motzi chama mim’komah ulvana mim’chon shivtah, ume’ir la’olam kulo ulyosh’vav shebara b’midat harachamim.",
-  "הַכֹּל יוֹדוּךָ וְהַכֹּל יְשַׁבְּחוּךָ וְהַכֹּל יֹאמְרוּ אֵין קָדוֹשׁ כַּיְיָ. הַכֹּל יְרוֹמְמוּךָ סֶּלָה יוֹצֵר הַכֹּל. הָאֵל הַפּוֹתֵחַ בְּכָל יוֹם דַּלְתוֹת שַׁעֲרֵי מִזְרָח, וּבוֹקֵעַ חַלּוֹנֵי רָקִיעַ, מוֹצִיא חַמָּה מִמְּקוֹמָהּ וּלְבָנָה מִמְּכוֹן שִׁבְתָּהּ, וּמֵאִיר לָעוֹלָם כֻּלּוֹ וּלְיוֹשְׁבָיו שֶׁבָּרָא בְּמִדַּת הָרַחֲמִים.")
+  "הַכֹּל יוֹדוּךָ, וְהַכֹּל יְשַׁבְּחוּךָ, וְהַכֹּל יֹאמְרוּ אֵין קָדוֹשׁ כַּיְיָ. הַכֹּל יְרוֹמְמוּךָ סֶּלָה, יוֹצֵר הַכֹּל. הָאֵל הַפּוֹתֵחַ בְּכָל יוֹם דַּלְתוֹת שַׁעֲרֵי מִזְרָח, וּבוֹקֵעַ חַלּוֹנֵי רָקִיעַ, מוֹצִיא חַמָּה מִמְּקוֹמָהּ וּלְבָנָה מִמְּכוֹן שִׁבְתָּהּ, וּמֵאִיר לָעוֹלָם כֻּלּוֹ וּלְיוֹשְׁבָיו שֶׁבָּרָא בְּמִדַּת הָרַחֲמִים.")
 #stanza("Hame’ir la’aretz v’ladarim aleha b’rachamim, uvtuvo m’chadesh b’chol yom tamid ma’aseh v’reishit. Hamelech ham’romam l’vado me’az, ham’shubach v’hamfo’ar v’hamitnase mimot olam. Elohei olam, b’rachamecha harabim rachem aleinu, adon uzeinu, tzur misgabeinu, magen yish’einu, misgav ba’adeinu.",
   "הַמֵּאִיר לָאָרֶץ וְלַדָּרִים עָלֶיהָ בְּרַחֲמִים, וּבְטוּבוֹ מְחַדֵּשׁ בְּכָל יוֹם תָּמִיד מַעֲשֵׂה בְרֵאשִׁית. הַמֶּלֶךְ הַמְרוֹמָם לְבַדּוֹ מֵאָז, הַמְשֻׁבָּח וְהַמְּפֹאָר וְהַמִּתְנַשֵּׂא מִימוֹת עוֹלָם. אֱלֹהֵי עוֹלָם, בְּרַחֲמֶיךָ הָרַבִּים רַחֵם עָלֵינוּ, אֲדוֹן עֻזֵּנוּ, צוּר מִשְׂגַּבֵּנוּ, מָגֵן יִשְׁעֵנוּ, מִשְׂגָּב בַּעֲדֵנוּ.")
 ]
 #let sh-en = [
-#eng("All things thank You, all things praise You, all things say: nothing is holy like the Eternal. All things lift You up, Selah — Maker of it all. Every single day the gates of the east open, the windows of the sky split wide; the sun is drawn from its place and the moon from its resting-station, and light comes to the whole world and all who dwell in it, in mercy.")
-#eng("You light the earth and those who live upon it, in mercy, and in Your goodness renew, each day, always, the work of creation. You alone have been lifted high from of old — praised, glorified, exalted from days beyond memory. Be merciful with us, God of all time, out of Your great mercy — our strength, our sheltering rock, the shield that saves us, the fastness at our side.")
+#eng(translates: tp(2, none), "All things thank You, all things praise You, all things say: nothing is holy like the Eternal. All things lift You up, Selah — Maker of it all. Every single day the gates of the east open, the windows of the sky split wide; the sun is drawn from its place and the moon from its resting-station, and light comes to the whole world and all who dwell in it, in mercy.")
+#eng(translates: tp(3, none), "You light the earth and those who live upon it, in mercy, and in Your goodness renew, each day, always, the work of creation. You alone have been lifted high from of old — praised, glorified, exalted from days beyond memory. Be merciful with us, God of all time, out of Your great mercy — our strength, our sheltering rock, the shield that saves us, the fastness at our side.")
 ]
 #let sh-el-adon = [   // the aleph-to-tav acrostic — SUNG, hence MM-3a’s inline device
 #submark("El Adon", id: "shma.el-adon@" + id-stem, sec: sec)  // resolves via the "el adon" -> "Yotzer Or" alias, present in BOTH manifests
@@ -144,13 +157,13 @@
   "פְּאֵר וְכָבוֹד נוֹתְנִים לִשְׁמוֹ, צָהֳלָה וְרִנָּה לְזֵכֶר מַלְכוּתוֹ. קָרָא לַשֶּׁמֶשׁ וַיִּזְרַח אוֹר, רָאָה וְהִתְקִין צוּרַת הַלְּבָנָה.", label: "פ–ר")
 #stanza("Shevach not’nim lo kol tz’va marom, tif’eret ugdula s’rafim v’ofanim v’chayot hakodesh.",
   "שֶׁבַח נוֹתְנִים לוֹ כָּל צְבָא מָרוֹם, תִּפְאֶרֶת וּגְדֻלָּה שְׂרָפִים וְאוֹפַנִּים וְחַיּוֹת הַקֹּדֶשׁ.", label: "ש–ת")
-#eng("God, over all that is made, blessed and praised by every breathing mouth: greatness and goodness were before the world; knowledge and understanding surround the One.")
-#eng("Exalted above the holy creatures, glorious upon the chariot of splendor; merit and fairness before the throne, love and mercy filling that glory.")
-#eng("Good are the lights our God created — formed with knowledge, wisdom, and care; strength and power set within them, to govern within the heart of the world.")
-#eng("Full of glow and giving off light, their radiance lovely across all the world; glad as they rise, joyful as they set — doing, in awe, the will of the One who made them.")
-#eng("Beauty and honor they give to the Name, gladness and song in memory of that greatness. God called to the sun, and it blazed with light; looked, and shaped the face of the moon.")
-#engn("All the host of the heights gives praise — glory and grandeur, seraphim and ofanim and the holy creatures.",
-  // R-0803-508(3) (Daniel, 2026-08-21) — "marked in the margin" was IMPRECISE, and
+#eng(translates: tp(4, none), "God, over all that is made, blessed and praised by every breathing mouth: greatness and goodness were before the world; knowledge and understanding surround the One.")
+#eng(translates: tp(5, none), "Exalted above the holy creatures, glorious upon the chariot of splendor; merit and fairness before the throne, love and mercy filling that glory.")
+#eng(translates: tp(6, none), "Good are the lights our God created — formed with knowledge, wisdom, and care; strength and power set within them, to govern within the heart of the world.")
+#eng(translates: tp(7, none), "Full of glow and giving off light, their radiance lovely across all the world; glad as they rise, joyful as they set — doing, in awe, the will of the One who made them.")
+#eng(translates: tp(8, none), "Beauty and honor they give to the Name, gladness and song in memory of that greatness. God called to the sun, and it blazed with light; looked, and shaped the face of the moon.")
+#engn(translates: tp(9, none), "All the host of the heights gives praise — glory and grandeur, seraphim and ofanim and the holy creatures.",
+
   // this is the corrected form. MEASURED, in the one volume that prints it: the
   // acrostic labels sit at x=90.0 — the left edge of the TEXT BLOCK, where the body
   // text also starts — while the rail sits at x 12–45, and each label heads the line
@@ -161,7 +174,7 @@
   // renders this footnote. Measured rather than reasoned: the note's text appears in
   // the Shabbat morning feed golden and in NEITHER of the other two.
   // Four true forms and the outright deletion were measured on the Hallel pattern
-  // (R-0803-506(3)) and every one cost zero pages, so the choice was made on the
+
   // sentence and not the measure. This one states where the letters actually are
   // without repeating "each line ... four letters" from the clause before it.
   [El Adon is an alphabetical acrostic: each line takes four letters of the aleph-bet in turn, one to open each of its four phrases — the four are marked above each line — so that the whole of language, from _aleph_ to _tav_, is spent describing a sky full of light. Ancient and beloved, it is one of the oldest sung poems in the morning service.])
@@ -172,9 +185,9 @@
 #stanza("V’yom hash’vi’i m’shabeach v’omer: mizmor shir l’yom haShabbat, tov l’hodot la’Adonai. L’fichach y’fa’aru vivar’chu la’El kol y’tzurav, shevach y’kar ugdula yit’nu la’El melech yotzer kol, hamanchil m’nucha l’amo Yisra’el bikdushato b’yom Shabbat kodesh.",
   "וְיוֹם הַשְּׁבִיעִי מְשַׁבֵּחַ וְאוֹמֵר: מִזְמוֹר שִׁיר לְיוֹם הַשַּׁבָּת, טוֹב לְהוֹדוֹת לַיְיָ. לְפִיכָךְ יְפָאֲרוּ וִיבָרְכוּ לָאֵל כָּל יְצוּרָיו, שֶׁבַח יְקָר וּגְדֻלָּה יִתְּנוּ לָאֵל מֶלֶךְ יוֹצֵר כֹּל, הַמַּנְחִיל מְנוּחָה לְעַמּוֹ יִשְׂרָאֵל בִּקְדֻשָּׁתוֹ בְּיוֹם שַׁבַּת קֹדֶשׁ.")
 #stanza(TB-A-TR + " " + TB-B-TR + " " + TB-C-TR, TB-A-HE + " " + TB-B-HE + " " + TB-C-HE)  // W5 (MEMO-1): pointing reconciled (ma'asei, she'asita) against Metsudah and this book's own weekday close. The Shabbat track keeps the RECEIVED skeleton per MM-7 — Metsudah's ma'aseh is the weekday track's reading and stays there.
-#eng("To You, God who rested from all the work of making: on the seventh day You rose above it all and were still. You wrapped the day of rest in beauty and called Shabbat a delight. This is the praise of the seventh day — the day You rested from all the work.")
-#eng("And the seventh day itself gives praise, and says: a song for the day of Shabbat — how good it is to give thanks to the Eternal. And so all Your creatures glorify and bless You, offering praise, honor, and greatness to the God who forms all things and hands rest to the people Israel, in holiness, on the holy day of Shabbat.")
-#eng(TB-EN-A + TB-EN-CUT + TB-EN-B)
+#eng(translates: tp(10, none), "To You, God who rested from all the work of making: on the seventh day You rose above it all and were still. You wrapped the day of rest in beauty and called Shabbat a delight. This is the praise of the seventh day — the day You rested from all the work.")
+#eng(translates: tp(11, none), "And the seventh day itself gives praise, and says: a song for the day of Shabbat — how good it is to give thanks to the Eternal. And so all Your creatures glorify and bless You, offering praise, honor, and greatness to the God who forms all things and hands rest to the people Israel, in holiness, on the holy day of Shabbat.")
+#eng(translates: tp(12, none), TB-EN-A + TB-EN-CUT + TB-EN-B)
 ]
 // MK-13 (K3): or-olam's stanza literals hoisted so the taught arm reads THE SAME BYTES
 // -- one identity, two footnote registers, so the line cannot drift into two wordings.
@@ -189,7 +202,7 @@
 // #weekday, which meant an RH-on-Shabbat year (5787: Day 1 is Shabbat) never said it.
 // AMENDS MM-3 — the two track lists below are untouched. Bytes MOVED, not retyped.
 #stanza(OO-HE-TR, OO-HE-HE)
-#eng("Light everlasting, held in the storehouse of life: out of the dark God said “light” — and there was.")
+#eng(translates: tp(none, 2), "Light everlasting, held in the storehouse of life: out of the dark God said “light” — and there was.")
 ]
 // MK-13 (K2): the SAME stanza call and the SAME English string as or-olam above, with
 // eng promoted to engn and §2.4's composed note attached. P5: the teaching lands in the
@@ -198,7 +211,7 @@
 // and "both" branches still emit.
 #let or-olam-taught = [
 #stanza(OO-HE-TR, OO-HE-HE)
-#engn("Light everlasting, held in the storehouse of life: out of the dark God said “light” — and there was.",
+#engn(translates: tp(none, 2), "Light everlasting, held in the storehouse of life: out of the dark God said “light” — and there was.",
   [#emph[Or olam b’otzar chayim] is the High Holy Day insertion in this blessing, and one of
   the oldest lines in it — a fragment of Yose ben Yose, the earliest liturgical poet whose
   name the tradition kept. Its image is rabbinic: the light of the first day was gathered
@@ -234,9 +247,9 @@
 // branch keep their source seats and simply stop firing for this volume (P6 unchanged).
 #let mhn-body = [
 #stanza(HM-A-TR, HM-A-HE)
-#eng(HM-A-EN)
+#eng(translates: tp(none, 3), HM-A-EN)
 #stanza(TB-A-MHN-TR + " " + TB-C-TR, TB-A-HE + " " + TB-C-HE)
-#eng(TB-EN-A + ". " + TB-EN-B)
+#eng(translates: tp(none, 4), TB-EN-A + ". " + TB-EN-B)
 ]
 
 #if yotzer == "shabbat" [
@@ -253,7 +266,7 @@
   #weekday
 ]
 #if yotzer == "mhn" [
-  // R-0803-487(1): MHN's Yotzer Or. Or olam is KEPT and TAUGHT, in the footnote register
+
   // (P5); Hamei'ir is cut after Psalms 104:24; Titbarach is the four-line stanza; and there
   // is NO El Adon, no Shabbat track, no weekday acrostic and no Yotzer K'dushah. With El
   // Adon and the K'dushah both gone there is no Shabbat-only material left in the blessing,
@@ -268,7 +281,7 @@
   // bracketed alternate — both inline, each inside MM-3a’s labelled boundary.
   #open-en
   #or-olam
-  // R-0803-248.2 / P2-LEVSHALEM-MZ-510: "ON A WEEKDAY" asked a davener standing in shul on a
+
   // Tuesday Yom Tov to classify the day. The label now resolves it. Machzor-only by
   // construction: this branch is `yotzer: "both"`, which only the machzor selects.
   #track("When Rosh Hashanah falls on a weekday", weekday, short: "On a weekday")
@@ -298,10 +311,10 @@
   "וְהָאוֹפַנִּים וְחַיּוֹת הַקֹּדֶשׁ בְּרַעַשׁ גָּדוֹל מִתְנַשְּׂאִים לְעֻמַּת שְׂרָפִים. לְעֻמָּתָם מְשַׁבְּחִים וְאוֹמְרִים:")  // W5 (MEMO-1): pointing reconciled (v'ha'ofanim, gadol) against Siddur Ashkenaz/Sefard/Edot HaMizrach. MM-2 corrected mitnas'im here in W0 — dagesh on a shin with no sin/shin dot.
 #stanza("Baruch k’vod Adonai mim’komo.",  // SH-40: NON-gold — regular stanza (de-gilded from #chatimah); gold reserved for the Amidah K'dushah
   "בָּרוּךְ כְּבוֹד יְיָ מִמְּקוֹמוֹ.")
-#context eng("Be blessed, our rock, our redeemer, maker of holy beings; may Your " + nm() + " be praised forever — You who form the ministering ones, all of whom stand at the height of the world and sound out together, in awe, in one voice, the words of the living God, unchanging through all time.")
-#eng("All of them beloved, all of them clear, all of them mighty — all of them doing, in awe and reverence, the will of the One who made them; opening their mouths in holiness and purity, in song and melody, blessing and praising, glorifying, revering, hallowing, and declaring the oneness of —")
-#eng("the Name of God — the great, the mighty, the awesome — holy is the One. And they take upon themselves, each from the other, the obligation of that Oneness; and they give permission, one to another, to hallow their Maker, calmly, in clear and sweet speech, all as one answering the Kedushah in awe and saying:")
-#engn("Holy, holy, holy is the Source of all being; the fullness of the whole earth is that glory. And the ofanim and the holy creatures, in a great rushing sound, rise toward the seraphim; facing them they give praise and say: Blessed is the glory of the Eternal, from its place.",
+#context eng(translates: tp(13, none), "Be blessed, our rock, our redeemer, maker of holy beings; may Your " + nm() + " be praised forever — You who form the ministering ones, all of whom stand at the height of the world and sound out together, in awe, in one voice, the words of the living God, unchanging through all time.")
+#eng(translates: tp(14, none), "All of them beloved, all of them clear, all of them mighty — all of them doing, in awe and reverence, the will of the One who made them; opening their mouths in holiness and purity, in song and melody, blessing and praising, glorifying, revering, hallowing, and declaring the oneness of —")
+#eng(translates: tp(15, none), "the Name of God — the great, the mighty, the awesome — holy is the One. And they take upon themselves, each from the other, the obligation of that Oneness; and they give permission, one to another, to hallow their Maker, calmly, in clear and sweet speech, all as one answering the Kedushah in awe and saying:")
+#engn(translates: tp((16, 18), none), "Holy, holy, holy is the Source of all being; the fullness of the whole earth is that glory. And the ofanim and the holy creatures, in a great rushing sound, rise toward the seraphim; facing them they give praise and say: Blessed is the glory of the Eternal, from its place.",
   [This is the first _Kedushah_ — the sanctification the angels are imagined to sing (Isaiah 6:3; Ezekiel 3:12). It returns, in the standing Amidah, as our own. Isaiah’s angels say kadosh, kadosh, kadosh in a vision (Isaiah 6:3); Ezekiel’s creatures answer baruch k’vod (Ezekiel 3:12). In this blessing the room quotes them. In the Amidah’s K’dushah the same words are said in our own voice — the borrowed song becomes the room’s own.])
 
 ]
@@ -312,9 +325,9 @@
   "הַמְחַדֵּשׁ בְּטוּבוֹ בְּכָל יוֹם תָּמִיד מַעֲשֵׂה בְרֵאשִׁית, כָּאָמוּר: לְעֹשֵׂה אוֹרִים גְּדֹלִים, כִּי לְעוֹלָם חַסְדּוֹ.")
 ]
 #let lel-baruch-en = [
-#engn("To the blessed God they offer sweet music; to the living and enduring One they raise up songs and let their praises be heard — for the One alone does mighty things, makes new things, is master of wars, sows justice, brings rescue into bloom, creates healing, awesome in praises, source of wonders,",  // SH-28's Yotzer softening REVERSED by RH-1B2-7 (QS4 house ruling, 2026-07-27): print the liturgy whole, teach it in the footnote. ba'al milchamot RESTORED as "is master of wars", in the Hebrew's own slot between oseh chadashot and zorea tz'dakot. Do NOT re-soften. ("Master" already prints in this book's English: shacharit/concluding.typ:21, Ein Keloheinu, for adoneinu.)
+#engn(translates: tp(19, none), "To the blessed God they offer sweet music; to the living and enduring One they raise up songs and let their praises be heard — for the One alone does mighty things, makes new things, is master of wars, sows justice, brings rescue into bloom, creates healing, awesome in praises, source of wonders,",  // SH-28's Yotzer softening REVERSED by RH-1B2-7 (QS4 house ruling, 2026-07-27): print the liturgy whole, teach it in the footnote. ba'al milchamot RESTORED as "is master of wars", in the Hebrew's own slot between oseh chadashot and zorea tz'dakot. Do NOT re-soften. ("Master" already prints in this book's English: shacharit/concluding.typ:21, Ein Keloheinu, for adoneinu.)
   [The Hebrew’s list of what God alone does includes _ba’al milchamot_ — "master of wars" — and this book prints it rather than let it fall away. Exodus 15:3 calls God _ish milchama_, and we print that too. Heard whole, the list does not bless war; it refuses to hand war to some other god, naming it in the same breath as justice and healing.])
-#eng("who in goodness renews, each day, always, the work of creation — as it is written: to the One who makes great lights, whose love is forever.")
+#eng(translates: tp(20, none), "who in goodness renews, each day, always, the work of creation — as it is written: to the One who makes great lights, whose love is forever.")
 ]
 #if yotzer != "mhn" [
 #yotzer-choir
@@ -327,10 +340,10 @@
 #if yotzer != "mhn" [
 #lel-baruch-en
 ]
-#eng("May You shine a new light upon Zion, and may we all soon be worthy of its light.")  // SH-23 (RULED, QS4 Q3): kept
+#eng(translates: tp(21, 5), "May You shine a new light upon Zion, and may we all soon be worthy of its light.")  // SH-23 (RULED, QS4 Q3): kept
 #let oc-note-shipped = [_Or chadash_ — "a new light upon Zion" — is a later insertion, and prayer books have split over it. Read one way it is messianic and particular: a new light kindled for a rebuilt Zion, the reading that led classical Reform to bracket or remove the line. Read another way the "renewed light" is universal — a longing for a dawn not yet arrived, a light promised to the whole world. We keep the line, and let both hearings stand.]
 // MK-26 (K2): `none` -> the shipped note, byte-for-byte, for both Shabbat volumes.
-#engn("Blessed are You, Eternal One, who forms the lights.",
+#engn(translates: tp(22, 6), "Blessed are You, Eternal One, who forms the lights.",
   if or-chadash-note == none { oc-note-shipped } else { or-chadash-note })
 
 #startprayer("Ahavah Rabbah", "אַהֲבָה רַבָּה", sec: sec, id: "shma.ahavah-rabbah@" + id-stem)
@@ -339,11 +352,11 @@
 // group) and emitted below in grouped or interleaved order per `interleave`; the fused last
 // English covers the Vahavi'einu paragraph + the seal together, so it stays under the seal in
 // BOTH orders — WAVE-SH.
-#let AR_EN1 = eng("With abundant love You have loved us, Eternal our God; with great and overflowing tenderness You have cared for us. Avinu Malkeinu — for the sake of our ancestors who trusted in You, and whom You taught the laws of life, be gracious to us, too, and teach us.")
-#let AR_EN2 = eng("Merciful One, source of mercy, have mercy on us: put into our hearts the will to understand and discern, to listen, to learn and to teach, to keep and to do and to fulfill all the teachings of Your Torah, in love — bound to those who came before us, to those beside us, and most of all to those still to come.")
-#let AR_EN3 = eng("Light up our eyes with Your Torah, hold our hearts close to Your mitzvot, and make our whole heart one — to love and to hold in awe Your Name — so we are never ashamed. For in Your great and awesome holy Name we have trusted; let us celebrate and rejoice in Your saving help.")
-#stanza("Ahava raba ahavtanu Adonai Eloheinu, chemla g’dola vitera chamalta aleinu. Avinu malkeinu, ba’avur avoteinu shebat’chu v’cha vat’lam’dem chukei chayim, ken t’choneinu utlam’deinu.",
-  "אַהֲבָה רַבָּה אֲהַבְתָּנוּ יְיָ אֱלֹהֵינוּ, חֶמְלָה גְּדוֹלָה וִיתֵרָה חָמַלְתָּ עָלֵינוּ. אָבִינוּ מַלְכֵּנוּ, בַּעֲבוּר אֲבוֹתֵינוּ שֶׁבָּטְחוּ בְךָ וַתְּלַמְּדֵם חֻקֵּי חַיִּים, כֵּן תְּחָנֵּנוּ וּתְלַמְּדֵנוּ.")
+#let AR_EN1 = eng(translates: tp(1, 1), "With abundant love You have loved us, Eternal our God; with great and overflowing tenderness You have cared for us. Avinu Malkeinu — for the sake of our ancestors who trusted in You, and whom You taught the laws of life, be gracious to us, too, and teach us.")
+#let AR_EN2 = eng(translates: tp(2, 2), "Merciful One, source of mercy, have mercy on us: put into our hearts the will to understand and discern, to listen, to learn and to teach, to keep and to do and to fulfill all the teachings of Your Torah, in love — bound to those who came before us, to those beside us, and most of all to those still to come.")
+#let AR_EN3 = eng(translates: tp(3, 3), "Light up our eyes with Your Torah, hold our hearts close to Your mitzvot, and make our whole heart one — to love and to hold in awe Your Name — so we are never ashamed. For in Your great and awesome holy Name we have trusted; let us celebrate and rejoice in Your saving help.")
+#stanza("Ahava raba ahavtanu Adonai Eloheinu, chemla g’dola vitera chamalta aleinu. Avinu malkeinu, ba’avur " + (if imahot { "imoteinu va’avoteinu" } else { "avoteinu" }) + " shebat’chu v’cha vat’lam’dem chukei chayim, ken t’choneinu utlam’deinu.",
+  "אַהֲבָה רַבָּה אֲהַבְתָּנוּ יְיָ אֱלֹהֵינוּ, חֶמְלָה גְּדוֹלָה וִיתֵרָה חָמַלְתָּ עָלֵינוּ. אָבִינוּ מַלְכֵּנוּ, בַּעֲבוּר " + (if imahot { "אִמּוֹתֵינוּ וַאֲבוֹתֵינוּ" } else { "אֲבוֹתֵינוּ" }) + " שֶׁבָּטְחוּ בְךָ וַתְּלַמְּדֵם חֻקֵּי חַיִּים, כֵּן תְּחָנֵּנוּ וּתְלַמְּדֵנוּ.")
 #if interleave [
 #AR_EN1
 ]
@@ -367,7 +380,7 @@
 #AR_EN2
 #AR_EN3
 ]
-#engn("Bring us home in peace from the four corners of the earth, and lead us upright to our land — for You are the God who brings rescue, and You chose us from every people and tongue, and You have drawn us near to Your great Name, in truth, to give thanks to You and to make You one, in love. Blessed are You, Eternal One, who chooses the people Israel, in love.",  // SH-29 (RULED, QS4 stance-b): chosenness rendered plainly; vocation/calling footnote below
+#engn(translates: tp((4, 5), (4, 5)), "Bring us home in peace from the four corners of the earth, and lead us upright to our land — for You are the God who brings rescue, and You chose us from every people and tongue, and You have drawn us near to Your great Name, in truth, to give thanks to You and to make You one, in love. Blessed are You, Eternal One, who chooses the people Israel, in love.",  // SH-29 (RULED, QS4 stance-b): chosenness rendered plainly; vocation/calling footnote below
   [Just before the Sh’ma commands us to love God “with all your heart,” this blessing insists the love runs both ways first: revelation itself — Torah — is described as an act of love (an idea the tradition draws from the closeness of these two prayers, Berakhot 11b). The blessing also says God “chose us from every people and tongue,” and we keep that language as it stands (as we keep the traditional _mikol ha’amim_ in the Torah blessing). We hear it not as favoritism but as vocation: to be chosen is to be called to a task — the work of Torah and covenant — not lifted above anyone else.])
 
 // --- The Sh'ma core (Shema/V'ahavta/paragraphs/tzitzit + the GOLD Exodus close,
@@ -382,7 +395,12 @@
   shma-id: "shma.the-shma@" + id-stem,
   vahavta-id: "shma." + vahavta-slug + "@" + id-stem,
   vahavta-name: vahavta-name,
-  interleave: interleave,  // R-0803-189 (2026-08-11): forwarded — the Sh'ma core is the SAME shared function, already parameterized in WAVE-M1 — WAVE-SH.
+  interleave: interleave,
+  head-lift: shma-head-lift,      // SN-9
+  pair-spacing: shma-pair-spacing, // SN-9
+  jps: shma-jps,
+  hide-markers: shma-hide-markers,
+  second-par-note: shma-second-par-note,
 )
 
 // Emet v'Yatziv opens either its own rail unit (Shacharit) or the Mi Chamocha unit
@@ -399,16 +417,16 @@
 // R-0803-189 (2026-08-11): translations interleaved under their stanzas when interleave: true.
 // The four English blocks are bound once (strings moved verbatim from the former end-of-unit
 // group) and emitted below in grouped or interleaved order per `interleave` — WAVE-SH.
-#let EV_EN1 = engn("True — and firm, and settled, and enduring; upright, faithful, beloved and dear, delightful and sweet, awesome and mighty, well-ordered and welcome, good and beautiful is this word for us, forever.",
+#let EV_EN1 = engn(translates: tp(1, 1), "True" + (if emet-no-dash { " and firm" } else { " — and firm" }) + ", and settled, and enduring; upright, faithful, beloved and dear, delightful and sweet, awesome and mighty, well-ordered and welcome, good and beautiful is this word for us, forever.",
   [The Sh’ma’s last word and this blessing’s first are the same word, emet — the liturgy runs them together so that the watchword is not finished until the blessing has said it is true (Mishnah B’rachot 2:2 preserves the seam).])
-#let EV_EN2 = eng("True: the God of all time, the rock of Jacob, the shield that saves us. From generation to generation the Eternal endures, and that Name endures; unchanging, that oneness and that faithfulness stand fast, forever.")
+#let EV_EN2 = eng(translates: tp(2, 2), "True: the God of all time, the rock of Jacob, the shield that saves us. From generation to generation the Eternal endures, and that Name endures; unchanging, that oneness and that faithfulness stand fast, forever.")
 // MK-14 / payload §2.6·1: a SUFFIX TRIM at the em-dash. Al avoteinu v'aleinu, Al
 // harishonim and chok v'lo ya'avor are precisely the clauses it drops. No stitch -- the
 // kept half closes on its own full stop.
 #let EV_EN3_KEEP = "And the words of the Eternal are living and enduring, faithful and cherished, forever and to all eternity"
 #let EV_EN3_DROP = " — for our ancestors and for us, for our children and for our generations, and for every generation of the seed of Israel, Your servants; for the first and for the last, a word good and enduring, forever: true and faithful, a law that will not pass away."
-#let EV_EN3 = eng(EV_EN3_KEEP + (if emet-central { EV_EN3_DROP } else { "." }))
-#let EV_EN4 = if emet-central { context eng("True: You are our God and the God of our ancestors, our redeemer and theirs, our Maker, the rock of our rescue; the One who frees us and delivers us — from of old, that is Your " + nm() + ". There is no God but You.") }
+#let EV_EN3 = eng(translates: tp(3, 3), EV_EN3_KEEP + (if emet-central { EV_EN3_DROP } else { "." }))
+#let EV_EN4 = if emet-central { context eng(translates: tp(4, none), "True: You are our God and the God of our ancestors, our redeemer and theirs, our Maker, the rock of our rescue; the One who frees us and delivers us — from of old, that is Your " + nm() + ". There is no God but You.") }
 #stanza("Emet — v’yatziv v’nachon v’kayam v’yashar v’ne’eman v’ahuv v’chaviv v’nechmad v’na’im v’nora v’adir umtukan umkubal v’tov v’yafeh hadavar hazeh aleinu l’olam va’ed.",
   "אֱמֶת — וְיַצִּיב וְנָכוֹן וְקַיָּם וְיָשָׁר וְנֶאֱמָן וְאָהוּב וְחָבִיב וְנֶחְמָד וְנָעִים וְנוֹרָא וְאַדִּיר וּמְתֻקָּן וּמְקֻבָּל וְטוֹב וְיָפֶה הַדָּבָר הַזֶּה עָלֵינוּ לְעוֹלָם וָעֶד.")
 #if interleave [
@@ -423,8 +441,8 @@
 // the machzor arm emits EV3A alone. No stitch -- EV3A ends in a full stop in both columns.
 #let EV3A-TR = "Ud’varav chayim v’kayamim, ne’emanim v’nechemadim la’ad ul’olmei olamim."
 #let EV3A-HE = "וּדְבָרָיו חָיִים וְקַיָּמִים. נֶאֱמָנִים וְנֶחֱמָדִים לָעַד וּלְעוֹלְמֵי עוֹלָמִים."
-#let EV3B-TR = "Al avoteinu v’aleinu, al baneinu v’al doroteinu, v’al kol dorot zera Yisra’el avadecha. Al harishonim v’al ha’acharonim, davar tov v’kayam l’olam va’ed. Emet ve’emuna, chok v’lo ya’avor."
-#let EV3B-HE = "עַל אֲבוֹתֵינוּ וְעָלֵינוּ. עַל בָּנֵינוּ וְעַל דּוֹרוֹתֵינוּ. וְעַל כָּל דּוֹרוֹת זֶרַע יִשְׂרָאֵל עֲבָדֶיךָ: עַל הָרִאשׁוֹנִים וְעַל הָאַחֲרוֹנִים. דָּבָר טוֹב וְקַיָּם לְעוֹלָם וָעֶד. אֱמֶת וֶאֱמוּנָה. חֹק וְלֹא יַעֲבֹר."
+#let EV3B-TR = "Al imoteinu va’avoteinu v’aleinu, al baneinu v’al doroteinu, v’al kol dorot zera Yisra’el avadecha. Al harishonim v’al ha’acharonim, davar tov v’kayam l’olam va’ed. Emet ve’emuna, chok v’lo ya’avor."
+#let EV3B-HE = "עַל אִמּוֹתֵינוּ וַאֲבוֹתֵינוּ וְעָלֵינוּ. עַל בָּנֵינוּ וְעַל דּוֹרוֹתֵינוּ. וְעַל כָּל דּוֹרוֹת זֶרַע יִשְׂרָאֵל עֲבָדֶיךָ: עַל הָרִאשׁוֹנִים וְעַל הָאַחֲרוֹנִים. דָּבָר טוֹב וְקַיָּם לְעוֹלָם וָעֶד. אֱמֶת וֶאֱמוּנָה. חֹק וְלֹא יַעֲבֹר."
 #if emet-central [
 #stanza(EV3A-TR + " " + EV3B-TR, EV3A-HE + " " + EV3B-HE)
 ] else [
@@ -434,8 +452,8 @@
 #EV_EN3
 ]
 #if emet-central [
-#stanza("Emet sha’ata hu Adonai Eloheinu ve’lohei avoteinu, malkeinu melech avoteinu, go’aleinu go’el avoteinu, yotz’reinu tzur y’shu’ateinu, podeinu umatzileinu me’olam sh’mecha, ein Elohim zulatecha.",
-  "אֱמֶת שָׁאַתָּה הוּא יְיָ אֱלֹהֵינוּ וֵאלֹהֵי אֲבוֹתֵינוּ, מַלְכֵּנוּ מֶלֶךְ אֲבוֹתֵינוּ, גּוֹאֲלֵנוּ גּוֹאֵל אֲבוֹתֵינוּ, יוֹצְרֵנוּ צוּר יְשׁוּעָתֵנוּ, פּוֹדֵנוּ וּמַצִּילֵנוּ מֵעוֹלָם שְׁמֶךָ, אֵין אֱלֹהִים זוּלָתֶךָ.")]
+#stanza("Emet sha’ata hu Adonai Eloheinu ve’lohei imoteinu va’avoteinu, malkeinu melech imoteinu va’avoteinu, go’aleinu go’el imoteinu va’avoteinu, yotz’reinu tzur y’shu’ateinu, podeinu umatzileinu me’olam sh’mecha, ein Elohim zulatecha.",
+  "אֱמֶת שָׁאַתָּה הוּא יְיָ אֱלֹהֵינוּ וֵאלֹהֵי אִמּוֹתֵינוּ וַאֲבוֹתֵינוּ, מַלְכֵּנוּ מֶלֶךְ אִמּוֹתֵינוּ וַאֲבוֹתֵינוּ, גּוֹאֲלֵנוּ גּוֹאֵל אִמּוֹתֵינוּ וַאֲבוֹתֵינוּ, יוֹצְרֵנוּ צוּר יְשׁוּעָתֵנוּ, פּוֹדֵנוּ וּמַצִּילֵנוּ מֵעוֹלָם שְׁמֶךָ, אֵין אֱלֹהִים זוּלָתֶךָ.")]
 
 #if interleave [
 #EV_EN4
@@ -446,8 +464,11 @@
 #EV_EN4
 ]
 
-#if emet-unit [
+#if emet-unit and not mi-chamocha-at-song [
 #submark("Mi Chamocha", id: "shma.mi-chamocha@" + id-stem, sec: sec, newpage: mi-chamocha-newpage)  // resolves via existing UNITS; morning frame differs from evening
+]
+#if emet-unit and mi-chamocha-at-song and mi-chamocha-newpage [
+#pagebreak(weak: true)
 ]
 // R-0803-189 (2026-08-11): translations interleaved under their stanzas when interleave: true.
 // The nine English blocks are bound once (strings moved verbatim from the former end-of-unit
@@ -455,9 +476,9 @@
 // order per `interleave`. Two are fused: MC_EN8 covers Shira chadasha + Adonai yimloch together
 // (kept under the later, the Adonai yimloch verse) and MC_EN9 covers Tzur Yisra'el + the
 // chatimah together (kept under the chatimah, its shipped seat in both orders) — WAVE-SH.
-#let MC_EN1 = if emet-central { eng("You were the help of our ancestors from of old — shield and rescue for their children after them, in every generation. Your dwelling is the height of the world, and Your justice and Your fairness reach the ends of the earth.") }
-#let MC_EN2 = eng("Happy is the one who listens to Your mitzvot, and takes Your Torah and Your word to heart.")
-#let MC_EN3 = eng("True: You are the guide of Your people, mighty to take up their cause. True: You are the first and You are the last; besides You we have no one who redeems and saves.")
+#let MC_EN1 = if emet-central { eng(translates: tp(1, none), "You were the help of our ancestors from of old — shield and rescue for their children after them, in every generation. Your dwelling is the height of the world, and Your justice and Your fairness reach the ends of the earth.") }
+#let MC_EN2 = eng(translates: tp(2, 4), "Happy is the one who listens to Your mitzvot, and takes Your Torah and Your word to heart.")
+#let MC_EN3 = eng(translates: tp(3, 5), "True: You are the guide of Your people, mighty to take up their cause. True: You are the first and You are the last; besides You we have no one who redeems and saves.")
 // MK-14 / payload §2.6·2: an INTERIOR EXCISION of the drowning clause, matching segment
 // 6's cut. HaShem is KEPT -- a credal declaration about the Name (R-0803-410's seat rule),
 // and the string is SH-24-adjacent. THE FOOTNOTE IS REPLACED, not kept: the shipped note
@@ -469,28 +490,28 @@
 #let MC_EN4_A = "From Egypt You redeemed us, HaShem our God, and from the house of bondage You set us free. You brought us through the Sea of Reeds, carrying the beloved across"
 #let MC_EN4_CUT = " while the waters closed over those who pursued them"
 #let MC_EN4_B = " — and we came out singing."
-#let MC_EN4 = engn(MC_EN4_A + (if emet-central { MC_EN4_CUT } else { "" }) + MC_EN4_B,
+#let MC_EN4 = engn(translates: tp(4, 6), MC_EN4_A + (if emet-central { MC_EN4_CUT } else { "" }) + MC_EN4_B,
   if emet-central { [The Hebrew here is stark, and we soften it. It says God struck down all the firstborn of Egypt (_kol b’choreihem haragta_), drowned the arrogant pursuers in the sea (_v’zeidim tibata_), and that "not one of them remained" (_echad mehem lo notar_) — the plain violence of the Exodus and the drowning at the Reed Sea (Exodus 14–15). We render the English toward the redemption and the song rather than the count of the dead — the same choice we make in the second paragraph of the Sh’ma — while naming here, plainly, what the words themselves carry. The choice is deliberate in both halves: God's voice remains in the commanding, and the giving — like the withholding — speaks as consequence.] } else { [The Hebrew of this blessing traditionally counts the cost of the crossing — the firstborn
   of Egypt, the pursuers closed over by the sea, "not one of them remained" (Exodus 14–15).
   Following the selection this morning takes from #emph[Mishkan HaNefesh], those clauses
   are not printed here. What is left is the redemption, the crossing, and the song on the
   far side.] })
 
-#let MC_EN5 = eng("For this the beloved praised and exalted God, offering songs and praises and thanksgiving to the living and enduring One — high and lifted up, great and awesome, who brings down the proud and lifts up the lowly, frees the captive and redeems the humble, helps the poor and answers the people in the hour of their cry.")
-#let MC_EN6 = eng("Praises to the Most High, blessed and praised. Moses and Miriam and the children of Israel sang to You, in great joy, and all of them said:")
-#let MC_EN7 = eng("Who is like You among the mighty, O Source of freedom? Who is like You — glorious in holiness, awesome in praises, working wonders!")  // verbatim reuse of the evening rendering (maariv-after.typ:33) — shared Shirat HaYam verse must not diverge
-#let MC_EN8 = context eng("A new song the redeemed sang to Your " + nm() + " at the edge of the sea; together they gave thanks, called You One, and said: The Eternal will reign forever and ever.")  // Adonai yimloch verbatim from evening (maariv-after.typ:35); morning connective is morning-specific
-#let MC_EN9 = engn("Rock of Israel — rise up to Israel’s help; make good on Your promise, and set Judah and Israel free. Our redeemer — Source of all being is that name — the Holy One of Israel. Blessed are You, Eternal One, who redeemed Israel.",
+#let MC_EN5 = eng(translates: tp(5, 7), "For this the beloved praised and exalted God, offering songs and praises and thanksgiving to the living and enduring One — high and lifted up, great and awesome, who brings down the proud and lifts up the lowly, frees the captive and redeems the humble, helps the poor and answers the people in the hour of their cry.")
+#let MC_EN6 = eng(translates: tp(6, 8), "Praises to the Most High, blessed and praised. Moses and Miriam and the children of Israel sang to You, in great joy, and all of them said:")
+#let MC_EN7 = eng(translates: tp(7, 1), "Who is like You among the mighty, O Source of freedom? Who is like You — glorious in holiness, awesome in praises, working wonders!")  // verbatim reuse of the evening rendering (maariv-after.typ:33) — shared Shirat HaYam verse must not diverge
+#let MC_EN8 = context eng(translates: tp((8, 9), (2, 3)), "A new song the redeemed sang to Your " + nm() + " at the edge of the sea; together they gave thanks, called You One, and said: The Eternal will reign forever and ever.")  // Adonai yimloch verbatim from evening (maariv-after.typ:35); morning connective is morning-specific
+#let MC_EN9 = engn(translates: tp((10, 11), (4, 5)), "Rock of Israel — rise up to Israel’s help; make good on Your promise, and set Judah and Israel free. Our redeemer — Source of all being is that name — the Holy One of Israel. Blessed are You, Eternal One, who redeemed Israel.",
   [The blessing after the Sh’ma is the blessing of redemption (_ge’ulah_): it takes the Exodus, sung at the sea, and makes it a present tense. The chatimah is in the past — “who redeemed Israel” — but the whole prayer leans toward a redemption still unfinished, which is why we rise from it straight into the Amidah, without pause (Berakhot 9b, on joining redemption to prayer).])
 #if emet-central [
-#stanza("Ezrat avoteinu ata hu me’olam, magen umoshia livneihem achareihem b’chol dor vador. B’rum olam moshavecha, umishpatecha v’tzidkat’cha ad afsei aretz.",
-  "עֶזְרַת אֲבוֹתֵינוּ אַתָּה הוּא מֵעוֹלָם, מָגֵן וּמוֹשִׁיעַ לִבְנֵיהֶם אַחֲרֵיהֶם בְּכָל דּוֹר וָדוֹר. בְּרוּם עוֹלָם מוֹשָׁבֶךָ, וּמִשְׁפָּטֶיךָ וְצִדְקָתְךָ עַד אַפְסֵי אָרֶץ.")]
+#stanza("Ezrat imoteinu va’avoteinu ata hu me’olam, magen umoshia livneihem achareihem b’chol dor vador. B’rum olam moshavecha, umishpatecha v’tzidkat’cha ad afsei aretz.",
+  "עֶזְרַת אִמּוֹתֵינוּ וַאֲבוֹתֵינוּ אַתָּה הוּא מֵעוֹלָם, מָגֵן וּמוֹשִׁיעַ לִבְנֵיהֶם אַחֲרֵיהֶם בְּכָל דּוֹר וָדוֹר. בְּרוּם עוֹלָם מוֹשָׁבֶךָ, וּמִשְׁפָּטֶיךָ וְצִדְקָתְךָ עַד אַפְסֵי אָרֶץ.")]
 
 #if interleave [
 #MC_EN1
 ]
 #stanza("Ashrei ish sheyishma l’mitzvotecha, v’torat’cha ud’var’cha yasim al libo.",
-  "אַשְׁרֵי אִישׁ שֶׁיִּשְׁמַע לְמִצְוֹתֶיךָ וְתוֹרָתְךָ וּדְבָרְךָ יָשִׂים עַל לִבּוֹ.")  // W5 (MEMO-1): pointing reconciled against Siddur Ashkenaz (Weekday), Siddur Sefard and Siddur Edot HaMizrach — all three agree on all four words.
+  "אַשְׁרֵי אִישׁ שֶׁיִּשְׁמַע לְמִצְוֹתֶיךָ, וְתוֹרָתְךָ וּדְבָרְךָ יָשִׂים עַל לִבּוֹ.")  // W5 (MEMO-1): pointing reconciled against Siddur Ashkenaz (Weekday), Siddur Sefard and Siddur Edot HaMizrach — all three agree on all four words.
 #if interleave [
 #MC_EN2
 ]
@@ -543,10 +564,18 @@
 ]
 ]
 
+#if gold-run [
+#stanza([#text(fill:GOLDD)[T’hilot l’El elyon, baruch hu umvorach. Moshe uMiryam uvnei Yisra’el l’cha anu shira b’simcha raba, v’amru chulam:]],
+  [תְּהִלּוֹת לְאֵל עֶלְיוֹן, בָּרוּךְ הוּא וּמְבֹרָךְ. מֹשֶׁה וּמִרְיָם וּבְנֵי יִשְׂרָאֵל לְךָ עָנוּ שִׁירָה בְּשִׂמְחָה רַבָּה, וְאָמְרוּ כֻלָּם:], gold: true)
+] else [
 #stanza("T’hilot l’El elyon, baruch hu umvorach. Moshe uMiryam uvnei Yisra’el l’cha anu shira b’simcha raba, v’amru chulam:",
   "תְּהִלּוֹת לְאֵל עֶלְיוֹן, בָּרוּךְ הוּא וּמְבֹרָךְ. מֹשֶׁה וּמִרְיָם וּבְנֵי יִשְׂרָאֵל לְךָ עָנוּ שִׁירָה בְּשִׂמְחָה רַבָּה, וְאָמְרוּ כֻלָּם:")
+]
 #if interleave [
 #MC_EN6
+]
+#if emet-unit and mi-chamocha-at-song [
+#submark("Mi Chamocha", id: "shma.mi-chamocha@" + id-stem, sec: sec, newpage: mi-chamocha-newpage)
 ]
 #ts("Mi chamocha ba’elim Adonai, mi kamocha nedar bakodesh, nora t’hilot oseh fele.",
   "מִֽי־כָמֹ֤כָה בָּֽאֵלִם֙ יְיָ֔ מִ֥י כָּמֹ֖כָה נֶאְדָּ֣ר בַּקֹּ֑דֶשׁ נוֹרָ֥א תְהִלֹּ֖ת עֹ֥שֵׂה פֶֽלֶא׃", label: "The Song at the Sea")
@@ -562,7 +591,7 @@
 #MC_EN8
 ]
 #stanza("Tzur Yisra’el, kuma b’ezrat Yisra’el, ufdeh chin’umecha Y’huda v’Yisra’el. Go’aleinu Adonai tz’va’ot sh’mo, k’dosh Yisra’el.",
-  "צוּר יִשְׂרָאֵל, קוּמָה בְּעֶזְרַת יִשְׂרָאֵל, וּפְדֵה כִנְאֻמֶךָ יְהוּדָה וְיִשְׂרָאֵל. גֹּאֲלֵנוּ יְיָ צְבָאוֹת שְׁמוֹ, קְדוֹשׁ יִשְׂרָאֵל.")
+  "צוּר יִשְׂרָאֵל, קוּמָה בְּעֶזְרַת יִשְׂרָאֵל, וּפְדֵה כִנְאֻמֶךָ יְהוּדָה וְיִשְׂרָאֵל. גֹּאֲלֵנוּ יְיָ צְבָאוֹת שְׁמוֹ, קְדוֹשׁ יִשְׂרָאֵל.", note: kuma-note)
 #chatimah("Baruch ata Adonai, ga’al Yisra’el.",
   "בָּרוּךְ אַתָּה יְיָ, גָּאַל יִשְׂרָאֵל.")
 #if not interleave [

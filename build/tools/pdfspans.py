@@ -236,9 +236,21 @@ def _num(b):
 
 
 def _walk(content, fonts, height):
-    """(spans, drawings) for one page, in top-left coordinates."""
+    """(spans, drawings, xobjects) for one page, in top-left coordinates.
+
+    R-0904-corpus-cw-90 (b). `Do` used to be in the ignore list, so a page whose whole
+    body is a placed plate read to this module as an empty page -- and the severance
+    gate, which reads only what this module returns, convicted it as an orphaned header.
+    A `Do` places its XObject by mapping the UNIT SQUARE through the current CTM, so the
+    placement rectangle is exactly `ctm` applied to (0,0)-(1,1); that is what is recorded
+    here. WHAT IS NOT KNOWN HERE: the XObject's Subtype. `_walk` is handed the content
+    stream and the fonts, not the resource dictionary, so an Image and a Form are
+    indistinguishable at this point and neither is claimed. The caller gets a name and a
+    rectangle and decides what a rectangle of that size in that place means.
+    """
     spans = []
     drawings = []
+    xobjects = []
     ctm = (1, 0, 0, 1, 0, 0)
     gstack = []
     ts = _Text()
@@ -428,15 +440,25 @@ def _walk(content, fonts, height):
                     show(v)
                 elif k == "num":
                     adjust(_num(v))
+        elif op == b"Do":
+            names = [v for k, v in operands if k == "name"]
+            corners = [mapply(ctm, 0, 0), mapply(ctm, 1, 0),
+                       mapply(ctm, 0, 1), mapply(ctm, 1, 1)]
+            xs = [p[0] for p in corners]
+            ys = [p[1] for p in corners]
+            xobjects.append({
+                "name": names[-1] if names else None,
+                "rect": Rect(min(xs), flip(max(ys)), max(xs), flip(min(ys))),
+            })
         elif op in (b"cs", b"CS", b"scn", b"SCN", b"sc", b"SC", b"g", b"G", b"rg", b"RG",
                     b"k", b"K", b"w", b"J", b"j", b"M", b"d", b"i", b"ri", b"gs", b"W",
-                    b"W*", b"Do", b"BDC", b"EMC", b"BMC", b"MP", b"DP", b"sh", b"BI",
+                    b"W*", b"BDC", b"EMC", b"BMC", b"MP", b"DP", b"sh", b"BI",
                     b"ID", b"EI", b"d0", b"d1"):
             pass
         else:
             UNKNOWN_OPS[op.decode("latin-1")] = UNKNOWN_OPS.get(op.decode("latin-1"), 0) + 1
         operands = []
-    return spans, drawings
+    return spans, drawings, xobjects
 
 
 # ------------------------------------------------------------------ assembly
@@ -483,9 +505,10 @@ def _merge(glyphs, y_tol=0.6):
 
 
 class Page:
-    def __init__(self, glyphs, drawings, width, height, number):
+    def __init__(self, glyphs, drawings, width, height, number, xobjects=()):
         self._glyphs = glyphs
         self._drawings = drawings
+        self._xobjects = list(xobjects)
         self.number = number
         self.rect = Rect(0, 0, width, height)
 
@@ -498,6 +521,16 @@ class Page:
 
     def get_drawings(self):
         return self._drawings
+
+    def get_xobject_placements(self):
+        """Where each `Do` on this page places its XObject, in top-left coordinates.
+
+        R-0904-corpus-cw-90 (b). Deliberately NOT named `get_image_info`: this reports
+        every XObject placement, Image and Form alike, because the content stream alone
+        cannot tell them apart (see `_walk`). It answers where art is DRAWN, which is the
+        question an orphaned-header check has to ask -- a book-wide xref list cannot.
+        """
+        return list(self._xobjects)
 
 
 class Document:
@@ -554,8 +587,8 @@ class Document:
                 st = objs[num][1]
                 if st:
                     chunks.append(st)
-        glyphs, drawings = _walk(b"\n".join(chunks), fonts, height)
-        page = Page(glyphs, drawings, width, height, idx)
+        glyphs, drawings, xobjects = _walk(b"\n".join(chunks), fonts, height)
+        page = Page(glyphs, drawings, width, height, idx, xobjects)
         self._cache[idx] = page
         return page
 

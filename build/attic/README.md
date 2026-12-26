@@ -23,9 +23,20 @@ compiled and gated by `build/check.sh`. See the top-level `CLAUDE.md` repo map.
   a pure Typst project.
 - **`pipeline/`** — the retired md→(la)tex/typ emit pipeline: `emit.py`, `emit_tex.py`,
   `emit_typ.py`, `clean_hebrew.py`, `units.json`.
+- **`build_all.sh`** — the July 2026 "Phase 0 typesetting spike" master build (LaTeX + Typst proofs); retired by the 2026-11-17 audit.
+- **`shma_trope.json`, `shma_clean.json`, `ks_A_hebrew.json`** — spike-era Sh'ma / Kabbalat Shabbat Hebrew extracts with no reader anywhere; retired by the 2026-11-17 audit.
+- **`tools/translation_pairs.py`** — the 2026-09-14 translation-pair coverage report over the app feeds; no caller, retired by the 2026-11-17 audit.
+- **`tools/legacy_intake/unit_manifest.py`** — per-unit hash/count manifest for legacy intake (its baseline `tests/corpus-unit-manifest.json` is left in place, now unread); no caller, retired by the 2026-11-17 audit.
+- **`tools/apply_reading_callforms.py`** — the finished one-time call-form migration of `reading-translations-local.typ` (R-0803-502); retired by the 2026-11-17 audit. Provenance comments in that `.typ` still name its old path.
+- **`tools/widow_census.py`** — the P-5 widow/orphan/hyphenation census (R-0803-534); no caller, retired by the 2026-11-17 audit.
 
 ## Still live (NOT here, do not confuse)
 
 `build/impose_letter.py` (used by the GitHub Action + `build-pdfs.sh`),
 `build/tools/{extract_feed,validate_feed,check_spread}.py`, `build/tests/`,
 `build/setup.sh`, `build/check.sh`, `build/volumes.json`, `build/fonts/`, `build/tools/`.
+- `tools/legacy_intake/dsl_drift.py` — the gate that kept nine copies of the legacy `_dsl.typ` identical. Retired by the 2026-11-17 audit when the copies became one shared file.
+- `typst/lp-usher-card.typ` — the large-print usher card (how the page numbers work, two half-letter cards per sheet); no caller, retired by the 2026-11-17 audit.
+- `typst/lp-topthird-test.typ` — the LP-MZ S2 top-third Hebrew legibility test at the large-print sizes; no caller, retired by the 2026-11-17 audit.
+- `typst/lp-print-spec.typ` — the one-page copier print spec for the large-print Rosh Hashanah morning edition; no caller, retired by the 2026-11-17 audit.
+- `tests/corpus-unit-manifest.json` — baseline of the retired `tools/legacy_intake/unit_manifest.py`, now unread; retired by the 2026-11-17 audit.

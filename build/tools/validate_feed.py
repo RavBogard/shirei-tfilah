@@ -5,7 +5,7 @@ This checker exists so `check.sh` can gate locally with zero network / zero deps
 
 Walks the loaded JSON asserting the structural invariants the reader relies on:
 required top-level keys, unit shape + id pattern, known block types, and the
-span-array shape ({t|em|strong|footnote}, exactly one key, recursing into
+span-array shape ({t|em|strong|footnote|smallcaps}, exactly one key, recursing into
 em/strong/footnote). It is NOT a general JSON-Schema engine.
 """
 import json
@@ -13,17 +13,29 @@ import re
 import sys
 
 # Block types actually emitted by build/tools/extract_feed.py's assemble()
-# (verified against a real 48-unit/357-block feed.json — includes
-# 'section-head', which is not in the original task-brief sketch: a section
-# opener re-announced inline as a content block, e.g. the "Seasonal
-# Insertions & Kiddush" divider inside concluding.adon-olam).
+# (verified against a real 48-unit/357-block feed.json).
+#
+# `section-head` WAS IN THIS SET AND IS RETIRED (R-0904-corpus-cw-40, FEED-GROUPS S3,
+# 2026-09-04). It was never a block anybody meant: three back-matter headings are set by
+# hand with a `section-head` feed-mark, `assemble()` had no arm for that type, and the mark
+# fell through to the content-block branch -- so "Seasonal Insertions & Kiddush" was a
+# block at the end of concluding.adon-olam, and this validator accepted it as legal, which
+# is how it survived. `assemble()` now consumes the mark as the printed `en` of the section
+# the declared list carries, and asserts that no such block survives. Leaving the type
+# allowed here would keep the accident legal.
 BLOCK_TYPES = {
     "stanza", "trope", "english", "rubric", "chatimah",
-    "seasonal", "display", "section-head",
+    "seasonal", "display",
 }
 
 # span dict must carry exactly one of these keys
-SPAN_KEYS = ("t", "em", "strong", "footnote")
+# smallcaps joined the set with the reading instrumentation (R-0831-fable-3). The RJPS
+# reading translations set the divine name in small capitals, and that is a
+# distinction IN the text: flattened away, "GOD took note of Sarah" becomes an
+# ordinary word. Worth recording that the app feed webapp v2 shipped by hand ALREADY
+# carried smallcaps spans and would have failed this validator -- it was never run
+# over that file, because that file was not built by this pipeline. It is now.
+SPAN_KEYS = ("t", "em", "strong", "footnote", "smallcaps")
 
 ID_RE = re.compile(r"^[a-z0-9-]+(\.[a-z0-9-]+)?@[a-z0-9-]+$")
 
@@ -33,9 +45,73 @@ REQUIRED_TOP = (
 )
 REQUIRED_UNIT = ("id", "name", "section", "blocks")
 REQUIRED_SECTION = ("idx",)
-REQUIRED_PRINTING = ("gitSha", "pages", "builtAt")
+REQUIRED_PRINTING = ("gitSha", "pages", "builtAt", "source")
+# `printing.source` is the producer's half of the two-stamp provenance (R-0919-audit-18):
+# written by extract_feed.py and by nothing else, with the reader's `carry` beside it. The
+# flat three are still required because step 5 of the round-trip is what removes them, and
+# it removes them from both repos in one wave.
+REQUIRED_PRINTING_SOURCE = ("gitSha", "builtAt", "lane", "pages")
+PRINTING_LANES = ("public", "licensed")
 REQUIRED_LICENSE = ("spdx",)
 REQUIRED_PAGEINDEX_ENTRY = ("unit", "block")
+
+
+def _validate_translates(blocks, upath, errors):
+    """`translates` — which he+tr records an English block renders.
+
+    Added for the overlay Translation text-layer (HANDOFF-CODE-CORPUS-TRANSLATION-PAIRS,
+    2026-09-14). The correspondence is declared in the Typst source and resolved to block
+    indices by extract_feed.py; this is the structural half of that contract, checked on
+    the assembled feed where the positions actually exist:
+
+      * only a `type:"english"` block may carry it;
+      * it is a non-empty list of ints, in range for this unit, ascending and distinct;
+      * no `type:"english"` block is set between the first and last index it names
+        (indices need NOT be contiguous — a rubric may sit between two passages one
+        English renders, as the public Mi Shebeirach does — but another English between
+        them would mean two Englishes rendering the same Hebrew);
+      * every index it names points at a record carrying BOTH `he` and `tr`;
+      * no index is claimed twice within a unit.
+
+    Absent is a legal and common answer — most English in this corpus declares nothing,
+    and a consumer must read absence as "not declared", never as "not a translation".
+    """
+    claimed = {}
+    for bi, b in enumerate(blocks):
+        if not isinstance(b, dict) or "translates" not in b:
+            continue
+        bpath = f"{upath}.blocks[{bi}]"
+        tr = b["translates"]
+        if b.get("type") != "english":
+            errors.append(f"{bpath}.translates: only a type:'english' block may declare it "
+                          f"(this one is type {b.get('type')!r})")
+            continue
+        if not isinstance(tr, list) or not tr or not all(isinstance(x, int) and not isinstance(x, bool) for x in tr):
+            errors.append(f"{bpath}.translates: expected a non-empty array of integers, got {tr!r}")
+            continue
+        if any(x < 0 or x >= len(blocks) for x in tr):
+            errors.append(f"{bpath}.translates: index out of range for a unit of "
+                          f"{len(blocks)} block(s): {tr!r}")
+            continue
+        if tr != sorted(set(tr)):
+            errors.append(f"{bpath}.translates: expected ascending distinct indices, got {tr!r}")
+            continue
+        stepped = [j for j in range(tr[0], tr[-1] + 1)
+                   if isinstance(blocks[j], dict) and blocks[j].get("type") == "english"]
+        if stepped:
+            errors.append(f"{bpath}.translates: English block(s) {stepped} are set between "
+                          f"the indices it claims; two Englishes would render the same Hebrew")
+            continue
+        for x in tr:
+            t = blocks[x]
+            if not isinstance(t, dict) or not t.get("he") or not t.get("tr"):
+                errors.append(f"{bpath}.translates: index {x} does not point at a record "
+                              f"carrying both 'he' and 'tr'")
+            if x in claimed:
+                errors.append(f"{bpath}.translates: index {x} is already claimed by "
+                              f"{upath}.blocks[{claimed[x]}]")
+            else:
+                claimed[x] = bi
 
 
 def _validate_spans(spans, path, errors):
@@ -49,7 +125,7 @@ def _validate_spans(spans, path, errors):
             continue
         if len(sp) != 1 or next(iter(sp)) not in SPAN_KEYS:
             errors.append(
-                f"{p}: span must have exactly one of t|em|strong|footnote, "
+                f"{p}: span must have exactly one of {'|'.join(SPAN_KEYS)}, "
                 f"got keys {sorted(sp.keys())!r}"
             )
             continue
@@ -79,6 +155,27 @@ def validate(feed):
             for req in REQUIRED_PRINTING:
                 if req not in printing:
                     errors.append(f"printing: missing required key '{req}'")
+            src = printing.get("source")
+            if src is not None:
+                if not isinstance(src, dict):
+                    errors.append("printing.source: expected an object")
+                else:
+                    for req in REQUIRED_PRINTING_SOURCE:
+                        if req not in src:
+                            errors.append(
+                                f"printing.source: missing required key '{req}'")
+                    if "lane" in src and src["lane"] not in PRINTING_LANES:
+                        errors.append(
+                            "printing.source: lane %r is not one of %s"
+                            % (src["lane"], ", ".join(PRINTING_LANES)))
+                    # The two stamps must agree while both exist, or the deprecated flat
+                    # keys become a second, drifting truth -- the exact failure the split
+                    # was ruled to end.
+                    for k in ("gitSha", "builtAt", "pages"):
+                        if k in src and k in printing and src[k] != printing[k]:
+                            errors.append(
+                                "printing.source.%s is %r but printing.%s is %r; while both "
+                                "stamps exist they state one act" % (k, src[k], k, printing[k]))
 
     license_ = feed.get("license")
     if license_ is not None:
@@ -175,6 +272,8 @@ def validate(feed):
                         if span_field in b and isinstance(b[span_field], list):
                             _validate_spans(b[span_field], f"{bpath}.{span_field}", errors)
 
+                _validate_translates(blocks, upath, errors)
+
     # `front` — pre-unit blocks (SH-26; e.g. shacharit's Tallit note). Optional
     # top-level array of the same block shape as unit blocks; absent when empty.
     front = feed.get("front")
@@ -194,6 +293,11 @@ def validate(feed):
             for span_field in ("en", "text", "footnote"):
                 if span_field in b and isinstance(b[span_field], list):
                     _validate_spans(b[span_field], f"{bpath}.{span_field}", errors)
+        # `front` is its own index space, so a pair declared there resolves against
+        # `front` and not against any unit. extract_feed.py never resolves one there
+        # today (its resolver walks units), which is exactly why this is checked:
+        # an index that leaked in from a unit would be measured against the wrong list.
+        _validate_translates(front, "front", errors)
 
     return errors
 

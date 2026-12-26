@@ -26,7 +26,7 @@
 // ---------------- UNITS registry ---------------------------------------------
 // Mirrors the sectionopener() item lists in shirei-shabbat-SHACHARIT.typ.
 #let _units=(
-  (name:"Awakening", units:(
+  (name:"Morning Blessings", units:(
     "Modah / Modeh Ani","Mah Tovu","Asher Yatzar","Elohai N’shamah","Birchot HaShachar",
     "Birkot HaTorah","Eilu D’varim","Hareini","Hineh Mah Tov","Lev Tahor","Hodu")),
   (name:"P’sukei D’zimra", units:(
@@ -35,7 +35,7 @@
   (name:"Sh’ma & Its Blessings", units:(
     "Bar’chu","Yotzer Or","Ahavah Rabbah","The Sh’ma","V’ahavta & Tzitzit","Emet v’Yatziv","Mi Chamocha")),
   (name:"The Amidah", units:(
-    "We Open Our Lips","Avot v’Imahot","G’vurot","Kedushah","K’dushat HaYom","Avodah","Modim",
+    "We Open Our Lips","Imahot v’Avot","G’vurot","Kedushah","K’dushat HaYom","Avodah","Modim",
     "Birkat Kohanim","Sim Shalom","Elohai N’tzor")),
   (name:"The Torah Service", units:(
     "Ein Kamocha","Vay’hi Binso’a","Av HaRachamim","Sh’ma","L’cha Adonai HaGedulah",
@@ -49,16 +49,16 @@
   (name:"Hallel & Kiddush", units:(
     "Blessing before the Hallel","Psalm 113","Psalm 114","Psalm 115","Psalm 116","Psalm 117","Psalm 118",
     "Blessing after the Hallel","Kiddusha Rabbah")),
-  // BACK MATTER — rail-only: the compressed 19-unit reserve (R-0803-21 §4;
-  // canonical order R-0803-111; reuses the same unit NAMES per R-0803-61, so
+
+
   // captions/_spread need zero new keys for it) and the seasonal morning
-  // subset (R-0803-25 / R-0803-112).
+
   (name:"The Full P’sukei D’zimra", units:(
     "Baruch She’amar","Hodu — David’s Song","Psalm 100","Mizmor Shir","Psalm 91","Psalm 92",
     "Psalm 93","Psalm 84","Yehi Chevod","Ashrei","Psalm 146","Psalm 147","Psalm 148",
     "Psalm 149","Psalm 150","Az Yashir","Nishmat Kol Chai","Shochein Ad","Yishtabach")),
   (name:"Seasonal", units:(
-    "Rise and Come","For the Miracles","In the Days of Mordechai","Remember Us for Life",
+    "Ya’aleh V’yavo","Al HaNisim","Remember Us for Life",
     "Shehecheyanu")),
 )
 
@@ -71,25 +71,28 @@
 // as a display stem, so a recorder row can never reroute a title; the full reasoning,
 // with the near-miss that proved it, is in editions/shirei-tshuvah.typ.
 #let _aliases=(
+  "rise and come":                "Ya’aleh V’yavo",
+  "for the miracles":             "Al HaNisim",
   // Yotzer Or sub-poems / Amidah sub-marks
   "el adon":                      "Yotzer Or",
   "yism'chu":                     "K’dushat HaYom",
   // reused evening Amidah blessing titles → morning registry names
-  "our fathers and mothers":      "Avot v’Imahot",
+  "avot v'imahot":               "Imahot v’Avot",
+  "our fathers and mothers":      "Imahot v’Avot",
   "draw near":                    "Avodah",
   "we give thanks":               "Modim",
   "modim d'rabbanan":             "Modim",
   "my god, guard my tongue":      "Elohai N’tzor",
 
-  // ---- R-0803-383 recorder rows (R-0803-407 P3) — id-slug ↔ display name --------
+
   "tahor-lev":                    "Lev Tahor",  // awakening.tahor-lev@shabbat-shacharit
   "shma-procession-call":         "Sh’ma",      // torah.shma-procession-call@shabbat-shacharit
 
-  // R-0803-409 (A3R): the retitle to "Haftarah Blessing" leaves the AR-3 id on its old
+
   // stem, as ids must. Recorded, not left for check 2 to find.
   "blessing-before-the-haftarah": "Haftarah Blessing",  // torah.blessing-before-the-haftarah@shabbat-shacharit
 
-  // R-0803-518(3), 2026-08-24: the Shabbat Shacharit heading mirrors the machzor's ruled
+
   // form, "Modah / Modeh Ani", at every surface. The AR-3 id keeps its old stem, as ids
   // must, so slug(name) is "modah-/-modeh-ani" while the unit-slug stays "modeh-ani".
   // Recorded here rather than left for check 2 to find -- the same class and the same
@@ -97,6 +100,9 @@
   // in the machzor's own manifest for its copy of this unit. _aliases is parsed per
   // volume from that volume's manifest, so each book records its own.
   "modeh-ani":                    "Modah / Modeh Ani",  // awakening.modeh-ani@shabbat-shacharit
+
+
+  "kdushah":                         "Kedushah",                // amidah.kdushah@shabbat-shacharit
 )
 
 // ---------------- CAPTIONS -----------------------------------------------------
@@ -112,7 +118,7 @@
   "Birkot HaTorah": "A blessing over learning — that our days should be full of growth.",
   "Eilu D’varim": "Torah as a process that is lived and nurtured and grown.",
   "Hareini": "One intention before we begin: to love your neighbor as yourself.",
-  "Hineh Mah Tov": "A pilgrim song of the plainest good — kin, together — turning the room into what it sings.",
+  "Hineh Mah Tov": "A pilgrim song: how good it is when kin sit together.",
   "Lev Tahor": "One verse of return — not \"make me good,\" but \"make me new,\" from the inside.",
   "Hodu": "The smallest whole prayer — give thanks, it is good, the love is forever.",
   // II · P'sukei D'zimra
@@ -124,59 +130,59 @@
   "Psalm 147": "The One who names every star also heals the broken-hearted.",
   "Psalm 148": "All creation in one chorus — angels, stars, sea-monsters, cedars, rulers, children.",
   "Psalm 149": "A new song, with dancing — and a hard turn toward judgment we print whole.",
-  "Psalm 150": "The last psalm — every instrument, until the song is handed to everything that breathes.",
+  "Psalm 150": "The final psalm. A call to express our joy with every instrument and every voice.",
   "Yehi Chevod": "A mosaic of verses — we make our plans, but a deeper counsel holds.",
   "Az Yashir": "The first song in the Torah — sung on the far shore, in freedom’s first hour.",
   "Nishmat Kol Chai": "If our mouths were oceans of song, still not enough — and we praise anyway.",
   "Shochein Ad": "Praise rising through the upright, the just, the faithful — into the whole assembly.",
-  "Yishtabach": "The seal of the verses of song — fifteen sh’vachot, closing the full path through P’sukei D’zimra.",
+  "Yishtabach": "As Baruch She’amar opened this liturgical section, Yishtabach closes it.",
   "Psalm 100": "The thanksgiving psalm — serve with joy, come before the Presence with song.",
   "Psalm 91": "A psalm of shelter — sung against fear itself, choosing trust over dread.",
   "Psalm 92": "The song for the day of Shabbat — pointing past the week toward the day that is all rest.",
   "Psalm 93": "The psalm of Friday itself — creation crowned, the world standing firm against the flood.",
   "Psalm 84": "How lovely is Your dwelling — even the sparrow finds a home; the valley of tears becomes a place of springs.",
-  "Chatzi Kaddish": "A seam in the service — the psalms of praise are sealed, and we turn toward Bar’chu, the call to prayer.",
+  "Chatzi Kaddish": "A seam in the service: one movement closes, and the next begins.",
   // III · Sh'ma & Its Blessings
-  "Bar’chu": "We call one another to bless — turning toward each other like spokes toward one center.",
+  "Bar’chu": "The call to prayer: the shaliach tzibur calls, and the kahal answers.",
   "Yotzer Or": "The first blessing of the Sh’ma — a moment of smallness, of taking a cosmic perspective.",
   "Ahavah Rabbah": "The second blessing of the Sh’ma — our connections and obligations to each other.",
-  "The Sh’ma": "The line we say lying down and rising up, and hope to say last of all — Israel’s whole faith in six words.",
-  "V’ahavta & Tzitzit": "The first paragraph of the Sh'ma, and the fringes that remember it — we must live our values, not just proclaim them.",
-  "Emet v’Yatziv": "The Sh’ma’s last word, carried over and answered: what we just said is true — and the blessing of g’ulah begins.",
-  "Mi Chamocha": "The song at the shore, sung again this morning — the moment slavery broke open and a people first sang free.",
+  "The Sh’ma": "The central verse of our teaching; the oneness of it all.",
+  "V’ahavta & Tzitzit": "A hope that if we live the best of our values, the world will be different.",
+  "Emet v’Yatziv": "The seam between the Sh’ma and our vision of a redeemed world.",
+  "Mi Chamocha": "The song at the shore, the moment a people first sang itself free.",
   // IV · The Amidah
   "We Open Our Lips": "Before we ask for anything, we ask only to be able to pray — one borrowed verse as the doorway in.",
-  "Avot v’Imahot": "We stand in a court we inherited — connected to the past, and obligated to the present because of it.",
-  "G’vurot": "We are obligated to a future beyond our own lifetime — the same power that revives holds every debt we owe forward.",
-  "Kedushah": "When the Amidah is sung aloud, the room becomes one voice — reaching for the song the prophets heard the angels sing.",
+  "Imahot v’Avot": "We are connected to the past, and obligated to the present because of it.",
+  "G’vurot": "We are obligated to a future beyond our own lifetime.",
+  "Kedushah": "The verses the prophets heard the angels sing, said aloud in the Amidah.",
   "K’dushat HaYom": "The Shabbat blessing: rest not as something earned, but as something everyone is owed.",
-  "Avodah": "We ask that what we do because we believe it's for the good turns out, in truth, to be for the good.",
+  "Avodah": "Our prayer that our impact matches our intentions.",
   "Modim": "The blessing that stops to count the ordinary — breath, morning, the body’s small mercies — the miracles we forget are miracles.",
-  "Birkat Kohanim": "The oldest blessing we have — Aaron’s words, lifted over the whole room.",
+  "Birkat Kohanim": "Birkat Kohanim, the traditional blessing of the priests.",
   "Sim Shalom": "The Amidah ends where it has been reaching all along — peace, the whole word for wholeness.",
-  "Elohai N’tzor": "It begins by asking to guard the tongue, then opens a silence — room to pour in whatever we could not say aloud.",
+  "Elohai N’tzor": "A prayer to guard the tongue, and room for whatever could not be said aloud.",
   // V · The Torah Service
   "Ein Kamocha": "We celebrate the pageantry and majesty of text.",
   "Vay’hi Binso’a": "The ark opens; we carry the Torah out, as Moses moved it through the wilderness.",
   "Av HaRachamim": "A memorial for communities martyred \"for the sanctification of the Name.\"",
   "Sh’ma": "The Sh’ma to a raised scroll — call and response — as we repeat these ancient words.",
-  "L’cha Adonai HaGedulah": "The hakafah — the Torah walks among us; we reach to touch it as it passes.",
+  "L’cha Adonai HaGedulah": "The melodies of the hakafah as the Torah is carried.",
   "Blessing Before the Torah": "We bless before we read — Bar’chu again, this time a doorway into the words.",
   "Blessing After the Torah": "A blessing as we close the Torah reading.",
   "Birkat HaGomel": "A blessing for coming through — thanks for a goodness we did not earn.",
   "Mi Shebeirach — Healing": "We name those in need of healing — a complete healing of body and spirit.",
   "El Na R’fa Na": "Moses’ five-word plea for his sister — our cry for all who are ill.",
   "V’zot HaTorah": "The scroll lifted open — we point and sing: this is the Torah itself.",
-  "Haftarah Blessing": "Before the prophets: a blessing for those who spoke truth in truth.",
+  "Haftarah Blessing": "A selection from the prophets, complementing the traditional Torah reading.",
   "Blessings After the Haftarah": "Four blessings after the prophets — the words are true, so let the promise be kept.",
   "Blessing the New Month": "On the Shabbat before the new moon: we bless the month to come.",
   "Y’halelu": "The Torah lifted to go home — one last call and answer.",
   "Psalm 29": "Seven times the voice of HaShem — thunder, then, at the end, peace.",
-  "Eitz Chayim": "The scroll goes home — a tree of life — turn us back, make our days new.",
+  "Eitz Chayim": "The scroll goes home, a tree of life, turn us back, make our days anew.",
   // VI · Concluding
   "Ein Keloheinu": "A ladder of four names for the One, sung twice over — the letters themselves spelling amen.",
-  "Aleinu": "The seal of every service: a vision where everyone is obligated to each other — a fantasy of power spoken from powerlessness.",
-  "Mourner’s Kaddish": "Mourners rise; the community answers, and no one grieves alone — a prayer for the dead with no word for death.",
+  "Aleinu": "Born as a coronation song, a fantasy of power spoken from powerlessness.",
+  "Mourner’s Kaddish": "A prayer of praise, said by those in mourning.",
   "Kaddish Shalem": "The full Kaddish seals the service — asking, beyond every praise, that the prayers just offered be received.",
   "Adon Olam": "The service ends the way it began: in song. Adon Olam is the melody that carries us out.",
   "Yigdal": "Maimonides’ thirteen principles, set to song.",
@@ -212,7 +218,7 @@
   "Bar’chu": false, "Yotzer Or": false, "Ahavah Rabbah": false, "The Sh’ma": false,
   "V’ahavta & Tzitzit": false, "Emet v’Yatziv": false, "Mi Chamocha": false,
   // IV · The Amidah
-  "We Open Our Lips": false, "Avot v’Imahot": false, "G’vurot": false, "Kedushah": false,
+  "We Open Our Lips": false, "Imahot v’Avot": false, "G’vurot": false, "Kedushah": false,
   "K’dushat HaYom": false, "Avodah": false, "Modim": false, "Birkat Kohanim": false,
   "Sim Shalom": false, "Elohai N’tzor": false,
   // V · The Torah Service
@@ -230,7 +236,7 @@
   "Psalm 116": false, "Psalm 117": false, "Psalm 118": false, "Blessing after the Hallel": false,
   "Kiddusha Rabbah": false,
   // Back matter · Seasonal (Wave B; evening precedent: no captions, spread false)
-  "Rise and Come": false, "For the Miracles": false, "In the Days of Mordechai": false,
+  "Ya’aleh V’yavo": false, "Al HaNisim": false,
   "Remember Us for Life": false, "Shehecheyanu": false,
 )
 // Cross-asserts (SPREAD-1 / BET-4 drift guard): parallel name-keyed dicts must stay
@@ -243,16 +249,36 @@
   for _v in _aliases.values() { assert(_v in _names, message: "manifest (shabbat-shacharit): alias target '" + _v + "' is not a unit in _units") }
 }
 
+// ---------------- groups (R-0904-corpus-cw-39 / R-0904-corpus-cw-67 §2) -------
+//
+//
+//
+#let _groups=(
+  // II · Sh'ma & Its Blessings
+  "The Sh’ma": "shma", "V’ahavta & Tzitzit": "shma",
+  // III · The Amidah
+  "We Open Our Lips": "amidah-opening", "Imahot v’Avot": "amidah-opening",
+)
+#{
+  let _all = _units.map(s => s.units).flatten()
+  for _k in _groups.keys() {
+    assert(_k in _all, message: "manifest (shabbat-shacharit): _groups names '" + _k + "', which is no unit in _units -- check the apostrophe (this file uses U+2019)")
+  }
+}
+
 // ---------------- the manifest -----------------------------------------------
 #let EDITION=(
-  printing: (mark: none, full: "Printed 5787 · 2026"),  // R-0803-125: no year in the running footer; an ordinal mark returns here only when a SECOND pagination enters pew use
+  printing: (mark: none, full: "Printed 5787 · 2026"),
   wordmark: "SHIREI SHABBAT",
   series: "Shirei Tfilah",
   title: (en: "Shirei Shabbat", full: "Shirei Shabbat · Shabbat Morning", he: "שִׁירֵי שַׁבָּת"),
+  author: ("Rabbi Daniel Bogard", "Central Reform Congregation"),   // PDF metadata only
   opener-count: 6,
   units: _units,
   sections: _units.map(s => s.name),
   aliases: _aliases,
   captions: _captions,
+  yerushalayim: true,
   spread: _spread,
+  groups: _groups,
 )

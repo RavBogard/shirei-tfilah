@@ -84,9 +84,8 @@
     #text(size:9.5pt, style:"italic", fill:MUT)[And one thing to know at the door: like all Hebrew books, this one opens from the right — what looks like the back is the front.]
   ]
   v(9pt)
-  // R-0803-347: the legend, text of record, approved as drafted. Five signals --
-  // the SUNG signal left with R-0803-333/348 and is deliberately not listed.
-  // R-0803-363 (V8): the ALL/LEADER definition line joins it -- the labels are the
+
+
   // one page-marking the book used without ever saying what it meant.
   eyebrow("What the page is telling you"); v(7pt)
   text(size:9.5pt)[
@@ -127,7 +126,7 @@
 
   eyebrow("The shape of the morning"); v(7pt)
   text(size:10.5pt)[
-    The morning moves through six parts, each one opening the next. *Awakening* — the body's first
+    The morning moves through six parts, each one opening the next. *Morning Blessings* — the body's first
     blessings, gratitude for a working morning. *Verses of Song* (#emph[P'sukei D'zimra]) — psalms
     and praises that warm the room and carry us from waking into prayer. *The Sh'ma and Its
     Blessings* — the heart's declaration, wrapped in blessings for light, for love, and for the
@@ -166,7 +165,7 @@
     rise on our toes], #emph[some kneel all the way down] — names the things people do with their
     bodies that nobody announces. Do them if they're yours; watch if they're not. The other notes
     go deeper — history, a question, a piece of a prayer's story. It is the same quiet voice
-    either way: read what calls to you, and let the rest wait.
+    either way: read the ones you want; the rest will keep.
   ]
   v(9pt)
 
@@ -175,8 +174,8 @@
     And now and then the words themselves scatter: some of us read ahead, some linger, some are
     still finding the page. That's fine. A handful of times — at the Sh'ma, at the holiness of the
     K'dushah, as we cross the sea in song, as the Torah is lifted, and as we ask for peace — the
-    great moments close with a line set apart in gold: gold in the
-    words gathers. Wherever you've wandered, that line is where we find each other again. And the
+    great moments close with a line set apart in gold. That's where everyone comes back together:
+    wherever you've been on the page, join back in at the gold line. And the
     slim italic line beneath the rail simply names what's happening in the moment.
   ]
   v(9pt)
@@ -192,16 +191,16 @@
     #emph[melech] we say "Sovereign," and where it says #emph[adon], "Master" — the royal words are
     kept, but stripped of gender. Where two words are printed with a slash, say the one that is yours. At the foot of many prayers you'll find a small note — a piece of a prayer's story, a
     question it has carried for centuries. The morning is a teaching service; these notes are how it
-    teaches. Read the ones that call to you and let the others wait. Four things here ask for a minyan — ten adults: Bar’chu, the K’dushah, the Kaddishim, and the Torah service. Everything else in this book belongs to any number of us.
+    teaches. Read the ones you want; the rest will keep. Four things here ask for a minyan — ten adults: Bar’chu, the K’dushah, the Kaddishim, and the Torah service. Everything else in this book belongs to any number of us.
   ]
   v(9pt)
-  // R-0803-249.2 / P2-TRANSLIT-MZ-516 (PRINT-BLOCKING): the pronunciation key, restored.
+
   // The 2026-07-09 accent sweep also deleted the sentence that explained the accent mark,
   // and nothing replaced it — leaving thousands of transliterated tokens and no key at all.
   // Text of record, verbatim; same block in all three volumes.
   eyebrow("The left-hand column is Hebrew, written so you can say it"); v(7pt)
   text(size:10.5pt)[
-    Three things, and then you’re on your own. #emph[ch] is not the #emph[ch] of #emph[church] —
+    Three things, and then you’re on your own. #emph[ch] is not the #emph[ch] of #emph[child] —
     it’s a breath at the back of the throat, the sound in #emph[Bach]: #emph[Baruch],
     #emph[m’chayeh]. #emph[tz] is the #emph[ts] at the end of #emph[cats], said all at once:
     #emph[tzedaka], #emph[mitzvot]. And the small raised mark — #emph[b’racha], #emph[l’olam] —
@@ -209,6 +208,13 @@
     always leans on the last syllable, so when you’re not sure, land at the end of the word.
     Nobody here is listening for mistakes. Say it out loud with everyone else — that’s the
     whole idea.
+  ]
+  v(9pt)
+  eyebrow("A second Hebrew for the Torah and Haftarah"); v(7pt)
+  text(size:10.5pt)[
+    The Torah and Haftarah readings look different on purpose: they are set in a second Hebrew
+    typeface that carries the cantillation marks — the small signs above and below the letters that
+    tell the reader how to chant. Everywhere else, the Hebrew is set plain.
   ]
 }
 #pagebreak()

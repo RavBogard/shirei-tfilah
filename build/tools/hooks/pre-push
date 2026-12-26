@@ -11,6 +11,15 @@
 #      (SIDDUR_PUBLIC_SYNC=1) and must pass build/tools/export-scan.sh.
 #
 # Pushes to any non-public remote are untouched.
+#
+# PREREQUISITE: `python3` MUST BE ON PATH TO SYNC (R-0903-corpus-cw-2 §4, 2026-09-03).
+# export-scan.sh shells to python3 twice -- once for the licensed-path declaration and
+# once for the sentinel population -- so this hook cannot clear a public push on a
+# machine without it. It fails CLOSED (the scan exits 2 or 3, the push is refused), which
+# is the right direction but announces itself only as a refused sync at the worst moment.
+# The alternative was a hand-copied path list, which is the defect the runtime read exists
+# to remove. So: the dependency is deliberate, and this line is here so nobody meets it
+# by surprise.
 
 set -uo pipefail
 

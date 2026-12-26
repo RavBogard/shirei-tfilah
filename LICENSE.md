@@ -7,7 +7,7 @@ apply to all of them.
 
 ## 1 · The original work — CC BY-NC-SA 4.0
 
-The original creative content of this repository — the **English translations**, the
+Except where §§2–6 say otherwise, the original creative content of this repository — the **English translations**, the
 **teaching footnotes and commentary**, the **rail captions and front-matter prose**
 (including everything in `liturgy-map/`), and the **book design** (the Typst template
 `build/typst/book.typ`, the accordion-rail wayfinding system, the ritual-mark system,
@@ -86,3 +86,11 @@ never committed, it is simply absent on a CI runner and `build/select-reading-tr
 falls back to the public file — so **every PDF this repository publishes is built from
 the public lane.** A community adapting the machzor supplies its own translations of the
 readings, or licenses ones it may use.
+
+## 6 · The Sh'ma translation — CC BY-NC, credited to JPS
+
+The English of the Sh'ma passages is adapted from *The JPS Tanakh: Gender-Sensitive
+Edition* (Jewish Publication Society, 2023), via Sefaria, under **CC BY-NC**. It is an
+exception to §1: the CC BY-NC-SA grant there does not cover it. If you reuse it, keep the
+JPS credit printed in each book's colophon and use it non-commercially, or set your own
+translation in its place.

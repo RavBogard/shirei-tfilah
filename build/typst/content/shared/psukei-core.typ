@@ -19,34 +19,34 @@
   title: "from Psalm 91",
   unit: "Psalm 91",
   only: ("14", "15", "16"),
-  sung: ("16",),  // v.16 carries the Sung mark — R-0803-22 §2
-  // honest-abridgement rubric (R-0803-22 §5) + pointer to the full psalm.
+  sung: ("16",),
+
   // The classical homes (hard nights / accompanying the dead) are named in the
   // unit's own closing footnote, which prints with v.16.
   lifeline: [God’s closing oracle of shelter, vv. 14–16 — the whole psalm is on p. #folio-of("reserve.psalm-91@shabbat-shacharit").],
 )
 
-#psalm-92(sung: ("1", "2", "3", "5", "6"))  // ⚠ proposed spans (labels mark transitions: Sung 1–3, Recited 4, Sung 5–6) — Daniel confirms in the sitting
+#psalm-92(sung: ("1", "2", "3", "5", "6"))
 
 #ashrei(
-  sung: ("1", "2"),  // the two borrowed "happy" verses — the room's sung fragment (R-0803-21 §2)
+  sung: ("1", "2"),
   open-ritual: [some of us rise to dance],
   opening-note: [Ashrei opens with two borrowed "happy" verses set before Psalm 145 long ago — this first line is Psalm 84:5, the fragment this room sings; the second is Psalm 144:15. The prayer begins with arrival: happy are those already dwelling in the house.],
 )
 
 #psalm-150(
-  sung: ("6",),  // v.6 Kol han'shamah — call-and-response (R-0803-21 §2)
+  sung: ("6",),
   open-ritual: [some of us dance],
 )
 
 #nishmat-kol-chai(
-  only: ("open", "ilu-finu", "mimitzrayim", "al-ken", "close"),  // R-0803-21 §2 as amended by R-0803-22 §5: opening + Ilu Finu + the Mimitzrayim redemption remnant + al ken evarim (restored) + close
+  only: ("open", "ilu-finu", "mimitzrayim", "al-ken", "close"),
   lifeline: [Nishmat, abridged — the opening, the ocean of song, the redemption remembered, the body’s own praise, and the close; the whole prayer is on p. #folio-of("reserve.nishmat-kol-chai@shabbat-shacharit").],
 )
 
 #shochein-ad()
 
-#yishtabach()
+#yishtabach(join-k2: true)
 
 // One printed pointer near Yishtabach (R-0803-21 §5), through the xref gate, with
 // the pedigree footnote (R-0803-22 §5: SA OC 52:1 / Mishkan T'filah).

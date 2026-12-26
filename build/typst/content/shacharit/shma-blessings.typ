@@ -10,9 +10,13 @@
 #morning-shma-blessings(
   sec: "Sh’ma & Its Blessings",
   id-stem: "shabbat-shacharit",
+  declare-pairs: "shabbat",   // the pairs were read passage by passage against this volume
   yotzer: "shabbat",
   gold-seals: false,
   emet-unit: true,
   vahavta-name: "V’ahavta & Tzitzit",
   vahavta-slug: "vahavta-tzitzit",
+  shma-jps: true,
+  imahot: true, emet-no-dash: true,
+  shma-hide-markers: true, shma-second-par-note: false,
 )

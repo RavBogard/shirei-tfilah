@@ -13,7 +13,8 @@ WHAT IT MEASURES. Per page, the fraction of pixels whose ITU-R 601 luma
 word) falls below 235, rendered at 100dpi. A page under 0.5% is near-blank and FAILs.
 The proxy is not invented here: it was validated 2026-08-12 in the container-mirror
 harness, where it reproduced that sitting's near-blank list (187/189/193/195) exactly
-(COWORK-FIELD-NOTES.md, "The container mirror"), and this implementation reproduces the
+(COWORK-FIELD-NOTES.md, "The container mirror" — now archived under
+planning/2026-09-19-governance-retirement/), and this implementation reproduces the
 same four on the same tree. The proxy is reused verbatim and deliberately NOT re-derived.
 
 THE BAND IS 0.5%, AND IT WAS RULED, NOT TUNED. That sitting's working figure was 2%,
@@ -138,15 +139,53 @@ def _unfilter(kind, row, prev, bpp):
     return bytes(out)
 
 
-def ink_fraction(path):
-    """Percent of pixels darker than LUMA. The Sub-filtered RGB(A) case — which is
-    every page typst emits today — runs on itertools.accumulate at C speed; the other
-    filter types fall back to the general reconstruction above."""
+try:                                   # optional accelerator; see _flags_numpy
+    import numpy as _np
+except ImportError:                    # the stdlib path below is complete on its own
+    _np = None
+if os.environ.get("INK_GATE_NUMPY", "") == "0":
+    _np = None
+
+
+def _flags_numpy(w, h, nch, stride, grey, raw):
+    """The same flags as the stdlib walk in _flags, computed by numpy when it is installed.
+
+    Daniel, 2026-11-17: dependencies are allowed where they buy speed. This one is OPTIONAL:
+    with numpy absent, or INK_GATE_NUMPY=0, the stdlib decoder runs and gives the same
+    bytes — it is the reference, and the audit proved the two agree on every page of four
+    volumes. Handles exactly the case typst emits (every scanline Sub-filtered) and returns
+    None for anything else, so an unexpected filter still goes through the general
+    reconstruction instead of being guessed at. Sub is a per-channel running sum mod 256
+    along the row, which is a uint8 cumsum; the ink test is the same integer arithmetic
+    (299R + 587G + 114B < LUMA*1000), not a float luma.
+    """
+    if _np is None:
+        return None
+    a = _np.frombuffer(raw, dtype=_np.uint8).reshape(h, stride + 1)
+    if not (a[:, 0] == 1).all():
+        return None
+    px = _np.cumsum(a[:, 1:].reshape(h, w, nch), axis=1, dtype=_np.uint8)
+    if grey:
+        flags = px[:, :, 0] < LUMA
+    else:
+        c = px[:, :, :3].astype(_np.int32)
+        flags = (299 * c[:, :, 0] + 587 * c[:, :, 1] + 114 * c[:, :, 2]) < _LIMIT
+    return flags.astype(_np.uint8).tobytes()
+
+
+def _flags(path):
+    """Decode one page into (w, h, flags): one byte per pixel, 1 where the pixel is ink
+    (darker than LUMA). The Sub-filtered RGB(A) case — which is every page typst emits
+    today — runs on itertools.accumulate at C speed; the other filter types fall back to
+    the general reconstruction above."""
     w, h, ctype, raw = _read_png(path)
     nch = _CHANNELS[ctype]
     stride = w * nch
     grey = ctype in (0, 4)
-    ink = 0
+    fast = _flags_numpy(w, h, nch, stride, grey, raw)
+    if fast is not None:
+        return w, h, fast
+    out = []
     prev = bytes(stride)
     for y in range(h):
         off = y * (stride + 1)
@@ -158,21 +197,61 @@ def ink_fraction(path):
         if kind == 1 and nxt not in (2, 3, 4):
             # per-channel prefix sum mod 256 — Sub, done at C speed
             if grey:
-                ink += sum(1 for v in accumulate(row[0::nch]) if (v & 255) < LUMA)
+                out.append(bytes(1 if (v & 255) < LUMA else 0
+                                 for v in accumulate(row[0::nch])))
             else:
-                ink += sum(1 for x, y_, z in zip(accumulate(row[0::nch]),
-                                                 accumulate(row[1::nch]),
-                                                 accumulate(row[2::nch]))
-                           if _WR[x & 255] + _WG[y_ & 255] + _WB[z & 255] < _LIMIT)
+                out.append(bytes(
+                    1 if _WR[x & 255] + _WG[y_ & 255] + _WB[z & 255] < _LIMIT else 0
+                    for x, y_, z in zip(accumulate(row[0::nch]),
+                                        accumulate(row[1::nch]),
+                                        accumulate(row[2::nch]))))
             continue
         rec = _unfilter(kind, row, prev, nch)
         if grey:
-            ink += sum(1 for v in rec[0::nch] if v < LUMA)
+            out.append(bytes(1 if v < LUMA else 0 for v in rec[0::nch]))
         else:
-            ink += sum(1 for x, y_, z in zip(rec[0::nch], rec[1::nch], rec[2::nch])
-                       if _WR[x] + _WG[y_] + _WB[z] < _LIMIT)
+            out.append(bytes(1 if _WR[x] + _WG[y_] + _WB[z] < _LIMIT else 0
+                             for x, y_, z in zip(rec[0::nch], rec[1::nch], rec[2::nch])))
         prev = rec
-    return 100.0 * ink / (w * h)
+    return w, h, b"".join(out)
+
+
+def ink_mask(path):
+    """(w, h, flags) for one rendered page, decoded ONCE and kept beside the PNG.
+
+    Decoding a page in stdlib Python is the gate's single largest cost, and two gates ask
+    the same question of the same pixel — is it ink? — before counting different regions:
+    ink_fraction counts the sheet, furniture_scan.body_ink counts the body window. So the
+    answer is written as `<page>.png.mask` (zlib of a 1-byte-per-pixel flag row, behind
+    the width and height) and the second gate reads it instead of decoding the PNG again.
+    The mask lives and dies with the PNG it describes: same directory, and render_pages
+    clears that directory before any re-render, so a mask can never outlive its page. A
+    mask that is missing, unreadable or the wrong size is simply recomputed.
+    """
+    mpath = path + ".mask"
+    try:
+        with open(mpath, "rb") as fh:
+            blob = zlib.decompress(fh.read())
+        w, h = struct.unpack(">II", blob[:8])
+        if len(blob) == 8 + w * h:
+            return w, h, blob[8:]
+    except (OSError, zlib.error, struct.error):
+        pass
+    w, h, flags = _flags(path)
+    try:
+        tmp = "%s.%d.tmp" % (mpath, os.getpid())
+        with open(tmp, "wb") as fh:
+            fh.write(zlib.compress(struct.pack(">II", w, h) + flags, 1))
+        os.replace(tmp, mpath)
+    except OSError:
+        pass                     # the cache is an economy, never a requirement
+    return w, h, flags
+
+
+def ink_fraction(path):
+    """Percent of pixels darker than LUMA."""
+    w, h, flags = ink_mask(path)
+    return 100.0 * flags.count(1) / (w * h)
 
 
 def alpha_is_opaque(path):
@@ -193,6 +272,67 @@ def alpha_is_opaque(path):
     return True
 
 
+def map_pages(fn, *iterables):
+    """Ordered map of a per-page measure over every core.
+
+    The PNG decoder here is pure stdlib Python, and measuring a page costs more than
+    rendering it (80pp Friday volume, measured 2026-11-17: 3.7s to render, 5.1s to
+    measure). Each page is independent, so the measure fans out; results come back in
+    page order, so every line the gate prints is unchanged. INK_GATE_JOBS=1 forces the
+    serial path, which is also the fallback if a pool cannot start.
+    """
+    jobs = int(os.environ.get("INK_GATE_JOBS", "0") or 0) or (os.cpu_count() or 1)
+    if jobs > 1:
+        try:
+            from concurrent.futures import ProcessPoolExecutor
+            pool = ProcessPoolExecutor(max_workers=jobs)
+        except (ImportError, OSError):
+            pool = None
+        if pool is not None:
+            with pool:
+                return list(pool.map(fn, *iterables, chunksize=4))
+    return list(map(fn, *iterables))
+
+
+def render_pages(args, prefix):
+    """Render every page of args.entry to PNG. Returns (dir, owned, proc).
+
+    Without --png-dir this renders into a fresh temp dir the caller deletes (owned=True),
+    exactly as before. With --png-dir, the pages live in <png-dir>/<slug>/ and are NOT
+    deleted, so a second gate handed the same --png-dir reuses them instead of paying for
+    the same rasterization again (ink_gate and furniture_scan issue the identical render;
+    together it was 44% of the gate). A stamp records the entry and ppi the pages were
+    rendered at; a missing or different stamp re-renders. The stamp cannot see a SOURCE
+    change, so the caller must hand a directory that is fresh for this run (mktemp -d) —
+    never a path that outlives the tree it was rendered from. proc is None on a reuse.
+    """
+    if not getattr(args, "png_dir", ""):
+        tmp = tempfile.mkdtemp(prefix=prefix)
+        owned = True
+    else:
+        tmp = os.path.join(args.png_dir, args.slug)
+        owned = False
+        stamp = os.path.join(tmp, ".rendered")
+        want = f"{os.path.abspath(args.entry)}\n{args.ppi:g}\n"
+        try:
+            with open(stamp, encoding="utf-8") as fh:
+                if fh.read() == want and glob.glob(os.path.join(tmp, "p*.png")):
+                    return tmp, owned, None
+        except OSError:
+            pass
+        shutil.rmtree(tmp, ignore_errors=True)
+        os.makedirs(tmp)
+    proc = subprocess.run(
+        [args.typst, "compile", "--font-path", args.font_path,
+         "--format", "png", "--ppi", str(args.ppi),
+         args.entry, os.path.join(tmp, "p{0p}.png")],
+        capture_output=True, text=True)
+    if not owned and proc.returncode == 0:
+        with open(os.path.join(tmp, ".rendered"), "w", encoding="utf-8") as fh:
+            fh.write(f"{os.path.abspath(args.entry)}\n{args.ppi:g}\n")
+    return tmp, owned, proc
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--entry", required=True)
@@ -201,18 +341,16 @@ def main():
     ap.add_argument("--font-path", default="fonts")
     ap.add_argument("--ppi", type=float, default=PPI)
     ap.add_argument("--band", type=float, default=BAND)
+    ap.add_argument("--png-dir", default="",
+                    help="a directory fresh for THIS run; pages are rendered into "
+                         "<png-dir>/<slug>/ once and reused by any gate given the same dir")
     ap.add_argument("--verbose", action="store_true",
                     help="print every page's ink fraction, not just failures")
     args = ap.parse_args()
 
-    tmp = tempfile.mkdtemp(prefix="inkgate-")
+    tmp, owned, proc = render_pages(args, "inkgate-")
     try:
-        proc = subprocess.run(
-            [args.typst, "compile", "--font-path", args.font_path,
-             "--format", "png", "--ppi", str(args.ppi),
-             args.entry, os.path.join(tmp, "p{0p}.png")],
-            capture_output=True, text=True)
-        if proc.returncode != 0:
+        if proc is not None and proc.returncode != 0:
             print(f"   FAIL ink/render — {args.slug}: PNG export failed")
             sys.stderr.write(proc.stderr[-2000:])
             return 1
@@ -226,8 +364,7 @@ def main():
             return 1
         bad = []
         lowest = []
-        for i, png in enumerate(pages, 1):
-            frac = ink_fraction(png)
+        for i, frac in enumerate(map_pages(ink_fraction, pages), 1):
             lowest.append((frac, i))
             if args.verbose:
                 print(f"        p{i:<4d} {frac:6.2f}%")
@@ -248,7 +385,8 @@ def main():
               f"carries ink; sparsest {floor} (band {args.band:g}%)")
         return 0
     finally:
-        shutil.rmtree(tmp, ignore_errors=True)
+        if owned:
+            shutil.rmtree(tmp, ignore_errors=True)
 
 
 if __name__ == "__main__":

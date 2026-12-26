@@ -71,6 +71,14 @@ import os
 import re
 import sys
 
+# WHAT THIS GATE DOES NOT COVER, stated because the gap is knowledge rather than a bug
+# (R-0901-corpus-cw-4 §4). ROOT is `typst/` and nothing else: no prose document in the repo
+# is ever scanned -- not `research/**`, not `planning/**`, not `liturgy-map/**`, not a root
+# HANDOFF. That is deliberate and must NOT be "fixed" by widening ROOT. A memo that names a
+# banned word in order to flag it, a ledger entry recording the ruling that banned it, and a
+# critique quoting a line it wants changed are all correct uses of the word, and a gate that
+# failed on them would train people to stop writing about the rule. The gate guards the
+# book's own printing voice. Prose is guarded by reading it.
 ROOT = os.path.join("typst")
 BASELINE = os.path.join("tests", "lexicon-baseline.json")
 ALLOWLIST = os.path.join("tests", "lexicon-allowlist.json")
@@ -269,11 +277,30 @@ def main():
             "counts": counts(live),
             "loci": ["%s:%d:%s" % (r, l, t) for r, l, t, _s in live],
         }
+        # AN UPDATE RUN ON A CLONE THAT LACKS A BASELINED FILE MUST NOT DROP ITS CEILING
+        # (R-0831-legacy-2 §1). counts(live) can only describe files this tree has; a
+        # licensed-local volume's content is absent on CI and on every public clone, so
+        # a well-meant re-record there would delete ceilings it could not measure. The
+        # rows are carried forward unchanged and the carry is printed, so the update is
+        # still a deliberate, visible act.
+        carried = []
+        if os.path.exists(BASELINE):
+            try:
+                prev = load_json(BASELINE, "baseline").get("counts", {})
+            except ShapeError:
+                prev = {}
+            for rel, terms in sorted(prev.items()):
+                if rel not in base["counts"] and not os.path.exists(rel):
+                    base["counts"][rel] = terms
+                    carried.append(rel)
         with open(BASELINE, "w", encoding="utf-8", newline="\n") as f:
             json.dump(base, f, ensure_ascii=False, indent=2)
             f.write("\n")
         print("   lexicon — baseline REWRITTEN: %d hit(s) across %d file(s)"
               % (len(live), len(base["counts"])))
+        for rel in carried:
+            print("        CARRIED %s — baselined but not on this clone; its ceiling was "
+                  "kept, not re-measured" % rel)
         for rel, line, term, snip in live:
             print("        %s:%d  %-12s %s" % (rel, line, term, snip))
         return 0
@@ -320,9 +347,22 @@ def main():
                     print("            %s:%d  %s" % (r2, l2, s2))
         return 1
 
+    # A BASELINED FILE THAT IS NOT ON THIS CLONE HAS NOT IMPROVED — IT IS ABSENT
+    # (R-0831-legacy-2 §1). Legacy Shabbat Morning's content is licensed and gitignored,
+    # so on CI and on any public clone its nine baselined counts read 0 and the loop
+    # below would print "PROGRESS ... lower the baseline" for text nobody there can see.
+    # Someone following that advice would commit a lowered baseline that FAILS the moment
+    # it meets a tree that has the files. Absence is reported as absence, and is never
+    # offered as progress.
+    absent_files = sorted({rel for rel, _t, _k, _n in under if not os.path.exists(rel)})
+    under = [row for row in under if row[0] not in absent_files]
+
     tail = ", %d allowlisted" % len(allowed) if allowed else ""
     print("   OK   lexicon — %d known hit(s), none new%s (baseline %s)"
           % (len(live), tail, BASELINE))
+    for rel in absent_files:
+        print("        ABSENT %s — baselined but not on this clone; its counts are NOT "
+              "progress and must not be lowered here" % rel)
     for rel, term, k, n in under:
         print("        PROGRESS %s — %s: %d down to %d; lower the baseline with "
               "LEXICON_BASELINE_UPDATE=1" % (rel, term, k, n))

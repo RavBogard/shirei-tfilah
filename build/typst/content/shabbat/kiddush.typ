@@ -5,7 +5,8 @@
 // manifest `spread: true` flag on "Kiddush" (editions/shabbat-maariv.typ), which
 // makes startprayer emit pagebreak(to:"even"). The hand-placed break was migrated
 // into the flag so the invariant is gate-enforced (check_spread.py), not manual.
-#startprayer("Kiddush", "קִדּוּשׁ", sec: "Seasonal & Kiddush", newpage: true, id: "seasonal.kiddush@shabbat-maariv")
+#startprayer("Kiddush", "קִדּוּשׁ", sec: "Concluding", newpage: true, id: "seasonal.kiddush@shabbat-maariv")
+#fit(0.93, gap: 6pt)[
 
 // M13 RESTORED 2026-07-30 (Daniel), after being struck 2026-07-05. The strike
 // rejected BOTH proposed labels; the 2026-07-30 one-person exception reopened only
@@ -19,28 +20,47 @@
 // what keeps it from sweeping the other four cup printings.
 
 // ===================== VAYECHULU · Genesis 2:1-3 =====================
-#rubric([Genesis 2:1–3.])
+#rubric([In synagogue Kiddush is said here; at home, before the meal. Genesis 1:31–2:3.])
+#ts("Vay’hi erev vay’hi voker, yom hashishi.",
+  "וַֽיְהִי־עֶ֥רֶב וַֽיְהִי־בֹ֖קֶר י֥וֹם הַשִּׁשִּֽׁי׃", rows: ((4, 2), (2, 2)), label: "At home, begin here")
+#eng(translates: 1, "And there was evening, and there was morning: the sixth day.")
 #ts("Vay’chulu hashamayim v’ha’aretz v’chol tz’va’am.",
-  "וַיְכֻלּ֛וּ הַשָּׁמַ֥יִם וְהָאָ֖רֶץ וְכׇל־צְבָאָֽם׃", label: "Vayechulu")
+  "וַיְכֻלּ֛וּ הַשָּׁמַ֥יִם וְהָאָ֖רֶץ וְכׇל־צְבָאָֽם׃", rows: ((3, 2), (3, 1)), label: "Vayechulu")
 #ts("Vay’chal Elohim bayom hash’vi’i m’lachto asher asa, vayishbot bayom hash’vi’i mikol m’lachto asher asa.",
-  "וַיְכַ֤ל אֱלֹהִים֙ בַּיּ֣וֹם הַשְּׁבִיעִ֔י מְלַאכְתּ֖וֹ אֲשֶׁ֣ר עָשָׂ֑ה וַיִּשְׁבֹּת֙ בַּיּ֣וֹם הַשְּׁבִיעִ֔י מִכׇּל־מְלַאכְתּ֖וֹ אֲשֶׁ֥ר עָשָֽׂה׃")
+  "וַיְכַ֤ל אֱלֹהִים֙ בַּיּ֣וֹם הַשְּׁבִיעִ֔י מְלַאכְתּ֖וֹ אֲשֶׁ֣ר עָשָׂ֑ה וַיִּשְׁבֹּת֙ בַּיּ֣וֹם הַשְּׁבִיעִ֔י מִכׇּל־מְלַאכְתּ֖וֹ אֲשֶׁ֥ר עָשָֽׂה׃", rows: ((4, 3, 3, 4), (4, 3, 3, 3)))
 #ts("Vay’varech Elohim et yom hash’vi’i vay’kadesh oto, ki vo shavat mikol m’lachto asher bara Elohim la’asot.",
-  "וַיְבָ֤רֶךְ אֱלֹהִים֙ אֶת־י֣וֹם הַשְּׁבִיעִ֔י וַיְקַדֵּ֖שׁ אֹת֑וֹ כִּ֣י ב֤וֹ שָׁבַת֙ מִכׇּל־מְלַאכְתּ֔וֹ אֲשֶׁר־בָּרָ֥א אֱלֹהִ֖ים לַעֲשֽׂוֹת׃")
-#engn("The heavens and the earth were finished, and all their vast array. On the seventh day God completed the work that had been made, and rested on the seventh day from all the work. And God blessed the seventh day and made it holy, because on it God rested from all the work of creation.",
-  [These three verses are the Torah’s own account of the first Shabbat (Genesis 2:1–3); Friday night says them three times — in the Amidah, standing together, and here over the cup.])
+  "וַיְבָ֤רֶךְ אֱלֹהִים֙ אֶת־י֣וֹם הַשְּׁבִיעִ֔י וַיְקַדֵּ֖שׁ אֹת֑וֹ כִּ֣י ב֤וֹ שָׁבַת֙ מִכׇּל־מְלַאכְתּ֔וֹ אֲשֶׁר־בָּרָ֥א אֱלֹהִ֖ים לַעֲשֽׂוֹת׃", rows: ((5, 2, 5, 4), (4, 2, 4, 3)))
+#engn(translates: (2, 4), "The heavens and the earth were finished, and all their vast array. On the seventh day God completed the work that had been made, and rested on the seventh day from all the work. And God blessed the seventh day and made it holy, because on it God rested from all the work of creation.",
+  [The Vayechulu verses are said three times on Friday night: in the Amidah, after it, and here over the cup. Kiddush means “sanctification.” The Sages, the rabbis of the Talmud, taught that Shabbat is to be remembered over wine (Pesachim 106a). The blessing gives the Torah’s two reasons for Shabbat, creation (Exodus 20:11) and the Exodus (Deuteronomy 5:15). Traditionally the cup is lifted, and some look at the Shabbat candles as the blessing begins (Shulchan Arukh, Orach Chayim 271:10).])
 
 // ===================== BOREI P’RI HAGAFEN =====================
 // R-0803-458(2): mark re-seated onto the line it governs (was a standalone gutter call).
-#stanza(ritual: [some watch the candlelight through the wine], "Baruch ata Adonai, Eloheinu melech ha’olam, borei p’ri hagafen.",
-  "בָּרוּךְ אַתָּה יְיָ אֱלֹהֵינוּ מֶלֶךְ הָעוֹלָם, בּוֹרֵא פְּרִי הַגָּפֶן.", label: "Blessing over the wine")
-#eng("Blessed are You, Eternal our God, Source of the universe, who creates the fruit of the vine.")
+
+#rubric([On a festival, turn to p. #folio-of("seasonal.festival-kiddush@shabbat-maariv") for the blessing over wine.])
+#stanza("Baruch ata Adonai, Eloheinu melech ha’olam, borei p’ri hagafen.",
+  "בָּרוּךְ אַתָּה יְיָ אֱלֹהֵינוּ מֶלֶךְ הָעוֹלָם, בּוֹרֵא פְּרִי הַגָּפֶן.", rows: ((3, 3, 3), (3, 3, 3)), label: "Blessing over the wine")
+#eng(translates: 5, "Blessed are You, Eternal our God, Source of the universe, Creator of the fruit of the vine.")
+]
+#fit(0.98, gap: 11pt)[
+#pagebreak(weak: true)
 
 // ===================== THE SANCTIFICATION OF THE DAY =====================
-#stanza("Baruch ata Adonai, Eloheinu melech ha’olam, asher kid’shanu b’mitzvotav v’ratza vanu, v’Shabbat kodsho b’ahava uvratzon hinchilanu, zikaron l’ma’asei v’reishit.",
-  "בָּרוּךְ אַתָּה יְיָ אֱלֹהֵינוּ מֶלֶךְ הָעוֹלָם, אֲשֶׁר קִדְּשָׁנוּ בְּמִצְוֹתָיו וְרָצָה בָנוּ, וְשַׁבַּת קָדְשׁוֹ בְּאַהֲבָה וּבְרָצוֹן הִנְחִילָנוּ, זִכָּרוֹן לְמַעֲשֵׂה בְרֵאשִׁית.", label: "Sanctifying the day")
-#stanza("Ki hu yom t’chila l’mikra’ei kodesh, zecher litzi’at mitzrayim.",
-  "כִּי הוּא יוֹם תְּחִלָּה לְמִקְרָאֵי קֹדֶשׁ, זֵכֶר לִיצִיאַת מִצְרָיִם.")
-#chatimah("Ki vanu vacharta v’otanu kidashta mikol ha’amim, v’Shabbat kodsh’cha b’ahava uvratzon hinchaltanu. Baruch ata Adonai, m’kadesh haShabbat.",
-  "כִּי בָנוּ בָחַרְתָּ וְאוֹתָנוּ קִדַּשְׁתָּ מִכָּל הָעַמִּים וְשַׁבַּת קָדְשְׁךָ בְּאַהֲבָה וּבְרָצוֹן הִנְחַלְתָּנוּ. בָּרוּךְ אַתָּה יְיָ, מְקַדֵּשׁ הַשַּׁבָּת.")
-#engn("Blessed are You, Eternal our God, Source of the universe: You have made us holy with Your mitzvot and taken delight in us. In love and favor You have given us Your holy Shabbat as an inheritance — a remembrance of the work of creation. It is the first of our sacred days, a reminder of our going-out from Egypt. You chose us from among all peoples and made us holy, and in love and favor You have given us Your holy Shabbat. Blessed are You, Eternal One, who makes Shabbat holy.",
-  [Kiddush means "sanctification": we do not merely welcome Shabbat — we declare it holy, aloud, over a full cup; the Sages taught to remember Shabbat over wine (Pesachim 106a). (And why does Kiddush live at the back of this book? Because its true home is a table: the oneg after the service is the heir of the very meal in the synagogue courtyard for which the synagogue Kiddush was first created.) Its blessing binds the two reasons the Torah gives for Shabbat — a remembrance of creation, and a reminder of the Exodus: the world made, and a people set free. And "chose us"? Many of us have flinched at it; we hear it not as rank but as task — every people is chosen for something, and this is ours: to keep this day.])
+#stanza("Baruch ata Adonai, Eloheinu melech ha’olam, asher kid’shanu b’mitzvotav v’ratza vanu, v’Shabbat kodsho b’ahava uvratzon hinchilanu, zikaron l’ma’aseh v’reshit.",
+  "בָּרוּךְ אַתָּה יְיָ, אֱלֹהֵינוּ מֶלֶךְ הָעוֹלָם, אֲשֶׁר קִדְּשָׁנוּ בְּמִצְוֹתָיו וְרָצָה בָנוּ, וְשַׁבַּת קָדְשׁוֹ בְּאַהֲבָה וּבְרָצוֹן הִנְחִילָנוּ, זִכָּרוֹן לְמַעֲשֵׂה בְרֵאשִׁית.", rows: ((3, 3, 3, 2, 2, 3, 3), (3, 3, 3, 2, 2, 3, 3)), label: "Sanctifying the day")
+#eng(translates: 6, "Blessed are You, Eternal our God, Source of the universe: You have made us holy with Your mitzvot and taken delight in us. In love and favor You have given us Your holy Shabbat as an inheritance, a remembrance of the work of creation.")
+#stanza("Ki hu yom t’chila l’mikra’ei kodesh, zecher litzi’at Mitzrayim.",
+  "כִּי הוּא יוֹם תְּחִלָּה לְמִקְרָאֵי קֹדֶשׁ, זֵכֶר לִיצִיאַת מִצְרָיִם.", rows: ((4, 2, 3), (4, 2, 3)))
+#eng(translates: 7, "It is the first of our sacred days, a remembrance of the going-out from Egypt.")
+#keeptail[
+#stanza("Ki vanu vacharta v’otanu kidashta mikol ha’amim, v’Shabbat kodsh’cha b’ahava uvratzon hinchaltanu.",
+  "כִּי בָנוּ בָחַרְתָּ וְאוֹתָנוּ קִדַּשְׁתָּ מִכָּל הָעַמִּים, וְשַׁבַּת קָדְשְׁךָ בְּאַהֲבָה וּבְרָצוֹן הִנְחַלְתָּנוּ.", rows: ((3, 4, 2, 3), (3, 4, 2, 3)))
+#chatimah("Baruch ata Adonai, m’kadesh haShabbat.",
+  "בָּרוּךְ אַתָּה יְיָ, מְקַדֵּשׁ הַשַּׁבָּת.")
+]
+#eng(translates: (8, 9), "You chose us from among all peoples and made us holy, and in love and favor You have given us Your holy Shabbat. Blessed are You, Eternal One, who makes Shabbat holy.")
+
+// ===================== HAMOTZI =====================
+#stanza("Baruch ata Adonai, Eloheinu melech ha’olam, hamotzi lechem min ha’aretz.",
+  "בָּרוּךְ אַתָּה יְיָ אֱלֹהֵינוּ מֶלֶךְ הָעוֹלָם, הַמּוֹצִיא לֶחֶם מִן הָאָרֶץ.", rows: ((3, 3, 4), (3, 3, 4)), label: "Blessing over the bread")
+#eng(translates: 10, "Blessed are You, Eternal our God, Source of the universe, who brings forth bread from the earth.")
+]

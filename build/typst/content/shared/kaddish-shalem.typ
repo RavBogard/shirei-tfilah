@@ -21,43 +21,68 @@
 // parameter on the file's own documented pattern — the DEFAULT is the evening's
 // exact bytes, so shabbat-maariv output is unchanged; machzor callers pass their own.
 #let kaddish-shalem(
+  leila-foot: false,
   sec: "Amidah",
   id: "amidah.kaddish-shalem@shabbat-maariv",
-  note: [Kaddish comes in sizes. The Half-Kaddish marks a seam; this, the Full Kaddish, seals a whole service of prayer — its distinctive sentence, titkabel, dares to ask that everything just prayed be received. On Friday night it follows Me'ein Sheva, closing the Amidah's arc before we turn toward home.],
-  // R-0803-486(3) LIFTED by HANDOFF-CODE-LAYOUT §1 (census item 15, 2026-08-20) — THE
+  note: [#emph[Kaddish Shalem], the Full Kaddish, closes a whole service of prayer, and the Half Kaddish a part of one. On Friday night the Full Kaddish follows Me’ein Sheva.],
+
   // FOLIO-33 BIND. This unit's own startprayer hardcoded `newpage: true`, which is right
   // everywhere it follows running text and wrong where it follows a SECTION OPENER: the
   // break lands immediately after the opener's lockup and leaves that leaf carrying the
   // opener and nothing else (machzor folio 33 / phys 39, the Concluding opener; measured
   // 11.72% ink at the pre-Mishkan tree, and no unit block at all on the page here).
-  // book.typ's own note on the WITHDRAWN R-0803-472(7) says how such a page is fixed:
+
   // "statically, per site" — not by a state flag read in flow, which made the evening
   // volume non-convergent. So this is the measured param pattern: a parameter defaulted
   // TRUE, so every existing call site stays byte-identical, and exactly one passes false.
   newpage: true,
+  titkabel-page: false,
+  leila-note: none,
+  eng-facing: false,
+  eng-fit: none,   // (k, gap) for the facing English, as adon-olam takes it
+  leader-labels: false,
+  tail-over: false,
 ) = [
+#let _ll = if leader-labels { "Shaliach tzibur" } else { none }
 #startprayer("Kaddish Shalem", "קַדִּישׁ שָׁלֵם", sec: sec, newpage: newpage, id: id)
 
-#stanza("Yitgadal v’yitkadash sh’meh raba. (Amen.) B’alma di v’ra chir’uteh, v’yamlich malchuteh b’chayeichon uvyomeichon uvchayei d’chol beit Yisra’el, ba’agala uvizman kariv, v’imru: Amen.",
+#stanza(label: _ll, "Yitgadal v’yitkadash sh’meh raba. (Amen.) B’alma di v’ra chir’uteh, v’yamlich malchuteh b’chayeichon uvyomeichon uvchayei d’chol beit Yisra’el, ba’agala uvizman kariv, v’imru: Amen.",
   "יִתְגַּדַּל וְיִתְקַדַּשׁ שְׁמֵהּ רַבָּא. (אָמֵן.) בְּעָלְמָא דִּי־בְרָא כִרְעוּתֵהּ וְיַמְלִיךְ מַלְכוּתֵהּ בְּחַיֵּיכוֹן וּבְיוֹמֵיכוֹן וּבְחַיֵּי דְכָל־בֵּית יִשְׂרָאֵל בַּעֲגָלָא וּבִזְמַן קָרִיב וְאִמְרוּ אָמֵן.")
-#stanza("Y’he sh’meh raba m’varach l’alam ulalmei almaya.",
+#stanza("Y’he sh’meh raba m’varach l’alam ul’almei almaya.",
   "יְהֵא שְׁמֵהּ רַבָּא מְבָרַךְ לְעָלַם וּלְעָלְמֵי עָלְמַיָּא.", label: "All")
 #context {
   if ss-edition.get().at("kaddish-doubled", default: false) [
   #stanza("Yitbarach v’yishtabach v’yitpa’ar v’yitromam v’yitnase v’yit’hadar v’yit’aleh v’yit’halal sh’meh d’kudsha b’rich hu, l’eila ul’eila mikol birchata v’shirata, tushb’chata v’nechamata da’amiran b’alma, v’imru: Amen.",
-    "יִתְבָּרַךְ וְיִשְׁתַּבַּח וְיִתְפָּאַר וְיִתְרוֹמַם וְיִתְנַשֵּׂא וְיִתְהַדָּר וְיִתְעַלֶּה וְיִתְהַלָּל שְׁמֵהּ דְקוּדְשָׁא בְּרִיךְ הוּא לְעֵלָּא וּלְעֵלָּא מִכָּל בִּרְכָתָא וְשִׁירָתָא תֻּשְׁבְּחָתָא וְנֶחָמָתָא דַּאֲמִירָן בְּעָלְמָא וְאִמְרוּ אָמֵן.")
+    "יִתְבָּרַךְ וְיִשְׁתַּבַּח וְיִתְפָּאַר וְיִתְרוֹמַם וְיִתְנַשֵּׂא וְיִתְהַדָּר וְיִתְעַלֶּה וְיִתְהַלָּל שְׁמֵהּ דְקוּדְשָׁא בְּרִיךְ הוּא, לְעֵלָּא וּלְעֵלָּא מִכָּל בִּרְכָתָא וְשִׁירָתָא, תֻּשְׁבְּחָתָא וְנֶחָמָתָא דַּאֲמִירָן בְּעָלְמָא, וְאִמְרוּ אָמֵן.")
   ] else [
-  #seasonmark[Ten Days: "l’eila ul’eila" — see p. #folio-of("ten-days-leila")]
-  #stanza("Yitbarach v’yishtabach v’yitpa’ar v’yitromam v’yitnase v’yit’hadar v’yit’aleh v’yit’halal sh’meh d’kudsha b’rich hu, l’ela min kol birchata v’shirata, tushb’chata v’nechamata da’amiran b’alma, v’imru: Amen.",
+  #if leila-foot [
+  #stanza(label: _ll, "Yitbarach v’yishtabach v’yitpa’ar v’yitromam v’yitnase v’yit’hadar v’yit’aleh v’yit’halal sh’meh d’kudsha b’rich hu, l’eila min kol birchata v’shirata, tushb’chata v’nechamata da’amiran b’alma, v’imru: Amen.",
+    "יִתְבָּרַךְ וְיִשְׁתַּבַּח וְיִתְפָּאַר וְיִתְרוֹמַם וְיִתְנַשֵּׂא וְיִתְהַדָּר וְיִתְעַלֶּה וְיִתְהַלָּל שְׁמֵהּ דְקוּדְשָׁא בְּרִיךְ הוּא לְעֵלָּא מִן־כָּל־בִּרְכָתָא וְשִׁירָתָא תֻּשְׁבְּחָתָא וְנֶחָמָתָא דַּאֲמִירָן בְּעָלְמָא וְאִמְרוּ אָמֵן.",
+    note: tendays-leila-note("לְעֵלָּא וּלְעֵלָּא מִכָּל", oseh: "עוֹשֶׂה הַשָּׁלוֹם"), note-at: ("l’eila", "לְעֵלָּא", "tendays-leila-shalem"))
+  ] else [
+  #seasonmark[Ten Days: l’eila ul’eila, see p. #folio-of("ten-days-leila")]
+  #stanza("Yitbarach v’yishtabach v’yitpa’ar v’yitromam v’yitnase v’yit’hadar v’yit’aleh v’yit’halal sh’meh d’kudsha b’rich hu, l’eila min kol birchata v’shirata, tushb’chata v’nechamata da’amiran b’alma, v’imru: Amen.",
     "יִתְבָּרַךְ וְיִשְׁתַּבַּח וְיִתְפָּאַר וְיִתְרוֹמַם וְיִתְנַשֵּׂא וְיִתְהַדָּר וְיִתְעַלֶּה וְיִתְהַלָּל שְׁמֵהּ דְקוּדְשָׁא בְּרִיךְ הוּא לְעֵלָּא מִן־כָּל־בִּרְכָתָא וְשִׁירָתָא תֻּשְׁבְּחָתָא וְנֶחָמָתָא דַּאֲמִירָן בְּעָלְמָא וְאִמְרוּ אָמֵן.")
   ]
+  ]
 }
-#context eng("May the great " + nm() + " be made great and holy in the world that was created by divine will. May a world made whole take hold in your lifetime and in your days and in the life of all the house of Israel, swiftly and soon — and say: Amen.")
+#let _E1 = context eng(translates: 1, "May the great " + nm() + " be made great and holy in the world that was created by divine will. May a world made whole take hold in your lifetime and in your days and in the life of all the house of Israel, swiftly and soon, and say: Amen.")
 // RH-1B-12: where the Hebrew doubles (l'eila ul'eila), the English doubles too.
-#context eng("May the great " + nm() + " be blessed forever and to all eternity. Blessed and praised, glorified and exalted, raised and honored, uplifted and celebrated be the " + nm() + " of the Holy One of blessing — far" + (if ss-edition.get().at("kaddish-doubled", default: false) { ", far" } else { "" }) + " beyond any blessing or song, any praise or consolation that can be spoken in the world — and say: Amen.")
+#let _E2 = context {
+  let s = "May the great " + nm() + " be blessed forever and to all eternity. Blessed and praised, glorified and exalted, raised and honored, uplifted and celebrated be the " + nm() + " of the Holy One of blessing, far" + (if ss-edition.get().at("kaddish-doubled", default: false) { ", far" } else { "" }) + " beyond any blessing or song, any praise or consolation that can be spoken in the world, and say: Amen."
+  if leila-note == none { eng(translates: (2, 3), s) } else { engn(translates: (2, 3), s, leila-note) }
+}
+#if not eng-facing [
+#_E1
+#_E2
+]
+#if titkabel-page or tail-over { pagebreak(weak: true) }
 #stanza("Titkabel tz’lot’hon uva’ut’hon d’chol beit Yisra’el kodam avuhon di vishmaya, v’imru: Amen.",
-  "תִּתְקַבֵּל צְלוֹתְהוֹן וּבָעוּתְהוֹן דְּכָל בֵּית יִשְׂרָאֵל קֳדָם אֲבוּהוֹן דִּי בִשְׁמַיָּא וְאִמְרוּ אָמֵן.")
-#eng("Receive the prayers and pleas of all the house of Israel before the One in heaven — and say: Amen.")
+  "תִּתְקַבֵּל צְלוֹתְהוֹן וּבָעוּתְהוֹן דְּכָל בֵּית יִשְׂרָאֵל קֳדָם אֲבוּהוֹן דִּי בִשְׁמַיָּא, וְאִמְרוּ אָמֵן.")
+#let _E3 = eng(translates: 4, "May the prayers and pleas of all the house of Israel be accepted before the One in heaven, and say: Amen.")
+#if not eng-facing [
+#_E3
+]
 #stanza("Y’he sh’lama raba min sh’maya, v’chayim aleinu v’al kol Yisra’el, v’imru: Amen.",
   "יְהֵא שְׁלָמָא רַבָּא מִן שְׁמַיָּא, וְחַיִּים עָלֵינוּ וְעַל כָּל יִשְׂרָאֵל, וְאִמְרוּ אָמֵן.")
 // RH-1A-4 (Daniel, 2026-07-26): "it should reflect liturgically proper behavior...
@@ -70,10 +95,16 @@
   #chatimah("Oseh hashalom bimromav, hu ya’aseh shalom aleinu, v’al kol Yisra’el, v’al kol yosh’vei tevel, v’imru: Amen.",
     "עֹשֶׂה הַשָּׁלוֹם בִּמְרוֹמָיו, הוּא יַעֲשֶׂה שָׁלוֹם עָלֵינוּ, וְעַל כָּל יִשְׂרָאֵל, וְעַל כָּל יוֹשְׁבֵי תֵבֵל, וְאִמְרוּ אָמֵן.")
   ] else [
-  #chatimah("Oseh shalom bimromav, hu ya’aseh shalom aleinu, v’al kol Yisra’el, v’al kol yosh’vei tevel, v’imru: Amen.",
-    "עוֹשֶׂה שָׁלוֹם בִּמְרוֹמָיו, הוּא יַעֲשֶׂה שָׁלוֹם עָלֵינוּ, וְעַל כָּל יִשְׂרָאֵל, וְעַל כָּל יוֹשְׁבֵי תֵבֵל, וְאִמְרוּ אָמֵן.")
+  #goldline(bow-oseh() + "Oseh shalom bimromav, hu ya’aseh shalom aleinu, v’al kol Yisra’el, v’al kol yosh’vei tevel, v’imru: Amen.",
+    "עוֹשֶׂה שָׁלוֹם בִּמְרוֹמָיו, הוּא יַעֲשֶׂה שָׁלוֹם עָלֵינוּ, וְעַל כָּל יִשְׂרָאֵל, וְעַל כָּל יוֹשְׁבֵי תֵבֵל, וְאִמְרוּ אָמֵן.", rows: ((3, 4, 3, 4, 2), (3, 4, 3, 4, 2)))
   ]
 }
-#context engn-near("May great peace from heaven, and life, be upon us and upon all Israel — and say: Amen. May the One who makes " + (if ss-edition.get().at("kaddish-doubled", default: false) { "the " } else { "" }) + "peace in the high places make peace for us, for all Israel, and for all who dwell on earth — and say: Amen.",
+#let _E4 = context engn-near(translates: (5, 6), "May great peace from heaven, and life, be upon us and upon all Israel, and say: Amen. " + bow-oseh() + "May the One who makes " + (if ss-edition.get().at("kaddish-doubled", default: false) { "the " } else { "" }) + "peace in the high places make peace for us, for all Israel, and for all who dwell on earth, and say: Amen.",
   note)
+#if eng-facing [
+#(if tail-over { v(1fr) } else { engbreak() })
+#(if eng-fit != none { fit(eng-fit.at(0), gap: eng-fit.at(1), [#_E1#_E2#_E3#_E4]) } else [#_E1#_E2#_E3#_E4])
+] else [
+#_E4
+]
 ]

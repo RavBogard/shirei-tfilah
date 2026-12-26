@@ -1,0 +1,23 @@
+{
+ "_what": "Layout findings that are known and accepted. Each is matched by the full text of its line, so the same check failing differently is a new failure.",
+ "exemptions": [
+  {
+   "id": "shacharit-pagination",
+   "line": "FAIL 5/pagination — unclaimed folios in [1..141]: [106]",
+   "ruling": "R-0922-code-1",
+   "why": "The Shabbat Morning book will be laid out again from the start, so one stranded page is left as it is until then."
+  },
+  {
+   "id": "shacharit-furniture",
+   "line": "FAIL furniture/enforce — shabbat-shacharit: 1 furniture-only page(s) at 149pp, above the ruled population of 0 (measured at 151pp). Identities cannot be checked across paginations, but the population may not grow.",
+   "ruling": "R-0922-code-1",
+   "why": "The same page as above: Shabbat Morning will be laid out again from the start."
+  },
+  {
+   "id": "friday-facing-english",
+   "line": "FAIL severance[shabbat-maariv] S/translation-severance — 1 pair(s) strand >= 300 characters of English past the leaf turn (R-0803-492(3)):",
+   "ruling": "R-1111-print-11",
+   "why": "Psalm 98 sets its English on the facing page of the same open spread, which is accepted. The check cannot tell a facing page from a page turn."
+  }
+ ]
+}

@@ -8,6 +8,11 @@
 #import "editions/shabbat-shacharit.typ": EDITION
 #show: book.with(edition: EDITION)
 
+// ============================ THE METEG SWEEP ================================
+#show regex("\u{05BD}"): it => context {
+  if text.font == "ezra sil" { it } else { [] }
+}
+
 // ---------- FRONT MATTER (unnumbered) ----------
 #include "content/shacharit/frontmatter.typ"
 
@@ -15,7 +20,7 @@
 #start-pagination()
 
 // ================= 1 · AWAKENING =================
-#sectionopener(0, "Awakening", "בִּרְכוֹת הַשַּׁחַר",
+#sectionopener(0, "Morning Blessings", "בִּרְכוֹת הַשַּׁחַר",
   [The morning gathers slowly. We wrap in the tallit, wake body and soul with the morning
    blessings, study a first word of Torah, and warm the room with a psalm or two — the shared
    morning liturgy of every day, blessing the plain gift of a working morning before a single
@@ -35,7 +40,7 @@
   [Verses of song: psalms and praises that carry us from waking into prayer, sung our
    way up toward the Sh’ma. This is where the joy gets into the body before it gets into
    the head — some of us sing seated, some sway, some rise to dance. The whole
-   traditional set waits at the back of the book, for the mornings that want more.],  // ⚠ drafted Wave B (recast per R-0803-21 §4) — Daniel may veto wording
+   traditional set waits at the back of the book, for the mornings that want more.],
   ("Baruch She’amar","Psalm 91","Psalm 92","Ashrei","Psalm 150","Nishmat Kol Chai","Shochein Ad","Yishtabach","Chatzi Kaddish"),
   epithet: [the psalms that warm the room],
   id: "psukei@shabbat-shacharit",
@@ -58,7 +63,7 @@
   [The standing prayer — sung aloud together through the K'dushah, then each in our own silence.
    The ancestors and the power that revives; the holiness of the day and of the Name; and the
    plea that ends, as it always has been reaching to end, in peace.],
-  ("We Open Our Lips","Avot v’Imahot","G’vurot","Kedushah","K’dushat HaYom","Avodah","Modim","Birkat Kohanim","Sim Shalom","Elohai N’tzor"),
+  ("We Open Our Lips","Imahot v’Avot","G’vurot","Kedushah","K’dushat HaYom","Avodah","Modim","Birkat Kohanim","Sim Shalom","Elohai N’tzor"),
   epithet: [standing close, reaching for the angels' song],
   id: "amidah@shabbat-shacharit",
   compact: true)
@@ -100,13 +105,15 @@
 #import "content/shared/colophon.typ": colophon
 #colophon(
   printing: context ss-edition.get().printing.full,
-  // R-0803-254 / W1-1: composed in shared/colophon.typ. This volume declares no
+
   // carve-out of its own; the healing one is derived from the verses selector below.
   sources-lead: [Hebrew texts follow the Masoretic text and standard siddurim, with
     emendations this book names where they occur.],
+  sources-both: ([the Sh’ma translation, adapted from #emph[The JPS Tanakh: Gender-Sensitive Edition] (JPS, 2023),
+    via Sefaria (CC BY-NC)],),
   title: [#emph[Shirei Shabbat — Songs of Shabbat · the morning]],
   series: [Part of #emph[Shirei Tfilah], the songs of prayer of Central Reform
     Congregation, St. Louis.],
-  // R-0803-242 item 1: the morning's healing text arrives through the VERSES selector
+
   // (shared/torah-service-body.typ), so the colophon reads that selector's state.
   healing-via: "verses")

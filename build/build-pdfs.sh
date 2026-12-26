@@ -79,6 +79,22 @@ rm -rf "$DIST" && mkdir -p "$DIST"
 restore_selector() { bash select-mi-shebeirach.sh >/dev/null 2>&1 || true; }
 trap restore_selector EXIT
 
+echo "== publication scope =="
+# R-0831-legacy-2 §1/§2. Two reasons a declared volume is not built here, and NEITHER is
+# allowed to be silent — dist/ completeness below is checked against this list, and a
+# quietly shrinking population is the BUILDPDFS-1 failure (R-0803-163) all over again.
+#   absent content  — declared in volumes.json, content licensed and not in this clone
+#   not distributed — buildable, but ruled off the published surface
+python3 - <<'PY'
+import tools.volumes as V
+for slug, cdir, lane in V.absent():
+    print("   SKIP %s — content absent (%s lane, %s)" % (slug, lane, cdir))
+for slug, why in V.not_distributed():
+    print("   HELD %s — buildable, NOT published to dist/." % slug)
+    print("        %s" % why.split(". CODE PROPOSES")[0])
+print("   publishing %d volume(s)" % len(V.distributed()))
+PY
+
 echo "== build every volume =="
 # BUILDPDFS-1 / R-0803-162: fd 9 carries the volume list and the body has no stdin,
 # so no child in it can end this loop early. `python.exe` — the IMPOSE_PY fallback on
@@ -150,16 +166,16 @@ while IFS=$'\t' read -r -u 9 slug entry pdf title; do
     echo "   IMPOSITION FAILED"; fail=1
   fi
 done 9< <(python3 - <<'PY'
-import json
-for v in json.load(open("volumes.json", encoding="utf-8")):
+import json, tools.volumes
+for v in tools.volumes.distributed():
     print(f'{v["slug"]}\t{v["entry"]}\t{v["pdf"]}\t{v.get("title", v["slug"])}')
 PY
 ) </dev/null
 
 echo "== feeds.json (web-reader volume index) =="
 python3 - <<'PY'
-import json
-vols = json.load(open("volumes.json", encoding="utf-8"))
+import json, tools.volumes
+vols = tools.volumes.distributed()
 idx = []
 for v in vols:
     slug, pdf = v["slug"], v["pdf"]
@@ -182,10 +198,10 @@ echo "== dist/ completeness (BUILDPDFS-1 / R-0803-163) =="
 # not this run produced it — which is how one-volume runs looked healthy from the
 # reader's side. Assert the artifacts instead of trusting the loop ran.
 missing=$(python3 - <<'PYCOMPLETE'
-import json, os
+import json, os, tools.volumes
 d = "../dist"
 miss = []
-for v in json.load(open("volumes.json", encoding="utf-8")):
+for v in tools.volumes.distributed():
     pdf, slug = v["pdf"], v["slug"]
     stem = pdf[:-4] if pdf.endswith(".pdf") else pdf
     for f in (pdf, f"{stem}-press.pdf", f"{stem}-print-letter.pdf", f"{slug}-feed.json"):

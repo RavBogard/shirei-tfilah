@@ -50,7 +50,7 @@
 #let hamelech-entrance() = [
 #stanza("HaMelech — yoshev al kise ram v’nisa.",
   "הַמֶּלֶךְ יוֹשֵׁב עַל כִּסֵּא רָם וְנִשָּׂא.")
-#eng("The Sovereign sits — on a high and lofty throne.")
+#eng(translates: 1, "The Sovereign sits — on a high and lofty throne.")
 ]
 
 #let hamelech-runin() = [
@@ -58,12 +58,8 @@
   "שׁוֹכֵן עַד מָרוֹם וְקָדוֹשׁ שְׁמוֹ. וְכָתוּב רַנְּנוּ צַדִּיקִים בַּיְיָ, לַיְשָׁרִים נָאוָה תְהִלָּה. בְּפִי יְשָׁרִים תִּתְרוֹמָם, וּבְדִבְרֵי צַדִּיקִים תִּתְבָּרַךְ, וּבִלְשׁוֹן חֲסִידִים תִּתְקַדָּשׁ, וּבְקֶרֶב קְדוֹשִׁים תִּתְהַלָּל.")
 #stanza("Uvmakhalot riv’vot am’cha beit Yisra’el, b’rina yitpa’ar shimcha malkeinu b’chol dor vador.",
   "וּבְמַקְהֲלוֹת רִבְבוֹת עַמְּךָ בֵּית יִשְׂרָאֵל, בְּרִנָּה יִתְפָּאַר שִׁמְךָ מַלְכֵּנוּ בְּכָל דּוֹר וָדוֹר.")
-#engn("The One dwells forever, exalted and holy is that name. And it is written: sing out, you just ones, to the One — praise is fitting on the lips of the upright. On the mouth of the upright You are lifted up, in the words of the just You are blessed, on the tongue of the faithful You are made holy, and in the midst of the holy You are praised.",
-  [On an ordinary Shabbat this sentence of the morning praise reads _hamelech hayoshev al kisei
-  ram v'nisa_ — "the Sovereign who sits enthroned, high and lifted up" (Isaiah 6:1's throne-vision,
-  the same chapter whose _kadosh, kadosh, kadosh_ we reach minutes later in the K'dushah). On the
-  Days of Awe one syllable falls away: _haMelech yoshev_ — the Sovereign _sits_, present tense,
-  right now — and the leader begins the High Holy Day morning on that word. Sung, by custom, as
-  the reader walks in from the back of the room.])
-#eng("And in the great gatherings of Your people, the house of Israel, in song Your Name is glorified, our Sovereign, in every generation.")
+//
+//
+//
+#eng(translates: (2, 3), "The One dwells forever, exalted and holy is that name. And it is written: sing out, you just ones, to the One — praise is fitting on the lips of the upright. On the mouth of the upright You are lifted up, in the words of the just You are blessed, on the tongue of the faithful You are made holy, and in the midst of the holy You are praised. And in the great gatherings of Your people, the house of Israel, in song Your Name is glorified, our Sovereign, in every generation.")
 ]

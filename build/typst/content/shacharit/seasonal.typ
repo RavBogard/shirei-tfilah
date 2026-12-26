@@ -12,17 +12,16 @@
 // arrives inside remember-us-for-life. Retires all three entries of
 // build/tests/xref-allowlist.json's shabbat-shacharit block.
 // ============================================================================
-#import "../shared/seasonal-insertions.typ": rise-and-come, for-the-miracles, in-the-days-of-mordechai, remember-us-for-life, shehecheyanu
+#import "../shared/seasonal-insertions.typ": rise-and-come, for-the-miracles, remember-us-for-life, shehecheyanu
 
 #pagebreak(weak: true)
 #v(0.2in)
 #feed-mark((type:"section-head", en:"Seasonal Insertions"))
 #text(size:22pt, weight:"bold", fill:TWID)[Seasonal Insertions]
 #v(6pt); #line(length:100%, stroke:1pt+GOLD); #v(10pt)
-[The words we add when the calendar calls for them. Each is marked in the service with this star: #seasonstar()]
+[Additions for Rosh Chodesh, festivals, Hanukkah and the Ten Days. Each is marked in the service with a star: #seasonstar()]
 #v(8pt)
 #rise-and-come(sec: "Seasonal", id: "seasonal.rise-and-come@shabbat-shacharit")
-#for-the-miracles(sec: "Seasonal", id: "seasonal.for-the-miracles@shabbat-shacharit")
-#in-the-days-of-mordechai(sec: "Seasonal", id: "seasonal.in-the-days-of-mordechai@shabbat-shacharit")
-#remember-us-for-life(sec: "Seasonal", id: "seasonal.remember-us-for-life@shabbat-shacharit")
+#for-the-miracles(sec: "Seasonal", id: "seasonal.for-the-miracles@shabbat-shacharit", purim: false)
+#remember-us-for-life(sec: "Seasonal", id: "seasonal.remember-us-for-life@shabbat-shacharit", weekday: false)
 #shehecheyanu(sec: "Seasonal", id: "seasonal.shehecheyanu@shabbat-shacharit")

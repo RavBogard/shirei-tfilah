@@ -1,15 +1,13 @@
 #import "../../book.typ": *
 // R-0803-501(1): the five service labels have ONE definition, in the edition manifest, and this file is
 // one of its two consumers (the other is the five title leaves in shirei-tshuvah-FULL.typ).
-#import "../../editions/shirei-tshuvah.typ": SERVICE-LABELS
 // ===================== TITLE PAGE =====================
 // FIRST-DRAFT copy from planning/rosh-hashanah/FRONTMATTER-DRAFT.md (R2-5).
 // RH-NAME-NOTE: "Shirei Tshuvah"/"Shirei Tfilah" are proper names — NOT glossed
-// as "Songs of…". AR-6: the series mark "Shirei Tfilah" sits above the wordmark.
 #{
   set align(center)
   v(1fr)
-  text(size:9.5pt, tracking:3pt, fill:GOLDD, weight:"bold")[#upper("Shirei Tfilah")]
+  context text(size:9.5pt, tracking:3pt, fill:GOLDD, weight:"bold")[#upper(ss-edition.get().at("footer-series"))]
   v(18pt)
   text(font:"David Libre", lang:"he", dir:rtl, size:44pt, weight:"bold", fill:GOLD)[שִׁירֵי תְּשׁוּבָה]
   v(12pt)
@@ -26,11 +24,11 @@
   context text(size:8.5pt, style:"italic", fill:MUT)[#ss-edition.get().printing.full]
   v(1fr)
   text(size:8.5pt, style:"italic", fill:MUT)[One of the #emph[Shirei Tfilah] books. Adapted from #emph[Shirei Shabbat].]
-  // R-0803-194 (2026-08-11): CC BY-NC attribution for the RJPS reading
+
   // translations (licensed lane). Landed HERE because the shared colophon's
   // per-edition params are passed from shirei-tshuvah-FULL.typ — the assembly
   // agent's surface; its `sources:` line ("Translations … are original to this
-  // siddur") also needs amending there, reported separately. NOTE for Daniel:
+
   // this line prints in BOTH lanes; in the public fallback the readings print
   // house excerpts, so the wording credits the licensed edition explicitly —
   // WAVE-SH.
@@ -71,17 +69,17 @@ set par(leading:0.7em)
 // The five service labels are read from SERVICE-LABELS in the edition manifest, the ONE
 // definition these rows share with the five title leaves (R-0803-501(1)).
 for (n, (kind, label, tocid)) in (
-  // R-0803-403 (Daniel, 2026-08-16): the evening gains a service-header row, as the
+
   // morning already has, so the post-rename duplicate rows (Sh’ma & Its Blessings,
   // Concluding — one pair evening, one pair morning) each sit under the service that
-  // owns them. No middle-dot Ma’ariv qualifier — Daniel’s explicit choice. It points
+
   // at the same id as the section-0 row below it, which IS the folio the service
   // begins on (the morning’s header row has a divider page of its own to point at;
   // the evening has none, and adding one is not this order).
-  // R-0803-501(1) SUPERSEDES the "no middle-dot qualifier" half of that note: the
-  // unified Service · Occasion form is now Daniel's ruled choice for all five.
-  ("service", SERVICE-LABELS.erev, "erev-maariv@rh1-maariv"),
-  // R-0803-394(2) closes R-0803-403(1)'s open note: the evening now HAS a divider page of
+
+
+  ("service", "Ma’ariv · Rosh Hashanah Evening", "erev-maariv@rh1-maariv"),
+
   // its own — the standalone Erev opener leaf — so the service-header row points at the
   // leaf and the first unit row points at the unit, exactly as the morning pair does.
   ("section", "Candle Lighting", "erev-maariv.in-preparation@rh1-maariv"),
@@ -89,17 +87,16 @@ for (n, (kind, label, tocid)) in (
   ("section", "Amidah", "emamidah@rh1-maariv"),
   ("section", "Concluding", "econcluding@rh1-maariv"),
   ("section", "Kiddush", "ekiddush@rh1-maariv"),
-  ("service", SERVICE-LABELS.shacharit, "shacharit-divider@rh-shacharit"),
-  ("section", "Awakening", "awakening@rh-shacharit"),
+  ("service", "Shacharit · Rosh Hashanah Morning", "shacharit-divider@rh-shacharit"),
+  ("section", "Morning Blessings", "awakening@rh-shacharit"),
   ("section", "P’sukei D’zimra", "psukei@rh-shacharit"),
   ("section", "Sh’ma & Its Blessings", "shma@rh-shacharit"),
   ("section", "The Amidah", "amidah@rh-shacharit"),
-  ("section", "The Torah Service", "torah@rh-shacharit"),
+  ("section", "Torah Service", "torah@rh-shacharit"),
   ("section", "The Shofar Service", "shofar@rh-musaf"),
   ("section", "Concluding", "concluding@rh-shacharit"),
-  ("service", SERVICE-LABELS.mincha, "mincha@rh1-mincha"),      // R-0803-251.5
-  ("service", SERVICE-LABELS.havdalah, "havdalah@rh-havdalah"),
-  ("service", SERVICE-LABELS.tashlich, "tashlich@rh1-tashlich"),
+  ("service", "Mincha · Rosh Hashanah Afternoon", "mincha@rh1-mincha"),
+  ("service", "Havdalah · Rosh Hashanah’s End", "havdalah@rh-havdalah"),
 ).enumerate() {
   let folio = text(size:10.5pt, fill:GOLDD, weight:"bold")[#folio-of(tocid)]
   if kind == "service" {
@@ -118,190 +115,254 @@ for (n, (kind, label, tocid)) in (
 }
 #pagebreak()
 
-// ===================== WELCOME =====================
+// ===================== WELCOME (page one of two) =====================
 #{
-  v(0.2in)
-  eyebrow("Welcome"); v(6pt)
-  text(size:25pt, weight:"bold", fill:TWID)[This book is for two days of the year]
-  v(10pt); line(length:100%, stroke:1pt+GOLD); v(16pt)
-  set par(leading:0.82em, justify:true)
+  v(0.08in)
+  eyebrow("Welcome"); v(3pt)
+  text(size:25pt, weight:"bold", fill:TWID)[Editor's Note]
+  v(-10pt); line(length:100%, stroke:1pt+GOLD); v(8pt)
+  set par(leading:0.80em, justify:true, first-line-indent:(amount: 14pt, all: true))
+  set block(spacing: 2pt)
+  set par(spacing: 2pt)
   text(size:11pt)[
-    Like all Hebrew books, this one opens from the right — what feels like the back is the front.
+    This is a machzor (a High Holy Day prayerbook) for the days the tradition calls the
+    birthday of the world, #emph[HaYom Harat Olam].#footnote[#emph[HaYom Harat Olam]: pages
+    #folio-of("shofar.hayom-harat-olam@malchuyot"),
+    #folio-of("shofar.hayom-harat-olam@zichronot"), and
+    #folio-of("shofar.hayom-harat-olam@shofarot").] Everything you need is on the
+    page in front of you: Hebrew, transliteration, and a brand-new translation of the
+    liturgy. The goal was a book that felt traditionally radical, and accessible to folks
+    whether you have done this your whole life or are walking through these Days of Awe for
+    the first time.
   ]
-  v(8pt)
+  v(10pt)
   text(size:11pt)[
-    This is a machzor for the days the world is said to be born again — and we with it.
+    This machzor is a post-denominational book: it pulls from Ashkenazi and Eidot HaMizrach
+    communities just as freely as it pulls from Reform and Conservative practice. A great
+    prayerbook is a tool, and the goal here was to build one that would feel like home
+    whether you grew up Reform or Orthodox, in another tradition entirely or in no tradition
+    at all.
   ]
-  v(8pt)
+  v(10pt)
   text(size:11pt)[
-    It is the Rosh Hashanah companion to #emph[Shirei Shabbat], our Friday-night book, and it keeps
-    the same promises: everything you need on the page in front of you — Hebrew, a way to say it,
-    and an English that means it, side by side. Nothing hidden, nothing assumed. If you have never
-    done this before, you can follow every word. If you have done it your whole life, the old words
-    are all here, whole.
+    As a general rule, the Hebrew in this book tends toward the traditional, and the English
+    toward the literal for pieces taken from the Tanakh and the interpretive for the central
+    pieces of the liturgy.
   ]
-  v(8pt)
+  v(10pt)
   text(size:11pt)[
-    The High Holy Days ask a lot of us — to look honestly at the year behind and the year ahead, at
-    who we've been and who we still might be. This book doesn't try to make that easy. It tries to
-    make it shared — to give the hardest questions room, and a community to hold them with.
+    We each walk into the holidays with our own conception of God, or with none at all. For
+    some of us, God is just another word for the unknowable Truth of Creation; for others,
+    God is more traditional, more personal and approachable; and for many of us (according
+    to the surveys, at least), humanistic language feels the most comfortable and authentic.
+    So this book varies how it names the Divine, from the Eternal and the Holy One to HaShem
+    and simply You, with the goal being that each of us should be able to see ourselves
+    within the text.
   ]
-  v(8pt)
+  v(10pt)
   text(size:11pt)[
-    Welcome. We're glad you're here. #emph[Shana tova.]
+    The High Holy Days ask a lot of us: to look honestly at the year behind and the year
+    ahead, at who we've been and who we still might be. This book doesn't try to make that
+    easy. It tries to make it shared, giving the hardest questions room and a community to
+    hold them with.
+  ]
+  v(10pt)
+  text(size:11pt)[
+    #emph[Shana tova] — may this be a good year for us all, and may we all be written into
+    the Book of Life for goodness, for blessing, and for peace.
   ]
 }
 #pagebreak()
 
-// ===================== HOW TO USE THIS MACHZOR =====================
+// ===================== HOW TO USE THIS MACHZOR (page two of two) =====================
+//
+//
+//
+//
 #{
   v(0.2in)
-  eyebrow("How to use this machzor"); v(6pt)
-  text(size:25pt, weight:"bold", fill:TWID)[Finding your way through the day]
-  v(10pt); line(length:100%, stroke:1pt+GOLD); v(16pt)
-  set par(leading:0.78em, justify:true)
+  text(size:25pt, weight:"bold", fill:TWID)[How to use this machzor]
+  v(10pt); line(length:100%, stroke:1pt+GOLD); v(10pt)
+  set par(leading:0.58em, justify:false)
+  set block(spacing: 2pt)
+  set par(spacing: 2pt)
 
-  eyebrow("You don't need to know where you are — the book tells you"); v(7pt)
-  text(size:10.5pt)[
-    Along the outside edge of every page runs a thin map of the whole service; the section you're
-    in glows, and a single line beneath it says, plainly, what's happening right now. The closed
-    book shows a little staircase down its edge, so a latecomer can find the service from across
-    the room.
-  ]
-  v(10pt)
+  // ---------------------------------------------------------------- the band:
+  context {
+    let ed = ss-edition.get()
+    let outer-right = calc.even(here().page())
+    let bw = if BLEED { BLEEDW } else { 0pt }
+    let LBLW = 1.22in
 
-  eyebrow("When a line turns gold, we gather"); v(7pt)
-  text(size:10.5pt)[
-    Here and there a line is printed in gold — the closing line of a prayer, where the room arrives
-    one, then turns the page together. You'll feel it.
-  ]
-  v(10pt)
+    // ---- the state the facsimile is pinned to, READ FROM THE MANIFEST ----
+    let SEC = 7
+    let UNIT = 3
+    let sec = ed.units.at(SEC)
+    let svcs = ed.at("services", default: none)
+    let svcname = if svcs != none and service-of(ed, SEC) != none {
+      svcs.at(service-of(ed, SEC)).name } else { "" }
+    let sl = rail-seclist(ed, SEC)
+    let pos = sl.position(i => i == SEC)
+    let above = sl.slice(calc.max(0, pos - 2), pos)
+    let below = sl.slice(pos + 1, calc.min(sl.len(), pos + 3))
+    let cap = ed.captions.at(sec.units.at(UNIT), default: "")
 
-  eyebrow("The notes at the foot of the page are invitations, not instructions"); v(7pt)
-  text(size:10.5pt)[
-    A small numbered note beneath the words — #emph[some of us cover our eyes here], #emph[some
-    rise on our toes], #emph[some kneel all the way down] — names the things people do with their
-    bodies that nobody announces. Do them if they're yours; watch if they're not. The other notes
-    go deeper — history, a question, a piece of a prayer's story. It is the same quiet voice
-    either way: read what calls to you, and let the rest wait.
-  ]
-  v(10pt)
+    // ---- facsimile parts, at rail-render's own metrics ----
+    let RINS = (left: if outer-right {7pt} else {RAILPAD},
+                right: if outer-right {RAILPAD} else {7pt})
+    let ral = if outer-right { left } else { right }
+    let fx-service = block(width:RAILW, inset:RINS,
+      align(ral, text(size:8.5pt, weight:"bold", fill:GOLDD, tracking:1pt)[#upper(svcname)]))
+    let fx-collapsed(s) = block(width:RAILW, inset:RINS,
+      align(ral, text(size:6.8pt, fill:MUT, tracking:0.6pt)[#upper(s)]))
+    let fx-tab(s) = block(width:RAILW, spacing:0pt,
+      move(dx: if outer-right {bw} else {-bw},
+        align(if outer-right {right} else {left},
+          rect(fill:TWID, width:RAILW + bw, inset:(y:4.5pt,
+              left: if outer-right {7pt} else {RAILPAD + bw},
+              right: if outer-right {RAILPAD + bw} else {7pt}),
+            align(ral,
+              text(size:7.2pt, weight:"bold", fill:PARCH, tracking:0.6pt)[#upper(s)])))))
+    let fx-unit(u, lit) = block(width:RAILW, inset:RINS,
+      align(ral, if lit {
+        box(grid(columns:2, column-gutter:4pt, align:horizon,
+          if outer-right { rect(fill:GOLD, width:2.2pt, height:0.95em) }
+          else { text(size:7pt, weight:"bold", fill:TWID)[#u] },
+          if outer-right { text(size:7pt, weight:"bold", fill:TWID)[#u] }
+          else { rect(fill:GOLD, width:2.2pt, height:0.95em) }))
+      } else { text(size:7.5pt, fill:MUT)[#u] }))
+    let fx-cap(s) = block(width:RAILW, inset:RINS,
+      align(ral, stack(spacing:5pt,
+        line(length:0.45in, stroke:0.6pt+GOLD),
+        text(size:7pt, style:"italic", fill:MUT)[#s])))
 
-  eyebrow("Two days, one book"); v(7pt)
-  text(size:10.5pt)[
-    // R-0803-207 (2026-08-11): day-2 Ma'ariv folded into day 1 — the welcome prose no longer
-    // promises separate evenings; second-night differences print as bracketed notes in place — WAVE-M2H.
-    Rosh Hashanah is two days kept as one long day. This book holds both of them, start to finish:
-    the evening — the same service both nights, begun again at page 1, with the second night's few
-    differences marked in place — each
-    // R-0803-359 (P7): the old clause put Tashlich inside the day's order, between Mincha and
-    // Havdalah, which is not where the book puts it or where the afternoon goes.
-    morning, Mincha, and the Havdalah that lets the day go. Tashlich is at the back, where you can
-    find it on whichever afternoon you go down to the water. Almost everything
-    is the same both days; where they differ — mainly the Torah and haftarah readings, and the new
-    fruit on the second night — the page is marked #emph[Day 1] and #emph[Day 2].
-  ]
-  v(10pt)
+    // ---- a connector label: tiny italic, with a short gold leader toward the rail ----
+    let L(s) = {
+      let t = text(size:6.3pt, style:"italic", fill:MUT)[#s]
+      let r = line(length:11pt, stroke:0.5pt+GOLD)
+      if outer-right { align(right + horizon, box(grid(columns:(auto,auto),
+        column-gutter:4pt, align:horizon, t, r))) }
+      else { align(left + horizon, box(grid(columns:(auto,auto),
+        column-gutter:4pt, align:horizon, r, t))) }
+    }
+    let sp(h) = box(height:h)          // a spacer row
+    let R(lbl, body) = if outer-right { (lbl, body) } else { (body, lbl) }
 
-  eyebrow("The whole service is here — we never do all of it in one sitting"); v(7pt)
-  text(size:10.5pt)[
-    This book holds the complete traditional service so it can grow with us over the years. What we
-    actually do at any given service is a chosen path through it — follow the leader, and don't
-    worry about the rest. Four things here ask for a minyan — ten adults: Bar’chu, the K’dushah, the Kaddishim, and the Torah service. Everything else in this book belongs to any number of us.
-  ]
-  v(10pt)
-  // R-0803-249.2 / P2-TRANSLIT-MZ-516 (PRINT-BLOCKING): the pronunciation key, restored.
-  // The 2026-07-09 accent sweep also deleted the sentence that explained the accent mark,
-  // and nothing replaced it — leaving thousands of transliterated tokens and no key at all.
-  // Text of record, verbatim; same block in all three volumes.
-  eyebrow("The left-hand column is Hebrew, written so you can say it"); v(7pt)
-  text(size:10.5pt)[
-    Three things, and then you’re on your own. #emph[ch] is not the #emph[ch] of #emph[church] —
-    it’s a breath at the back of the throat, the sound in #emph[Bach]: #emph[Baruch],
-    #emph[m’chayeh]. #emph[tz] is the #emph[ts] at the end of #emph[cats], said all at once:
-    #emph[tzedaka], #emph[mitzvot]. And the small raised mark — #emph[b’racha], #emph[l’olam] —
-    is a half-vowel, barely a beat; slide through it. One more thing that helps: Hebrew almost
-    always leans on the last syllable, so when you’re not sure, land at the end of the word.
-    Nobody here is listening for mistakes. Say it out loud with everyone else — that’s the
-    whole idea.
-  ]
-  v(9pt)
-  // R-0803-347: the legend, text of record, approved as drafted. Five signals --
-  // the SUNG signal left with R-0803-333/348 and is deliberately not listed.
-  // R-0803-363 (V8): the ALL/LEADER definition line joins it -- the labels are the
-  // one page-marking the book used without ever saying what it meant.
-  eyebrow("What the page is telling you"); v(7pt)
-  text(size:9.5pt)[
-    // R-0803-504 (Daniel, 2026-08-21): R-0803-205's compaction primitive at 2pt, scoped
-    // to this legend's own text block and to this volume. R-0803-500's longer legend
-    // spent a front-matter page here and stranded two bullets on an 85%-white leaf; this
-    // returns the legend to ONE page with one full line of slack. THE VALUE IS RULED,
-    // NOT TUNED: the measured cliff is that 4pt fits by 0.5pt and is not a landing,
-    // while 2pt survives one added line. The two-page-spread option and leave-as-landed
-    // were both declined with renders in hand. The Shabbat volumes' legends are
-    // untouched -- neither stranded anything, and this primitive is machzor-scoped.
-    #set block(spacing: 2pt)
-    #set par(spacing: 2pt)
-    *A line printed in gold* is the room coming back together — the seal of a blessing, or the line
-    everyone gathers on before the page turns. When you see gold, you’ll hear it.
-    #v(4pt)
-    *A label beside a line* — #emph[All], #emph[Leader] — says whose voice it is. All means every
-    voice; Leader means one; where nothing is marked, the room decides.
-    #v(4pt)
-    *The rail on the outer edge* is the book’s map. The dark tab is where you are; it sits a little
-    lower for each part we’ve passed, so even the closed book shows a staircase you can read with a thumb.
-    #v(4pt)
-    *A note at the foot of the page* is the book's quiet voice: sometimes a practice nobody
-    announces — #emph[some bow here], #emph[some cover their eyes] — offered, never required;
-    sometimes history, a question, a piece of the prayer's story. On short pages the note moves up
-    to sit beneath its own prayer; it is the same voice either way.
-    #v(4pt)
-    *A small raised ° inside the transliteration* marks the exact word where some of us bow —
-    you'll meet it in Aleinu. Offered, like everything else here.
-    #v(4pt)
-    *When the liturgy branches* — a season, a weekday, a second night — the page says so out loud: a
-    small gold line beside a swap of words, a dotted rule that opens and closes an alternate passage,
-    or two wordings printed together. Say the one that is yours.
-    #v(5pt)
-    #emph[(Everything else explains itself where it happens: a small letter beside Ashrei walks the
-    alef-bet; a little caption above a verse names its source; Day 1 and Day 2 say which morning you’re in.)]
-  ]
-}
-#pagebreak()
+    let facsimile = grid(
+      columns: if outer-right { (LBLW, RAILW) } else { (RAILW, LBLW) },
+      column-gutter: 5pt, row-gutter: 4.6pt, align: horizon,
+      ..R(L[the service you’re in], fx-service),
+      ..R([], sp(2pt)),
+      ..R([], fx-collapsed(ed.units.at(above.at(0)).name)),
+      ..R(L[the sections of the service], sp(4pt)),
+      ..R([], fx-collapsed(ed.units.at(above.at(1)).name)),
+      ..R([], sp(2pt)),
+      ..R(L[the section you’re in glows], fx-tab(sec.name)),
+      ..R([], sp(2pt)),
+      ..R(L[everything inside it], fx-unit(sec.units.at(0), false)),
+      ..R([], fx-unit(sec.units.at(1), false)),
+      ..R([], fx-unit(sec.units.at(2), false)),
+      ..R(L[exactly where you are], fx-unit(sec.units.at(3), true)),
+      ..R([], fx-unit(sec.units.at(4), false)),
+      ..R([], fx-unit(sec.units.at(5), false)),
+      ..R([], fx-unit(sec.units.at(6), false)),
+      ..R([], sp(3pt)),
+      ..R([], fx-collapsed(ed.units.at(below.at(0)).name)),
+      ..R([], sp(4pt)),
+      ..R([], fx-collapsed(ed.units.at(below.at(1)).name)),
+      ..R([], sp(2pt)),
+      ..R(L[what’s happening now], fx-cap(cap)),
+    )
 
-// ===================== ABOUT THE WORDS (D6) =====================
-#{
-  v(0.2in)
-  eyebrow("About the words"); v(6pt)
-  text(size:25pt, weight:"bold", fill:TWID)[How we name God on this day]
-  v(10pt); line(length:100%, stroke:1pt+GOLD); v(16pt)
-  set par(leading:0.82em, justify:true)
-  text(size:11pt)[
-    A word about how we name God in these pages. In our books we try not to shrink God to a man or
-    a king — we vary the Name (HaShem, the Eternal, the Holy One, the One, Source of the universe), we keep it
-    genderless, and you will not find "Lord" here. Where the Hebrew names God, the transliteration keeps the sound our people have sung for
-    centuries — #emph[Adonai] — and the translation steps back in reverence: #emph[HaShem], "the Name,"
-    or simply #emph[the One]. Where two words are printed with a slash, say the one that is yours.
-  ]
-  v(8pt)
-  text(size:11pt)[
-    Rosh Hashanah is the one place we bend that rule on purpose. This day's whole subject is
-    scale — that we are a piece of something much larger, and not the purpose of it. The oldest
-    language for that is royal, and the prayers built out of it — #emph[HaMelech], the coronation
-    verses, the verses gathered in #emph[Malchuyot] — only work if we let the old image stand:
-    throne, reign, Sovereign. So on this day, in those verses, we keep it — not because God is a
-    king, but because the size of the thing is the point the day is making. What the page says
-    around them is our own.
-    The parent-image is a different matter: where the Hebrew says #emph[Avinu] we render the
-    tenderness rather than the gender, and #emph[Avinu Malkeinu] we leave in Hebrew and translate
-    neither name.
-    Everywhere else, the Name stays open, as it always is with us.
-  ]
-  v(8pt)
-  text(size:10.5pt)[
-    The rest of the page’s quiet machinery — the gold lines, the rail, the
-    teaching notes, the branching cues — is named on the legend page; nothing there is required.
-    It waits until you want it.
-  ]
+    // ---- the closed book's fore edge, small ----
+    let staircase = box(width:46pt, height:50pt, {
+      place(top + (if outer-right {left} else {right}),
+        rect(fill:PARCH, stroke:0.5pt+FAINT, width:34pt, height:50pt))
+      let tab(dy, cur) = place(top + (if outer-right {right} else {left}), dy:dy,
+        rect(fill: if cur {TWID} else {MUT}, width:16pt, height:4pt))
+      tab(5pt, false); tab(16pt, false); tab(27pt, true); tab(38pt, false)
+    })
+
+    // ---- the prose column ----
+    let prose = {
+      text(size:9.5pt)[*The rail* runs down the outer edge of every page, and it is the
+        map. Read it top to bottom: which service, which section, which prayer — and, at
+        the foot, what is happening right now.]
+      v(7pt)
+      grid(columns:(1fr, auto), column-gutter:10pt, align:(top, top),
+        text(size:9.5pt)[*Closed, the book wears a staircase.* Each section’s tab sits a
+          little lower than the one before it, so you can find today’s service from the
+          fore edge without opening the book.],
+        staircase)
+      v(7pt)
+      text(size:9.5pt)[#eyebrowsm("All") #text(fill:MUT)[·] #eyebrowsm("Leader") — whose
+        voice it is. Where nothing is marked, the room decides.]
+      v(5pt)
+      text(size:9.5pt)[*A small raised ° marks the word where some of us bow.*]
+      v(2pt)
+      pad(left:9pt, text(size:11pt, style:"italic",
+        fill:rgb("#4a4a52"))[Va’anachnu °kor’im umishtachavim…])
+      v(5pt)
+      text(size:9.5pt)[*A slash offers two wordings* — of gender, or of language. Say the
+        one that is yours.]
+      v(2pt)
+      pad(left:9pt, text(size:11pt, style:"italic",
+        fill:rgb("#4a4a52"))[Modah / Modeh / Modet ani l’fanecha…#h(14pt)#box[…hakol/meitim…]])
+      v(5pt)
+      text(size:9.5pt)[*Day 1* and *Day 2* name the readings; a dotted rule opens and
+        closes a passage said only on some days.]
+      v(3pt)
+      block(width:100%, breakable:false, {
+        grid(columns:(auto, 1fr), column-gutter:7pt, align:horizon,
+          text(size:7pt, tracking:2pt, fill:MUT, weight:"bold")[#upper("On Shabbat")],
+          line(length:100%, stroke:(paint:FAINT, thickness:0.7pt, dash:"dotted")))
+        v(3pt)
+        align(center, text(size:9pt, style:"italic", fill:MUT)[the words said only then])
+        v(3pt)
+        grid(columns:(1fr, auto), column-gutter:7pt, align:horizon,
+          line(length:100%, stroke:(paint:FAINT, thickness:0.7pt, dash:"dotted")),
+          text(size:7pt, tracking:2pt, fill:MUT, weight:"bold")[#upper("end on Shabbat")])
+      })
+      v(6pt)
+      text(size:9.5pt)[*A small gold numeral*#footnote[Like this. A note carries what the
+        line above it could not hold — history, a word, where a custom began. None of them
+        is required; they wait until you look down.] sends you down to a note at the foot
+        of the page: the book’s teaching voice, never an instruction.]
+    }
+
+    move(dx: if outer-right {0pt} else {-MARGIN-OUT},
+      block(width: 100% + MARGIN-OUT, breakable:false,
+        grid(columns: if outer-right { (1fr, LBLW + RAILW + 5pt) }
+                      else { (LBLW + RAILW + 5pt, 1fr) },
+          column-gutter:12pt, align:(top, top),
+          ..(if outer-right { (prose, facsimile) } else { (facsimile, prose) }))))
+  }
+
+  v(5pt)
+  // ---------------------------------------------------------------- full width
+  text(size:9.5pt)[*A line in gold is a prayer’s seal* — the #emph[chatimah]. Wherever
+    you have got to on the page, come back in at the gold; we turn the page together.]
+  v(4pt)
+  grid(columns:(1fr,1.05fr), column-gutter:18pt, align:(left+top, right+top),
+    [#set par(leading:0.8em)
+     #text(size:11pt, style:"italic", weight:"semibold",
+       fill:GOLDD)[Baruch ata Adonai, oseh hashalom.]],
+    [#hb("בָּרוּךְ אַתָּה יְיָ, עֹשֶׂה הַשָּׁלוֹם.", fill:GOLDD, weight:"medium")])
+  v(7pt)
+  text(size:9.5pt)[*Here are a few notes on transliteration.* Three
+    things: #emph[ch] is a breath at the back of the throat, the sound in #emph[Bach] —
+    #emph[Baruch]. #emph[tz] is the #emph[ts] at the end of #emph[cats], said all at once —
+    #emph[tzedaka]. The small raised mark is a half-vowel, barely a beat — #emph[b’racha].
+    Hebrew leans on the last syllable. Nobody is listening for mistakes.]
+  v(6pt)
+  text(size:9.5pt)[*The Torah and Haftarah are set in a second Hebrew face* — it carries
+    the cantillation marks, the small signs that tell the reader how to chant.
+    #h(4pt)#hb("שְׁמַע", size:12pt)#h(3pt)#text(size:8pt, style:"italic",
+    fill:MUT)[plain]#h(7pt)#hbt("שְׁמַ֖ע", size:12pt)#h(3pt)#text(size:8pt, style:"italic",
+    fill:MUT)[chanted]]
+  v(6pt)
+  text(size:9.5pt)[*The book holds more than we do in one sitting* — follow the leader.
+    Four things need a minyan of ten: Bar’chu, the K’dushah, the Kaddishim, the Torah
+    service.]
 }
 #pagebreak()

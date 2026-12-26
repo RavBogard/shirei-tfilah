@@ -117,3 +117,8 @@ Daniel decides. These feed the design & translation phases and will fold into 01
 - **Ten Days (D11):** ✦ markers added in the Amidah (Avot/G'vurot/Modim/Shalom) and on both Kaddishes;
   back-matter Ten Days section now includes the Kaddish "l'eila l'eila" doubling.
   NOTE: the Kaddish change applies to the Ten Days (Rosh Hashanah–Yom Kippur) only, NOT all of Elul.
+- **Gold rule above a translation (R-1210-print-3, Daniel, 2026-12-10):** a gold rule opens a page of
+  English only when the WHOLE translation faces its own Hebrew across the opening; it sits level with
+  the title's rule. No rule where a translation's tail carries over (Festival Kiddush, p. 74), where
+  the English follows a page turn (p. 79), or where Hebrew continues. Friday book: pp. 6, 10, 12, 14,
+  16, 22, 56, 60, 62, 70.

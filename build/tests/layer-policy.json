@@ -1,68 +1,72 @@
 {
-  "_comment": "Per-unit layer-completeness policy for check.sh check 4 (web-reader Phase-2). 'default' is the expectation for every unit: at least one Hebrew-bearing block (he/bare), at least one English-bearing block (en/text), and at least one transliteration-bearing block (tr). 'exceptions' lists units that legitimately lack a layer in the FEED (the reason is why it is not a dropped-content bug). he=true/en=true/tr=true means required; false means not required for that unit. Keyed by AR-3 unit id.",
-  "default": { "he": true, "en": true, "tr": true },
-  "exceptions": {
-    "shma.emet-vemunah@shabbat-maariv": {
-      "en": false,
-      "reason": "eng-under-submark",
-      "note": "In maariv-after.typ every #eng English line for Emet v'Emunah is placed after the #submark(\"Mi Chamocha\"), so the feed attributes the English to the sibling mi-chamocha subunit. The English is present in the printed book; it is only grouped under the sibling in the data model. Hebrew + translit are present here."
-    },
-    "amidah.the-silent-amidah@shabbat-maariv": {
-      "en": false,
-      "reason": "raw-gloss",
-      "note": "The English 'You, open my lips...' (Psalm 51 doorway verse) is a raw #text() italic gloss in amidah-silent.typ, not a feed-marked house helper, so it is intentionally not instrumented. Hebrew + translit are present."
-    },
-    "amidah.the-silent-amidah@rh-shacharit": {
-      "en": false,
-      "reason": "raw-gloss",
-      "ruling": "R-0803-379",
-      "note": "Same unit, same doorway verse, same raw #text() gloss as the evening's entry above — surfaced when R-0803-379 brought the machzor into the feed pipeline. Hebrew + translit are present; verified in the extracted feed (one stanza block carrying he/bare/tr and no en)."
-    },
-    "emamidah.the-silent-amidah@rh1-maariv": {
-      "en": false,
-      "reason": "raw-gloss",
-      "ruling": "R-0803-379",
-      "note": "The machzor's evening printing of the same unit. Same mechanism as the two entries above."
-    },
-    "mincha.the-silent-amidah@rh1-mincha": {
-      "en": false,
-      "reason": "raw-gloss",
-      "ruling": "R-0803-379",
-      "note": "The machzor's Mincha printing of the same unit. Same mechanism as the entries above."
-    },
-    "torah.torah-reading-day-1@rh1": {
-      "he": false,
-      "tr": false,
-      "reason": "reading-helper-not-feed-marked",
-      "ruling": "R-0803-407",
-      "note": "Genesis 21:1-34 IS printed here in full, pointed and cantillated, ta'amim intact — torah-service-rh.typ sets it with the house reading()/rd() helper, which is not feed-instrumented, so no he block reaches the feed. Nothing is missing from the page; the data model cannot see it. tr is absent by design and in every volume: the reading is chanted from the scroll and no siddur in this family transliterates a whole chapter. Instrumenting reading() would retire this exception and three folioAllowlist entries (163/165/171) together — the one remedy for both."
-    },
-    "torah.torah-reading-day-2@rh2": {
-      "he": false,
-      "tr": false,
-      "reason": "reading-helper-not-feed-marked",
-      "ruling": "R-0803-407",
-      "note": "Genesis 22:1-24, the Akedah, in full with ta'amim. Same mechanism as Day 1 above."
-    },
-    "torah.haftarah-day-1@rh1": {
-      "he": false,
-      "tr": false,
-      "reason": "reading-helper-not-feed-marked",
-      "ruling": "R-0803-407",
-      "note": "The Day 1 haftarah (Hannah, 1 Samuel 1-2), chanted from the scroll. Same mechanism as the Torah readings above."
-    },
-    "torah.haftarah-day-2@rh2": {
-      "he": false,
-      "tr": false,
-      "reason": "reading-helper-not-feed-marked",
-      "ruling": "R-0803-407",
-      "note": "The Day 2 haftarah, chanted from the scroll. Same mechanism as the Torah readings above."
-    },
-    "amidah.we-open-our-lips@shabbat-maariv": {
-      "en": false,
-      "reason": "raw-gloss",
-      "ruling": "R-0803-379",
-      "note": "The Shabbat-morning volume's printing of the same doorway verse (Adonai S'fatai, Psalm 51), set in shacharit/amidah.typ. The id keeps the @shabbat-maariv occasion because the unit is shared; that is a naming question for check 2, not a layer gap. Hebrew + translit are present."
-    }
+ "_comment": "Per-unit layer-completeness policy for check.sh check 4 (web-reader Phase-2). 'default' is the expectation for every unit: at least one Hebrew-bearing block (he/bare), at least one English-bearing block (en/text), and at least one transliteration-bearing block (tr). 'exceptions' lists units that legitimately lack a layer in the FEED (the reason is why it is not a dropped-content bug). he=true/en=true/tr=true means required; false means not required for that unit. Keyed by AR-3 unit id.",
+ "default": {
+  "he": true,
+  "en": true,
+  "tr": true
+ },
+ "exceptions": {
+  "shma.emet-vemunah@shabbat-maariv": {
+   "en": false,
+   "reason": "eng-under-submark",
+   "note": "In maariv-after.typ every #eng English line for Emet v'Emunah is placed after the #submark(\"Mi Chamocha\"), so the feed attributes the English to the sibling mi-chamocha subunit. The English is present in the printed book; it is only grouped under the sibling in the data model. Hebrew + translit are present here."
+  },
+  "amidah.the-silent-amidah@shabbat-maariv": {
+   "en": false,
+   "reason": "raw-gloss",
+   "note": "The English 'You, open my lips...' (Psalm 51 doorway verse) is a raw #text() italic gloss in amidah-silent.typ, not a feed-marked house helper, so it is intentionally not instrumented. Hebrew + translit are present."
+  },
+  "amidah.the-silent-amidah@rh-shacharit": {
+   "en": false,
+   "reason": "raw-gloss",
+   "ruling": "R-0803-379",
+   "note": "Same unit, same doorway verse, same raw #text() gloss as the evening's entry above — surfaced when R-0803-379 brought the machzor into the feed pipeline. Hebrew + translit are present; verified in the extracted feed (one stanza block carrying he/bare/tr and no en)."
+  },
+  "emamidah.the-silent-amidah@rh1-maariv": {
+   "en": false,
+   "reason": "raw-gloss",
+   "ruling": "R-0803-379",
+   "note": "The machzor's evening printing of the same unit. Same mechanism as the two entries above."
+  },
+  "mincha.the-silent-amidah@rh1-mincha": {
+   "en": false,
+   "reason": "raw-gloss",
+   "ruling": "R-0803-379",
+   "note": "The machzor's Mincha printing of the same unit. Same mechanism as the entries above."
+  },
+  "torah.torah-reading-day-1@rh1": {
+   "he": false,
+   "tr": false,
+   "reason": "reading-helper-not-feed-marked",
+   "ruling": "R-0803-407",
+   "note": "Genesis 21:1-34 IS printed here in full, pointed and cantillated, ta'amim intact — torah-service-rh.typ sets it with the house reading()/rd() helper, which is not feed-instrumented, so no he block reaches the feed. Nothing is missing from the page; the data model cannot see it. tr is absent by design and in every volume: the reading is chanted from the scroll and no siddur in this family transliterates a whole chapter. Instrumenting reading() would retire this exception and three folioAllowlist entries (163/165/171) together — the one remedy for both."
+  },
+  "torah.torah-reading-day-2@rh2": {
+   "he": false,
+   "tr": false,
+   "reason": "reading-helper-not-feed-marked",
+   "ruling": "R-0803-407",
+   "note": "Genesis 22:1-24, the Akedah, in full with ta'amim. Same mechanism as Day 1 above."
+  },
+  "torah.haftarah-day-1@rh1": {
+   "he": false,
+   "tr": false,
+   "reason": "reading-helper-not-feed-marked",
+   "ruling": "R-0803-407",
+   "note": "The Day 1 haftarah (Hannah, 1 Samuel 1-2), chanted from the scroll. Same mechanism as the Torah readings above."
+  },
+  "torah.haftarah-day-2@rh2": {
+   "he": false,
+   "tr": false,
+   "reason": "reading-helper-not-feed-marked",
+   "ruling": "R-0803-407",
+   "note": "The Day 2 haftarah, chanted from the scroll. Same mechanism as the Torah readings above."
+  },
+  "amidah.we-open-our-lips@shabbat-maariv": {
+   "en": false,
+   "reason": "raw-gloss",
+   "ruling": "R-0803-379",
+   "note": "The Shabbat-morning volume's printing of the same doorway verse (Adonai S'fatai, Psalm 51), set in shacharit/amidah.typ. The id keeps the @shabbat-maariv occasion because the unit is shared; that is a naming question for check 2, not a layer gap. Hebrew + translit are present."
   }
+ }
 }

@@ -40,15 +40,23 @@
 // (RITUAL-MARKS.md M11 anchor, in addition to the margin note) and the English
 // interleaved under its Hebrew paragraphs. Defaults elsewhere unchanged; the
 // evening volume renders byte-identically — WAVE-M1.
-#aleinu-plain(sec: sec, id: stem + "aleinu" + occ, bow-mark: true, interleave: true)
-#mourners-kaddish(sec: sec, id: stem + "mourners-kaddish" + occ)
+#aleinu-plain(sec: sec, id: stem + "aleinu" + occ, bow-mark: true, interleave: true,
+  none-else: false, censors-note: false)
+#mourners-kaddish(sec: sec, id: stem + "mourners-kaddish" + occ, bind-english: true,
+  rise-note: false)
 #if psalm27 == "xref" [
   #rubric([Psalm 27 is said here — p. #folio-of("econcluding.psalm-27@rh1-maariv").])
 ]
 #if psalm27 == "full" [
   #psalm-27(sec: sec, id: stem + "psalm-27" + occ)
 ]
-#birkat-kohanim-close(sec: sec, id: stem + "birkat-kohanim" + occ)   // R-0803-258 3d.1
-#adon-olam(sec: sec, id: stem + "adon-olam" + occ,
+#birkat-kohanim-close(sec: sec, id: stem + "birkat-kohanim" + occ,
+  gold-all-verses: true, three-names: true, trim-crc: true)
+#[
+#set block(spacing: 8pt)
+#set par(spacing: 8pt)
+#adon-olam(sec: sec, id: stem + "adon-olam" + occ, gathered: true, four-line: true,
+  drop-note: true,
   note: [A song of pure trust, sung to countless melodies. Often credited to Solomon ibn Gabirol of eleventh-century Spain, its author is finally unknown. Its closing lines — "into Your hand I entrust my spirit… I will not fear" — are the words said at bedtime and at the very end of life; ending the evening with them lets each night of the new year close as a gentle rehearsal of letting go and being held.])
+]
 ]

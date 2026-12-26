@@ -7,9 +7,9 @@ make their own. **Three volumes ship from this one codebase:**
 
 | Volume | Slug | Entry point | What it is | Pages |
 |---|---|---|---|---|
-| **Shirei Shabbat** | `shabbat-maariv` | `build/typst/shirei-shabbat-FULL.typ` | Friday night — Kabbalat Shabbat & Ma'ariv | 75 |
-| **Shirei Shabbat · Shabbat Morning** | `shabbat-shacharit` | `build/typst/shirei-shabbat-SHACHARIT.typ` | Shabbat morning — Shacharit & the Torah service | 151 |
-| **Shirei Tshuvah** | `shirei-tshuvah` | `build/typst/shirei-tshuvah-FULL.typ` | Rosh Hashanah machzor, both days — evening, morning, Shofar, Mincha, Tashlich, Havdalah | 202 public / 204 licensed |
+| **Shirei Shabbat** | `shabbat-maariv` | `build/typst/shirei-shabbat-FULL.typ` | Friday night — Kabbalat Shabbat & Ma'ariv | 84 |
+| **Shirei Shabbat · Shabbat Morning** | `shabbat-shacharit` | `build/typst/shirei-shabbat-SHACHARIT.typ` | Shabbat morning — Shacharit & the Torah service | 149 |
+| **Shirei Tshuvah** | `shirei-tshuvah` | `build/typst/shirei-tshuvah-FULL.typ` | Rosh Hashanah machzor, both days — evening, morning, Shofar, Mincha, Havdalah | 182 public / 188 licensed |
 
 They are one Typst project sharing one template, one palette, and a `content/shared/`
 directory: fully pointed Hebrew, transliteration beside every line, fresh English

@@ -10,6 +10,14 @@
 // retyped), plus a one-line note that the full translation prints in the
 // licensed edition. See select-reading-translations.sh.
 // ============================================================================
+// ----------------------------------------------------------------------------
+//
+#let gen21-en-rows = ()
+#let gen22-en-rows = ()
+#let sam1-en-rows = ()
+#let sam1-song-en-rows = ()
+#let jer31-en-rows = ()
+
 #let excerpt-note() = rubric([(excerpted; the full translation prints in the licensed edition)])
 
 // ---------- Day 1 Torah · Genesis 21 ----------

@@ -6,4 +6,4 @@
 // Hebrew from source 1-00-talit.md (Metsudah pointed copy per the source's own instruction; Name house יְיָ).
 #stanza(ritual: [some wrap in the tallit — its words said softly], "Baruch ata Adonai Eloheinu melech ha’olam, asher kid’shanu b’mitzvotav v’tzivanu l’hit’atef batzitzit.",
   "בָּרוּךְ אַתָּה יְיָ אֱלֹהֵינוּ מֶלֶךְ הָעוֹלָם, אֲשֶׁר קִדְּשָׁנוּ בְּמִצְוֹתָיו וְצִוָּנוּ לְהִתְעַטֵּף בַּצִּיצִית.")
-#eng("Blessed are You, Eternal our God, Source of the universe, who calls us toward holiness as we wrap ourselves in the fringed tallit.")
+#context eng(translates: if ss-edition.get() != none and ss-edition.get().at("wordmark", default: "") == "SHIREI TSHUVAH" { 3 } else { 1 }, "Blessed are You, Eternal our God, Source of the universe, who calls us toward holiness as we wrap ourselves in the fringed tallit.")

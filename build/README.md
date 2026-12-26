@@ -22,7 +22,7 @@ Editing rules of thumb (each earned the hard way — see also FORK-YOUR-OWN.md �
    violations detectable, not safe.
 4. **`bash build/check.sh` before declaring any edit wave done.**
    On Daniel's Windows machine the vendored typst is Linux-only — Code runs the gate
-   through WSL: `wsl -e bash -c 'cd /mnt/c/Users/dsbog/shireishabbat && bash build/check.sh'`.
+   through WSL: `wsl -e bash -c 'cd /mnt/c/path/to/shirei-tfilah && bash build/check.sh'`.
    Session-start habit for the committing surface: `git fsck --no-dangling` (seconds;
    the July-7 index corruption would have been caught before a repair commit was needed).
 5. Page spot-checks: `/tmp/typst-bin/typst compile --font-path build/fonts --format png --ppi 100 typst/shirei-shabbat-FULL.typ "/tmp/out-{p}.png"` then view the relevant pages only.

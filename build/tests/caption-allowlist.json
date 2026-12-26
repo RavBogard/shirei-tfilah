@@ -1,8 +1,7 @@
 {
-  "_what": "Deliberate, DOCUMENTED exceptions to the CAPTIONS.md <-> _captions reconciliation performed by build/tools/caption_scan.py. Every entry must be explained in CAPTIONS.md itself, not only here.",
-  "_discipline": "An entry here is a claim that a mismatch is CORRECT. It is not a way to quiet a finding you have not understood. If you cannot point at the paragraph in CAPTIONS.md that explains it, fix the mismatch instead.",
-  "_keying": "Keys are '<slug>:<kind>:<name>' for the per-volume checks, or 'inherited-divergent:<name>' for the inherited-verbatim byte-identity check. Keyed on the NAME, never on a line number -- rows move.",
-  "_stale": "caption_scan.py does not currently report unused entries. Remove an entry the moment its reason goes away.",
-
-  "shabbat-maariv:orphaned:We Open Our Lips": "Documented twice in CAPTIONS.md (the scope notes and the dictionary preamble): in the EVENING volume this is not a registry rail unit -- it lives inside the Silent Amidah spread and so has no _captions key. The Shacharit dict DOES key it, because there it is a registry unit, and that side reconciles normally."
+ "_what": "Deliberate, DOCUMENTED exceptions to the CAPTIONS.md <-> _captions reconciliation performed by build/tools/caption_scan.py. Every entry must be explained in CAPTIONS.md itself, not only here.",
+ "_discipline": "An entry here is a claim that a mismatch is CORRECT. It is not a way to quiet a finding you have not understood. If you cannot point at the paragraph in CAPTIONS.md that explains it, fix the mismatch instead.",
+ "_keying": "Keys are '<slug>:<kind>:<name>' for the per-volume checks, or 'inherited-divergent:<name>' for the inherited-verbatim byte-identity check. Keyed on the NAME, never on a line number -- rows move.",
+ "_stale": "caption_scan.py does not currently report unused entries. Remove an entry the moment its reason goes away.",
+ "shabbat-maariv:orphaned:We Open Our Lips": "Documented twice in CAPTIONS.md (the scope notes and the dictionary preamble): in the EVENING volume this is not a registry rail unit -- it lives inside the Silent Amidah spread and so has no _captions key. The Shacharit dict DOES key it, because there it is a registry unit, and that side reconciles normally."
 }

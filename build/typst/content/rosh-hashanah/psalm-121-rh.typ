@@ -1,13 +1,8 @@
 #import "../../book.typ": *
 
 // ============================================================================
-// PSALM 121:1-2 — MHN's addition to P'sukei D'zimra, R-0803-487(1) / MK-06.
 // NEW TO THIS BOOK, and machzor-only: not traditionally part of the verses of
-// song, and taken here because Mishkan HaNefesh puts it here. Two verses, set
-// between Baruch She'amar and the season's Psalm 27, on the way from the
-// blessing of song into the psalms themselves.
 //
-// HEBREW: MAM (Sefaria, "Miqra according to the Masorah"), Psalms 121:1-2,
 // transformed to the house's liturgical-psalm form by
 // research/rh-cov-additions-sources/mam_to_house.py — the converter with the two
 // destroying rules REMOVED under R-0803-145 (maqaf -> space and qamats-qatan ->
@@ -18,7 +13,8 @@
 // skeleton, nikud and every codepoint identical to the payload's stated line,
 // both verses. A converter's fixture is verified against its SOURCE.
 //
-// THE TRANSLITERATIONS AND THE ENGLISH ARE COMPOSED — four lines, all four on
+//
+//
 // Daniel's veto register (R-0803-487(4)). Tanakh register is literal (charter
 // §I.1) with the Name overlay: running biblical prose whose subject is the Name
 // takes "the Eternal" by the seat rule (R-0803-410). No "Lord", no monarchic
@@ -27,7 +23,6 @@
 // exactly as hodu-davids-song and psalm-150 do.
 //
 // DELIBERATELY ABSENT, each for a reason:
-//   * no `label:` on either stanza — the unit title already carries the citation,
 //     and "Psalm 121:1" under a unit called "Psalm 121" is the exact duplication
 //     P8 exists to catch (candles-rh.typ:39's class).
 //   * no `rubric()` and no `conditional()` — P1 and P6 stay untouched; this wave
@@ -41,9 +36,9 @@
 
 #startprayer("Psalm 121", "שִׁיר לַמַּעֲלוֹת", sec: "P’sukei D’zimra", id: "psukei.psalm-121@rh-shacharit")
 
-#stanza("Shir lama’alot, esa einai el heharim, me’ayin yavo ezri.",
-  "שִׁיר לַמַּעֲלוֹת, אֶשָּׂא עֵינַי אֶל־הֶהָרִים, מֵאַיִן יָבֹא עֶזְרִי.")
-#eng("A song for the ascents. I lift my eyes to the mountains — where will my help come from?")
-#stanza("Ezri me’im Adonai, oseh shamayim va’aretz.",
-  "עֶזְרִי מֵעִם יְיָ, עֹשֵׂה שָׁמַיִם וָאָרֶץ.")
-#eng("My help comes from the Eternal, maker of heaven and earth.")
+// ----------------------------------------------------------------------------
+// ----------------------------------------------------------------------------
+
+#stanza("Shir lama’alot, esa einai el heharim, me’ayin yavo ezri. Ezri me’im Adonai, oseh shamayim va’aretz. Al yiten lamot raglecha, al yanum shom’recha. Hineh lo yanum v’lo yishan, shomer Yisra’el. Adonai shom’recha, Adonai tzil’cha al yad y’minecha. Yomam hashemesh lo yakeka, v’yareach balaila. Adonai yishmorcha mikol ra, yishmor et nafshecha. Adonai yishmor tzeit’cha uvoecha, me’ata v’ad olam.",
+  "שִׁיר לַמַּעֲלוֹת, אֶשָּׂא עֵינַי אֶל־הֶהָרִים, מֵאַיִן יָבֹא עֶזְרִי. עֶזְרִי מֵעִם יְיָ, עֹשֵׂה שָׁמַיִם וָאָרֶץ. אַל־יִתֵּן לַמּוֹט רַגְלֶךָ, אַל־יָנוּם שֹׁמְרֶךָ. הִנֵּה לֹא־יָנוּם וְלֹא יִישָׁן, שׁוֹמֵר יִשְׂרָאֵל. יְיָ שֹׁמְרֶךָ, יְיָ צִלְּךָ עַל־יַד יְמִינֶךָ. יוֹמָם הַשֶּׁמֶשׁ לֹא־יַכֶּכָּה, וְיָרֵחַ בַּלָּיְלָה. יְיָ יִשְׁמׇרְךָ מִכׇּל־רָע, יִשְׁמֹר אֶת־נַפְשֶׁךָ. יְיָ יִשְׁמׇר־צֵאתְךָ וּבוֹאֶךָ, מֵעַתָּה וְעַד־עוֹלָם.")
+#eng(translates: 1, "A song for the ascents. I lift my eyes to the mountains — where will my help come from? My help comes from the Eternal, maker of heaven and earth. HaShem will not let your foot give way; the One who guards you does not slumber. The Guardian of Israel neither slumbers nor sleeps. The Eternal is your keeper, the Eternal is your shade at your right hand. By day the sun will not strike you, nor the moon by night. The Eternal will guard you from all harm — will guard your life. The Eternal will guard your going out and your coming in, from now and forever.")

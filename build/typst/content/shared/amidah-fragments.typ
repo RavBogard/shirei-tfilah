@@ -19,5 +19,5 @@
 #let kdushat-hashem-hhd() = {
   stanza("Kadosh ata v'nora sh'mecha, v'ein eloah mibal'adecha. Kakatuv: vayigbah Adonai tz'va'ot bamishpat, v'ha'El hakadosh nikdash bitzdaka.",
     "קָדוֹשׁ אַתָּה וְנוֹרָא שְׁמֶךָ, וְאֵין אֱלוֹהַּ מִבַּלְעָדֶיךָ. כַּכָּתוּב: וַיִּגְבַּהּ יְיָ צְבָאוֹת בַּמִּשְׁפָּט, וְהָאֵל הַקָּדוֹשׁ נִקְדָּשׁ בִּצְדָקָה.")
-  eng("You are holy, and Your Name inspires awe, and there is no god but You — as it is written: “the Source of all being is exalted through justice, and the holy God is hallowed through righteousness.” (Isaiah 5:16)")
+  eng(translates: 5, "You are holy, and Your Name inspires awe, and there is no god but You — as it is written: “the Source of all being is exalted through justice, and the holy God is hallowed through righteousness.” (Isaiah 5:16)")
 }

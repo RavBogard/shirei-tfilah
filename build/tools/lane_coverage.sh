@@ -44,6 +44,20 @@ cp -a . "$work/build"
   rm -f typst/content/shared/mi-shebeirach-local.typ
   rm -f typst/content/shared/mi-shebeirach-verses-local.typ
   rm -f typst/content/rosh-hashanah/reading-translations-local.typ
+  # R-0831-legacy-2 §1: whole licensed CONTENT DIRECTORIES go too. This tool's contract
+  # is that the copy is the PUBLIC book — "the licensed files are DELETED in the copy" —
+  # and `cp -a .` above copies gitignored files, so without this line the public copy
+  # would hold a volume no public clone can ever have. Derived from volumes.json, not
+  # hardcoded, so a second licensed volume is covered by declaring it there.
+  python3 - <<'PY' | while IFS= read -r d; do [ -n "$d" ] && rm -rf "$d"; done
+import tools.volumes as V
+for _slug, cdir in V.licensed_lanes():
+    # An rm -rf takes its path from a data file, so constrain it here rather than
+    # trusting the file: relative, under typst/, no traversal. Anything else is
+    # named and skipped instead of deleted.
+    if cdir.startswith("typst/") and ".." not in cdir.split("/"):
+        print(cdir)
+PY
   bash select-mi-shebeirach.sh >/dev/null
   bash select-reading-translations.sh >/dev/null
 )
@@ -63,6 +77,19 @@ if [ "$guard_ok" != 1 ]; then
   echo "   FAIL lane/public-copy — could not build an isolated PUBLIC copy (selector guard failed)"
   exit 1
 fi
+
+# Say what this run will NOT measure, before it measures anything (R-0803-163).
+python3 - <<'PY'
+import tools.volumes as V
+for slug, cdir, lane in V.absent():
+    print("   SKIP lane/%s — content absent from this clone (%s lane); nothing to compile"
+          % (slug, lane))
+for slug, lane in V.single_lane():
+    print("   SKIP lane/%s — no public lane exists: this volume's content is licensed"
+          % slug)
+    print("        WHOLE and gitignored, so the public copy holds no book to compare.")
+    print("        There is no parity swing to find, which is the point of this gate.")
+PY
 
 while IFS=$'\t' read -r -u 9 slug entry; do
   [ -n "$slug" ] || continue
@@ -111,8 +138,12 @@ while IFS=$'\t' read -r -u 9 slug entry; do
     | sed 's/^   \(OK\|FAIL\|NOTE\|SKIP\|REPORT\)  */   \1   public-lane · /' \
     || fail=1
 done 9< <(python3 - <<'PY'
-import json
-for v in json.load(open("volumes.json", encoding="utf-8")):
+# R-0831-legacy-2 §1: two_lane(), not the whole registry. A volume whose content is
+# licensed WHOLE has no public lane to diverge from — the public copy does not hold a
+# shorter book, it holds no book — and one whose content is absent from this clone has
+# nothing to compile at all. Both are stated above rather than dropped silently.
+import tools.volumes as V
+for v in V.two_lane():
     print(f'{v["slug"]}\t{v["entry"]}')
 PY
 ) </dev/null

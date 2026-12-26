@@ -1,16 +1,18 @@
 {
-  "_status_2026_08_17": "BOTH CLASSES RETIRED, and this file now holds no live exemption. R-0803-444(7) gave check 2 the compare-the-stem rule (clearing the three shofar.hayom-harat-olam ids at the source) and R-0803-444(8) renamed shofar.hineni@rh-shacharit to awakening.hineni@rh-shacharit (clearing the prefix-collision pair). Kept, empty, rather than deleted: the blocks below record what was parked, what it cost, and which ruling ended it, which is the point of having had the file. check 2 reads a missing file happily, so deleting it would work and would also erase that record.",
-  "_comment": "NARROW, NAMED exemptions for check.sh feed CHECK 2 (manifest bijection). Created by R-0803-407 (P1, 2026-08-17), which armed the machzor's feed checks and ordered the two classes below left alone: both remedies are Daniel's, not the executor's. This file exists so those two stay VISIBLE and countable instead of being absorbed into an alias row or an id rename that no one ruled. Every entry names the ruling that must retire it. An exemption here is not a pass: check 2 still prints the finding, prefixed EXEMPT, and the report says how many are outstanding.",
-  "unrecorded_alias": {
-    "_comment": "RETIRED 2026-08-17 by R-0803-444(7), THE COMPARE-THE-STEM RULE. The three shofar.hayom-harat-olam ids that lived here are cleared at the source: check 2 now compares the id stem to slug(name-before-'·'), which is the rule unit-lookup always resolved by. No alias rows were needed, exactly as this block predicted. Kept as an empty record rather than deleted so the retirement is legible where the exemption used to be.",
-    "ids": [],
-    "why": "Was: three ids deliberately carrying the refrain's own slug while R-0803-134 made the display names distinct by appending the shofar section. One convention, three findings; one rule, zero findings.",
-    "retired_by": "R-0803-444(7), landed in check.sh CHECK 2 with both directions proven."
-  },
-  "prefix_collision": {
-    "_comment": "The per-section id-prefix invariant: units in one manifest section share a prefix, and prefixes are distinct across sections OF THE SAME SERVICE (R-0803-382(2)).",
-    "sections": [],
-    "why": "RETIRED 2026-08-17 by R-0803-444(8). The id was the stale one, not the invariant: shofar.hineni@rh-shacharit printed in section #5 'Awakening' from R-0803-198 onward while carrying The Shofar Service's stem, and both sections sit in service #1 so per-service scoping could never help. Renamed to awakening.hineni@rh-shacharit; no printed byte moved. That cleared BOTH halves at once — this entry and the 'section #5 Awakening has mixed id-prefixes' line, which were always the same unit reported twice.",
-    "retired_by": "R-0803-444(8), landed with the id re-keyed in required-units.json and the golden."
-  }
+ "_status_2026_08_17": "BOTH CLASSES RETIRED, and this file now holds no live exemption. R-0803-444(7) gave check 2 the compare-the-stem rule (clearing the three shofar.hayom-harat-olam ids at the source) and R-0803-444(8) renamed shofar.hineni@rh-shacharit to awakening.hineni@rh-shacharit (clearing the prefix-collision pair). Kept, empty, rather than deleted: the blocks below record what was parked, what it cost, and which ruling ended it, which is the point of having had the file. check 2 reads a missing file happily, so deleting it would work and would also erase that record.",
+ "unrecorded_alias": {
+  "_comment": "RETIRED 2026-08-17 by R-0803-444(7), THE COMPARE-THE-STEM RULE. The three shofar.hayom-harat-olam ids that lived here are cleared at the source: check 2 now compares the id stem to slug(name-before-'·'), which is the rule unit-lookup always resolved by. No alias rows were needed, exactly as this block predicted. Kept as an empty record rather than deleted so the retirement is legible where the exemption used to be.",
+  "ids": [],
+  "why": "Was: three ids deliberately carrying the refrain's own slug while R-0803-134 made the display names distinct by appending the shofar section. One convention, three findings; one rule, zero findings.",
+  "retired_by": "R-0803-444(7), landed in check.sh CHECK 2 with both directions proven."
+ },
+ "prefix_collision": {
+  "_comment": "The per-section id-prefix invariant: units in one manifest section share a prefix, and prefixes are distinct across sections OF THE SAME SERVICE (R-0803-382(2)).",
+  "sections": [
+   "shabbat-maariv:concluding"
+  ],
+  "live_2026_11_12": "R-1111-print-59 (Daniel, 2026-11-12): Mi Shebeirach moves to the back of the Friday-night book, so the healing prayer, whose id keeps its concluding. prefix, prints in the back section beside the seasonal.* ids. The id is NOT re-keyed, although R-0803-444(8) below is the precedent for re-keying: this id is held outside this repo (the web reader, volumes.json miId, the gitignored licensed file that carries it), so re-keying it is a cross-repo change and is left for a deliberate wave. Clears when the id is re-keyed.",
+  "why": "RETIRED 2026-08-17 by R-0803-444(8). The id was the stale one, not the invariant: shofar.hineni@rh-shacharit printed in section #5 'Awakening' from R-0803-198 onward while carrying The Shofar Service's stem, and both sections sit in service #1 so per-service scoping could never help. Renamed to awakening.hineni@rh-shacharit; no printed byte moved. That cleared BOTH halves at once — this entry and the 'section #5 Awakening has mixed id-prefixes' line, which were always the same unit reported twice.",
+  "retired_by": "R-0803-444(8), landed with the id re-keyed in required-units.json and the golden."
+ }
 }

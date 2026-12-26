@@ -3,6 +3,7 @@
 *Phase 1 · R2 — margin rail captions (one per unit), per `03_MARGIN_SYSTEM_PLAN.md`.*
 **Date: 2026-07-05 · Status: FINAL — spot-check of the 4 «revised» rows (Modim, Shalom Rav, Elohai N'tzor, Vayechulu) passed by Daniel 2026-07-05. All 41 captions approved.**
 **2026-07-06 update: the Aleinu caption was revised (see the «revised 2026-07-06» row below) after Daniel cut the "Al kein n'kaveh" paragraph from the printed Aleinu — the approved caption's "mending a broken world" no longer matched the page. New wording is Claude's, in the book's voice, awaiting Daniel's read.**
+**2026-11-11 update (Friday-night print review): fourteen evening rows revised — accuracy (Psalm 99 is not a "psalm of ascent" and is not the last; the Torah names no psalm; Vayechulu is the seventh day, not the first evening; Shalom Rav says nothing of sleep; Modim's "body's small mercies" is Asher Yatzar), duplication with the footnote (Me'ein Sheva, Mi Shebeirach), and the "six psalms" frame moved to the first psalm. Aleinu restores "The seal of every service" by Daniel's ruling of this date. The one "Seasonal Insertions" line is now wired to each of the six seasonal units (it printed on none, because no unit carries that name); Shehecheyanu gains its own. Each row is marked. The Shabbat-morning rows are untouched.**
 
 Each caption is the one-line italic "what's happening now" line that hangs below the accordion, behind the short gold rule, and changes per unit. Voice per `01_STYLE_GUIDE.md` "Translation voice": intimate, embodied, historically grounded, never academic, never instructional — "we…" not "you should…". Each ≤ 20 words. HaShem conventions observed (no captions name the divine except by the book's own idiom).
 
@@ -16,19 +17,20 @@ Two approved reference captions (margin lab): *"Six psalms — one for each day 
 
 | Unit | Caption | Kavanah opening (dedupe) |
 |---|---|---|
-| Yedid Nefesh | *We open by running toward Shabbat — the day comes as a love story, and we go out to meet it with joy.* | "The four stanzas open with letters that spell the four-letter Name…" |
-| Lighting the Candles | *Two flames, and Shabbat begins. We cover our eyes to bless the light before we let ourselves see it.* | "Kindling these lights is a mitzvah the Sages gave us…" |
-| Shalom Aleichem | *We welcome the unseen guests home with us — greeting the angels who, tradition says, walk each of us in.* | "The Talmud imagines two angels walking each of us home…" |
-| Psalm 95 | *The first of the welcoming psalms — an invitation to sing that turns, mid-breath, into a warning not to harden.* | "The psalm turns without warning from pure invitation…" |
-| Psalm 96 | *Six psalms — one for each day of the week just ended — before we rise to greet Shabbat herself.* | "Three times in two short breaths it commands us to sing…" |
-| Psalm 97 | *Still climbing through the six weekday psalms — the earth trembling, awed by something larger than itself, as the far shores go glad.* | "At its heart this coronation psalm plants a seed…" |
-| Psalm 98 | *A new song — harp, trumpets and shofar, every instrument called out by name.* | "Here even nature is drawn into the choir…" |
-| Psalm 99 | *The last of the weekday psalms of ascent — three times it names the Holy One before we reach the storm.* | "Three times this psalm calls God kadósh — holy…" |
-| Psalm 29 | *The thunderstorm psalm that crowns the week — the world’s roar resolving, in its final word, into peace.* | "Seven times this psalm thunders kol Adonai…" |
-| Ana B’koach | *A whispered plea between the psalms and the bride — seven short lines, an ancient reaching to be set free.* | "Seven lines of six words each hide, in their opening letters…" |
-| L’cha Dodi | *We rise and turn to the door: the week is behind us, and Shabbat the bride is arriving now.* | "Solomon Alkabetz signed this hymn by weaving his name…" |
-| Psalm 92 | *Shabbat has arrived — now the first psalm sung inside it, the only one the Torah names for this day.* | "This is the only psalm in the whole book titled 'for the Sabbath day'…" |
-| Psalm 93 | *The psalm of Friday itself — we close the week by singing the very crown creation sang when it was new.* | "Short and surging, this psalm answers the flood…" |
+| Yedid Nefesh | *We begin by longing for closeness, as one longs to be loved.* | "The four stanzas open with letters that spell the four-letter Name…" |
+| Lighting the Candles | *Two lights mark the moment the week ends and Shabbat begins.* | "Kindling these lights is a mitzvah the Sages gave us…" *(revised 2026-11-11, Friday-night print review)* |
+| Shalom Aleichem | *A song greeting the angels of Shabbat and asking their blessing of peace.* | "The Talmud imagines two angels walking each of us home…" |
+| Psalm 95 | *The call is to listen today.* | "The psalm turns without warning from pure invitation…" *(revised 2026-11-11, Friday-night print review)* |
+| Psalm 96 | *All the earth is called to sing.* | "The song belongs to every people, not to us alone." *(2026-11-11)*; revised 2026-11-17, Daniel chose this line from three (R-1117-print-3) |
+| Psalm 97 | *Justice is the foundation, and light is sown for those who do right.* | "At its heart this coronation psalm plants a seed…" |
+| Psalm 98 | *The whole world makes music because justice is coming.* | "Here even nature is drawn into the choir…" *(revised 2026-11-11, Friday-night print review)* |
+| Psalm 99 | *A holiness that loves justice.* | "Three times this psalm calls God kadósh — holy…" *(revised 2026-11-11, Friday-night print review)* *(revised 2026-12-09, R-1208-print-9, Daniel's pick of five candidates; was "Holiness is found where people call out and are answered.")* |
+| Psalm 29 | *The voice of the Eternal in the storm, ending in peace.* | "Seven times this psalm thunders kol Adonai…" |
+| Ana B’koach | *A plea to be untied and set free.* | "Seven lines of six words each hide, in their opening letters…" |
+| L’cha Dodi | *We turn from the week and go out to welcome Shabbat as a bride.* | "Solomon Alkabetz signed this hymn by weaving his name…" |
+| Psalm 92 | *It is good to give thanks, and Shabbat is the day for it.* | "This is the only psalm in the whole book titled 'for the Sabbath day'…" *(revised 2026-11-11, Friday-night print review)* |
+| Psalm 93 | *The world stands firm above the rising waters.* | "Short and surging, this psalm answers the flood…" |
+| Chatzi Kaddish | *A seam in the service: one movement closes, and the next begins.* | *(same caption as its second printing, in the Sh'ma section; R-1226-print-24, 2026-12-26)* |
 
 ---
 
@@ -36,16 +38,16 @@ Two approved reference captions (margin lab): *"Six psalms — one for each day 
 
 | Unit | Caption | Kavanah opening (dedupe) |
 |---|---|---|
-| Bar’chu | *The formal call to prayer — a room of individuals becomes a community, everyone facing the same center.* | "Bar'chu is the formal call to public prayer…" |
-| Ma’ariv Aravim | *Night falls, and the blessing turns cosmic — we are stardust on a small blue speck, one piece of an enormous story.* | "The first blessing before the Sh'ma is a hymn to the daily miracle of nightfall." |
-| Ahavat Olam | *Love as mutual obligation — to those who came before us, those beside us, and most of all those still to come.* | "The second blessing reframes revelation as intimacy…" |
-| The Sh’ma | *The line we say lying down and rising up, and hope to say last of all — Israel’s whole faith in six words.* | "The scribes enlarged the ע of Sh'ma and the ד of echad…" |
-| V’ahavta & Tzitzit | *And now the answer: love with all your heart — bound to the hand, worn on the fringe, spoken to the children.* | *(embedded in the Sh'ma unit; kavanah is the Sh'ma's — see above)* |
-| Emet v’Emunah | *The blessing turns from declaring the One to begging for freedom — belief voiced from a place of powerlessness.* | "This blessing links the Sh'ma to memory…" |
-| Mi Chamocha | *The song at the shore, sung again tonight — the moment slavery broke open and a people first sang free.* | *(embedded in Emet v'Emunah; kavanah names "the song Moses and Miriam sang" — see below on dedupe)* |
-| Hashkivenu | *A prayer for when the dark feels total — trust that there is light, even when we cannot see it yet.* | "Hashkivenu is the prayer of nightfall's vulnerability…" |
-| V’shamru | *Two verses from Sinai, sung: Shabbat as the sign of an unbreakable promise, kept in every generation.* | "These verses from Exodus 31:16–17 name Shabbat as an ot, a 'sign'…" |
-| Chatzi Kaddish | *A hinge in the service — this short Kaddish closes the Sh’ma and its blessings and turns us toward the Amidah.* | "The Chatzi (Half) Kaddish marks a seam in the service…" |
+| Bar’chu | *The call to prayer: the shaliach tzibur calls, and the kahal answers.* | "Bar'chu is the formal call to public prayer…" *(Shabbat row takes the machzor text, R-0922-print-7 / R-0922-print-15, 2026-09-22)* *(revised 2026-11-11, Friday-night print review)* |
+| Ma’ariv Aravim | *Wonder at the turning of day into night, and at our small place in it.* | "The first blessing before the Sh'ma is a hymn to the daily miracle of nightfall." |
+| Ahavat Olam | *Love as mutual obligation to those before us, beside us, and still to come.* | "The second blessing reframes revelation as intimacy…" |
+| The Sh’ma | *The central verse of our teaching; the oneness of it all.* | "The scribes enlarged the ע of Sh'ma and the ד of echad…" *(Shabbat row takes the machzor text, R-0922-print-7 / R-0922-print-15, 2026-09-22)* |
+| V’ahavta & Tzitzit | *What we teach our children shapes the world they inherit.* | *(embedded in the Sh'ma unit; kavanah is the Sh'ma's — see above)* *(Friday night, R-1213-print-3)* |
+| Emet v’Emunah | *We move from declaring oneness to striving toward freedom.* | "This blessing links the Sh'ma to memory…" *(Shabbat row takes the machzor text, R-0922-print-7 / R-0922-print-15, 2026-09-22)* |
+| Mi Chamocha | *The song at the shore, the moment a people first sang itself free.* | *(embedded in Emet v'Emunah; kavanah names "the song Moses and Miriam sang" — see below on dedupe)* *(Shabbat row takes the machzor text, R-0922-print-7 / R-0922-print-15, 2026-09-22)* |
+| Hashkivenu | *Trust that there is shelter in the dark, even when we cannot see it yet.* | "Hashkivenu is the prayer of nightfall's vulnerability…" |
+| V’shamru | *Shabbat is the sign of a promise kept in every generation.* | "These verses from Exodus 31:16–17 name Shabbat as an ot, a 'sign'…" |
+| Chatzi Kaddish | *A seam in the service: one movement closes, and the next begins.* | "The Chatzi (Half) Kaddish marks a seam in the service…" *(Shabbat row takes the machzor text, R-0922-print-7 / R-0922-print-15, 2026-09-22)* |
 
 ---
 
@@ -53,19 +55,19 @@ Two approved reference captions (margin lab): *"Six psalms — one for each day 
 
 | Unit | Caption | Kavanah opening (dedupe) |
 |---|---|---|
-| The Silent Amidah | *Three steps forward, as if entering a small room.* | *(section rubric, not a per-unit kavanah — "The silent Amidah — we rise and pray…")* |
+| The Amidah | *Three steps forward, as if entering a small room.* | *(section rubric, not a per-unit kavanah — "The silent Amidah — we rise and pray…")* |
 | We Open Our Lips | *Before we ask for anything, we ask only to be able to pray — one borrowed verse as the doorway in.* | "A single verse from Psalm 51 is the doorway into the Amidah." |
-| Avot v’Imahot | *We stand in a court we inherited — connected to the past, and obligated to the present because of it.* | "The oldest layer of this blessing names only the patriarchs…" |
-| G’vurot | *We are obligated to a future beyond our own lifetime — the same power that revives holds every debt we owe forward.* | "This siddur prints both, side by side…" |
-| K’dushat HaShem | *Alone and silent, the holiness prayer stays in its oldest, plainest form — three sentences holding one word to the light.* | "In a service with a minyan, this blessing expands into the communal Kedushah." |
-| K’dushat HaYom | *The blessing that changes with the day: tonight it claims rest as something everyone is owed, not earned.* | "The middle blessing of every Amidah changes with the day…" |
-| Avodah | *We ask that what we do because we believe it's for the good turns out, in truth, to be for the good.* | "This blessing once pleaded for the restoration of the Temple sacrifices…" |
-| Modim **«revised»** | *The blessing that stops to count the ordinary — breath, morning, the body’s small mercies — the miracles we forget are miracles.* | "Modim is said with a slight bow, and tradition holds it is the one blessing a person must speak in their own voice…" |
-| Shalom Rav **«revised»** | *The evening’s own plea for peace — shorter than its daytime sister, asking a covering of quiet over Israel and all who sleep tonight.* | "The Amidah ends where it has been reaching all along — shalom…" |
-| Elohai N’tzor **«revised»** | *It begins by asking to guard the tongue, then opens a silence — room to pour in whatever we could not say aloud.* | "The Amidah closes not with a fixed blessing but with a private meditation…" |
-| Vayechulu **«revised»** | *After the long hush of the silent prayer, sound comes back into the room — the very words Genesis uses for the first evening finished.* | "Vayechulu is the Torah's own account of the first Shabbat (Genesis 2)." |
-| Me’ein Sheva | *Friday night’s own communal blessing, sung aloud — a kindness born to let latecomers finish and walk home safe.* | "Me'ein Sheva — 'an echo of the seven' — folds the whole Shabbat Amidah into one blessing…" |
-| Kaddish Shalem | *The full Kaddish seals the Amidah — asking, beyond every praise, that the prayers just offered be received.* | "Kaddish comes in sizes. The Half-Kaddish marks a seam; this, the Full Kaddish, seals a whole service of prayer…" |
+| Imahot v’Avot | *We are connected to the past, and obligated to the present because of it.* | "The oldest layer of this blessing names only the patriarchs…" |
+| G’vurot | *What do we owe those who come after us?* | "This siddur prints both, side by side…" *(Friday night, R-1213-print-3)* |
+| K’dushat HaShem | *Holiness is something people are called to seek every day.* | "In a service with a minyan, this blessing expands into the communal Kedushah." |
+| K’dushat HaYom | *Rest is something everyone is owed, not something earned.* | "The middle blessing of every Amidah changes with the day…" |
+| Avodah | *May the good we intend be the good others receive.* | "This blessing once pleaded for the restoration of the Temple sacrifices…" *(Friday night, R-1213-print-3)* |
+| Modim **«revised»** | *Thanks for the daily wonders we stop noticing.* | "Modim is said with a slight bow, and tradition holds it is the one blessing a person must speak in their own voice…" *(revised 2026-11-11, Friday-night print review)* |
+| Shalom Rav **«revised»** | *A prayer for peace, in every season and at every hour.* | "The Amidah ends where it has been reaching all along — shalom…" *(revised 2026-11-11, Friday-night print review)* |
+| Elohai N’tzor **«revised»** | *A prayer to guard the tongue, and room for whatever could not be said aloud.* | "The Amidah closes not with a fixed blessing but with a private meditation…" |
+| Vayechulu **«revised»** | *Rest is how creation was finished.* | "Vayechulu is the Torah's own account of the first Shabbat (Genesis 2)." *(revised 2026-11-11, Friday-night print review)* |
+| Me’ein Sheva | *The seven blessings of the Amidah, in brief, sung aloud.* | "Me'ein Sheva — 'an echo of the seven' — folds the whole Shabbat Amidah into one blessing…" *(revised 2026-11-11, Friday-night print review)* |
+| Kaddish Shalem | *A request that the prayers just offered be received.* | "Kaddish comes in sizes. The Half-Kaddish marks a seam; this, the Full Kaddish, seals a whole service of prayer…" |
 
 ---
 
@@ -73,20 +75,30 @@ Two approved reference captions (margin lab): *"Six psalms — one for each day 
 
 | Unit | Caption | Kavanah opening (dedupe) |
 |---|---|---|
-| Mi Shebeirach — Healing | *We speak the names aloud, or hold them in the heart — the community turning to care for its own.* | "The classical Mi Shebeirach was a blessing recited over individuals at the Torah…" |
-| Aleinu **«revised 2026-07-06 — awaiting Daniel»** | *The seal of every service: a vision where everyone is obligated to each other — a fantasy of power spoken from powerlessness.* | "Aleinu began as a coronation prayer for the High Holy Days…" *(Prior approved caption — "The charge that seals every service — we bow, then take up the ancient task of mending a broken world." — dangled once the "Al kein n'kaveh" / l'takken olam paragraph was cut, 2026-07-06.)* |
-| Mourner’s Kaddish | *Mourners rise; the community answers, and no one grieves alone — a prayer for the dead with no word for death.* | "The Kaddish never mentions death; it is a soaring praise of life…" |
-| Priestly Blessing | *The oldest words still spoken among us — three lines widening like two hands slowly opening over the room.* | "This is the oldest blessing still in daily use…" |
-| Adon Olam | *The service ends the way it began: in song. Adon Olam is the melody that carries us out.* | "A hymn of pure trust, sung to countless melodies." |
+| Mi Shebeirach | *A prayer for healing of body and spirit.* | "The classical Mi Shebeirach was a blessing recited over individuals at the Torah…" *(revised 2026-11-11, Friday-night print review)* |
+| Aleinu | *We bow and imagine a world made whole.* | "Aleinu began as a coronation prayer for the High Holy Days…" *(Prior approved caption — "The charge that seals every service — we bow, then take up the ancient task of mending a broken world." — dangled once the "Al kein n'kaveh" / l'takken olam paragraph was cut, 2026-07-06.)* *(Shabbat row takes the machzor text, R-0803-588 applied in kind by R-0922-print-15, 2026-09-22. It drops "The seal of every service", which is true in this book; flagged to Daniel in RETURN-PHASE-A-SWEEP-2026-09-22.)* *(revised 2026-11-11, Friday-night print review)* *(Friday night, R-1213-print-3)* |
+| Mourner’s Kaddish | *A prayer of praise, said by those in mourning.* | "The Kaddish never mentions death; it is a soaring praise of life…" *(Shabbat row takes the machzor text, R-0922-print-7 / R-0922-print-15, 2026-09-22)* *(R-1111-print-19, Friday night, Daniel 2026-11-11: “Mourners rise” removed, the last posture cue in that book; the morning book and the machzor keep the older line)* |
+| Birkat Kohanim | *Blessing is something every person can give.* | "This is the oldest blessing still in daily use…" |
+| Adon Olam | *A song of trust to carry us out the door.* | "A hymn of pure trust, sung to countless melodies." *(revised 2026-11-11, Friday-night print review)* |
+| Yigdal | *Maimonides’ thirteen principles, set to song.* | *(added 2026-11-12, R-1111-print-58; the morning book's line)* |
+| Kiddush | *Time becomes holy when people stop and say so together.* | "Kiddush means 'sanctification': we do not merely welcome Shabbat — we declare it holy, aloud, over a full cup…" *(moved here from the back matter 2026-11-12, R-1111-print-75)* |
 
 ---
 
-## 5 · Back Matter — Seasonal Insertions & Kiddush
+## 5 · Back Matter — Additions (renamed 2026-11-12, R-1111-print-76, once Kiddush moved to Concluding; was "Additions & Kiddush", R-1111-print-60)
 
 | Unit | Caption | Kavanah opening (dedupe) |
 |---|---|---|
-| Seasonal Insertions | *The words we fold in only when the calendar asks — festival, new moon, the days the Book of Life lies open.* | *(unit-level rubric: "The everyday Friday-night pages stay clean. These are the words we add…")* |
-| Kiddush | *We lift the cup and say it aloud: Shabbat is holy — the world made, and a people set free, in one blessing.* | "Kiddush means 'sanctification': we do not merely welcome Shabbat — we declare it holy, aloud, over a full cup…" |
+| Seasonal Insertions | *Added on particular days of the year.* | *(unit-level rubric: "The everyday Friday-night pages stay clean. These are the words we add…")* |
+| Ya’aleh V’yavo | *Added on particular days of the year.* | *(2026-11-11: the family line, printed on this unit — one caption for the family, Daniel 2026-07-05)* |
+| Al HaNisim | *Added on particular days of the year.* | *(2026-11-11: the family line, printed on this unit — one caption for the family, Daniel 2026-07-05)* |
+| Remember Us for Life | *Added on particular days of the year.* | *(2026-11-11: the family line, printed on this unit — one caption for the family, Daniel 2026-07-05)* |
+| Festival Kiddush | *Added on particular days of the year.* | *(2026-11-11: the family line, printed on this unit — one caption for the family, Daniel 2026-07-05)* |
+| Hanukkah Candles | *Added on particular days of the year.* | *(new 2026-12-09, R-1209-print-9: the family line, as on the other additions)* |
+| Shehecheyanu | *A blessing for having lived to see this moment.* | *(new 2026-11-11: the unit opens its own page and printed no caption)* |
+| K’dushat HaYom for Festivals | *Added on particular days of the year.* | *(new 2026-12-07, R-1207-print-6, DRAFT: the family line, as on the other additions)* |
+| Psalm 27 | *The psalm of the season, said morning and evening from Elul through Sukkot.* | *(new 2026-11-12, R-1111-print-82: the machzor's caption in kind, without its dash)* |
+| Counting the Omer | *Added on particular days of the year.* | *(2026-11-11: the family line, printed on this unit — one caption for the family, Daniel 2026-07-05)* |
 
 ---
 
@@ -106,7 +118,7 @@ These are the tightest dedupe cases — the kavanah opens on the same idea the c
 
 1. **Mi Chamocha.** This is not a standalone accordion unit — it lives *inside* Emet v'Emunah (same content file, same kavanah), and the section opener lists it separately. If the rail treats it as its own unit it needs a caption; if not, drop it. My caption also risks colliding with the kavanah, which already calls it "the song Moses and Miriam sang at the sea." **Needs Daniel's call on whether it's a unit at all.**
 2. **V'ahavta & Tzitzit.** Same structural problem — embedded in the Sh'ma file with no separate kavanah. The opener lists it; the content doesn't break it out. My caption assumes it *is* rail-visible. If it is, confidence is low because there's no kavanah to dedupe against, so the caption is doing all the interpretive work alone (and "the answer" framing leans on Ahavat Olam's "we love because we have first been loved," which is a different unit).
-3. **The Silent Amidah.** There's no per-unit kavanah here — only a section rubric ("we rise and pray these seven blessings, each at our own pace"). My caption restates the rubric. It reads more as a section-opener line than a per-unit caption, and it will sit adjacent to "We Open Our Lips," which is the real first unit. Daniel may want this slot to carry the *three-steps-in / bow* choreography note instead, or to be blank and let "We Open Our Lips" be the first captioned unit.
+3. **The Silent Amidah** — *renamed to* **The Amidah** *by R-0803-546(2) (2026-08-27); the caption text is unchanged, and the AR-3 id `…the-silent-amidah@…` deliberately keeps the old slug, paired in each manifest's `_aliases`. The two prose mentions in this section and the next are the original 2026-07 authoring notes and are left as written, as history.* There's no per-unit kavanah here — only a section rubric ("we rise and pray these seven blessings, each at our own pace"). My caption restates the rubric. It reads more as a section-opener line than a per-unit caption, and it will sit adjacent to "We Open Our Lips," which is the real first unit. Daniel may want this slot to carry the *three-steps-in / bow* choreography note instead, or to be blank and let "We Open Our Lips" be the first captioned unit.
 
 ### Two notes on scope
 
@@ -127,48 +139,62 @@ sub-mark units.
 
 ```typst
 #let captions = (
-  "Yedid Nefesh": "We open by running toward Shabbat — the day comes as a love story, and we go out to meet it with joy.",
-  "Lighting the Candles": "Two flames, and Shabbat begins. We cover our eyes to bless the light before we let ourselves see it.",
-  "Shalom Aleichem": "We welcome the unseen guests home with us — greeting the angels who, tradition says, walk each of us in.",
-  "Psalm 95": "The first of the welcoming psalms — an invitation to sing that turns, mid-breath, into a warning not to harden.",
-  "Psalm 96": "Six psalms — one for each day of the week just ended — before we rise to greet Shabbat herself.",
-  "Psalm 97": "Still climbing through the six weekday psalms — the earth trembling, awed by something larger than itself, as the far shores go glad.",
-  "Psalm 98": "A new song — harp, trumpets and shofar, every instrument called out by name.",
-  "Psalm 99": "The last of the weekday psalms of ascent — three times it names the Holy One before we reach the storm.",
+  "Yedid Nefesh": "We begin by longing for closeness, as one longs to be loved.",
+  "Lighting the Candles": "Two lights mark the moment the week ends and Shabbat begins.",
+  "Shalom Aleichem": "A song greeting the angels of Shabbat and asking their blessing of peace.",
+  "Psalm 95": "The call is to listen today.",
+  "Psalm 96": "All the earth is called to sing.",
+  "Psalm 97": "Justice is the foundation, and light is sown for those who do right.",
+  "Psalm 98": "The whole world makes music because justice is coming.",
+  "Psalm 99": "A holiness that loves justice.",
   "Psalm 29": "The thunderstorm psalm that crowns the week — the world's roar resolving, in its final word, into peace.",
-  "Ana B'koach": "A whispered plea between the psalms and the bride — seven short lines, an ancient reaching to be set free.",
-  "L'cha Dodi": "We rise and turn to the door: the week is behind us, and Shabbat the bride is arriving now.",
-  "Psalm 92": "Shabbat has arrived — now the first psalm sung inside it, the only one the Torah names for this day.",
-  "Psalm 93": "The psalm of Friday itself — we close the week by singing the very crown creation sang when it was new.",
-  "Bar'chu": "The formal call to prayer — a room of individuals becomes a community, everyone facing the same center.",
-  "Ma'ariv Aravim": "Night falls, and the blessing turns cosmic — we are stardust on a small blue speck, one piece of an enormous story.",
-  "Ahavat Olam": "Love as mutual obligation — to those who came before us, those beside us, and most of all those still to come.",
-  "The Sh'ma": "The line we say lying down and rising up, and hope to say last of all — Israel's whole faith in six words.",
-  "V'ahavta & Tzitzit": "And now the answer: love with all your heart — bound to the hand, worn on the fringe, spoken to the children.",
-  "Emet v'Emunah": "The blessing turns from declaring the One to begging for freedom — belief voiced from a place of powerlessness.",
-  "Mi Chamocha": "The song at the shore, sung again tonight — the moment slavery broke open and a people first sang free.",
-  "Hashkivenu": "A prayer for when the dark feels total — trust that there is light, even when we cannot see it yet.",
-  "V'shamru": "Two verses from Sinai, sung: Shabbat as the sign of an unbreakable promise, kept in every generation.",
-  "Chatzi Kaddish": "A hinge in the service — this short Kaddish closes the Sh'ma and its blessings and turns us toward the Amidah.",
-  "The Silent Amidah": "Three steps forward, as if entering a small room.",
-  "Avot v'Imahot": "We stand in a court we inherited — connected to the past, and obligated to the present because of it.",
-  "G'vurot": "We are obligated to a future beyond our own lifetime — the same power that revives holds every debt we owe forward.",
-  "K'dushat HaShem": "Alone and silent, the holiness prayer stays in its oldest, plainest form — three sentences holding one word to the light.",
-  "K'dushat HaYom": "The blessing that changes with the day: tonight it claims rest as something everyone is owed, not earned.",
-  "Avodah": "We ask that what we do because we believe it's for the good turns out, in truth, to be for the good.",
-  "Modim": "The blessing that stops to count the ordinary — breath, morning, the body's small mercies — the miracles we forget are miracles.",
-  "Shalom Rav": "The evening's own plea for peace — shorter than its daytime sister, asking a covering of quiet over Israel and all who sleep tonight.",
-  "Elohai N'tzor": "It begins by asking to guard the tongue, then opens a silence — room to pour in whatever we could not say aloud.",
-  "Vayechulu": "After the long hush of the silent prayer, sound comes back into the room — the very words Genesis uses for the first evening finished.",
-  "Me'ein Sheva": "Friday night's own communal blessing, sung aloud — a kindness born to let latecomers finish and walk home safe.",
-  "Kaddish Shalem": "The full Kaddish seals the Amidah — asking, beyond every praise, that the prayers just offered be received.",
-  "Mi Shebeirach — Healing": "We speak the names aloud, or hold them in the heart — the community turning to care for its own.",
-  "Aleinu": "The seal of every service: a vision where everyone is obligated to each other — a fantasy of power spoken from powerlessness.",
-  "Mourner's Kaddish": "Mourners rise; the community answers, and no one grieves alone — a prayer for the dead with no word for death.",
-  "Priestly Blessing": "The oldest words still spoken among us — three lines widening like two hands slowly opening over the room.",
-  "Adon Olam": "The service ends the way it began: in song. Adon Olam is the melody that carries us out.",
-  "Seasonal Insertions": "The words we fold in only when the calendar asks — festival, new moon, the days the Book of Life lies open.",
-  "Kiddush": "We lift the cup and say it aloud: Shabbat is holy — the world made, and a people set free, in one blessing.",
+  "Ana B'koach": "A plea to be untied and set free.",
+  "L'cha Dodi": "We turn from the week and go out to welcome Shabbat as a bride.",
+  "Psalm 92": "It is good to give thanks, and Shabbat is the day for it.",
+  "Psalm 93": "The world stands firm above the rising waters.",
+  // (Shabbat row takes the machzor text, R-0922-print-7 / R-0922-print-15, 2026-09-22)
+  "Bar'chu": "The call to prayer: the shaliach tzibur calls, and the kahal answers.",
+  "Ma'ariv Aravim": "Wonder at the turning of day into night, and at our small place in it.",
+  "Ahavat Olam": "Love as mutual obligation to those before us, beside us, and still to come.",
+  // (Shabbat row takes the machzor text, R-0922-print-7 / R-0922-print-15, 2026-09-22)
+  "The Sh'ma": "The central verse of our teaching; the oneness of it all.",
+  // Friday night, R-1213-print-3
+  "V'ahavta & Tzitzit": "What we teach our children shapes the world they inherit.",
+  // (Shabbat row takes the machzor text, R-0922-print-7 / R-0922-print-15, 2026-09-22)
+  "Emet v'Emunah": "We move from declaring oneness to striving toward freedom.",
+  // (Shabbat row takes the machzor text, R-0922-print-7 / R-0922-print-15, 2026-09-22)
+  "Mi Chamocha": "The song at the shore, the moment a people first sang itself free.",
+  "Hashkivenu": "Trust that there is shelter in the dark, even when we cannot see it yet.",
+  "V'shamru": "Shabbat is the sign of a promise kept in every generation.",
+  // (Shabbat row takes the machzor text, R-0922-print-7 / R-0922-print-15, 2026-09-22)
+  "Chatzi Kaddish": "A seam in the service: one movement closes, and the next begins.",
+  "The Amidah": "Three steps forward, as if entering a small room.",
+  "Imahot v'Avot": "We are connected to the past, and obligated to the present because of it.",
+  "G'vurot": "What do we owe those who come after us?",
+  "K'dushat HaShem": "Holiness is something people are called to seek every day.",
+  "K'dushat HaYom": "Rest is something everyone is owed, not something earned.",
+  // Friday night, R-1213-print-3
+  "Avodah": "May the good we intend be the good others receive.",
+  // (machzor row updated per R-0803-582, 2026-08-28; Shabbat text queued post-RH)
+  "Modim": "Thanks for the daily wonders we stop noticing.",
+  "Shalom Rav": "A prayer for peace, in every season and at every hour.",
+  "Elohai N'tzor": "A prayer to guard the tongue, and room for whatever could not be said aloud.",
+  "Vayechulu": "Rest is how creation was finished.",
+  "Me'ein Sheva": "The seven blessings of the Amidah, in brief, sung aloud.",
+  "Kaddish Shalem": "A request that the prayers just offered be received.",
+  "Mi Shebeirach": "A prayer for healing of body and spirit.",
+  "Aleinu": "We bow and imagine a world made whole.",
+  // (Shabbat row takes the machzor text, R-0922-print-7 / R-0922-print-15, 2026-09-22)
+  "Mourner's Kaddish": "A prayer of praise, said by those in mourning.",
+  "Birkat Kohanim": "Blessing is something every person can give.",
+  "Adon Olam": "A song of trust to carry us out the door.",
+  "Yigdal": "Maimonides' thirteen principles, set to song.",
+  "Seasonal Insertions": "Added on particular days of the year.",
+  "Hanukkah Candles": "Added on particular days of the year.",
+  "Shehecheyanu": "A blessing for having lived to see this moment.",
+  "K’dushat HaYom for Festivals": "Added on particular days of the year.",
+  "Psalm 27": "The psalm of the season, said morning and evening from Elul through Sukkot.",
+  "Kiddush": "Time becomes holy when people stop and say so together.",
 )
 ```
 
@@ -178,7 +204,7 @@ sub-mark units.
 
 *Folded 2026-07-11 (Code) from `planning/shacharit/CAPTIONS-DRAFT.md` (Cowork draft, 2026-07-10). This is the source-of-truth caption text for the morning volume; the wired dictionary lives in `build/typst/editions/shabbat-shacharit.typ` `_captions` (edit here first, then re-wire there — never the dict alone). Voice/format match the evening section above. Units marked* (reuse evening) *reuse the evening caption verbatim so the two books speak with one voice.*
 
-## I · Awakening (Birchot HaShachar)
+## I · Morning Blessings (Birchot HaShachar)
 
 | Unit | Caption |
 |---|---|
@@ -189,8 +215,8 @@ sub-mark units.
 | Birchot HaShachar | *Blessings for the mundanely miraculous moments of the morning.* |
 | Birkot HaTorah | *A blessing over learning — that our days should be full of growth.* |
 | Eilu D’varim | *Torah as a process that is lived and nurtured and grown.* |
-| Hareini | *One intention before we begin: to love your neighbor as yourself.* |
-| Hineh Mah Tov | *A pilgrim song of the plainest good — kin, together — turning the room into what it sings.* |
+| Hareini | *One intention before we begin: to love your neighbor as yourself.* | |
+| Hineh Mah Tov | *A pilgrim song: how good it is when kin sit together.* |
 | Lev Tahor | *One verse of return — not "make me good," but "make me new," from the inside.* |
 | Hodu | *The smallest whole prayer — give thanks, it is good, the love is forever.* |
 
@@ -208,18 +234,18 @@ sub-mark units.
 | Psalm 147 | *The One who names every star also heals the broken-hearted.* |
 | Psalm 148 | *All creation in one chorus — angels, stars, sea-monsters, cedars, rulers, children.* |
 | Psalm 149 | *A new song, with dancing — and a hard turn toward judgment we print whole.* |
-| Psalm 150 | *The last psalm — every instrument, until the song is handed to everything that breathes.* |
+| Psalm 150 | *The final psalm. A call to express our joy with every instrument and every voice.* | *(Shabbat row takes the machzor text, R-0922-print-7 / R-0922-print-15, 2026-09-22)* |
 | Yehi Chevod | *A mosaic of verses — we make our plans, but a deeper counsel holds.* |
 | Az Yashir | *The first song in the Torah — sung on the far shore, in freedom’s first hour.* (NOT gold — see CONVERGENCE-MAP §1 Pillar 5) |
 | Nishmat Kol Chai | *If our mouths were oceans of song, still not enough — and we praise anyway.* |
 | Shochein Ad | *Praise rising through the upright, the just, the faithful — into the whole assembly.* |
-| Yishtabach | *The seal of the verses of song — fifteen sh’vachot, closing the full path through P’sukei D’zimra.* |
+| Yishtabach | *As Baruch She’amar opened this liturgical section, Yishtabach closes it.* | *(Shabbat row takes the machzor text, R-0922-print-7 / R-0922-print-15, 2026-09-22)* |
 | Psalm 100 | *The thanksgiving psalm — serve with joy, come before the Presence with song.* |
 | Psalm 91 | *A psalm of shelter — sung against fear itself, choosing trust over dread.* |
 | Psalm 92 | *The song for the day of Shabbat — pointing past the week toward the day that is all rest.* |
 | Psalm 93 | *The psalm of Friday itself — creation crowned, the world standing firm against the flood.* |
 | Psalm 84 | *How lovely is Your dwelling — even the sparrow finds a home; the valley of tears becomes a place of springs.* |
-| Chatzi Kaddish | *A seam in the service — the psalms of praise are sealed, and we turn toward Bar’chu, the call to prayer.* | *(moved from Awakening — Wave B seats it before Bar'chu, R-0803-113/R-0803-118)* |
+| Chatzi Kaddish | *A seam in the service: one movement closes, and the next begins.* | *(moved from Awakening — Wave B seats it before Bar'chu, R-0803-113/R-0803-118)* *(Shabbat row takes the machzor text, R-0922-print-7 / R-0922-print-15, 2026-09-22)* |
 
 *Note (service order): the specs run Ps 100 · 91 · 92 · 93 · 84 after Yishtabach (CRC's sung practice) — liturgically non-standard; captions follow the drafted order. Ps 92/93 reuse the evening captions' theme in a morning key.*
 
@@ -227,28 +253,28 @@ sub-mark units.
 
 | Unit | Caption |
 |---|---|
-| Bar’chu | *We call one another to bless — turning toward each other like spokes toward one center.* |
+| Bar’chu | *The call to prayer: the shaliach tzibur calls, and the kahal answers.* |
 | Yotzer Or | *The first blessing of the Sh’ma — a moment of smallness, of taking a cosmic perspective.* |
 | Ahavah Rabbah | *The second blessing of the Sh’ma — our connections and obligations to each other.* |
-| The Sh’ma | *(reuse evening)* *The line we say lying down and rising up, and hope to say last of all — Israel’s whole faith in six words.* |
-| V’ahavta & Tzitzit | *The first paragraph of the Sh'ma, and the fringes that remember it — we must live our values, not just proclaim them.* |
-| Emet v’Yatziv | *The Sh’ma’s last word, carried over and answered: what we just said is true — and the blessing of g’ulah begins.* |
-| Mi Chamocha | *The song at the shore, sung again this morning — the moment slavery broke open and a people first sang free.* |
+| The Sh’ma | *(reuse evening)* *The central verse of our teaching; the oneness of it all.* | *(Shabbat row takes the machzor text, R-0922-print-7 / R-0922-print-15, 2026-09-22)* |
+| V’ahavta & Tzitzit | *A hope that if we live the best of our values, the world will be different.* | *(Shabbat row takes the machzor text, R-0922-print-7 / R-0922-print-15, 2026-09-22)* |
+| Emet v’Yatziv | *The seam between the Sh’ma and our vision of a redeemed world.* | *(Shabbat row takes the machzor text, R-0922-print-7 / R-0922-print-15, 2026-09-22)* |
+| Mi Chamocha | *The song at the shore, the moment a people first sang itself free.* | *(Shabbat row takes the machzor text, R-0922-print-7 / R-0922-print-15, 2026-09-22)* |
 
 ## IV · The Amidah — The Standing Prayer
 
 | Unit | Caption |
 |---|---|
 | We Open Our Lips | *Before we ask for anything, we ask only to be able to pray — one borrowed verse as the doorway in.* |
-| Avot v’Imahot | *(reuse evening)* *We stand in a court we inherited — connected to the past, and obligated to the present because of it.* |
-| G’vurot | *(reuse evening)* *We are obligated to a future beyond our own lifetime — the same power that revives holds every debt we owe forward.* |
-| Kedushah | *When the Amidah is sung aloud, the room becomes one voice — reaching for the song the prophets heard the angels sing.* |
+| Imahot v’Avot | *(reuse evening)* *We are connected to the past, and obligated to the present because of it.* |
+| G’vurot | *We are obligated to a future beyond our own lifetime.* |
+| Kedushah | *The verses the prophets heard the angels sing, said aloud in the Amidah.* |
 | K’dushat HaYom | *The Shabbat blessing: rest not as something earned, but as something everyone is owed.* |
-| Avodah | *(reuse evening)* *We ask that what we do because we believe it's for the good turns out, in truth, to be for the good.* |
-| Modim | *(reuse evening)* *The blessing that stops to count the ordinary — breath, morning, the body’s small mercies — the miracles we forget are miracles.* |
-| Birkat Kohanim | *The oldest blessing we have — Aaron’s words, lifted over the whole room.* |
+| Avodah | *Our prayer that our impact matches our intentions.* | *(Shabbat row takes the machzor text, R-0922-print-7 / R-0922-print-15, 2026-09-22)* |
+| Modim | *(reuse evening)* *The blessing that stops to count the ordinary — breath, morning, the body’s small mercies — the miracles we forget are miracles.* | |
+| Birkat Kohanim | *Birkat Kohanim, the traditional blessing of the priests.* | *(Shabbat row takes the machzor text, R-0922-print-7 / R-0922-print-15, 2026-09-22)* |
 | Sim Shalom | *The Amidah ends where it has been reaching all along — peace, the whole word for wholeness.* (NOT gold — the gold peace-line is Oseh Shalom) |
-| Elohai N’tzor | *(reuse evening)* *It begins by asking to guard the tongue, then opens a silence — room to pour in whatever we could not say aloud.* |
+| Elohai N’tzor | *(reuse evening)* *A prayer to guard the tongue, and room for whatever could not be said aloud.* |
 
 ## V · The Torah Service
 
@@ -258,27 +284,27 @@ sub-mark units.
 | Vay’hi Binso’a | *The ark opens; we carry the Torah out, as Moses moved it through the wilderness.* |
 | Av HaRachamim | *A memorial for communities martyred "for the sanctification of the Name."* |
 | Sh’ma | *The Sh’ma to a raised scroll — call and response — as we repeat these ancient words.* |
-| L’cha Adonai HaGedulah | *The hakafah — the Torah walks among us; we reach to touch it as it passes.* |
+| L’cha Adonai HaGedulah | *The melodies of the hakafah as the Torah is carried.* | *(Shabbat row takes the machzor text, R-0922-print-7 / R-0922-print-15, 2026-09-22)* |
 | Blessing Before the Torah | *We bless before we read — Bar’chu again, this time a doorway into the words.* |
 | Blessing After the Torah | *A blessing as we close the Torah reading.* |
 | Birkat HaGomel | *A blessing for coming through — thanks for a goodness we did not earn.* |
 | Mi Shebeirach — Healing | *We name those in need of healing — a complete healing of body and spirit.* |
 | El Na R’fa Na | *Moses’ five-word plea for his sister — our cry for all who are ill.* |
 | V’zot HaTorah | *The scroll lifted open — we point and sing: this is the Torah itself.* (gold — Torah-lift pillar) |
-| Haftarah Blessing | *Before the prophets: a blessing for those who spoke truth in truth.* |
-| Blessings After the Haftarah | *Four blessings after the prophets — the words are true, so let the promise be kept.* |
+| Haftarah Blessing | *A selection from the prophets, complementing the traditional Torah reading.* | *(Shabbat row takes the machzor text, R-0922-print-7 / R-0922-print-15, 2026-09-22)* |
+| Blessings After the Haftarah | *Four blessings after the prophets — the words are true, so let the promise be kept.* | |
 | Blessing the New Month | *On the Shabbat before the new moon: we bless the month to come.* |
 | Y’halelu | *The Torah lifted to go home — one last call and answer.* |
 | Psalm 29 | *Seven times the voice of HaShem — thunder, then, at the end, peace.* |
-| Eitz Chayim | *The scroll goes home — a tree of life — turn us back, make our days new.* |
+| Eitz Chayim | *The scroll goes home, a tree of life, turn us back, make our days anew.* | *(Shabbat row takes the machzor text, R-0922-print-7 / R-0922-print-15, 2026-09-22)* |
 
 ## VI · Concluding
 
 | Unit | Caption |
 |---|---|
 | Ein Keloheinu | *A ladder of four names for the One, sung twice over — the letters themselves spelling* amen. |
-| Aleinu | *(reuse evening)* *The seal of every service: a vision where everyone is obligated to each other — a fantasy of power spoken from powerlessness.* |
-| Mourner’s Kaddish | *(reuse evening)* *Mourners rise; the community answers, and no one grieves alone — a prayer for the dead with no word for death.* |
+| Aleinu | *(reuse evening)* *Born as a coronation song, a fantasy of power spoken from powerlessness.* | *(Shabbat row takes the machzor text, R-0803-588 applied in kind by R-0922-print-15, 2026-09-22. It drops "The seal of every service", which is true in this book; flagged to Daniel in RETURN-PHASE-A-SWEEP-2026-09-22.)* |
+| Mourner’s Kaddish | *(reuse evening)* *A prayer of praise, said by those in mourning.* | *(Shabbat row takes the machzor text, R-0922-print-7 / R-0922-print-15, 2026-09-22)* |
 | Kaddish Shalem | *The full Kaddish seals the service — asking, beyond every praise, that the prayers just offered be received.* |
 | Adon Olam | *(reuse evening)* *The service ends the way it began: in song. Adon Olam is the melody that carries us out.* |
 | Yigdal | *Maimonides’ thirteen principles, set to song.* |
@@ -317,9 +343,10 @@ future caption, this file is edited first and the dict re-wired from it.*
 
 | Unit | Caption |
 |---|---|
-| Hineni | *Before the day’s first blessing, the one who leads tells the truth: unworthy, and doing it anyway — for us.* |
-| Modah / Modeh Ani | *The first words of the day — gratitude for another chance at life.* |
-| Chatzi Kaddish | *A seam in the service — one movement closes, and the next begins.* |
+| Hineni | *Before the day’s first blessing, a traditional moment of humility.* | *(R-0803-588, the Shacharit/closing sittings, 2026-08-28)* |
+| Modah Ani | *The first words of the day — gratitude for another chance at life.* |
+| Hareini | *We begin, as we do every morning, with gratitude.* | *(R-0803-588, the Shacharit/closing sittings, 2026-08-28)* |
+| Chatzi Kaddish | *A seam in the service: one movement closes, and the next begins.* | *(R-0803-582, the Erev-RH sitting, 2026-08-28)* |
 
 *HaMelech **RETIRED** (R-0803-511, landed 2026-08-24, READ-WAVE-2): HaMelech integrates into
 Yishtabach and loses its separate heading, so the row above is gone and so are the unit id,
@@ -345,6 +372,19 @@ after HaMelech), which is given up with the move.
 The unit's AR-3 id moved with it — `awakening.hineni@rh-shacharit` (`hineni.typ:31`), matching
 the section it now prints in.
 
+**Hineni reworded again (R-0803-588, the Shacharit/closing sittings, 2026-08-28).** The row
+above now reads *"a traditional moment of humility"* in place of the R-0803-198 wording
+quoted just above (*"the one who leads tells the truth: unworthy, and doing it anyway — for
+us"*) — kept here as the prior text of record. Composed for this wave; not shared with any
+Shabbat volume.
+
+**Hareini is now machzor-owned and no longer inherited (R-0803-588, the Shacharit/closing
+sittings, 2026-08-28).** The row above replaces this unit's former place in the "Morning
+front + Birchot HaShachar" inherited list below — the machzor's caption now reads *"We begin,
+as we do every morning, with gratitude"* in place of the Shacharit volume's *"One intention
+before we begin: to love your neighbor as yourself,"* which is unchanged and queued for
+reconciliation post-RH (see the Shacharit row above).
+
 **Awakening cuts (R-0803-199, 2026-08-11, WAVE-SH).** *Hineh Mah Tov*, *Lev Tahor* and
 *Hodu* are cut from the machzor's Awakening (the movement now prints from the machzor fork
 `content/rosh-hashanah/awakening-rh.typ`); their rows left the wired dict and the inherited
@@ -365,18 +405,22 @@ per-unit captions, listed as inherited just below.
 
 ### Inherited verbatim from the Shacharit volume — do not edit here
 
-These 11 machzor captions are **byte-identical** to their `shabbat-shacharit` rows above, so
+These 8 machzor captions are **byte-identical** to their `shabbat-shacharit` rows above, so
 they are recorded by reference rather than duplicated (one caption, one home — the dedupe
 rule applies to this file too). Change the Shacharit row and re-wire BOTH dicts. *(Was 28:
 Hineh Mah Tov, Lev Tahor and Hodu left the list with their units' cut — R-0803-199,
 2026-08-11, WAVE-SH; Psalm 100 left the same way when the machzor dropped its call —
 R-0803-251.6, 2026-08-15, WAVE 2; Modeh Ani left the list when it became a
-machzor-owned row — R-0803-513(13), 2026-08-24, READ-WAVE-2.)*
+machzor-owned row — R-0803-513(13), 2026-08-24, READ-WAVE-2. Was 11 as of that count: Hareini,
+Psalm 150 and Yishtabach leave the list here — R-0803-588, the Shacharit/closing sittings,
+2026-08-28 — when the machzor's captions for all three diverge from the Shacharit volume's
+wording; they move to explicit machzor-owned rows above and below, and the Shacharit rows
+keep their text, annotated queued post-RH.)*
 
 *Morning front + Birchot HaShachar:* Mah Tovu · Asher Yatzar · Elohai N’shamah ·
-Birchot HaShachar · Birkot HaTorah · Eilu D’varim · Hareini
+Birchot HaShachar · Birkot HaTorah · Eilu D’varim
 
-*P'sukei D'Zimra:* Baruch She’amar · Ashrei · Psalm 150 · Yishtabach
+*P'sukei D'Zimra:* Baruch She’amar · Ashrei
 
 *(Was 16. Hodu — David’s Song, Mizmor Shir, Psalm 146, Psalm 147, Psalm 148, Psalm 149,
 Yehi Chevod, Az Yashir, Nishmat Kol Chai, Shochein Ad, Psalm 91, Psalm 92, Psalm 93 and
@@ -384,49 +428,69 @@ Psalm 84 left the list with their units' cut — R-0803-487(1), 2026-08-20, WAVE
 machzor's P'sukei D'zimra adopted Mishkan HaNefesh's selection and nineteen units became
 eight. Their Shacharit rows above are UNCHANGED and must stay: that volume still prints
 them. Psalm 27 is now a P'sukei unit here too and keeps its single Concluding caption — one
-caption, one home, true at both printings, R-0803-489(2).)*
+caption, one home, true at both printings, R-0803-489(2). Psalm 150 and Yishtabach left this
+list in turn — R-0803-588, 2026-08-28 — see the note above.)*
 
 ### Machzor-only rows, composed for this volume (R-0803-488(6))
-*(Psalm 121's wording is Daniel's live pick, R-0803-495(4) — it supersedes the wave's draft row and leaves the veto register as executed authority.)*
+*(Psalm 121's wording is Daniel's live pick, R-0803-495(4) — it supersedes the wave's draft row and leaves the veto register as executed authority. Psalm 150 and Yishtabach below are added by R-0803-588, the Shacharit/closing sittings, 2026-08-28, when their captions diverge from the Shacharit volume's — see the inherited-list note above.)*
 
 | Unit | Caption |
 |---|---|
 | Psalm 121 | *An ancient psalm for the dark nights of the soul.* |
+| Psalm 150 | *The final psalm. A call to express our joy with every instrument and every voice.* | *(R-0803-588, the Shacharit/closing sittings, 2026-08-28)* |
+| Yishtabach | *As Baruch She’amar opened this liturgical section, Yishtabach closes it.* | *(R-0803-588, the Shacharit/closing sittings, 2026-08-28)* |
 
 ## II · Sh'ma & Its Blessings *(shared-include — inherits the Sh'ma-p2 design)*
 
 | Unit | Caption |
 |---|---|
-| Bar’chu | *The formal call to prayer — a room of individuals becomes a community, everyone facing the same center.* |
+| Bar’chu | *The formal call to prayer, a room of individuals becomes a community.* | *(R-0803-588, the Shacharit/closing sittings, 2026-08-28)* |
 | Yotzer Or | *The first blessing of the Sh’ma — a moment of smallness, of taking a cosmic perspective.* |
 | Ahavah Rabbah | *The second blessing of the Sh’ma — our connections and obligations to each other.* |
-| The Sh’ma | *The line we say lying down and rising up, and hope to say last of all — Israel’s whole faith in six words.* |
-| V’ahavta | *The first paragraph of the Sh’ma — we must live our values, not just proclaim them.* |
-| Emet v’Yatziv | *The Sh’ma’s last word, carried over and answered: what we just said is true — and the blessing of g’ulah begins.* |
-| Mi Chamocha | *The song at the shore, sung again — the moment a people first sang itself free.* |
+| The Sh’ma | *The central verse of our teaching; the oneness of it all.* | *(R-0803-582, the Erev-RH sitting, 2026-08-28)* |
+| V’ahavta | *A hope that if we live the best of our values, the world will be different.* | *(R-0803-588, the Shacharit/closing sittings, 2026-08-28)* |
+| Emet v’Yatziv | *The seam between the Sh’ma and our vision of a redeemed world.* | *(R-0803-588, the Shacharit/closing sittings, 2026-08-28)* |
+| Mi Chamocha | *The song at the shore, the moment a people first sang itself free.* | *(R-0803-582, the Erev-RH sitting, 2026-08-28)* |
 
 *(Emet v’Yatziv is NEW to this list — R-0803-488(5), 2026-08-20, WAVE-MK: the pair become
 peers with our house header, a named departure from Mishkan HaNefesh's headless page. This
 book heads one of the pair and not the other, where MHN heads neither. Composed, and on
-Daniel's veto register. The Shacharit volume already carried the unit and is untouched.)*
+Daniel's veto register. The Shacharit volume already carried the unit and is untouched.
+Reworded again — R-0803-588, the Shacharit/closing sittings, 2026-08-28 — see the row above;
+the Shacharit volume's row (section III below) keeps its prior text, annotated queued
+post-RH.)*
+
+*(Bar’chu is shared with its Erev Ma’ariv row below (VII) — one dict key, two print
+locations — so its R-0803-588 reword lands at both rows. V’ahavta’s new wording above happens
+to converge on the Erev-RH sitting's existing "V’ahavta & Tzitzit" row (VII, R-0803-582): not
+a further rename, just two independently-keyed captions landing on the same sentence. The
+Shabbat-volume "V’ahavta & Tzitzit" rows (Kabbalat Shabbat II, Shacharit III) are a distinct
+key from this bare "V’ahavta" and are left unannotated here — no documented reuse relationship
+was found between them, so none is assumed.)*
 
 ## III · The Amidah — The Day of Remembrance
 
 | Unit | Caption |
 |---|---|
-| The Silent Amidah | *Three steps forward, as if entering a small room.* |
-| Avot v’Imahot | *We stand in a court we inherited — connection to the past becomes the day’s first plea: remember us for life.* |
-| G’vurot | *Obligated to a future past our own lifetime — the power that gives life keeps faith with every creature, remembered.* |
+| The Amidah | *Three steps forward, as if entering a small room.* |
+| Imahot v’Avot | *We stand in a court we inherited — connection to the past becomes the day’s first plea: remember us for life.* |
+| G’vurot | *Our obligations to the future.* | *(R-0803-588, the Shacharit/closing sittings, 2026-08-28)* |
 | K’dushat HaShem | *A blessing of the Name, for a world governed by mercy.* |
-| Uv’chein | *And so — three verses that crown the day: awe, then hope, then a world made whole.* |
+| Uv’chein | *Awe and hope for a world made whole.* | *(R-0803-582, the Erev-RH sitting, 2026-08-28)* |
 | K’dushat HaYom | *The blessing that names the day: Yom HaZikaron, the Day of Remembrance.* |
-| Un’taneh Tokef | *Our reckoning with mortality — there is no looking away on these days.* |
-| K’dushah | *We raise our feet at kadosh as we strive toward holiness.* |
-| Avodah *(shared-include)* | *We ask that what we do for the good turns out, in truth, to actually be for the good.* |
-| Modim | *The blessing that counts the ordinary — breath, morning, mercy — and again: write us for a good life.* |
+| Un’taneh Tokef | *Our reckoning with mortality — there is no looking away on these Days of Awe.* | *(R-0803-588, the Shacharit/closing sittings, 2026-08-28)* |
+| K’dushah | *We rise up on our toes at Kadosh as we strive toward holiness.* | *(R-0803-588, the Shacharit/closing sittings, 2026-08-28)* |
+| Avodah *(shared-include)* | *Our prayer that our impact matches our intentions.* | *(R-0803-582, the Erev-RH sitting, 2026-08-28)* |
+| Modim | *A blessing of gratitude and a plea that we be written for a good life.* | *(R-0803-582, the Erev-RH sitting, 2026-08-28)* |
 | Sim Shalom | *For peace, and to be written into the Book of Life — the day’s plea for wholeness.* |
 | Elohai N’tzor | *Space for the words of our heart.* |
-| Avinu Malkeinu | *Out of the Amidah’s silence into the year’s plainest asking — as children, and as a people with only the asking.* |
+| Avinu Malkeinu | *Avinu Malkeinu, our traditional plea with the universe to be different than it is.* | *(R-0803-588, the Shacharit/closing sittings, 2026-08-28)* |
+
+**K'dushah correction (R-0803-588, the Shacharit/closing sittings, 2026-08-28; R-0803-546(5)'s
+sole surviving carrier of the ritual instruction).** The prior wording claimed we "raise our
+feet" at kadosh; Daniel corrected the factual claim (we do not) and Karen supplied the
+physical description now printed — we rise up on our toes. The instruction is kept, and made
+true.
 
 ## IV · The Torah Service
 
@@ -439,19 +503,35 @@ so *Taking Out the Torah*'s caption no longer says it opens the ark. The *Av HaR
 row in section V above is the Crusade martyrology and is **not** inherited — no machzor
 prints it on Rosh Hashanah.
 
+**Two Torah-service units renamed (R-0803-587, 2026-08-28) and five captions reworded
+(R-0803-588, the Shacharit/closing sittings, 2026-08-28).** *Taking Out the Torah* is renamed
+*The Thirteen Attributes* and *V'zot HaTorah* is renamed *Hagbah* — both AR-3 ids
+(`torah.taking-out-the-torah@rh-shacharit`, `torah.vzot-hatorah@rh-shacharit`) are unchanged
+and stay stable; only the display title / caption key moves, and check 2's alias table
+records the pair (R-0803-383). Neither row's caption TEXT changes with the rename. Separately,
+*L'cha Adonai HaGedulah*, *Haftarah Blessing*, *Blessings After the Haftarah* and *Eitz Chayim*
+are reworded and, in doing so, stop being byte-identical to the Shacharit volume's rows — all
+four move out of the "Inherited verbatim" list below into explicit rows here; the Shacharit
+volume's own rows (section V above) keep their prior text, annotated queued post-RH.
+
 | Unit | Caption |
 |---|---|
 | Ein Kamocha | *(inherited)* |
 | Vay’hi Binso’a | *(inherited)* |
-| Taking Out the Torah | *At the open ark we name the ways of mercy, three times.* |
+| The Thirteen Attributes | *At the open ark we name the ways of mercy, three times.* | *(key renamed from "Taking Out the Torah" per R-0803-587, 2026-08-28)* |
 | Sh’ma | *(inherited)* |
-| L’cha Adonai HaGedulah | *(inherited)* |
+| L’cha Adonai HaGedulah | *The melodies of the hakafah as the Torah is carried.* | *(R-0803-588, the Shacharit/closing sittings, 2026-08-28)* |
 | Called to the Torah | *We tell the story, as we gather around the scroll and bless.* |
 | Torah Reading · Day 1 | *Day one’s reading — a warning of what can happen when we make each other into foreigners.* |
 | Torah Reading · Day 2 | *Day two’s reading: the binding of Isaac — the hardest story of the year, read on purpose, and a hand held back.* |
 | Mi Shebeirach | *We name those who need healing, and ask together for r’fuah sh’leimah.* |
+| Hagbah | *The scroll lifted open — we point and sing: this is the Torah itself.* | *(key renamed from "V'zot HaTorah" per R-0803-587, 2026-08-28)* |
+| Haftarah Blessing | *A selection from the prophets, complementing the traditional Torah reading.* | *(R-0803-588, the Shacharit/closing sittings, 2026-08-28)* |
 | Haftarah · Day 1 | *The prophet’s echo: Hannah prays in silence at Shiloh and is remembered — the day’s own theme in one life.* |
-| Haftarah · Day 2 | *The prophet’s answer: Rachel weeping for her children, refusing comfort — and the promise they come home.* |
+| Haftarah · Day 2 | *The prophets call to find comfort amidst grief.* | *(R-0803-588, the Shacharit/closing sittings, 2026-08-28)* |
+| Blessings After the Haftarah | *The four blessings that follow the reading of the prophets and putting the Torah away.* | *(R-0803-588, the Shacharit/closing sittings, 2026-08-28)* |
+| Uv’nucho Yomar | *The pageantry of the Torah’s reluctant return to the ark* | *(ROUND-13 B2, 2026-08-29 — the returning pair splits into two heads; new machzor-only unit)* |
+| Eitz Chayim | *The scroll goes home, a tree of life, turn us back, make our days anew.* | *(R-0803-588, the Shacharit/closing sittings, 2026-08-28)* |
 
 **Mi Shebeirach — a machzor-only caption key** (recorded 2026-07-29, RH-LITURGY-015). The unit
 itself arrives from `shared/torah-service-body.typ`, but its caption does not: the evening and
@@ -466,19 +546,23 @@ volume keeps the unit and its own row above — this was a machzor-owned row, no
 
 The single *Returning the Torah* row that stood here is **retired** (2026-07-25, MEMO-1 W2):
 the machzor no longer carries one block-level unit for the close, but the same per-unit
-Torah-service units the Shacharit volume carries — split into *Y'halelu* and *Eitz Chayim*
-per MM-6, and listed as inherited just below.
+Torah-service units the Shacharit volume carries — split into *Y'halelu* (inherited, see
+below) and *Eitz Chayim* (machzor-owned as of R-0803-588, see the table above) per MM-6.
 
 ### Inherited verbatim from the Shacharit volume — do not edit here
 
-These 11 machzor captions are **byte-identical** to their `shabbat-shacharit` rows above
+These 6 machzor captions are **byte-identical** to their `shabbat-shacharit` rows above
 (MEMO-1 W2 and RH-1CD-2 promoted the units themselves into
 `content/shared/torah-service-body.typ`, so one text and one caption now serve both books).
-Change the Shacharit row and re-wire BOTH dicts.
+Change the Shacharit row and re-wire BOTH dicts. *(Was 11: L'cha Adonai HaGedulah, V'zot
+HaTorah, Haftarah Blessing, Blessings After the Haftarah and Eitz Chayim leave this list —
+R-0803-587/R-0803-588, the Shacharit/closing sittings, 2026-08-28 — when V'zot HaTorah is
+renamed Hagbah and all five captions diverge from the Shacharit volume's wording; they move
+to explicit machzor-owned rows in the table above, and the Shacharit volume's own rows keep
+their prior text, annotated queued post-RH.)*
 
-Ein Kamocha · Vay’hi Binso’a · Sh’ma · L’cha Adonai HaGedulah ·
-Blessing Before the Torah · Blessing After the Torah · V’zot HaTorah ·
-Haftarah Blessing · Blessings After the Haftarah · Y’halelu · Eitz Chayim
+Ein Kamocha · Vay’hi Binso’a · Sh’ma ·
+Blessing Before the Torah · Blessing After the Torah · Y’halelu
 
 The Shacharit section-V row above once read **Sh'ma (Procession Call)** while both dicts key it
 **Sh'ma · Procession Call** — a documentation slip, not a second unit. **Fixed 2026-08-03**: the
@@ -511,12 +595,17 @@ time (SPREAD-9, Check G), so only the key differs.
 first Awakening unit, and its row (reworded with the move) sits under **I · Front of
 Service** above.
 
+**Psalm 47 and Shofarot reworded (R-0803-588, the Shacharit/closing sittings, 2026-08-28).**
+Psalm 47's caption is shortened and no longer describes the room "singing itself into the
+blast," and Shofarot's closing clause moves from "give up hope in the future" to "give up on
+the possibility of hope." Neither unit is shared with a Shabbat volume.
+
 | Unit | Caption |
 |---|---|
-| Psalm 47 | *The psalm the room sings itself into the blast — seven times over, until the last line is a shofar and the shofar answers it.* |
+| Psalm 47 | *A traditional psalm before the shofar.* | *(R-0803-588, the Shacharit/closing sittings, 2026-08-28)* |
 | Malchuyot | *The first sounding — we were made for the world, not the world for us.* |
 | Zichronot | *The second sounding — a reminder that we are a people obligated by history.* |
-| Shofarot | *The final sounding — a plea that we must never give up hope in the future.* |
+| Shofarot | *The final sounding, a plea that we must never give up on the possibility of hope.* | *(R-0803-588, the Shacharit/closing sittings, 2026-08-28)* |
 | Hayom Harat Olam · Malchuyot | *After each blast: today the world is born, and we stand before it.* |
 | Hayom Harat Olam · Zichronot | *After each blast: today the world is born, and we stand before it.* |
 | Hayom Harat Olam · Shofarot | *After each blast: today the world is born, and we stand before it.* |
@@ -534,12 +623,12 @@ Mincha repetition keeps the open ark and keeps this wording in spirit.
 | Hayom T’am’tzeinu | *Eight short askings, each answered Amen — the morning narrows, at the last, to one word: today.* |
 | Ein Keloheinu *(inherited from the Shacharit volume)* | *A ladder of four names for the One, sung twice over — the letters themselves spelling amen.* |
 | Yigdal *(inherited from the Shacharit volume)* | *Maimonides’ thirteen principles, set to song.* |
-| Aleinu | *Born as a coronation song, sung now as a vision where everyone is obligated to each other — a fantasy of power spoken from powerlessness.* |
-| Mourner’s Kaddish *(shared-include)* | *Mourners rise; the community answers, and no one grieves alone — a prayer for the dead with no word for death.* |
+| Aleinu | *Born as a coronation song, a fantasy of power spoken from powerlessness.* | *(R-0803-588, the Shacharit/closing sittings, 2026-08-28)* |
+| Mourner’s Kaddish *(shared-include)* | *Mourners rise; the community answers, and no one grieves alone.* | *(R-0803-582, the Erev-RH sitting, 2026-08-28)* |
 | Shehecheyanu | *Day two: a fruit not yet tasted, and a blessing for arriving at a beginning.* |
 | Kaddish Shalem | *The Full Kaddish — its one added line, titkabel, asks that all we have prayed be received, sealing the Amidah.* |
 | Psalm 27 *(Ma'ariv · Concluding)* | *L’David — the psalm of the season, said morning and evening from Elul through Sukkot: one thing I ask.* |
-| Birkat Kohanim *(all three services — R-0803-258)* | *The blessing turned outward — the whole room says it over the whole room, and the service ends in each other’s words.* |
+| Birkat Kohanim *(all three services — R-0803-258)* | *Birkat Kohanim, the traditional blessing of the priests.* | *(R-0803-582, the Erev-RH sitting, 2026-08-28)* |
 
 **Kaddish Shalem placement + rewording (R-0803-204, 2026-08-11, WAVE-SH).** The morning's
 Full Kaddish has moved out of this section to **The Amidah**, directly after Avinu Malkeinu
@@ -564,6 +653,12 @@ cross-referenced rather than reprinted on the second night, so it sits in this t
 other concluding units it shares; its key is the bare `Psalm 27`. The house rule resumes here —
 for any future caption, this file is edited first and the dict re-wired from it.
 
+**Aleinu trimmed again (R-0803-588, the Shacharit/closing sittings, 2026-08-28).** The
+clause *"sung now as a vision where everyone is obligated to each other"* is cut from the row
+above; the caption now reads *"Born as a coronation song, a fantasy of power spoken from
+powerlessness."* Not shared with any Shabbat volume — the Shacharit-Shabbat volume's own
+Aleinu row (VI, above) carries its own separate, already-divergent wording and is untouched.
+
 **Added by RH-CMP-COV-2-1 (W7-a, 2026-07-29).** *Ein Keloheinu* and *Yigdal* are
 now reused BY REFERENCE from `content/shared/concluding-hymns.typ`, not transplanted,
 so their captions are inherited verbatim from the Shacharit volume above. Print order:
@@ -585,14 +680,14 @@ unit differently, each spelling needs its own key. Copy the character from `_uni
 | Unit | Caption |
 |---|---|
 | Candle Lighting *(section)* | *The threshold of the new year — we greet one another, and the evening service begins.* |
-| Bar’chu | *The formal call to prayer — a room of individuals becomes a community, everyone facing the same center.* |
+| Bar’chu | *The formal call to prayer, a room of individuals becomes a community.* | *(R-0803-588, the Shacharit/closing sittings, 2026-08-28)* |
 | Ma’ariv Aravim | *The first blessing of the evening turns cosmic — stardust on a small blue speck, one small piece of an enormous story.* |
 | Ahavat Olam | *Love as mutual obligation — bound to those before us, those beside us, and most of all those still to come.* |
-| The Sh’ma | *The line we say lying down and rising up, and hope to say last of all — Israel’s whole faith in six words.* |
-| V’ahavta & Tzitzit | *And the answer: love with all your heart — bound to the hand, worn on the fringe, spoken to the children.* |
-| Emet v’Emunah | *From declaring the One to begging for freedom — belief voiced the way the powerless voice a hope.* |
+| The Sh’ma | *The central verse of our teaching; the oneness of it all.* | *(R-0803-582, the Erev-RH sitting, 2026-08-28)* |
+| V’ahavta & Tzitzit | *A hope that if we live the best of our values, the world will be different.* | *(R-0803-582, the Erev-RH sitting, 2026-08-28)* |
+| Emet v’Emunah | *We move from declaring oneness to striving toward freedom.* | *(R-0803-582, the Erev-RH sitting, 2026-08-28)* |
 | Hashkivenu | *A prayer for when the dark feels total — belief in shelter and peace even when they’re hard to believe in.* |
-| Tik’u vaChodesh | *Where Shabbat sets V’shamru, the festival sounds its own call — blow the shofar at the hidden moon, for this is the day.* |
+| Tik’u vaChodesh | *Whereas Shabbat has V’shamru, the festival sounds its own call.* | *(R-0803-582, the Erev-RH sitting, 2026-08-28)* |
 | Shalom Rav | *For peace, and to be written into the Book of Life — the evening’s plea for wholeness.* |
 | Kiddush | *Over a full cup we sanctify the day — Yom HaZikaron — and bless our arrival at a new year.* |
 
@@ -637,15 +732,21 @@ is what a machzor reader needs the rail to say.
 
 | Unit | Caption |
 |---|---|
-| Havdalah | *The blessing that parts the day from the year it opened — wine and separation, then the day sung out.* |
+| Havdalah | *The blessing that parts the day from the year it opened.* | *(R-0803-588, the Shacharit/closing sittings, 2026-08-28)* |
 
-## IX · Tashlich · Day 1 (Wave 3)
+**Havdalah shortened (R-0803-588, the Shacharit/closing sittings, 2026-08-28).** The clause
+*"— wine and separation, then the day sung out"* is cut; the row now ends at *"the year it
+opened."* Not shared with any Shabbat volume (this book's only Havdalah).
 
-| Unit | Caption |
-|---|---|
-| Tashlich | *At the water’s edge — the year’s failings let go into living water, cast into the depths of the sea.* |
+## IX · Tashlich · Day 1 (Wave 3) — RETIRED
 
-## XI · When Rosh Hashanah Falls on Shabbat (back matter) — NEW, R-0803-512
+**The row that stood here is retired (R-0803-544, Daniel, 2026-08-27): Tashlich is cut from
+the book entirely.** Its caption read *At the water’s edge — the year’s failings let go into
+living water, cast into the depths of the sea.* — kept here as the text of record, and NOT as
+a table row, because the `tashlich` key left the wired dict with its section and a live row
+would read as an orphan to `caption_scan.py`. Restoring the section means restoring both.
+
+## XI · Shabbat Additions (back matter) — NEW, R-0803-512; heading follows the printed section title per R-0803-544 (carried follow-up from the round-3/4 returns, closed 2026-08-29)
 
 | Unit | Caption |
 |---|---|
@@ -678,11 +779,14 @@ Shabbat bracket in this volume (HANDOFF-CODE-LAYOUT §2b, census item 7) and it 
 flow, because R-0803-512 names four movers and Daniel chose them. Whether the addendum
 should hold five is a question for the next sitting, not an executor's call.
 
-## X · Hineni · Full Text (back matter) — NEW, R-0803-491(3)
+## X · Hineni · Full Text (back matter) — RETIRED
 
-| Unit | Caption |
-|---|---|
-| Hineni · Full Text | *The leader’s prayer entire — the asking the service only opens and seals, kept here in full for whoever has to say it.* |
+**The row that stood here is retired (R-0803-544, Daniel, 2026-08-27): the back-of-book
+full-text Hineni is cut. The Awakening’s excerpt stays and keeps its own caption.** The
+retired caption read *The leader’s prayer entire — the asking the service only opens and
+seals, kept here in full for whoever has to say it.* — kept as the text of record, not as a
+table row, for the same reason as §IX above. The rationale below is R-0803-491(3)’s and is
+kept as the record of the section that existed between 2026-08-20 and 2026-08-27.
 
 **Why this section exists (R-0803-491(3), Daniel, 2026-08-20 — E3 of the gathering
 sitting).** Hineni ran five stanzas at the threshold of the morning. The ruling splits it:

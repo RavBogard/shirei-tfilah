@@ -42,7 +42,7 @@ from the existing ones. When in doubt, reread the draft sections, then imitate.
 - Non-hierarchical, embodied, present-tense energy: "we'll dance and delight in you," "Hurry, dear one — the time is here."
 - Em-dashes for breath and rhythm. Sentence fragments welcome. Lowercase intimacy over liturgical formality.
 - Kavod may stay untranslated when translation would flatten it ("all of it cries: kavod").
-- Gender: divine language degendered wherever possible; ancestors include imahot.
+- Gender: divine language degendered wherever possible; ancestors include imahot, and the mothers are named first (R-1226-mothers-3).
 - Second person for God is intimate but **reverently capitalized — You / Your / Yourself** (SETTLED 2026-07-03), not the majestic "Thou."
 - **Shabbat**, never "Sabbath," in the book's own voice; "Sabbath" only inside a quoted published rendering.
 

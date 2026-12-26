@@ -65,18 +65,18 @@
     lifeline: [Verses lifted from across Psalms, Proverbs and Chronicles and set end to end — a prayer assembled rather than written.])
   ashrei(sec: S, id: "reserve.ashrei@shabbat-shacharit", compact: true,
     lifeline: [#emph[Happy are those who dwell in Your house.] Translated on p. #folio-of("psukei.ashrei@shabbat-shacharit").])
-  // R-0803-261 / Book §7-108 (P2-SHATZ-MO-523): the reserve’s translation-pointer system
+
   // had five holes and they were its biggest units — Psalms 146–149 and Az Yashir carried no
   // English and no pointer, because they print nowhere else in this volume. There was never a
   // translation to point AT. The house English for all five already existed in the canonical
-  // source and already printed in the machzor; Daniel read it line by line and approved it
-  // unchanged (R-0803-261, incl. Az Yashir’s "The One is a warrior" and "Source of freedom").
+
+
   // In these five units `compact` gates nothing but the English, so print-English mode is
   // simply compact:false — and the two volumes keep ONE translation rather than two at war.
   psalm-146(sec: S, id: "reserve.psalm-146@shabbat-shacharit", compact: false,
     lifeline: [Praise for as long as I have breath — the psalm sets its own time limit, then spends it.])
   psalm-147(sec: S, id: "reserve.psalm-147@shabbat-shacharit", compact: false,
-    lifeline: [Jerusalem rebuilt, the scattered gathered, the wounded bound up — and rain, and grass, and food for the ravens.])
+    lifeline: [Yerushalayim rebuilt, the scattered gathered, the wounded bound up — and rain, and grass, and food for the ravens.])
   psalm-148(sec: S, id: "reserve.psalm-148@shabbat-shacharit", compact: false,
     lifeline: [Praise called down from the heights and up from the earth, until the two halves meet.])
   psalm-149(sec: S, id: "reserve.psalm-149@shabbat-shacharit", compact: false,

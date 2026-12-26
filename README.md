@@ -15,11 +15,11 @@ in the repo — no downloads, no installs. Fork it, and it builds your books.
 
 | Volume | | What it is | Pages |
 |---|---|---|---|
-| **Shirei Shabbat** | שִׁירֵי שַׁבָּת | Friday night — Kabbalat Shabbat & Ma'ariv, from Yedid Nefesh through Adon Olam | 75 |
-| **Shirei Shabbat · Shabbat Morning** | שִׁירֵי שַׁבָּת | Shabbat morning — Birkot HaShachar, P'sukei D'zimra, Shacharit, and the full Torah service | 151 |
-| **Shirei Tshuvah** | שִׁירֵי תְּשׁוּבָה | A machzor for Rosh Hashanah, both days — evening and morning, the Shofar service, Mincha, Tashlich, Havdalah | 202 * |
+| **Shirei Shabbat** | שִׁירֵי שַׁבָּת | Friday night — Kabbalat Shabbat & Ma'ariv, from Yedid Nefesh through Adon Olam, with festival, Hanukkah and Omer additions | 84 |
+| **Shirei Shabbat · Shabbat Morning** | שִׁירֵי שַׁבָּת | Shabbat morning — Birkot HaShachar, P'sukei D'zimra, Shacharit, and the full Torah service | 149 |
+| **Shirei Tshuvah** | שִׁירֵי תְּשׁוּבָה | A machzor for Rosh Hashanah, both days — evening and morning, the Shofar service, Mincha, Havdalah | 182 * |
 
-\* 204 in CRC's own printing, which sets the Torah and Haftarah readings against
+\* 188 in CRC's own printing, which sets the Torah and Haftarah readings against
 licensed translations that are not redistributable. Everything this repository builds
 uses the public lane — see [LICENSE.md](LICENSE.md) §5.
 
@@ -104,7 +104,8 @@ that unit. Details in [FORK-YOUR-OWN.md](FORK-YOUR-OWN.md) and [LICENSE.md](LICE
 Original translations, commentary, captions, and design:
 **[CC BY-NC-SA 4.0](LICENSE.md)** — share and adapt for your community,
 non-commercially, with credit, under the same terms. The Hebrew liturgy itself is
-public domain; no license is claimed over it. Fonts (David Libre, Ezra SIL,
+public domain; no license is claimed over it. The Sh'ma translation is adapted from a
+JPS translation and carries its own terms (LICENSE.md §6). Fonts (David Libre, Ezra SIL,
 Libertinus Serif) are vendored under the SIL Open Font License.
 
 *Shirei Tfilah* by **Rabbi Daniel Bogard, Central Reform Congregation, St. Louis** —

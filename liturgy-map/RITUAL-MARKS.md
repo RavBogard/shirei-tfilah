@@ -76,6 +76,14 @@ re-cited from memory): bend the knees at *Baruch*, bow the body at *atah*, strai
 before the divine Name (MB 113:12; Kitzur SA 18:11). At Modim, head and body together,
 "like a reed" (MB 113:12). Tzitzit at night: the paragraph prints unmarked (SA OC 18:1).
 
+**The bow mark, Friday night (R-1117-print-6, R-1226-print-13).** The circle `°` stands before the word of
+the bow in the transliteration, the Hebrew and the English. It is typed in the transliteration and the
+English; `bow-both-columns: true` in the edition shows it in the Hebrew and draws it in gold. Its places:
+Bar'chu (both lines), the opening and close of the first blessing, the opening and close of Modim, Aleinu
+at *kor'im*, the repeated closes in Al HaNisim and Remember Us for Life, and since R-1226-print-23 *Oseh shalom*
+(Elohai N'tzor, Kaddish Shalem, Mourner's Kaddish; `bow-oseh: true` in the edition) and *Bo'i v'shalom*.
+This is the circle only: the worded footnotes D8 and D13 below stay deleted. The other volumes are unchanged.
+
 ---
 
 ## 1 · THE LIVE INVENTORY — 14 classes, 26 printings
@@ -86,7 +94,7 @@ anchor** — the wording is what to grep for. `ev` = *Shirei Shabbat* (evening),
 
 | # | wording, exact | anchor (definition) | printings ev·mz·mo | renders in | disposition |
 |---|---|---|---|---|---|
-| K1 | *some cover their eyes for this line* | `shared/maariv-shma.typ:36` | 1·2·1 | ev, mz, mo | KEEP |
+| K1 | *Sh’ma Yisra’el: Traditionally many cover their eyes for this line.* (R-1207-print-3, Daniel 2026-12-07; was *some cover their eyes for this line*) | `shared/maariv-shma.typ:36` | 1·2·1 | ev, mz, mo | KEEP |
 | K2 | *some wrap in the tallit — its words said softly* | `shared/tallit.typ:7` | 0·1·1 | mz, mo | KEEP |
 | K3 | *some gather the four tzitzit here, to hold through the Sh’ma* | `shared/shma-blessings-shacharit.typ:349` | 0·1·1 | mz, mo | KEEP |
 | K4 | *some hold the front two tzitzit through this blessing* | `shared/psukei-reserve.typ:93` | 0·1·2 | mz, mo | KEEP |
@@ -94,7 +102,7 @@ anchor** — the wording is what to grep for. `ev` = *Shirei Shabbat* (evening),
 | K6 | *some hold a new fruit — a pomegranate, a first taste of the season* | `rosh-hashanah/concluding-rh.typ:355` | 0·1·0 | mz | KEEP |
 | K7 | *some empty their pockets, or scatter crumbs, or simply open their hands* | `rosh-hashanah/tashlich-rh.typ:27` | 0·1·0 | mz | KEEP |
 | K8 | *some watch the candlelight through the wine* | `shabbat/kiddush.typ:34` | 1·0·0 | ev | KEEP |
-| K9 | *some shield their eyes, then bless* | `shabbat/kabbalat-inline.typ:23` | 1·0·0 | ev | KEEP |
+| K9 | *Traditionally the candles are lit first, and then the eyes are covered for the blessing.* (R-1207-print-2, Daniel 2026-12-07; was *some shield their eyes, then bless*) | `shabbat/kabbalat-inline.typ:23` | 1·0·0 | ev | KEEP |
 | K10a | *some bow slightly here — va’ani eshtachaveh* | RETIRED — no longer in any source | 0·0·0 | — | **RETIRED by R-0803-492(4)** |
 | K10b | *some bow slightly here* | `shared/awakening.typ:30` · `rosh-hashanah/awakening-rh.typ:99` | 0·1·1 | mz, mo | KEEP — **the only K10 wording** |
 | K11a | *some of us rise to dance* | `shared/psukei-core.typ:33` | 0·0·1 | mo | KEEP |

@@ -55,21 +55,26 @@
   only: none,
   compact: false,
   lifeline: none,
-  // R-0803-200 (2026-08-11): interleave — true renders the "1" English directly under stanza "1";
+
   // the fused "2"+seal English keeps its shipped seat under the seal in BOTH orders. English is
   // bound once below and emitted in one of two orders (code-mode guards, per this file's Wave-A
   // discipline). Default false reproduces every SHACHARIT call — the self-call below, full-psukei's
   // compact reserve call, and psukei-core's — byte-for-byte — WAVE-SH.
   interleave: false,
-  // R-0803-487(1) / MK-03: MHN's abridgment of Baruch She'amar. true drops key "2"'s
+
   // opening segment -- the berachah formula and the songs-of-David attribution, exactly the
   // two clauses Mishkan HaNefesh cuts -- and takes en2seal's matching prefix trim with it.
   // Default false reconcatenates every segment to the shipped literal, so the Shacharit
   // self-call below, full-psukei's compact reserve call and psukei-core's call all emit the
   // shipped bytes. Machzor-only in practice: it is passed at exactly one live call site.
   abridge: false,
+  tzitzit-mark: true,
+  // byte-identical.
+  seal-note: true,
+  gold-seals: false,
 ) = {
   let k(x) = only == none or x in only
+  let seal = if gold-seals { chatimah } else { sealn }
   // MK-03 (K3): the shipped literal, SPLIT, never retyped. BS2A + " " + BS2B is the
   // shipped string character for character (asserted when the split was cut); the
   // abridged arm emits BS2B alone. The doubled ",." after ha'olam is the FILE'S OWN and
@@ -78,24 +83,27 @@
   let BS2A-HE = "בָּרוּךְ אַתָּה יְיָ אֱלֹהֵינוּ מֶלֶךְ הָעוֹלָם,. הָאֵל, הָאָב הָרַחֲמָן הַמְהֻלָּל בְּפִי עַמּוֹ. מְשֻׁבָּח וּמְפֹאָר בִּלְשׁוֹן חֲסִידָיו וַעֲבָדָיו. וּבְשִׁירֵי דָוִד עַבְדֶּךָ."
   let BS2B-TR = "N’halelcha Adonai Eloheinu bishvachot uvizmirot, ungadelcha unshabechacha unfa’ercha, v’nazkir shimcha malkeinu Eloheinu. Yachid chei ha’olamim. Melech m’shubach umfo’ar adei ad sh’mo hagadol."
   let BS2B-HE = "נְהַלֶּלְךָ יְיָ אֱלֹהֵינוּ בִּשְׁבָחוֹת וּבִזְמִרוֹת. וּנְגַדֶּלְךָ וּנְשַׁבֵּחֲךָ וּנְפָאֶרְךָ, וְנַזְכִּיר שִׁמְךָ מַלְכֵּנוּ אֱלֹהֵינוּ. יָחִיד חֵי הָעוֹלָמִים. מֶלֶךְ מְשֻׁבָּח וּמְפֹאָר עֲדֵי עַד שְׁמוֹ הַגָּדוֹל."
-  let en1 = eng("Blessed is the One who spoke, and the world came to be. Blessed is the One. Blessed is the Maker of beginnings. Blessed is the One who speaks and does. Blessed is the One who decrees and fulfills. Blessed is the One who has mercy on the earth. Blessed is the One who has mercy on all creatures. Blessed is the One who gives good reward to those who stand in awe. Blessed is the One who lives forever and endures for all time. Blessed is the One who redeems and rescues. Blessed is that Name.")
+  let en1 = eng(translates: 1, "Blessed is the One who spoke, and the world came to be. Blessed is the One. Blessed is the Maker of beginnings. Blessed is the One who speaks and does. Blessed is the One who decrees and fulfills. Blessed is the One who has mercy on the earth. Blessed is the One who has mercy on all creatures. Blessed is the One who gives good reward to those who stand in awe. Blessed is the One who lives forever and endures for all time. Blessed is the One who redeems and rescues. Blessed is that Name.")
   // MK-03 / payload §2.2 item 1: a PREFIX TRIM, no stitch. The abridged arm opens at
   // "With praises and with songs", dropping the berachah formula and the songs-of-David
   // attribution -- the same two clauses the Hebrew drops. BOTH nm() splices and the
   // context wrapper live in the surviving half and are preserved byte-exact.
   let en2pre = "Blessed are You, Eternal our God, Source of the universe — the God, the merciful Source, praised by the mouth of Your people, glorified by the tongue of the faithful and of all who serve You, extolled in the songs of David Your servant. "
-  let en2seal = context engn((if abridge { "" } else { en2pre }) + "With praises and with songs we praise You, Eternal our God — we make You great, we laud You, we glorify You, and we call Your " + nm() + " to mind, our God: the Only One, life of all the worlds — lauded and glorified, whose great " + nm() + " endures to the very end of time. Blessed are You, Eternal One, sung in praises.",
-    [Baruch She'amar opens the "verses of song." Custom holds it should be sung standing, some holding the front tzitzit, because it blesses the very act of blessing — the speech by which, the tradition imagines, the world was called into being (drawn from _b'asarah ma'amarot_, the ten utterances of creation, Avot 5:1).])
+  let en2seal = context {
+    let s = (if abridge { "" } else { en2pre }) + "With praises and with songs we praise You, Eternal our God — we make You great, we laud You, we glorify You, and we call Your " + nm() + " to mind, our God: the Only One, life of all the worlds — lauded and glorified, whose great " + nm() + " endures to the very end of time. Blessed are You, Eternal One, sung in praises."
+    if seal-note { engn(translates: (2, 3), s,
+      [Baruch She'amar opens the "verses of song." Custom holds it should be sung standing, some holding the front tzitzit, because it blesses the very act of blessing — the speech by which, the tradition imagines, the world was called into being (drawn from _b'asarah ma'amarot_, the ten utterances of creation, Avot 5:1).]) } else { eng(translates: (2, 3), s) }
+  }
   startprayer(title, "בָּרוּךְ שֶׁאָמַר", sec: sec, unit: unit, id: id)
   if lifeline != none { rubric(lifeline) }
   // ⚠ CHECK: add "Baruch She'amar" → its UNITS name in ALIASES so startprayer resolves
-  // R-0803-458(2): mark re-seated onto the line it governs.
-  if k("1") { stanza(ritual: [some hold the front two tzitzit through this blessing], "Baruch she’amar v’haya ha’olam. Baruch hu. Baruch oseh v’reishit. Baruch omer v’oseh. Baruch gozer umkayem. Baruch m’rachem al ha’aretz. Baruch m’rachem al hab’riyot. Baruch m’shalem sachar tov lire’av. Baruch chai la’ad v’kayam lanetzach. Baruch podeh umatzil. Baruch sh’mo.",
+
+  if k("1") { stanza(ritual: if tzitzit-mark { [some hold the front two tzitzit through this blessing] } else { none }, "Baruch she’amar v’haya ha’olam. Baruch hu. Baruch oseh v’reishit. Baruch omer v’oseh. Baruch gozer umkayem. Baruch m’rachem al ha’aretz. Baruch m’rachem al hab’riyot. Baruch m’shalem sachar tov lire’av. Baruch chai la’ad v’kayam lanetzach. Baruch podeh umatzil. Baruch sh’mo.",
     "בָּרוּךְ שֶׁאָמַר וְהָיָה הָעוֹלָם. בָּרוּךְ הוּא. בָּרוּךְ עוֹשֶׂה בְרֵאשִׁית. בָּרוּךְ אוֹמֵר וְעוֹשֶׂה. בָּרוּךְ גּוֹזֵר וּמְקַיֵּם. בָּרוּךְ מְרַחֵם עַל הָאָרֶץ. בָּרוּךְ מְרַחֵם עַל הַבְּרִיּוֹת. בָּרוּךְ מְשַׁלֵּם שָׂכָר טוֹב לִירֵאָיו. בָּרוּךְ חַי לָעַד וְקַיָּם לָנֶצַח. בָּרוּךְ פּוֹדֶה וּמַצִּיל. בָּרוּךְ שְׁמוֹ.") }
   if interleave and not compact and k("1") { xref-anchor(id); en1 }
   if k("2") { if abridge { stanza(BS2B-TR, BS2B-HE) }
               else { stanza(BS2A-TR + " " + BS2B-TR, BS2A-HE + " " + BS2B-HE) } }
-  if k("seal") { sealn("Baruch ata Adonai, melech m’hulal batishbachot.",
+  if k("seal") { seal("Baruch ata Adonai, melech m’hulal batishbachot.",
     "בָּרוּךְ אַתָּה יְיָ, מֶלֶךְ מְהֻלָּל בַּתִּשְׁבָּחוֹת.") }
   if not interleave and not compact and k("1") { xref-anchor(id); en1 }
   if not compact and (k("2") or k("seal")) { en2seal }
@@ -274,11 +282,11 @@
   compact: false,
   lifeline: none,
   sung: (),  // Wave B: keys rendered at Hebrew weight 500 (core only; default = shipped bytes)
-  opening-note: none,  // Wave B: core-only teaching note on the opening line (R-0803-21 §2 — Ps 84:5)
+  opening-note: none,
   // The ritual() helper this note once named WAS DELETED with the margin channel
-  // (R-0803-480); the mark now travels as stanza()'s `ritual:` argument.
-  open-ritual: none,  // Wave B: core-only ritual mark at the unit head (R-0803-22 §5 dance kavanah)
-  // R-0803-211 (2026-08-11): Ashrei design rework — verse-flow setting — WAVE-MIN.
+
+  open-ritual: none,
+
   // flow:true renders each verse as a compact Hebrew/translit PAIR — one block(breakable:
   // false) per verse, Hebrew ~13pt right-aligned above its translit at ~8.5pt italic MUT,
   // 1.5pt between them, 4pt after — instead of the wide two-column stanza() grid, and
@@ -289,9 +297,13 @@
   // Default false reproduces every existing call (the Shabbat Shacharit daily core AND
   // its compact back-matter reserve) byte-for-byte; the machzor opts in at its two call
   // sites (mincha-rh.typ, shirei-tshuvah-FULL.typ) — WAVE-MIN.
+  seal-note2: none,
+  amos-virgin: true,
   flow: false,
+  gold-seals: false,
 ) = {
   let k(x) = only == none or x in only
+  let seal = if gold-seals { chatimah } else { sealn }
 
   // ---- every sacred string bound ONCE — both paths below read these, never retype them ----
   let TR1 = "Ashrei yoshvei veitecha, od y’hal’lucha sela."
@@ -303,10 +315,13 @@
   let HE2 = "אַשְׁרֵי הָעָם שֶׁכָּכָה לּוֹ, אַשְׁרֵי הָעָם שֶׁיְיָ אֱלֹהָיו."
   let EN2 = "Happy the people for whom it is so; happy the people whose God is the One."
 
-  let TR3 = "T’hila l’David. Aromimcha Elohai hamelech, va’avarcha shimcha l’olam va’ed."
-  let HE3 = "תְּהִלָּה לְדָוִד אֲרוֹמִמְךָ אֱלוֹהַי הַמֶּלֶךְ, וַאֲבָרְכָה שִׁמְךָ לְעוֹלָם וָעֶד."
+  let TR3S = "T’hila l’David."
+  let HE3S = "תְּהִלָּה לְדָוִד"
+  let EN3S = "A song of praise, of David."
+  let TR3 = "Aromimcha Elohai hamelech, va’avarcha shimcha l’olam va’ed."
+  let HE3 = "אֲרוֹמִמְךָ אֱלוֹהַי הַמֶּלֶךְ, וַאֲבָרְכָה שִׁמְךָ לְעוֹלָם וָעֶד."
   let LBL3 = "א"
-  let EN3A = "A song of praise, of David. I will lift You high, my God, my Sovereign, and bless Your "
+  let EN3A = "I will lift You high, my God, my Sovereign, and bless Your "
   let EN3B = " forever and ever."
 
   let TR4 = "B’chol yom avarcheka, va’ahalela shimcha l’olam va’ed."
@@ -412,21 +427,24 @@
 
   let TR24 = "Va’anachnu n’varech Yah, me’ata v’ad olam, hal’lu-Yah."
   let HE24 = "וַאֲנַחְנוּ נְבָרֵךְ יָהּ מֵעַתָּה וְעַד־עוֹלָם, הַלְלוּ־יָהּ."
-  let EN24 = "And we will bless Yah, from now and forever. Halleluyah."
+  let EN24A = "And we will bless Yah, from now and forever."
+  let EN24B = "Halleluyah."
+  let EN24 = EN24A + " " + EN24B
   let NOTE22 = [The psalm's one severe line. Heard in the flow of the acrostic — just after "the One is near to all who call" and "opens a hand and satisfies every living thing" — the destruction reads less as a decree than as the shadow-side of that mercy: a life given wholly to cruelty finally unmakes itself. The tradition has long preferred to hear the verse this way, love and justice as two faces of one attentiveness rather than as opposites.]
-  let NOTE24 = [Psalm 145 is an acrostic — one line for each letter of the aleph-bet — but it skips the letter _nun_. The Talmud noticed, and taught that _nun_ was left out because it opens the hardest line in Amos — _naflah_, "fallen is the virgin of Israel, never to rise again" — yet the very next line rescues it: "the One holds up all who fall," _hanof’lim_ (Berakhot 4b). The alphabet breaks so that no one is left down.]
+  let NOTE24 = if amos-virgin { [Psalm 145 is an acrostic — one line for each letter of the aleph-bet — but it skips the letter _nun_. The Talmud noticed, and taught that _nun_ was left out because it opens the hardest line in Amos — _naflah_, "fallen is the virgin of Israel, never to rise again" — yet the very next line rescues it: "the One holds up all who fall," _hanof’lim_ (Berakhot 4b). The alphabet breaks so that no one is left down.] } else { [Psalm 145 is an acrostic — one line for each letter of the aleph-bet — but it skips the letter _nun_. The Talmud noticed, and taught that _nun_ was left out because it opens the hardest line in Amos — _naflah_, "fallen is Israel, never to rise again" — yet the very next line rescues it: "the One holds up all who fall," _hanof’lim_ (Berakhot 4b). The alphabet breaks so that no one is left down.] }
   startprayer(title, "אַשְׁרֵי", sec: sec, unit: unit, id: id)
   if lifeline != none { rubric(lifeline) }
 
   if not flow {
     if k("1") { stanza(TR1, HE1, sung: "1" in sung, ritual: open-ritual) }
     if k("2") { stanza(TR2, HE2, sung: "2" in sung) }
-    // R-0803-252.3b (C1): the pointer promises the English block, not the unit's
+
     // Hebrew opening; folio-of() reads <ss-xref> before <ss-unit>.
     if not compact { xref-anchor(id) }
-    if not compact and k("1") { if opening-note == none { eng(EN1) } else { engn(EN1, opening-note) } }
-    if not compact and k("2") { eng(EN2) }
+    if not compact and k("1") { if opening-note == none { eng(translates: 1, EN1) } else { engn(translates: 1, EN1, opening-note) } }
+    if not compact and k("2") { eng(translates: 2, EN2) }
 
+    if k("3") { stanza(TR3S, HE3S) }
     if k("3") { stanza(TR3, HE3, acro: LBL3) }
     if k("4") { stanza(TR4, HE4, acro: LBL4) }
     if k("5") { stanza(TR5, HE5, acro: LBL5) }
@@ -449,29 +467,29 @@
     if k("22") { stanza(TR22, HE22, acro: LBL22) }
     if k("23") { stanza(TR23, HE23, acro: LBL23) }
 
-    if k("24") { sealn(TR24, HE24) }
-    if not compact and k("3") { context eng(EN3A + nm() + EN3B) }
-    if not compact and k("4") { context eng(EN4A + nm() + EN4B) }
-    if not compact and k("5") { eng(EN5) }
-    if not compact and k("6") { eng(EN6) }
-    if not compact and k("7") { eng(EN7) }
-    if not compact and k("8") { eng(EN8) }
-    if not compact and k("9") { eng(EN9) }
-    if not compact and k("10") { eng(EN10) }
-    if not compact and k("11") { eng(EN11) }
-    if not compact and k("12") { eng(EN12) }
-    if not compact and k("13") { eng(EN13) }
-    if not compact and k("14") { eng(EN14) }
-    if not compact and k("15") { eng(EN15) }
-    if not compact and k("16") { eng(EN16) }
-    if not compact and k("17") { eng(EN17) }
-    if not compact and k("18") { eng(EN18) }
-    if not compact and k("19") { eng(EN19) }
-    if not compact and k("20") { eng(EN20) }
-    if not compact and k("21") { eng(EN21) }
-    if not compact and k("22") { engn(EN22, NOTE22) }  // QS4 CLOSED by RH-1B-1 (Daniel, 2026-07-26): Ps 149 vv.6-9 print WHOLE, unsoftened.
-    if not compact and k("23") { eng(EN23) }
-    if not compact and k("24") { engn(EN24, NOTE24) }
+    if k("24") { seal(TR24, HE24) }
+    if not compact and k("3") { context eng(translates: (3, 4), EN3S + " " + EN3A + nm() + EN3B) }
+    if not compact and k("4") { context eng(translates: 5, EN4A + nm() + EN4B) }
+    if not compact and k("5") { eng(translates: 6, EN5) }
+    if not compact and k("6") { eng(translates: 7, EN6) }
+    if not compact and k("7") { eng(translates: 8, EN7) }
+    if not compact and k("8") { eng(translates: 9, EN8) }
+    if not compact and k("9") { eng(translates: 10, EN9) }
+    if not compact and k("10") { eng(translates: 11, EN10) }
+    if not compact and k("11") { eng(translates: 12, EN11) }
+    if not compact and k("12") { eng(translates: 13, EN12) }
+    if not compact and k("13") { eng(translates: 14, EN13) }
+    if not compact and k("14") { eng(translates: 15, EN14) }
+    if not compact and k("15") { eng(translates: 16, EN15) }
+    if not compact and k("16") { eng(translates: 17, EN16) }
+    if not compact and k("17") { eng(translates: 18, EN17) }
+    if not compact and k("18") { eng(translates: 19, EN18) }
+    if not compact and k("19") { eng(translates: 20, EN19) }
+    if not compact and k("20") { eng(translates: 21, EN20) }
+    if not compact and k("21") { eng(translates: 22, EN21) }
+    if not compact and k("22") { engn(translates: 23, EN22, NOTE22) }
+    if not compact and k("23") { eng(translates: 24, EN23) }
+    if not compact and k("24") { engn(translates: 25, EN24, NOTE24) }
   } else {
     // ---- flow rendering: each verse a compact Hebrew/translit PAIR, no per-verse
     // English paragraph. Feed integrity (constraint 3): `vs`/`sl` emit the SAME dict
@@ -479,66 +497,60 @@
     // sung, or the chatimah shape for the seal); `grp` emits one #eng-style
     // (type:"english", en:…) mark per CONSOLIDATED paragraph — fewer, larger english
     // feed entries than the per-verse default path (reported, not hidden).
-    // R-0803-211 v2 (2026-08-11, Daniel at review): "why are we not going with the same
+
     // 2 column layout we use to so much success elsewhere? Have a handful of verses, then
     // some translation" — so flow mode now BATCHES verses into the standard two-column
     // stanza() (translit left | Hebrew right, the book's own idiom, feed-marks emitted by
     // the helper itself), one stanza per acrostic seam, followed by that seam's
     // consolidated English. The per-verse acrostic-letter eyebrows do not survive the
     // batching (the aleph-bet note at the seal still teaches the acrostic). — WAVE-MIN.
-    // R-0803-211 v3 (2026-08-11, Daniel at review): "each verse needs to be on a new
+
     // line, but not have a paragraph break, And maybe gold or bold or both the first
     // letter in hebrew to make it clear that it's an acrostic" — each batch is ONE
     // block: a per-verse grid row (translit left | Hebrew right, the stanza() metrics),
-    // 9pt row gutter (~1.3-1.4 line spacing between verses, Daniel v4 review), no paragraph air; on acrostic verses the first Hebrew grapheme
+
     // cluster (letter + its nikud) is set GOLDD bold. Feed-mark carries the space-joined
     // STRINGS (extractor-safe, same shape stanza() emits; Hebrew codepoints unchanged).
     let vsg(parts, sung-any: false, acrostic: false) = {
       let inc = parts.filter((q) => k(q.key))
       if inc.len() > 0 {
         feed-mark((type:"stanza", tr: inc.map((q) => q.tr).join(" "), he: inc.map((q) => q.he).join(" "), label: none, gold: false, sung: sung-any))
-        // v4 (Daniel review): breakable BETWEEN verse rows — a non-breakable 6-verse
+
         // batch stranded half a page (G-4). Each row's cells still hold their verse whole.
         block(breakable:true, {
-          grid(columns:(1fr,1.05fr), column-gutter:18pt, row-gutter:9pt, align:(left+top,right+top),
+          grid(columns:if LPMODE {1} else {(1fr,1.05fr)}, column-gutter:18pt, row-gutter:if LPMODE {14pt} else {9pt}, align:if LPMODE {right+top} else {(left+top,right+top)},
             ..inc.map((q) => (
-              // R-0803-265 (Daniel, on rendered A/B): variant B. The gold first words go —
-              // gold is the convergence signal and Ashrei is not a convergence — and the
-              // acrostic is carried instead by its own letter, small and grey, at the head
-              // of the transliteration. Stripped of nikud so the letter reads as a letter.
-              [#set par(leading:0.8em); #if acrostic {
-                  let acro = q.he.find(regex("[\u{05D0}-\u{05EA}]"))
-                  if acro != none {
-                    text(font:"David Libre", lang:"he", dir:rtl, size:9.5pt, fill:MUT)[#acro]
-                    h(5pt)
-                  }
-                  text(size:11pt, fill:rgb("#4a4a52"))[#q.tr]
-                } else { text(size:11pt, fill:rgb("#4a4a52"))[#q.tr] }],
+              [#set par(leading:if LPMODE {LPLEAD-EN} else {0.8em}); #text(size:if LPMODE {TRSIZE} else {11pt}, style:TRSTYLE, fill:if LPMODE {TRINK} else {rgb("#4a4a52")})[#q.tr]],
               {
-                // R-0803-211 v5 (2026-08-11, Daniel): "make the whole first word in each
+
                 // line the gold, not just the first letter. And do it in the transliteration,
                 // too" — acrostic verses gild their entire first word, both columns.
-                // R-0803-265: the Hebrew column keeps no gilding at all now — the
+
                 // acrostic letter in the Latin column carries what the gold used to.
                 let w = if sung-any { 500 } else { "regular" }
-                hb(q.he, weight: w)
+                let m = if acrostic and q.at("noacro", default:false) == false {
+                  q.he.match(regex("^[\u{05D0}-\u{05EA}][\u{0591}-\u{05C7}]*"))
+                } else { none }
+                if m == none { hb(q.he, weight: w) } else {
+                  hb([#text(weight: 600)[#q.he.slice(0, m.end)]#q.he.slice(m.end)], weight: w)
+                }
               },
             )).flatten())
         }); v(3pt)
       }
     }
-    let grp(parts) = {
+    let grp(parts, translates: none) = {
       let inc = parts.filter((p) => k(p.key))
       if inc.len() > 0 {
         let flat = inc.map((p) => p.text).join(" ")
-        feed-mark((type:"english", en:flat))
+        feed-mark(_engmark((type:"english", en:flat), translates))
         v(1pt)
-        // R-0803-450(3): CLASS RULE — every consolidated flow-mode English paragraph
+
         // emitted by grp() is atomic. The OUTLIVES defect (a paragraph splitting across a
         // leaf turn and stranding one word at a page foot) cannot recur in this helper.
         // +25 chars of source, 0 chars of text. ⚑ ONE EDIT, CITED TWICE: Wave D's package
         // also names this wrap — it is already here; do not apply it a second time.
-        block(breakable: false, text(size:10.5pt, style:"italic", fill:rgb("#2e2c26"),
+        block(breakable: false, text(size:if LPMODE {ENGSIZE} else {10.5pt}, fill:if LPMODE {ENGINK} else {rgb("#2e2c26")},
           inc.map((p) => if p.at("note", default: none) != none { [#(p.text)#footnote(p.note)] } else { [#(p.text)] }).join([ ])))
         v(4pt)
       }
@@ -548,7 +560,7 @@
     // the acrostic proper begins.
     vsg(((key:"1", tr:TR1, he:HE1),(key:"2", tr:TR2, he:HE2)), sung-any: "1" in sung or "2" in sung)
     if not compact {
-      grp((
+      grp(translates: 1, (
         (key: "1", text: EN1, note: opening-note),
         (key: "2", text: EN2, note: none),
       ))
@@ -556,12 +568,12 @@
 
     // Seam 1 — aleph through vav (6 verses): God's greatness, told generation to
     // generation.
-    vsg(((key:"3", tr:TR3, he:HE3),(key:"4", tr:TR4, he:HE4),(key:"5", tr:TR5, he:HE5),(key:"6", tr:TR6, he:HE6),(key:"7", tr:TR7, he:HE7),(key:"8", tr:TR8, he:HE8)), acrostic: true)
+    vsg(((key:"3", tr:TR3S, he:HE3S, noacro:true),(key:"3", tr:TR3, he:HE3),(key:"4", tr:TR4, he:HE4),(key:"5", tr:TR5, he:HE5),(key:"6", tr:TR6, he:HE6),(key:"7", tr:TR7, he:HE7),(key:"8", tr:TR8, he:HE8)), acrostic: true)
     if not compact {
       context {
         let n = nm()
-        grp((
-          (key: "3", text: EN3A + n + EN3B, note: none),
+        grp(translates: 2, (
+          (key: "3", text: EN3S + " " + EN3A + n + EN3B, note: none),
           (key: "4", text: EN4A + n + EN4B, note: none),
           (key: "5", text: EN5, note: none),
           (key: "6", text: EN6, note: none),
@@ -571,7 +583,7 @@
       }
     }
 
-    // R-0803-492(3) (Daniel, 2026-08-20) — THE PAIR IS BOUND. This seam's Hebrew
+
     // verse group ended a page and its English group began the next one, stranding
     // 348 characters of translation past the leaf turn. `keeptail` is book.typ's own
     // keep-together primitive (`block(breakable:false, …)`); not one character of
@@ -582,7 +594,7 @@ keeptail({
     // Seam 2 — zayin through kaf (5 verses): compassion, goodness, gratitude.
     vsg(((key:"9", tr:TR9, he:HE9),(key:"10", tr:TR10, he:HE10),(key:"11", tr:TR11, he:HE11),(key:"12", tr:TR12, he:HE12),(key:"13", tr:TR13, he:HE13)), acrostic: true)
     if not compact {
-      grp((
+      grp(translates: 3, (
         (key: "9", text: EN9, note: none),
         (key: "10", text: EN10, note: none),
         (key: "11", text: EN11, note: none),
@@ -596,7 +608,7 @@ keeptail({
     // every living thing fed.
     vsg(((key:"14", tr:TR14, he:HE14),(key:"15", tr:TR15, he:HE15),(key:"16", tr:TR16, he:HE16),(key:"17", tr:TR17, he:HE17),(key:"18", tr:TR18, he:HE18),(key:"19", tr:TR19, he:HE19)), acrostic: true)
     if not compact {
-      grp((
+      grp(translates: 4, (
         (key: "14", text: EN14, note: none),
         (key: "15", text: EN15, note: none),
         (key: "16", text: EN16, note: none),
@@ -606,7 +618,7 @@ keeptail({
       ))
     }
 
-    // R-0803-492(3) (Daniel, 2026-08-20) — THE PAIR IS BOUND. This seam's Hebrew
+
     // verse group ended a page and its English group began the next one, stranding
     // 348 and 320 characters of translation past the leaf turn. `keeptail` is book.typ's own
     // keep-together primitive (`block(breakable:false, …)`); not one character of
@@ -617,7 +629,7 @@ keeptail({
     // Seam 4 — qof through tav (4 verses): nearness, justice, the mouth's own praise.
     vsg(((key:"20", tr:TR20, he:HE20),(key:"21", tr:TR21, he:HE21),(key:"22", tr:TR22, he:HE22),(key:"23", tr:TR23, he:HE23)), acrostic: true)  // QS4 CLOSED by RH-1B-1: Ps 149 vv.6-9 print WHOLE, unsoftened.
     if not compact {
-      grp((
+      grp(translates: 5, (
         (key: "20", text: EN20, note: none),
         (key: "21", text: EN21, note: none),
         (key: "22", text: EN22, note: NOTE22),
@@ -628,18 +640,20 @@ keeptail({
 
     // Seam 5 — the seal (Ps 115:18), its own short group, as the default path also
     // keeps it separate (engn at k24).
-    // R-0803-211 v4 (2026-08-11, Daniel): "the closing vaanachnu nivarech verse needs to
+
     // be golded, too" — the flow path renders the seal as a gold verse row (feed chatimah
     // shape, gold:true). The default path (line above, ~420) keeps sealn() untouched.
-    // R-0803-265 SUPERSEDES R-0803-215 here: with the gold words gone from the acrostic,
+
     // a bold-and-gold seal would be the only gold on the page and would read as a
     // convergence line, which this verse is not. It takes the plain seal — the same
     // sealn() the default non-flow path has always used, so both paths now agree.
-    if k("24") { sealn(TR24, HE24) }
+    if k("24") { seal(TR24, HE24) }
     if not compact {
-      grp((
-        (key: "24", text: EN24, note: NOTE24),
-      ))
+      grp(translates: 6, if seal-note2 == none {
+        ((key: "24", text: EN24, note: NOTE24),)
+      } else {
+        ((key: "24", text: EN24A, note: NOTE24), (key: "24", text: EN24B, note: seal-note2))
+      })
     }
   }
 }
@@ -677,16 +691,16 @@ keeptail({
     "יְיָ שֹׁמֵר אֶת־גֵּרִים יָתוֹם וְאַלְמָנָה יְעוֹדֵד, וְדֶרֶךְ רְשָׁעִים יְעַוֵּת.") }
   if k("10") { sealn("Yimloch Adonai l’olam, Elohayich Tziyon l’dor vador, hal’lu-Yah.",
     "יִמְלֹךְ יְיָ לְעוֹלָם אֱלֹהַיִךְ צִיּוֹן לְדֹר וָדֹר הַלְלוּ־יָהּ.") }
-  if not compact and k("1") { eng("Halleluyah. Praise the One, my soul!") }
-  if not compact and k("2") { eng("I will praise the One all my life, sing to my God as long as I am.") }
-  if not compact and k("3") { eng("Put no trust in the powerful, in mortals who hold no rescue.") }
-  if not compact and k("4") { eng("Their breath departs, they return to the dust; on that day their every plan is lost.") }
-  if not compact and k("5") { eng("Happy are those whose help is the God of Jacob, whose hope rests on the One, their God —") }
-  if not compact and k("6") { eng("Maker of heaven and earth, the sea and all that fills it, who keeps faith forever;") }
-  if not compact and k("7") { eng("who brings justice to the oppressed, gives bread to the hungry. The One sets prisoners free.") }
-  if not compact and k("8") { eng("The One opens the eyes of the blind; the One lifts those bent low; the One loves the just.") }
-  if not compact and k("9") { eng("The One guards the stranger, gives heart to the orphan and the widow — but turns the way of the wicked aside.") }
-  if not compact and k("10") { engn("The Eternal will reign forever, your God, O Zion, from generation to generation. Halleluyah.",
+  if not compact and k("1") { eng(translates: 1, "Halleluyah. Praise the One, my soul!") }
+  if not compact and k("2") { eng(translates: 2, "I will praise the One all my life, sing to my God as long as I am.") }
+  if not compact and k("3") { eng(translates: 3, "Put no trust in the powerful, in mortals who hold no rescue.") }
+  if not compact and k("4") { eng(translates: 4, "Their breath departs, they return to the dust; on that day their every plan is lost.") }
+  if not compact and k("5") { eng(translates: 5, "Happy are those whose help is the God of Jacob, whose hope rests on the One, their God —") }
+  if not compact and k("6") { eng(translates: 6, "Maker of heaven and earth, the sea and all that fills it, who keeps faith forever;") }
+  if not compact and k("7") { eng(translates: 7, "who brings justice to the oppressed, gives bread to the hungry. The One sets prisoners free.") }
+  if not compact and k("8") { eng(translates: 8, "The One opens the eyes of the blind; the One lifts those bent low; the One loves the just.") }
+  if not compact and k("9") { eng(translates: 9, "The One guards the stranger, gives heart to the orphan and the widow — but turns the way of the wicked aside.") }
+  if not compact and k("10") { engn(translates: 10, "The Eternal will reign forever, your God, O Zion, from generation to generation. Halleluyah.",
     [The five psalms that close the book of Psalms (146–150) each open and close with _Halleluyah_. This first one refuses to look up to princes for rescue and looks instead to the God whose whole resume here is justice: feeding, freeing, lifting, guarding the stranger, the orphan, the widow.]) }
 }
 #psalm-146()
@@ -743,26 +757,26 @@ keeptail({
     "מַגִּיד דְּבָרָו לְיַעֲקֹב, חֻקָּיו וּמִשְׁפָּטָיו לְיִשְׂרָאֵל.") }
   if k("20") { sealn("Lo asa chen l’chol goy, umishpatim bal y’da’um, hal’lu-Yah.",
     "לֹא־עָשָׂה כֵן לְכׇל־גּוֹי וּמִשְׁפָּטִים בַּל־יְדָעוּם הַלְלוּ־יָהּ.") }
-  if not compact and k("1") { eng("Halleluyah — how good it is to sing to our God, how pleasant, how fitting the praise.") }
-  if not compact and k("2") { eng("The One rebuilds Jerusalem, gathers in the scattered of Israel.") }
-  if not compact and k("3") { eng("The One heals the broken-hearted, and binds up their wounds.") }
-  if not compact and k("4") { eng("The One counts the number of the stars, and calls each one by name.") }
-  if not compact and k("5") { eng("Great is the One, vast in power; that understanding is beyond all measure.") }
-  if not compact and k("6") { eng("The One lifts up the lowly, and brings the wicked down to the ground.") }
-  if not compact and k("7") { eng("Sing to the One with thanks, make music to our God on the lyre —") }
-  if not compact and k("8") { eng("who wraps the sky in clouds, readies rain for the earth, makes the hills grow green with grass;") }
-  if not compact and k("9") { eng("who gives the animals their food, and to the young ravens what they cry for.") }
-  if not compact and k("10") { eng("Not in the strength of the horse does the One delight, nor take pleasure in the runner’s legs;") }
-  if not compact and k("11") { eng("the One takes pleasure in those who stand in awe, who wait for that faithful love.") }
-  if not compact and k("12") { eng("Praise the One, O Jerusalem; sing to your God, O Zion.") }
-  if not compact and k("13") { eng("For the One has strengthened the bars of your gates, and blessed your children within you;") }
-  if not compact and k("14") { eng("who sets your borders at peace, and fills you with the finest wheat.") }
-  if not compact and k("15") { eng("The One sends a word to the earth; that command runs swiftly.") }
-  if not compact and k("16") { eng("The One spreads snow like wool, scatters frost like ashes,") }
-  if not compact and k("17") { eng("flings down hail like crumbs — before that cold, who can stand?") }
-  if not compact and k("18") { eng("The One sends a word and melts them, lets the wind blow, and the waters flow.") }
-  if not compact and k("19") { eng("The One tells these words to Jacob, the statutes and the laws to Israel.") }
-  if not compact and k("20") { engn("The One did not do so for any other nation; they do not know these laws. Halleluyah.",
+  if not compact and k("1") { eng(translates: 1, "Halleluyah — how good it is to sing to our God, how pleasant, how fitting the praise.") }
+  if not compact and k("2") { eng(translates: 2, "The One rebuilds Yerushalayim, gathers in the scattered of Israel.") }
+  if not compact and k("3") { eng(translates: 3, "The One heals the broken-hearted, and binds up their wounds.") }
+  if not compact and k("4") { eng(translates: 4, "The One counts the number of the stars, and calls each one by name.") }
+  if not compact and k("5") { eng(translates: 5, "Great is the One, vast in power; that understanding is beyond all measure.") }
+  if not compact and k("6") { eng(translates: 6, "The One lifts up the lowly, and brings the wicked down to the ground.") }
+  if not compact and k("7") { eng(translates: 7, "Sing to the One with thanks, make music to our God on the lyre —") }
+  if not compact and k("8") { eng(translates: 8, "who wraps the sky in clouds, readies rain for the earth, makes the hills grow green with grass;") }
+  if not compact and k("9") { eng(translates: 9, "who gives the animals their food, and to the young ravens what they cry for.") }
+  if not compact and k("10") { eng(translates: 10, "Not in the strength of the horse does the One delight, nor take pleasure in the runner’s legs;") }
+  if not compact and k("11") { eng(translates: 11, "the One takes pleasure in those who stand in awe, who wait for that faithful love.") }
+  if not compact and k("12") { eng(translates: 12, "Praise the One, O Yerushalayim; sing to your God, O Zion.") }
+  if not compact and k("13") { eng(translates: 13, "For the One has strengthened the bars of your gates, and blessed your children within you;") }
+  if not compact and k("14") { eng(translates: 14, "who sets your borders at peace, and fills you with the finest wheat.") }
+  if not compact and k("15") { eng(translates: 15, "The One sends a word to the earth; that command runs swiftly.") }
+  if not compact and k("16") { eng(translates: 16, "The One spreads snow like wool, scatters frost like ashes,") }
+  if not compact and k("17") { eng(translates: 17, "flings down hail like crumbs — before that cold, who can stand?") }
+  if not compact and k("18") { eng(translates: 18, "The One sends a word and melts them, lets the wind blow, and the waters flow.") }
+  if not compact and k("19") { eng(translates: 19, "The One tells these words to Jacob, the statutes and the laws to Israel.") }
+  if not compact and k("20") { engn(translates: 20, "The One did not do so for any other nation; they do not know these laws. Halleluyah.",
     [In one movement this psalm counts the uncountable stars and names each one, then turns to bind up a single broken heart — as if to say the God of the galaxies is no less the God of your particular wound.]) }
 }
 #psalm-147()
@@ -807,20 +821,20 @@ keeptail({
     "יְהַלְלוּ אֶת־שֵׁם יְיָ כִּי־נִשְׂגָּב שְׁמוֹ לְבַדּוֹ, הוֹדוֹ עַל־אֶרֶץ וְשָׁמָיִם.") }
   if k("14") { sealn("Vayarem keren l’amo, t’hila l’chol chasidav, livnei Yisra’el am k’rovo, hal’lu-Yah.",
     "וַיָּרֶם קֶרֶן לְעַמּוֹ תְּהִלָּה לְכׇל־חֲסִידָיו לִבְנֵי יִשְׂרָאֵל עַם קְרֹבוֹ הַלְלוּ־יָהּ.") }
-  if not compact and k("1") { eng("Halleluyah. Praise the One from the heavens; praise the One in the heights.") }
-  if not compact and k("2") { eng("Praise, all you angels; praise, all you hosts.") }
-  if not compact and k("3") { eng("Praise, sun and moon; praise, all you stars of light.") }
-  if not compact and k("4") { eng("Praise, highest heavens, and you waters above the heavens.") }
-  if not compact and k("5") { eng("Let them praise the name of the One, who commanded, and they were created;") }
-  if not compact and k("6") { eng("who set them firm forever and ever, gave a law that will not pass away.") }
-  if not compact and k("7") { eng("Praise the One from the earth, you sea-monsters and all the depths,") }
-  if not compact and k("8") { eng("fire and hail, snow and mist, storm-wind that does that bidding,") }
-  if not compact and k("9") { eng("the mountains and all hills, fruit trees and all cedars,") }
-  if not compact and k("10") { eng("wild things and all the tame, creeping creatures and winged birds,") }
-  if not compact and k("11") { eng("kings of the earth and all peoples, princes and all judges of the earth,") }
-  if not compact and k("12") { eng("young men and young women alike, the old and the young together.") }
-  if not compact and k("13") { eng("Let them praise the name of the One, for that name alone is exalted; its splendor is over earth and heaven.") }
-  if not compact and k("14") { engn("The One has raised up strength for this people — praise for all the faithful, for the children of Israel, the people drawn near. Halleluyah.",
+  if not compact and k("1") { eng(translates: 1, "Halleluyah. Praise the One from the heavens; praise the One in the heights.") }
+  if not compact and k("2") { eng(translates: 2, "Praise, all you angels; praise, all you hosts.") }
+  if not compact and k("3") { eng(translates: 3, "Praise, sun and moon; praise, all you stars of light.") }
+  if not compact and k("4") { eng(translates: 4, "Praise, highest heavens, and you waters above the heavens.") }
+  if not compact and k("5") { eng(translates: 5, "Let them praise the name of the One, who commanded, and they were created;") }
+  if not compact and k("6") { eng(translates: 6, "who set them firm forever and ever, gave a law that will not pass away.") }
+  if not compact and k("7") { eng(translates: 7, "Praise the One from the earth, you sea-monsters and all the depths,") }
+  if not compact and k("8") { eng(translates: 8, "fire and hail, snow and mist, storm-wind that does that bidding,") }
+  if not compact and k("9") { eng(translates: 9, "the mountains and all hills, fruit trees and all cedars,") }
+  if not compact and k("10") { eng(translates: 10, "wild things and all the tame, creeping creatures and winged birds,") }
+  if not compact and k("11") { eng(translates: 11, "kings of the earth and all peoples, princes and all judges of the earth,") }
+  if not compact and k("12") { eng(translates: 12, "young men and young women alike, the old and the young together.") }
+  if not compact and k("13") { eng(translates: 13, "Let them praise the name of the One, for that name alone is exalted; its splendor is over earth and heaven.") }
+  if not compact and k("14") { engn(translates: 14, "The One has raised up strength for this people — praise for all the faithful, for the children of Israel, the people drawn near. Halleluyah.",
     [Every layer of creation gets exactly one line here — sun and moon, sea-monsters and cedars, kings and young women, old and young alike — so that praise becomes the one thing that everything that exists has in common.]) }
 }
 #psalm-148()
@@ -855,15 +869,15 @@ keeptail({
     "לֶאְסֹר מַלְכֵיהֶם בְּזִקִּים, וְנִכְבְּדֵיהֶם בְּכַבְלֵי בַרְזֶל.") }
   if k("9") { sealn("La’asot bahem mishpat katuv, hadar hu l’chol chasidav, hal’lu-Yah.",
     "לַעֲשׂוֹת בָּהֶם מִשְׁפָּט כָּתוּב הָדָר הוּא לְכׇל־חֲסִידָיו הַלְלוּ־יָהּ.") }
-  if not compact and k("1") { eng("Halleluyah. Sing to the One a new song, praise in the gathering of the faithful.") }
-  if not compact and k("2") { eng("Let Israel rejoice in its Maker, the children of Zion delight in their Sovereign.") }
-  if not compact and k("3") { eng("Let them praise that name with dancing, make music with hand-drum and lyre.") }
-  if not compact and k("4") { eng("For the One delights in this people, and crowns the humble with rescue.") }
-  if not compact and k("5") { eng("Let the faithful exult in glory, and sing for joy upon their couches,") }
-  if not compact and k("6") { eng("praise of God in their throats and a two-edged sword in their hand —") }
-  if not compact and k("7") { eng("to bring retribution on the nations, punishment on the peoples,") }
-  if not compact and k("8") { eng("to bind their kings with fetters, their nobles with chains of iron,") }
-  if not compact and k("9") { engn("…to carry out the judgment written against them — this is the glory of all the faithful. Halleluyah.",
+  if not compact and k("1") { eng(translates: 1, "Halleluyah. Sing to the One a new song, praise in the gathering of the faithful.") }
+  if not compact and k("2") { eng(translates: 2, "Let Israel rejoice in its Maker, the children of Zion delight in their Sovereign.") }
+  if not compact and k("3") { eng(translates: 3, "Let them praise that name with dancing, make music with hand-drum and lyre.") }
+  if not compact and k("4") { eng(translates: 4, "For the One delights in this people, and crowns the humble with rescue.") }
+  if not compact and k("5") { eng(translates: 5, "Let the faithful exult in glory, and sing for joy upon their couches,") }
+  if not compact and k("6") { eng(translates: 6, "praise of God in their throats and a two-edged sword in their hand —") }
+  if not compact and k("7") { eng(translates: 7, "to bring retribution on the nations, punishment on the peoples,") }
+  if not compact and k("8") { eng(translates: 8, "to bind their kings with fetters, their nobles with chains of iron,") }
+  if not compact and k("9") { engn(translates: 9, "…to carry out the judgment written against them — this is the glory of all the faithful. Halleluyah.",
     [This psalm begins in dance and ends with a two-edged sword. Interpreters have read the swords as metaphor — the honest struggle for justice — and others have flinched at the literal call to bind kings and judge nations. We print it whole.]) }
 }
 #psalm-149()
@@ -878,18 +892,20 @@ keeptail({
   lifeline: none,
   sung: (),  // Wave B: keys whose line carries the Sung mark (core only; default = shipped bytes)
   // The ritual() helper this note once named WAS DELETED with the margin channel
-  // (R-0803-480); the mark now travels as stanza()'s `ritual:` argument.
-  open-ritual: none,  // Wave B: core-only ritual mark at the unit head (R-0803-22 §5 dance kavanah)
-  // R-0803-514(1) (Daniel, RN-10, 2026-08-24): THE VERSE-FLOW / INTERLEAVE PARAMETER,
-  // built on Ashrei's R-0803-211 idiom. flow:true sets each English line DIRECTLY UNDER
+
+  open-ritual: none,
+
+
   // the verse it renders, instead of six Hebrew stanzas followed by a wall of six English
-  // paragraphs -- the 'extended' layout Daniel rejected on the proof ("look at the
+
   // translation -- that's crazy"). Every English string and the seal's teaching note are
   // BOUND ONCE below and read by BOTH paths, lifted from this file's own bytes; the flow
   // path only re-seats what the default path already prints, and not one word changes.
   // DEFAULT FALSE, so both Shabbat volumes come out BYTE-IDENTICAL BY CONSTRUCTION --
   // verified against their goldens, never assumed. The machzor opts in at its call site.
   flow: false,
+  newpage: false,
+  pairs: false,
 ) = {
   let k(x) = only == none or x in only
   // ---- the six English lines and the seal's note, bound ONCE ----
@@ -900,39 +916,51 @@ keeptail({
   let EN5 = "Praise with clashing cymbals; praise with cymbals that ring out loud."
   let EN6 = "Let all that breathes praise Yah. Halleluyah."
   let EN6NOTE = [The book of Psalms ends not with an answer but with an orchestra — every instrument named, then handed off, in the final line, to breath itself: _kol han'shamah_, everything that breathes. The Sages read _n'shamah_ as "with every breath" — praise on the inhale and the exhale (Bereshit Rabbah 14:9). It is the natural climax of the sung path.]
-  startprayer(title, "כֹּל הַנְּשָׁמָה", sec: sec, unit: unit, id: id)
+  startprayer(title, "כֹּל הַנְּשָׁמָה", sec: sec, unit: unit, id: id, newpage: newpage)
   if not compact and flow { xref-anchor(id) }
   if lifeline != none { rubric(lifeline) }
+  if pairs {
+    if k("1") or k("2") { stanza(ritual: open-ritual, "Hal’lu-Yah. Hal’lu-El b’kodsho, hal’luhu birkia uzo. Hal’luhu vigvurotav, hal’luhu k’rov gudlo.",
+      "הַלְלוּ־יָהּ. הַלְלוּ־אֵל בְּקׇדְשׁוֹ, הַלְלוּהוּ בִּרְקִיעַ עֻזּוֹ. הַלְלוּהוּ בִגְבוּרֹתָיו, הַלְלוּהוּ כְּרֹב גֻּדְלוֹ.") }
+    if flow and not compact and (k("1") or k("2")) { eng(translates: 1, EN1 + " " + EN2) }
+    if k("3") or k("4") { stanza("Hal’luhu b’teka shofar, hal’luhu b’nevel v’chinor. Hal’luhu b’tof umachol, hal’luhu b’minim v’ugav.",
+      "הַלְלוּהוּ בְּתֵקַע שׁוֹפָר, הַלְלוּהוּ בְּנֵבֶל וְכִנּוֹר. הַלְלוּהוּ בְּתֹף וּמָחוֹל, הַלְלוּהוּ בְּמִנִּים וְעֻגָב.") }
+    if flow and not compact and (k("3") or k("4")) { eng(translates: 2, EN3 + " " + EN4) }
+    if k("5") or k("6") { stanza("Hal’luhu b’tziltz’lei-shama, hal’luhu b’tziltz’lei t’ru’a. Kol han’shama t’halel Yah, hal’lu-Yah.",
+      "הַלְלוּהוּ בְצִלְצְלֵי־שָׁמַע, הַלְלוּהוּ בְּצִלְצְלֵי תְרוּעָה. כֹּל הַנְּשָׁמָה תְּהַלֵּל יָהּ, הַלְלוּ־יָהּ.") }
+    if flow and not compact and (k("5") or k("6")) { engn(translates: 3, EN5 + " " + EN6, EN6NOTE) }
+  } else {
   if k("1") { stanza(ritual: open-ritual, "Hal’lu-Yah. Hal’lu-El b’kodsho, hal’luhu birkia uzo.",
     "הַלְלוּ־יָהּ. הַלְלוּ־אֵל בְּקׇדְשׁוֹ, הַלְלוּהוּ בִּרְקִיעַ עֻזּוֹ.") }
-  if flow and not compact and k("1") { eng(EN1) }
+  if flow and not compact and k("1") { eng(translates: 1, EN1) }
   if k("2") { stanza("Hal’luhu vigvurotav, hal’luhu k’rov gudlo.",
     "הַלְלוּהוּ בִגְבוּרֹתָיו, הַלְלוּהוּ כְּרֹב גֻּדְלוֹ.") }
-  if flow and not compact and k("2") { eng(EN2) }
+  if flow and not compact and k("2") { eng(translates: 2, EN2) }
   if k("3") { stanza("Hal’luhu b’teka shofar, hal’luhu b’nevel v’chinor.",
     "הַלְלוּהוּ בְּתֵקַע שׁוֹפָר, הַלְלוּהוּ בְּנֵבֶל וְכִנּוֹר.") }
-  if flow and not compact and k("3") { eng(EN3) }
+  if flow and not compact and k("3") { eng(translates: 3, EN3) }
   if k("4") { stanza("Hal’luhu b’tof umachol, hal’luhu b’minim v’ugav.",
     "הַלְלוּהוּ בְּתֹף וּמָחוֹל, הַלְלוּהוּ בְּמִנִּים וְעֻגָב.") }
-  if flow and not compact and k("4") { eng(EN4) }
+  if flow and not compact and k("4") { eng(translates: 4, EN4) }
   if k("5") { stanza("Hal’luhu b’tziltz’lei-shama, hal’luhu b’tziltz’lei t’ru’a.",
     "הַלְלוּהוּ בְצִלְצְלֵי־שָׁמַע, הַלְלוּהוּ בְּצִלְצְלֵי תְרוּעָה.") }
-  if flow and not compact and k("5") { eng(EN5) }
+  if flow and not compact and k("5") { eng(translates: 5, EN5) }
   if k("6") { sealn("Kol han’shama t’halel Yah, hal’lu-Yah.",
     "כֹּל הַנְּשָׁמָה תְּהַלֵּל יָהּ, הַלְלוּ־יָהּ.") }
-  if flow and not compact and k("6") { engn(EN6, EN6NOTE) }
-  // R-0803-252.3b (C1): the pointer promises the English block, not the unit's
+  if flow and not compact and k("6") { engn(translates: 6, EN6, EN6NOTE) }
+  }
+
   // Hebrew opening; folio-of() reads <ss-xref> before <ss-unit>.
-  // R-0803-252.3b (C1): the pointer promises the ENGLISH block, not the Hebrew opening.
+
   // In FLOW mode the English begins under verse 1, so the anchor is emitted at the head
   // instead of after the Hebrew; folio-of() still resolves, and to the same page.
   if not compact and not flow { xref-anchor(id) }
-  if not flow and not compact and k("1") { eng(EN1) }
-  if not flow and not compact and k("2") { eng(EN2) }
-  if not flow and not compact and k("3") { eng(EN3) }
-  if not flow and not compact and k("4") { eng(EN4) }
-  if not flow and not compact and k("5") { eng(EN5) }
-  if not flow and not compact and k("6") { engn(EN6, EN6NOTE) }
+  if not flow and not compact and k("1") { eng(translates: 1, EN1) }
+  if not flow and not compact and k("2") { eng(translates: 2, EN2) }
+  if not flow and not compact and k("3") { eng(translates: 3, EN3) }
+  if not flow and not compact and k("4") { eng(translates: 4, EN4) }
+  if not flow and not compact and k("5") { eng(translates: 5, EN5) }
+  if not flow and not compact and k("6") { engn(translates: 6, EN6, EN6NOTE) }
 }
 #psalm-150()
 
@@ -1020,14 +1048,14 @@ keeptail({
   if lifeline != none { rubric(lifeline) }
   rubric([Exodus 15 — chanted])
   // Vayosha intro — Ex 14:30–31 (ta’amim), Name → יְיָ:
-  // R-0803-458(2): mark re-seated onto the line it governs.
+
   if k("1") { ts("Vayosha Adonai bayom hahu et Yisra’el miyad Mitzrayim, vayar Yisra’el et Mitzrayim met al s’fat hayam.",
     "וַיּ֨וֹשַׁע יְיָ֜ בַּיּ֥וֹם הַה֛וּא אֶת־יִשְׂרָאֵ֖ל מִיַּ֣ד מִצְרָ֑יִם וַיַּ֤רְא יִשְׂרָאֵל֙ אֶת־מִצְרַ֔יִם מֵ֖ת עַל־שְׂפַ֥ת הַיָּֽם׃", label: "Ex 14:30") }
   if k("2") { ts("Vayar Yisra’el et hayad hag’dola asher asa Adonai b’Mitzrayim, vayir’u ha’am et Adonai, vaya’aminu ba’Adonai uvMoshe avdo.",
     "וַיַּ֨רְא יִשְׂרָאֵ֜ל אֶת־הַיָּ֣ד הַגְּדֹלָ֗ה אֲשֶׁ֨ר עָשָׂ֤ה יְיָ֙ בְּמִצְרַ֔יִם וַיִּֽירְא֥וּ הָעָ֖ם אֶת־יְיָ֑ וַֽיַּאֲמִ֙ינוּ֙ בַּֽיְיָ֔ וּבְמֹשֶׁ֖ה עַבְדּֽוֹ׃", label: "Ex 14:31") }
   // Song opening — Ex 15:1. Set as plain wrapped lines, like every other unit
   // in this file; the scroll’s stichographic "brick" setting is an OPEN QUESTION
-  // (R-0803-129), not staged work. The rubric above no longer promises it.
+
   if k("3") { ts("Az yashir-Moshe uvnei Yisra’el et hashira hazot la’Adonai vayomru lemor: ashira la’Adonai ki-gao ga’a, sus v’rochvo rama vayam.",
     "אָ֣ז יָשִֽׁיר־מֹשֶׁה֩ וּבְנֵ֨י יִשְׂרָאֵ֜ל אֶת־הַשִּׁירָ֤ה הַזֹּאת֙ לַֽיְיָ֔ וַיֹּאמְר֖וּ לֵאמֹ֑ר אָשִׁ֤ירָה לַֽיְיָ֙ כִּֽי־גָאֹ֣ה גָּאָ֔ה ס֥וּס וְרֹכְב֖וֹ רָמָ֥ה בַיָּֽם׃", label: "Ex 15:1") }
   if k("4") { ts("Ozi v’zimrat Yah vayhi li lishua, zeh Eli v’anvehu, Elohei avi va’arom’menhu.",
@@ -1066,26 +1094,26 @@ keeptail({
   // convergence on the final verse (SHARED — matches evening/Emet):
   if k("20") { sealnt("Adonai yimloch l’olam va’ed.",
     "יְיָ֥ ׀ יִמְלֹ֖ךְ לְעֹלָ֥ם וָעֶֽד׃") }
-  if not compact and k("1") { eng("On that day the One saved Israel from the hand of Egypt, and Israel saw the Egyptians dead on the shore of the sea.") }
-  if not compact and k("2") { eng("And Israel saw the great hand the One wielded against Egypt, and the people stood in awe of the One, and they trusted in the One and in Moses, God’s servant.") }
-  if not compact and k("3") { eng("Then Moses and the children of Israel sang this song to the One, saying: I will sing to the One, who has triumphed gloriously — horse and rider hurled into the sea.") }
-  if not compact and k("4") { eng("Yah is my strength and my song, and has become my rescue; this is my God, whom I will glorify, the God of my father, whom I will exalt.") }
-  if not compact and k("5") { eng("The One is a warrior; the One is that name.") }
-  if not compact and k("6") { eng("Pharaoh’s chariots and his army the One cast into the sea; the best of his officers were drowned in the Sea of Reeds.") }
-  if not compact and k("7") { eng("The deeps covered them; down they went into the depths like a stone.") }
-  if not compact and k("8") { eng("Your right hand, O One, is majestic in power; Your right hand, O One, shatters the enemy.") }
-  if not compact and k("9") { eng("In Your great triumph You break those who rise against You; You send out Your fury, and it consumes them like straw.") }
-  if not compact and k("10") { eng("At the breath of Your nostrils the waters piled high, the flowing streams stood up like a wall, the deeps froze in the heart of the sea.") }
-  if not compact and k("11") { eng("The enemy said: I will pursue, I will overtake, I will divide the spoil; my desire will have its fill of them; I will draw my sword, my hand will drive them out.") }
-  if not compact and k("12") { eng("You blew with Your breath, the sea covered them; they sank like lead in the mighty waters.") }
-  if not compact and k("13") { eng("Who is like You among the mighty, O Source of freedom? Who is like You — glorious in holiness, awesome in praises, working wonders!") }
-  if not compact and k("14") { eng("You stretched out Your right hand, and the earth swallowed them.") }
-  if not compact and k("15") { eng("In Your love You led the people You redeemed; in Your strength You guided them to Your holy dwelling.") }
-  if not compact and k("16") { eng("The peoples heard and trembled; anguish gripped the dwellers of Philistia.") }
-  if not compact and k("17") { eng("Then the chiefs of Edom were dismayed; the leaders of Moab, trembling seized them; all the dwellers of Canaan melted away.") }
-  if not compact and k("18") { eng("Terror and dread fell upon them; before the greatness of Your arm they stood still as stone — until Your people crossed over, O One, until the people You made Your own crossed over.") }
-  if not compact and k("19") { eng("You will bring them and plant them on the mountain of Your heritage, the place You made for Your dwelling, O One — the sanctuary, Eternal One, that Your hands founded.") }
-  if not compact and k("20") { engn("The Eternal will reign forever and ever.",
+  if not compact and k("1") { eng(translates: 1, "On that day the One saved Israel from the hand of Egypt, and Israel saw the Egyptians dead on the shore of the sea.") }
+  if not compact and k("2") { eng(translates: 2, "And Israel saw the great hand the One wielded against Egypt, and the people stood in awe of the One, and they trusted in the One and in Moses, God’s servant.") }
+  if not compact and k("3") { eng(translates: 3, "Then Moses and the children of Israel sang this song to the One, saying: I will sing to the One, who has triumphed gloriously — horse and rider hurled into the sea.") }
+  if not compact and k("4") { eng(translates: 4, "Yah is my strength and my song, and has become my rescue; this is my God, whom I will glorify, the God of my father, whom I will exalt.") }
+  if not compact and k("5") { eng(translates: 5, "The One is a warrior; the One is that name.") }
+  if not compact and k("6") { eng(translates: 6, "Pharaoh’s chariots and his army the One cast into the sea; the best of his officers were drowned in the Sea of Reeds.") }
+  if not compact and k("7") { eng(translates: 7, "The deeps covered them; down they went into the depths like a stone.") }
+  if not compact and k("8") { eng(translates: 8, "Your right hand, O One, is majestic in power; Your right hand, O One, shatters the enemy.") }
+  if not compact and k("9") { eng(translates: 9, "In Your great triumph You break those who rise against You; You send out Your fury, and it consumes them like straw.") }
+  if not compact and k("10") { eng(translates: 10, "At the breath of Your nostrils the waters piled high, the flowing streams stood up like a wall, the deeps froze in the heart of the sea.") }
+  if not compact and k("11") { eng(translates: 11, "The enemy said: I will pursue, I will overtake, I will divide the spoil; my desire will have its fill of them; I will draw my sword, my hand will drive them out.") }
+  if not compact and k("12") { eng(translates: 12, "You blew with Your breath, the sea covered them; they sank like lead in the mighty waters.") }
+  if not compact and k("13") { eng(translates: 13, "Who is like You among the mighty, O Source of freedom? Who is like You — glorious in holiness, awesome in praises, working wonders!") }
+  if not compact and k("14") { eng(translates: 14, "You stretched out Your right hand, and the earth swallowed them.") }
+  if not compact and k("15") { eng(translates: 15, "In Your love You led the people You redeemed; in Your strength You guided them to Your holy dwelling.") }
+  if not compact and k("16") { eng(translates: 16, "The peoples heard and trembled; anguish gripped the dwellers of Philistia.") }
+  if not compact and k("17") { eng(translates: 17, "Then the chiefs of Edom were dismayed; the leaders of Moab, trembling seized them; all the dwellers of Canaan melted away.") }
+  if not compact and k("18") { eng(translates: 18, "Terror and dread fell upon them; before the greatness of Your arm they stood still as stone — until Your people crossed over, O One, until the people You made Your own crossed over.") }
+  if not compact and k("19") { eng(translates: 19, "You will bring them and plant them on the mountain of Your heritage, the place You made for Your dwelling, O One — the sanctuary, Eternal One, that Your hands founded.") }
+  if not compact and k("20") { engn(translates: 20, "The Eternal will reign forever and ever.",
     [The Song at the Sea is the first song in the Torah — sung on the far side of the water, in freedom’s first hour. Tradition writes it on the scroll in a "brick" pattern, words over gaps over words, so the page itself looks like waves, or like courses of a wall built with open spaces (Megillah 16b — not set here). We rise for it, and end on the same words the evening service ends its own redemption-song: _Adonai yimloch_.]) }
 }
 #az-yashir()
@@ -1111,8 +1139,8 @@ keeptail({
     "אֱלֹהֵי הָרִאשׁוֹנִים וְהָאַחֲרוֹנִים, אֱלוֹהַּ כָּל בְּרִיּוֹת, אֲדוֹן כָּל תּוֹלָדוֹת, הַמְּהֻלָּל בְּרוֹב הַתִּשְׁבָּחוֹת, הַמְּנַהֵג עוֹלָמוֹ בְּחֶסֶד וּבְרִיּוֹתָיו בְּרַחֲמִים.") }
   if k("lo-yanum") { stanza("Va’Adonai lo yanum v’lo yishan, ham’orer y’shenim, v’hamekitz nirdamim, v’hamesiach ilmim, v’hamatir asurim, v’hasomech noflim, v’hazokef k’fufim. L’cha l’vad’cha anachnu modim.",
     "וַיְיָ לֹא יָנוּם וְלֹא יִישָׁן, הַמְעוֹרֵר יְשֵׁנִים, וְהַמֵּקִיץ נִרְדָּמִים, וְהַמֵּשִׂיחַ אִלְמִים, וְהַמַּתִּיר אֲסוּרִים, וְהַסּוֹמֵךְ נוֹפְלִים, וְהַזּוֹקֵף כְּפוּפִים. לְךָ לְבַדְּךָ אֲנַחְנוּ מוֹדִים.") }
-  if k("ilu-finu") { stanza("Ilu finu male shira kayam, ulshoneinu rina kahamon galav, v’siftoteinu shevach k’merchavei rakia, v’eineinu m’irot kashemesh v’chayareach, v’yadeinu f’rusot k’nishrei shamayim, v’ragleinu kalot ka’ayalot — ein anachnu maspikim l’hodot l’cha Adonai Eloheinu ve’lohei avoteinu, ulvarech et sh’mecha al achat me’elef alfei alafim v’ribei r’vavot p’amim, hatovot she’asita im avoteinu v’imanu.",
-    "אִלּוּ פִינוּ מָלֵא שִׁירָה כַּיָּם, וּלְשׁוֹנֵנוּ רִנָּה כַּהֲמוֹן גַּלָּיו, וְשִׂפְתוֹתֵינוּ שֶׁבַח כְּמֶרְחֲבֵי רָקִיעַ, וְעֵינֵינוּ מְאִירוֹת כַּשֶּׁמֶשׁ וְכַיָּרֵחַ, וְיָדֵינוּ פְּרוּשׂוֹת כְּנִשְׁרֵי שָׁמָיִם, וְרַגְלֵינוּ קַלּוֹת כָּאַיָּלוֹת, אֵין אֲנַחְנוּ מַסְפִּיקִים לְהוֹדוֹת לְךָ יְיָ אֱלֹהֵינוּ וֵאלֹהֵי אֲבוֹתֵינוּ, וּלְבָרֵךְ אֶת שְׁמֶךָ עַל אַחַת מֵאֶלֶף אַלְפֵי אֲלָפִים וְרִבֵּי רְבָבוֹת פְּעָמִים, הַטּוֹבוֹת שֶׁעָשִׂיתָ עִם אֲבוֹתֵינוּ וְעִמָּנוּ.") }
+  if k("ilu-finu") { stanza("Ilu finu male shira kayam, ulshoneinu rina kahamon galav, v’siftoteinu shevach k’merchavei rakia, v’eineinu m’irot kashemesh v’chayareach, v’yadeinu f’rusot k’nishrei shamayim, v’ragleinu kalot ka’ayalot — ein anachnu maspikim l’hodot l’cha Adonai Eloheinu ve’lohei imoteinu va’avoteinu, ulvarech et sh’mecha al achat me’elef alfei alafim v’ribei r’vavot p’amim, hatovot she’asita im imoteinu va’avoteinu v’imanu.",
+    "אִלּוּ פִינוּ מָלֵא שִׁירָה כַּיָּם, וּלְשׁוֹנֵנוּ רִנָּה כַּהֲמוֹן גַּלָּיו, וְשִׂפְתוֹתֵינוּ שֶׁבַח כְּמֶרְחֲבֵי רָקִיעַ, וְעֵינֵינוּ מְאִירוֹת כַּשֶּׁמֶשׁ וְכַיָּרֵחַ, וְיָדֵינוּ פְּרוּשׂוֹת כְּנִשְׁרֵי שָׁמָיִם, וְרַגְלֵינוּ קַלּוֹת כָּאַיָּלוֹת, אֵין אֲנַחְנוּ מַסְפִּיקִים לְהוֹדוֹת לְךָ יְיָ אֱלֹהֵינוּ וֵאלֹהֵי אִמּוֹתֵינוּ וַאֲבוֹתֵינוּ, וּלְבָרֵךְ אֶת שְׁמֶךָ עַל אַחַת מֵאֶלֶף אַלְפֵי אֲלָפִים וְרִבֵּי רְבָבוֹת פְּעָמִים, הַטּוֹבוֹת שֶׁעָשִׂיתָ עִם אִמּוֹתֵינוּ וַאֲבוֹתֵינוּ וְעִמָּנוּ.") }
   if k("mimitzrayim") { stanza("Mimitzrayim g’altanu Adonai Eloheinu, umibeit avadim p’ditanu, b’ra’av zantanu, uvsava kilkaltanu, mecherev hitzaltanu, umidever milatanu, umecholayim ra’im v’ne’emanim dilitanu.",
     "מִמִּצְרַיִם גְּאַלְתָּנוּ יְיָ אֱלֹהֵינוּ, וּמִבֵּית עֲבָדִים פְּדִיתָנוּ, בְּרָעָב זַנְתָּנוּ, וּבְשָׂבָע כִּלְכַּלְתָּנוּ, מֵחֶרֶב הִצַּלְתָּנוּ, וּמִדֶּבֶר מִלַּטְתָּנוּ, וּמֵחֳלָיִם רָעִים וְנֶאֱמָנִים דִּלִּיתָנוּ.") }
   if k("ad-hena") { stanza("Ad hena azarunu rachamecha, v’lo azavunu chasadecha, v’al tit’sheinu Adonai Eloheinu lanetzach.",
@@ -1125,22 +1153,22 @@ keeptail({
     "מִי יִדְמֶה לָּךְ, וּמִי יִשְׁוֶה לָּךְ, וּמִי יַעֲרָךְ לָךְ, הָאֵל הַגָּדוֹל הַגִּבּוֹר וְהַנּוֹרָא אֵל עֶלְיוֹן, קוֹנֵה שָׁמַיִם וָאָרֶץ.") }
   if k("close") { sealn("N’halelcha unshabechacha unfa’ercha unvarech et shem kod’shecha, ka’amur: l’David, barchi nafshi et Adonai, v’chol k’ravai et shem kodsho.",
     "נְהַלֶּלְךָ וּנְשַׁבֵּחֲךָ וּנְפָאֶרְךָ וּנְבָרֵךְ אֶת שֵׁם קָדְשֶׁךָ, כָּאָמוּר, לְדָוִד, בָּרְכִי נַפְשִׁי אֶת יְיָ, וְכָל קְרָבַי אֶת שֵׁם קָדְשׁוֹ.") }
-  // R-0803-252.3b (C1): the pointer promises the English block, not the unit's
+
   // Hebrew opening; folio-of() reads <ss-xref> before <ss-unit>.
   if not compact { xref-anchor(id) }
-  if not compact and k("open") { context eng("The breath of all life blesses Your " + nm() + ", Eternal our God; the spirit of all flesh glorifies and lifts up the memory of You, always.") }
+  if not compact and k("open") { context eng(translates: 1, "The breath of all life blesses Your " + nm() + ", Eternal our God; the spirit of all flesh glorifies and lifts up the memory of You, always.") }
   if not compact and k("min-haolam") { eng("From world to world You are God; besides You we have no one who redeems and saves, frees and rescues, sustains and shows mercy in every time of trouble and distress. We have no one who helps and upholds but You.") }
   if not compact and k("elohei-harishonim") { eng("God of the first and the last, God of all creatures, Author of all generations, praised with a wealth of song, who guides the world with love and its creatures with mercy.") }
   if not compact and k("lo-yanum") { eng("And the One neither slumbers nor sleeps — who rouses the sleeping and wakes the drowsing, gives speech to the silent and frees the bound, holds up those who fall and lifts those bent low. To You alone we give thanks.") }
-  if not compact and k("ilu-finu") { context eng("Even if our mouths were as full of song as the sea, our tongues loud with joy as its waves, our lips wide with praise as the open sky, our eyes bright as the sun and the moon, our hands spread like the eagles of the sky, our feet swift as deer — still we could not thank You enough, Eternal our God and God of our ancestors, or bless Your " + nm() + " for even one of the thousand thousand-thousands and myriad myriads of times You did good for our ancestors and for us.") }
-  if not compact and k("mimitzrayim") { eng("From Egypt You redeemed us, Eternal our God, and from the house of bondage You set us free; in famine You fed us, in plenty You sustained us; from the sword You saved us, from plague You delivered us, and from sickness, harsh and lingering, You drew us up.") }
+  if not compact and k("ilu-finu") { context eng(translates: 2, "Even if our mouths were as full of song as the sea, our tongues loud with joy as its waves, our lips wide with praise as the open sky, our eyes bright as the sun and the moon, our hands spread like the eagles of the sky, our feet swift as deer — still we could not thank You enough, Eternal our God and God of our ancestors, or bless Your " + nm() + " for even one of the thousand thousand-thousands and myriad myriads of times You did good for our ancestors and for us.") }
+  if not compact and k("mimitzrayim") { eng(translates: 3, "From Egypt You redeemed us, Eternal our God, and from the house of bondage You set us free; in famine You fed us, in plenty You sustained us; from the sword You saved us, from plague You delivered us, and from sickness, harsh and lingering, You drew us up.") }
   if not compact and k("ad-hena") { eng("Until now Your mercies have helped us, and Your acts of love have not left us; do not abandon us, Eternal our God, ever.") }
-  if not compact and k("al-ken") { context eng("And so the limbs You set within us, the breath and soul You breathed into us, the tongue You placed in our mouths — they themselves will thank and bless, praise and glorify, exalt and revere, sanctify and declare the oneness of Your " + nm() + ", our Sovereign.") }
+  if not compact and k("al-ken") { context eng(translates: 4, "And so the limbs You set within us, the breath and soul You breathed into us, the tongue You placed in our mouths — they themselves will thank and bless, praise and glorify, exalt and revere, sanctify and declare the oneness of Your " + nm() + ", our Sovereign.") }
   if not compact and k("kol-peh") { context eng("For every mouth will give You thanks, every tongue will swear to You, every knee will bend before You, all who stand will bow before You; every heart will stand in awe of You, and all our inmost being will sing to Your " + nm() + " — as it is written: \"All my bones shall say: Eternal One, who is like You? — rescuing the poor from one stronger than they, the poor and the needy from the one who would rob them.\"") }
   // RH-1B-15: the machzor capitalizes divine epithets; shipped volumes keep their
   // bytes (default false → byte-identical). See editions/shirei-tshuvah.typ.
   if not compact and k("mi-yidmeh") { context eng("Who can be likened to You, who compared to You, who set beside You — the God great, mighty, and awesome, God " + (if ss-edition.get().at("divine-caps", default: false) { "Most High" } else { "most high" }) + ", Maker of heaven and earth?") }
-  if not compact and k("close") { context engn("We will praise You and extol You and glorify You and bless Your holy " + nm() + ", as it is said: \"Of David — bless the Eternal, O my soul, and all that is within me, that holy " + nm() + ".\"",
+  if not compact and k("close") { context engn(translates: 5, "We will praise You and extol You and glorify You and bless Your holy " + nm() + ", as it is said: \"Of David — bless the Eternal, O my soul, and all that is within me, that holy " + nm() + ".\"",
     [Nishmat is the great Shabbat-and-festival expansion of the morning praise — sung only when there is time enough. It opens by conceding that adequate praise is impossible (an ocean of song would not suffice) and then, undeterred, offers it anyway; the Talmud calls its closing the "Blessing of Song" (Pesachim 118a). In the Nusach Ashkenaz arc it does not seal itself but flows on into Shochein Ad and finally Yishtabach — so its final words here are the Barchi Nafshi verse, not a chatimah blessing.]) }
 }
 #nishmat-kol-chai()
@@ -1153,7 +1181,7 @@ keeptail({
   only: none,
   compact: false,
   lifeline: none,
-  // R-0803-247 / P2-SHATZ-MZ-524 (rubric half only — the rail stays number-free): this
+
   // rubric sends the leader somewhere and never said where. The folio is read LIVE with
   // folio-of(), so a repagination cannot strand it. Parameterised rather than hardcoded
   // because HaMelech exists only in the machzor: the Shacharit volume prints the same
@@ -1175,19 +1203,19 @@ keeptail({
     "בְּפִי יְשָׁרִים תִּתְהַלָּל, וּבְדִבְרֵי צַדִּיקִים תִּתְבָּרַךְ, וּבִלְשׁוֹן חֲסִידִים תִּתְרוֹמָם, וּבְקֶרֶב קְדוֹשִׁים תִּתְקַדָּשׁ.") }
   if k("3") { stanza("Uvmakhalot riv’vot am’cha beit Yisra’el, b’rina yitpa’ar shimcha malkeinu b’chol dor vador.",
     "וּבְמַקְהֲלוֹת רִבְבוֹת עַמְּךָ בֵּית יִשְׂרָאֵל, בְּרִנָּה יִתְפָּאַר שִׁמְךָ מַלְכֵּנוּ בְּכָל דּוֹר וָדוֹר.") }
-  if k("4") { stanza("Sheken chovat kol hay’tzurim, l’fanecha Adonai Eloheinu ve’lohei avoteinu, l’hodot l’halel l’shabeach l’fa’er l’romem l’hader l’varech l’aleh ulkales.",
-    "שֶׁכֵּן חוֹבַת כָּל הַיְצוּרִים, לְפָנֶיךָ יְיָ אֱלֹהֵינוּ וֵאלֹהֵי אֲבוֹתֵינוּ, לְהוֹדוֹת לְהַלֵּל לְשַׁבֵּחַ לְפָאֵר לְרוֹמֵם לְהַדֵּר לְבָרֵךְ לְעַלֵּה וּלְקַלֵּס.") }
+  if k("4") { stanza("Sheken chovat kol hay’tzurim, l’fanecha Adonai Eloheinu ve’lohei imoteinu va’avoteinu, l’hodot l’halel l’shabeach l’fa’er l’romem l’hader l’varech l’aleh ulkales.",
+    "שֶׁכֵּן חוֹבַת כָּל הַיְצוּרִים, לְפָנֶיךָ יְיָ אֱלֹהֵינוּ וֵאלֹהֵי אִמּוֹתֵינוּ וַאֲבוֹתֵינוּ, לְהוֹדוֹת לְהַלֵּל לְשַׁבֵּחַ לְפָאֵר לְרוֹמֵם לְהַדֵּר לְבָרֵךְ לְעַלֵּה וּלְקַלֵּס.") }
   if k("5") { stanza("Al kol divrei shirot v’tishb’chot David ben Yishai avd’cha m’shichecha.",
     "עַל כָּל דִּבְרֵי שִׁירוֹת וְתִשְׁבְּחוֹת דָּוִד בֶּן יִשַׁי עַבְדְּךָ מְשִׁיחֶךָ.") }
-  // R-0803-252.3b (C1): the pointer promises the English block, not the unit's
+
   // Hebrew opening; folio-of() reads <ss-xref> before <ss-unit>.
   if not compact { xref-anchor(id) }
-  if not compact and k("1") { eng("The Eternal dwells forever, exalted and holy is that name. And it is written: sing out, you just ones, to the Eternal — praise is fitting on the lips of the upright.") }
-  if not compact and k("2") { eng("On the mouth of the upright You are praised; in the words of the just, blessed; on the tongue of the faithful, raised high; among the holy, made holy.") }
+  if not compact and k("1") { eng(translates: 1, "The Eternal dwells forever, exalted and holy is that name. And it is written: sing out, you just ones, to the Eternal — praise is fitting on the lips of the upright.") }
+  if not compact and k("2") { eng(translates: 2, "On the mouth of the upright You are praised; in the words of the just, blessed; on the tongue of the faithful, raised high; among the holy, made holy.") }
 keeptail({
-  if not compact and k("3") { context eng("And in the great gatherings of Your people, the house of Israel, in song Your " + nm() + " is glorified, in every generation.") }
-  if not compact and k("4") { eng("For such is the duty of all that is formed, before You, Eternal our God and God of our ancestors: to thank, praise, laud, glorify, exalt, adorn, bless, raise high, and acclaim —") }
-  if not compact and k("5") { engn-near("beyond all the words of the songs and praises of David son of Jesse, Your servant, Your anointed.",
+  if not compact and k("3") { context eng(translates: 3, "And in the great gatherings of Your people, the house of Israel, in song Your " + nm() + " is glorified, in every generation.") }
+  if not compact and k("4") { eng(translates: 4, "For such is the duty of all that is formed, before You, Eternal our God and God of our ancestors: to thank, praise, laud, glorify, exalt, adorn, bless, raise high, and acclaim —") }
+  if not compact and k("5") { engn-near(translates: 5, "beyond all the words of the songs and praises of David son of Jesse, Your servant, Your anointed.",
     [A short interlocking poem: praise moves inward through concentric circles — the upright, the just, the faithful, the holy — until it fills the whole assembly. Its four verbs (praised, blessed, raised, hallowed) climb one rung of intensity at a time. On a festival the leader instead opens with the Yom-Tov variant _Ha’El b’ta’atzumot uzecha_ (not set in this book); on the Days of Awe that opening becomes _HaMelech_. Either way, the passage does not seal itself but runs straight on into Yishtabach.]) }
 })
 }
@@ -1201,25 +1229,35 @@ keeptail({
   only: none,
   compact: false,
   lifeline: none,
-  // R-0803-487(1) / MK-05: MHN's abridgment. true prints Yishtabach's opening words and the
+
   // FULL chatimah, and drops the HEBREW of the fifteen synonyms -- key "1"'s second segment
   // and the whole of key "2" -- while EVERY English block prints unchanged, because our own
   // English already renders all fifteen. That is the pairing-convention break: the one place
   // in three volumes where the two columns do not correspond. MHN's choice, adopted by
-  // ruling, and NAMED on Daniel's veto list rather than smoothed over. Nothing is composed.
+
   abridge: false,
-  // R-0803-489(2) / MK-25: content emitted between this unit's startprayer and its
+
   // opening-words stanza. `none` -> shipped bytes, so all three Shabbat call paths are
   // untouched and no Shabbat volume can see it. The machzor passes hamelech-runin(), which
   // files B'fi y'sharim under THIS unit -- MHN's attribution -- by moving the HEADER above
   // the run-in. The header moves; the words do not.
   prelude: none,
+  seal-note: true,
+  imahot: true, join-k2: false, no-dash: false,
+  gold-seals: false,
+  pair-offset: 0,
 ) = {
   let k(x) = only == none or x in only
+  let _p1 = if k("1") { 1 } else { 0 }
+  let _p2 = if k("2") and not abridge { 1 } else { 0 }
+  let _o1 = pair-offset + 1
+  let _o2 = pair-offset + _p1 + 1
+  let _o3 = pair-offset + _p1 + _p2 + 1
+  let _ojoin = if _p2 == 1 { (_o1, _o2) } else { _o1 }
+  let seal = if gold-seals { chatimah } else { sealn }
   // MK-05 (K3): key "1"'s shipped literal, SPLIT AT THE COLON, never retyped.
-  // Y1A + " " + Y1B is the shipped string character for character (asserted when cut).
-  let Y1A-TR = "Yishtabach shimcha la’ad malkeinu, ha’El hamelech hagadol v’hakadosh bashamayim uva’aretz. Ki l’cha na’e Adonai Eloheinu ve’lohei avoteinu:"
-  let Y1A-HE = "יִשְׁתַּבַּח שִׁמְךָ לָעַד מַלְכֵּנוּ, הָאֵל הַמֶּלֶךְ הַגָּדוֹל וְהַקָּדוֹשׁ בַּשָּׁמַיִם וּבָאָרֶץ. כִּי לְךָ נָאֶה יְיָ אֱלֹהֵינוּ וֵאלֹהֵי אֲבוֹתֵינוּ:"
+  let Y1A-TR = "Yishtabach shimcha la’ad malkeinu, ha’El hamelech hagadol v’hakadosh bashamayim uva’aretz. Ki l’cha na’e Adonai Eloheinu ve’lohei " + (if imahot { "imoteinu va’avoteinu" } else { "avoteinu" }) + ":"
+  let Y1A-HE = "יִשְׁתַּבַּח שִׁמְךָ לָעַד מַלְכֵּנוּ, הָאֵל הַמֶּלֶךְ הַגָּדוֹל וְהַקָּדוֹשׁ בַּשָּׁמַיִם וּבָאָרֶץ. כִּי לְךָ נָאֶה יְיָ אֱלֹהֵינוּ וֵאלֹהֵי " + (if imahot { "אִמּוֹתֵינוּ וַאֲבוֹתֵינוּ" } else { "אֲבוֹתֵינוּ" }) + ":"
   let Y1B-TR = "shir ushvacha, halel v’zimra, oz umemshala, netzach, g’dula ugvura, t’hila v’tif’eret, k’dusha umalchut,"
   let Y1B-HE = "שִׁיר וּשְׁבָחָה, הַלֵּל וְזִמְרָה, עֹז וּמֶמְשָׁלָה, נֶצַח, גְּדֻלָּה וּגְבוּרָה, תְּהִלָּה וְתִפְאֶרֶת, קְדֻשָּׁה וּמַלְכוּת,"
   startprayer(title, "יִשְׁתַּבַּח", sec: sec, unit: unit, id: id)
@@ -1230,15 +1268,19 @@ keeptail({
               else { stanza(Y1A-TR + " " + Y1B-TR, Y1A-HE + " " + Y1B-HE) } }
   if k("2") and not abridge { stanza("b’rachot v’hoda’ot, me’ata v’ad olam.",
     "בְּרָכוֹת וְהוֹדָאוֹת, מֵעַתָּה וְעַד עוֹלָם.") }
-  if k("3") { sealn("Baruch ata Adonai, El melech gadol batishbachot, El hahoda’ot, adon haniflaot, habocher b’shirei zimra, melech El chei ha’olamim.",
+  if k("3") { seal("Baruch ata Adonai, El melech gadol batishbachot, El hahoda’ot, adon haniflaot, habocher b’shirei zimra, melech El chei ha’olamim.",
     "בָּרוּךְ אַתָּה יְיָ, אֵל מֶלֶךְ גָּדוֹל בַּתִּשְׁבָּחוֹת, אֵל הַהוֹדָאוֹת, אֲדוֹן הַנִּפְלָאוֹת, הַבּוֹחֵר בְּשִׁירֵי זִמְרָה, מֶלֶךְ אֵל חֵי הָעוֹלָמִים.") }
-  // R-0803-252.3b (C1): the pointer promises the English block, not the unit's
+
   // Hebrew opening; folio-of() reads <ss-xref> before <ss-unit>.
   if not compact { xref-anchor(id) }
-  if not compact and k("1") { context eng("May Your " + nm() + " be praised forever — the God, the great and holy One, in heaven and on earth. For to You, our God and God of our ancestors, all this is fitting: song and praise, chant and melody, strength and reach, endurance, greatness and power, glory and splendor, holiness and majesty —") }
-  if not compact and k("2") { eng("blessings and thanksgivings, from now and forever.") }
-  if not compact and k("3") { engn("Blessed are You, Eternal One — great in praises, God of thanksgiving, Source of wonders, who delights in songs of praise, life of all the worlds.",
+  if not compact and k("1") { context {
+    let s = "May Your " + nm() + " be praised forever — the God, the great and holy One, in heaven and on earth. For to You, our God and God of our ancestors, all this is fitting: song and praise, chant and melody, strength and reach, endurance, greatness and power, glory and splendor, holiness and majesty —"
+    if join-k2 and k("2") { eng(translates: _ojoin, s + " blessings and thanksgivings, from now and forever.") } else { eng(translates: _o1, s) } } }
+  if not compact and k("2") and not (join-k2 and k("1")) { eng(translates: _o2, "blessings and thanksgivings, from now and forever.") }
+  let Y3-EN = "Blessed are You, Eternal One" + (if no-dash { ", " } else { " — " }) + "great in praises, God of thanksgiving, Source of wonders, who delights in songs of praise, life of all the worlds."
+  if not compact and k("3") { if seal-note { engn(translates: _o3, Y3-EN,
     [Yishtabach seals the "verses of song." It heaps up fifteen words of praise — a number the tradition links to the fifteen Songs of Ascents (Psalms 120–134) and the fifteen steps of the Temple. Its last breath, _melech El chei ha'olamim_, "living God of all the worlds," carries us to the edge of Bar'chu.]) }
+    else { eng(translates: _o3, Y3-EN) } }
 }
 #yishtabach()
 
@@ -1319,7 +1361,7 @@ keeptail({
     "יִקְרָאֵנִי וְאֶעֱנֵהוּ עִמּוֹ־אָנֹכִי בְצָרָה, אֲחַלְּצֵהוּ וַאֲכַבְּדֵהוּ.") }
   if k("16") { sealn("Orech yamim asbi’ehu, v’ar’ehu bishu’ati.",
     "אֹרֶךְ יָמִים אַשְׂבִּיעֵהוּ, וְאַרְאֵהוּ בִּישׁוּעָתִי.") }
-  // R-0803-252.3b (C1): the pointer promises the English block, not the unit's
+
   // Hebrew opening; folio-of() reads <ss-xref> before <ss-unit>.
   if not compact { xref-anchor(id) }
   if not compact and k("1") { eng("Whoever dwells in the shelter of the Most High rests in the shadow of Shaddai.") }
@@ -1335,16 +1377,16 @@ keeptail({
   if not compact and k("11") { eng("For the One will charge the angels to guard you on all your ways.") }
   if not compact and k("12") { eng("They will lift you in their hands, so you do not strike your foot against a stone.") }
   if not compact and k("13") { eng("You will tread on lion and viper, trample the young lion and the serpent.") }
-  if not compact and k("14") { eng("\"Because you are devoted to Me, I will deliver you; I will lift you high, for you know My name.") }
-  if not compact and k("15") { eng("When you call to Me, I will answer; I will be with you in trouble; I will rescue you and honor you.") }
-  if not compact and k("16") { engn("With long life I will satisfy you, and let you see the rescue I bring.\"",
+  if not compact and k("14") { eng(translates: 1, "\"Because you are devoted to Me, I will deliver you; I will lift you high, for you know My name.") }
+  if not compact and k("15") { eng(translates: 2, "When you call to Me, I will answer; I will be with you in trouble; I will rescue you and honor you.") }
+  if not compact and k("16") { engn(translates: 3, "With long life I will satisfy you, and let you see the rescue I bring.\"",
     [A psalm of pure shelter — refuge, fortress, the wing you hide beneath. It is sung against fear by name: not the terror of the night, not the arrow by day. In many communities it is the psalm for hard nights and for accompanying the dead; here, in the sung path, it is a daily choice of trust over dread.]) }
 }
 #psalm-91()
 
 #let psalm-92(
   sec: "P’sukei D’zimra",
-  id: "psukei.psalm-92@shabbat-shacharit",  // wrong-volume id fixed Wave B per R-0803-69 (was @shabbat-maariv, RH-TR-S3A-026)
+  id: "psukei.psalm-92@shabbat-shacharit",
   title: "Psalm 92",
   unit: none,
   only: none,
@@ -1367,14 +1409,14 @@ keeptail({
     "צַדִּיק כַּתָּמָר יִפְרָח, כְּאֶרֶז בַּלְּבָנוֹן יִשְׂגֶּה. שְׁתוּלִים בְּבֵית יְיָ, בְּחַצְרוֹת אֱלֹהֵינוּ יַפְרִיחוּ.", sung: "5" in sung) }
   if k("6") { stanza("Od y’nuvun b’seiva, d’shenim v’ra’ananim yihyu. L’hagid ki-yashar Adonai, tzuri v’lo-avlata bo.",
     "עוֹד יְנוּבוּן בְּשֵׂיבָה, דְּשֵׁנִים וְרַעֲנַנִּים יִהְיוּ. לְהַגִּיד כִּי־יָשָׁר יְיָ, צוּרִי וְלֹא־עַוְלָתָה בּוֹ.", sung: "6" in sung) }
-  // R-0803-252.3b (C1): the pointer promises the English block, not the unit's
+
   // Hebrew opening; folio-of() reads <ss-xref> before <ss-unit>.
   if not compact { xref-anchor(id) }
-  if not compact and k("1") { context eng("A psalm, a song for the day of Shabbat. It is good to give thanks to You, to sing to Your " + nm() + ", Most High — to tell of Your love in the morning and Your faithfulness through the nights, on the ten-stringed harp and the lyre, to the murmuring of the harp.") }
-  if not compact and k("2") { eng("You have gladdened me by what You have made; at the work of Your hands I sing for joy. How great are Your works — how deep beyond us are Your thoughts.") }
-  if not compact and k("3") { eng("A brutish person cannot know this, a fool cannot grasp it: though the wicked spring up like grass and all who do harm blossom, it is only to be destroyed forever — while You are exalted for all time. For look: those who set themselves against You, the ones who do harm, scatter and are undone.") }
+  if not compact and k("1") { context eng(translates: (1, 2), "A psalm, a song for the day of Shabbat. It is good to give thanks to You, to sing to Your " + nm() + ", Most High — to tell of Your love in the morning and Your faithfulness through the nights, on the ten-stringed lute and the harp, to the murmuring of the lyre.") }
+  if not compact and k("2") { eng(translates: 3, "You have gladdened me by what You have made; at the work of Your hands I sing for joy. How great are Your works — how deep beyond us are Your thoughts.") }
+  if not compact and k("3") { eng(translates: 4, "A brutish person cannot know this, a fool cannot grasp it: though the wicked spring up like grass and all who do harm blossom, it is only to be destroyed forever — while You are exalted for all time. For look: those who set themselves against You, the ones who do harm, scatter and are undone.") }
   if not compact and k("4") { eng("You have lifted my strength high; I am anointed with fresh oil. My eyes have seen the fall of those who watched for me; my ears take in the fate of those who would rise against me.") }
-  if not compact and (k("5") or k("6")) { engn("The just flourish like the date palm and grow tall like a cedar of Lebanon — planted in Your house, they blossom in the courtyards of our God. Even in old age they still bear fruit, staying full of sap and green — to declare that You are upright, my Rock, in whom there is no wrong.",
+  if not compact and (k("5") or k("6")) { engn(translates: (5, 6), "The just flourish like the date palm and grow tall like a cedar of Lebanon — planted in Your house, they blossom in the courtyards of our God. Even in old age they still bear fruit, staying full of sap and green — to declare that You are upright, my Rock, in whom there is no wrong.",
     [This is the only psalm in the whole book titled "for the day of Shabbat," and it was the very song
     the Levites sang in the Temple each Shabbat. The Sages noticed it never once names Shabbat, and
     taught that it points past the week itself toward "the day that is entirely Shabbat" — the world
@@ -1385,7 +1427,7 @@ keeptail({
 // ===================== PSALM 93 =====================
 #let psalm-93(
   sec: "P’sukei D’zimra",
-  id: "psukei.psalm-93@shabbat-shacharit",  // wrong-volume id fixed Wave B per R-0803-69 (was @shabbat-maariv, RH-TR-S3A-026)
+  id: "psukei.psalm-93@shabbat-shacharit",
   title: "Psalm 93 · Adonai Malach",
   unit: none,
   only: none,

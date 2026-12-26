@@ -41,7 +41,10 @@ import sys
 
 FONTS = "fonts"
 CONTENT = os.path.join("typst", "content")
-BOOK = os.path.join("typst", "book.typ")
+# TOFU_BOOK points the map tripwire at a COPY of book.typ, which is how its own FAIL
+# branch is demonstrated without mutating the live tree (R-0831-guards-2). Same idea
+# as the webapp suite's SERVE_ROOT: a guard you can only watch pass is not verified.
+BOOK = os.environ.get("TOFU_BOOK") or os.path.join("typst", "book.typ")
 
 # The marks at issue: the cantillation range, plus meteg and the puncta that ride
 # with it in Masoretic text. Vowels are excluded -- every face here has those.
@@ -176,9 +179,54 @@ def main():
     # Tripwire A: a book.typ helper that TAKES Hebrew but resolves to no face. That
     # is a hole in the map, not in the content -- this scan would silently skip it.
     book = open(BOOK, encoding="utf-8", newline="").read()
-    unmapped = sorted(
-        m.group(1) for m in re.finditer(r"^#let ([A-Za-z][\w-]*)\(([^)]*)\)", book, re.M)
-        if re.search(r"\bhe\b", m.group(2)) and m.group(1) not in faces)
+
+    def _body_of(text, start):
+        """A helper's source, from its `#let` to the next one (or the end of the file)."""
+        nxt = re.search(r"^#let ", text[start + 1:], re.M)
+        return text[start:start + 1 + nxt.start()] if nxt else text[start:]
+
+    def _metadata_only(body):
+        """Does this helper take Hebrew and RENDER NONE OF IT?
+
+        R-0831-fable-3 introduced the first helper of that shape: `reading-row-feed`
+        takes a reading row's Hebrew and puts it in a feed mark, which is metadata --
+        it moves no ink, in any lane, and there is no face for it to print in. Tripwire
+        A asked the right question ("which face does this Hebrew print in?") and got a
+        real answer it had no way to express: it doesn't.
+
+        The suggested fix -- give the helper an explicit `font:` -- would be a lie in
+        the map, and a lie in a map is worse than a hole, because the next reader
+        believes it. So the shape is recognised instead, and it FAILS CLOSED: a helper
+        qualifies only if every line mentioning the Hebrew parameter is a feed-mark or
+        metadata line AND the body renders nothing at all. Add one `text(` or one call
+        to a face helper and it is no longer metadata-only, and Tripwire A has it back.
+        """
+        if re.search(r"\btext\s*\(", body):
+            return False
+        if re.search(r"(?<![\w\-])#?(" + "|".join(sorted(faces, key=len, reverse=True))
+                     + r")\(", body):
+            return False
+        for line in body.splitlines():
+            line = line.split("//")[0]           # a comment is not code
+            if not re.search(r"\bhe\b", line):
+                continue
+            if "feed-mark(" not in line and "metadata(" not in line:
+                return False
+        return True
+
+    takes_he = [m for m in re.finditer(r"^#let ([A-Za-z][\w-]*)\(([^)]*)\)", book, re.M)
+                if re.search(r"\bhe\b", m.group(2)) and m.group(1) not in faces]
+    # Scan from the END of the `#let name(params)` prefix: the parameter list declares
+    # the Hebrew, it does not render it, and counting it as a use makes every helper of
+    # this shape un-exemptable.
+    def _inert(m):
+        return _metadata_only(_body_of(book, m.start())[m.end() - m.start():])
+
+    inert = sorted(m.group(1) for m in takes_he if _inert(m))
+    unmapped = sorted(m.group(1) for m in takes_he if not _inert(m))
+    if inert:
+        print("   OK   tofu/map — %d helper(s) take Hebrew and render none of it, so no "
+              "face applies (metadata only): %s" % (len(inert), ", ".join(inert)))
 
     def comment_spans(txt):
         """Byte ranges covered by `//` line comments, string-aware. Needed because

@@ -68,18 +68,49 @@ def parse_spread(manifest_src):
                     '"scene"': "scene", '"open"': "open", '"rise"': "rise"}[raw]
     return out
 
+def parse_service_sizes(manifest_src):
+    """`[(service name, how many sections it claims)]` in declared order, or None.
+
+    Only the machzor and Legacy Beit Mitzvah declare `_services`; the other three
+    volumes are one service each and correctly get None.
+
+    Sizes, not names. `_services[].sections` names the section REGISTRY, while the
+    feed's section mark carries the DISPLAY name, and in the machzor they differ:
+    the mark prints "Erev Rosh<nbsp>Hashanah" where the row claims "Candle Lighting",
+    and "Rosh<nbsp>Hashanah Afternoon" where the row claims "Mincha". Pairing by name
+    needs a second parse of `_units` and breaks again the next time a display name is
+    edited. The mark's `idx` is its position in that same registry in document order,
+    and each service's sections are contiguous there by construction, so the cumulative
+    count is the whole partition — and check G asserts the counts sum to the number of
+    section marks rather than guessing when they do not.
+    """
+    m = re.search(r"#let\s+_services\s*=\s*\(\n(.*?)\n\)\n", manifest_src, re.S)
+    if not m:
+        return None
+    body = "\n".join(ln for ln in m.group(1).split("\n")
+                     if not ln.lstrip().startswith("//"))
+    rows = []
+    for r in re.finditer(r'name\s*:\s*"((?:[^"\\]|\\.)*)"(.*?)sections\s*:\s*\(([^)]*)\)',
+                         body, re.S):
+        rows.append((r.group(1), len(re.findall(r'"(?:[^"\\]|\\.)*"', r.group(3)))))
+    return rows or None
+
 def units_from_marks(marks):
-    units, cur = [], None
+    units, cur, sec, nsec = [], None, None, 0
     for m in marks:
         t = m.get("type")
+        if t == "section":
+            sec = m.get("idx")
+            nsec += 1
+            continue
         if t == "unit":
-            cur = {"name": m.get("name"), "id": m.get("id"), "blocks": []}
+            cur = {"name": m.get("name"), "id": m.get("id"), "sec": sec, "blocks": []}
             units.append(cur)
             continue
-        if t in ("section", "ritual") or cur is None:
+        if t == "ritual" or cur is None:
             continue
         cur["blocks"].append((m.get("folio"), m.get("phys")))
-    return units
+    return units, nsec
 
 def main():
     ap = argparse.ArgumentParser()
@@ -95,7 +126,8 @@ def main():
         print(f"   FAIL spread/manifest — no _spread dict in {a.manifest}")
         return 1
     marks = query_feed(a.typst, a.entry, a.font_path)
-    units = units_from_marks(marks)
+    units, n_sections = units_from_marks(marks)
+    service_sizes = parse_service_sizes(open(a.manifest, encoding="utf-8").read())
 
     rc = 0
     def ok(tag, msg):  print(f"   OK   {tag} — {msg}")
@@ -282,12 +314,65 @@ def main():
     # zero new manifest surface, no page change. Congruence is a structural signature —
     # equal span, equal start-parity, equal block-count (an honest proxy; Typst 0.13
     # cannot compare rendered pixels, consistent with the gate's philosophy).
+    #
+    # A RECURRENCE IS WITHIN ONE SERVICE, and that qualification is not a loophole — it is
+    # what "returning to a known room" means. The premise is a refrain: Hayom Harat Olam
+    # printed again after each of the three soundings, in one morning, to one room. The
+    # same prayer set in a DIFFERENT service of the same volume is not a return; it is a
+    # different service, and the two are allowed to differ because the book differs.
+    #
+    # Measured, on the first volume that tested it: Legacy Beit Mitzvah prints a Shabbat
+    # morning Beit Mitzvah service and a Shabbat evening one, so 31 stems occur twice —
+    # and the differences are the book's own. Its p12 sets Mi Chamocha with Shira
+    # Chadasha and its p41 with Malchut'cha ra-u; the evening's Mourner's Kaddish carries
+    # one block more than the morning's. Compared across the two, this check demanded that
+    # a book stop printing what it prints.
+    #
+    # WHICH SERVICE A UNIT IS IN IS NOT IN ITS ID. The obvious reading of AR-3 —
+    # `<section>.<unit>@<occasion-service>` — holds for Beit Mitzvah (@bm-shacharit /
+    # @bm-maariv) and fails for the machzor, whose three Hayom Harat Olam carry
+    # @malchuyot / @zichronot / @shofarot: the SOUNDING, not the service. Keying on the
+    # suffix therefore dropped this family's only real refrain out of comparison and
+    # reported it as "another service" — the exact opposite of true, printed in green.
+    # So service comes from the SECTION the unit prints in, partitioned by the
+    # manifest's `_services` section counts (see parse_service_sizes). Measured after
+    # this change: Beit Mitzvah 31 → 0 compared groups, and the machzor still reports
+    # shofar.hayom-harat-olam ×3 in Rosh Hashanah Morning, congruent at span=1/even/4
+    # blocks, folios 124·128·132.
+    svc_of, svc_note = {}, ""
+    if service_sizes:
+        total = sum(n for _, n in service_sizes)
+        if total != n_sections:
+            # Never guess a partition. If the manifest and the book disagree about how
+            # many sections there are, that disagreement IS the finding.
+            bad("G/return", f"{a.slug}: _services claims {total} section(s) "
+                            f"({' + '.join(str(n) for _, n in service_sizes)}) but the feed "
+                            f"prints {n_sections} section mark(s) — the service partition "
+                            f"cannot be trusted, so no recurrence was compared")
+            service_sizes = None
+        else:
+            i = 0
+            for name, n in service_sizes:
+                for _ in range(n):
+                    svc_of[i] = name
+                    i += 1
+            svc_note = (f" · {len(service_sizes)} service(s) resolved from the section "
+                        f"registry, so a recurrence is within one of them")
     stems = {}
     for u in units:
         uid = u.get("id")
         if uid:
-            stems.setdefault(uid.split("@")[0], []).append(u)
-    returns = {s: us for s, us in stems.items() if len(us) > 1}
+            stem = uid.split("@")[0]
+            svc = svc_of.get(u.get("sec"), "") if service_sizes else ""
+            stems.setdefault((stem, svc), []).append(u)
+    returns = {("%s [%s]" % k if k[1] else k[0]): us
+               for k, us in stems.items() if len(us) > 1}
+    # Counted rather than dropped: a stem that appears in more than one service is not
+    # compared, and saying nothing about it is how a check quietly stops covering things.
+    _bystem = {}
+    for (stem, svc) in stems:
+        _bystem.setdefault(stem, set()).add(svc)
+    _multi = sorted(s for s, svcs in _bystem.items() if len(svcs) > 1)
     g_bad, g_good = [], []
     for stem, us in sorted(returns.items()):
         sigs = []
@@ -302,8 +387,13 @@ def main():
             g_bad.append(f"{stem} ×{len(us)} DRIFTED — {detail}")
         else:
             g_good.append(f"{stem} ×{len(us)} (span={base[0]}, {base[1]}, {base[2]} blocks)")
+    _xs = ("" if not _multi else
+           f" · {len(_multi)} stem(s) set in more than one service, NOT compared "
+           f"(a different service is not a return): " + ", ".join(_multi[:6])
+           + ("…" if len(_multi) > 6 else ""))
     if not returns:
-        ok("G/return", "no verbatim-recurring units (no repeated AR-3 id stem)")
+        ok("G/return", "no verbatim-recurring units within a service (no repeated AR-3 "
+                       "id stem under one service)" + svc_note + _xs)
     elif g_bad:
         bad("G/return", f"{len(g_bad)} recurring unit(s) drifted across occurrences:")
         for v in g_bad:
@@ -311,7 +401,8 @@ def main():
         print("          (a recurring unit must render identically each time — fix the divergent "
               "occurrence by layout, never by editing sacred text)")
     else:
-        ok("G/return", f"all {len(returns)} recurring unit(s) render identically: " + ", ".join(g_good))
+        ok("G/return", f"all {len(returns)} recurring unit(s) render identically: "
+                       + ", ".join(g_good) + svc_note + _xs)
 
     # ---- H. RISE units (SPREAD-10): verso start, no cap, no turn ----
     rises = [u for u in units if spread.get(u["name"]) == "rise"]

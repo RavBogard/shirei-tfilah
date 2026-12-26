@@ -53,7 +53,6 @@ import shutil
 import subprocess
 import sys
 import tempfile
-from itertools import accumulate
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import ink_gate  # noqa: E402  — the rasterization and the ink proxy are reused, not re-derived
@@ -111,46 +110,14 @@ def body_rect(w, h, ppi, page):
 def body_ink(path, page, ppi):
     """Return (body_ink_px, body_px, page_ink_px, page_px) for one rendered page.
 
-    The scanline walk mirrors ink_gate.ink_fraction: typst emits Sub-filtered rows, and
-    a Sub row is a per-channel prefix sum mod 256, which accumulate() does at C speed.
-    Rows above and below the body window are still walked (never skipped) so the
-    Up/Average/Paeth reconstruction chain stays intact if typst ever changes filter.
+    The page is decoded once, by ink_gate.ink_mask, into one ink flag per pixel; this
+    counts the flags on the whole sheet and inside the body window. When the ink gate has
+    already run on the same --png-dir the mask is read from beside the PNG, not recomputed.
     """
-    w, h, ctype, raw = ink_gate._read_png(path)
-    nch = ink_gate._CHANNELS[ctype]
-    stride = w * nch
-    grey = ctype in (0, 4)
+    w, h, flags = ink_gate.ink_mask(path)
     x0, x1, y0, y1 = body_rect(w, h, ppi, page)
-    WR, WG, WB, LIM, LUMA = (ink_gate._WR, ink_gate._WG, ink_gate._WB,
-                             ink_gate._LIMIT, ink_gate.LUMA)
-    body = 0
-    total = 0
-    prev = bytes(stride)
-    for y in range(h):
-        off = y * (stride + 1)
-        kind = raw[off]
-        row = raw[off + 1:off + 1 + stride]
-        nxt = raw[(y + 1) * (stride + 1)] if y + 1 < h else 0
-        if kind == 1 and nxt not in (2, 3, 4):
-            if grey:
-                px = [v & 255 for v in accumulate(row[0::nch])]
-                flags = [1 if v < LUMA else 0 for v in px]
-            else:
-                flags = [1 if WR[r & 255] + WG[g & 255] + WB[b & 255] < LIM else 0
-                         for r, g, b in zip(accumulate(row[0::nch]),
-                                            accumulate(row[1::nch]),
-                                            accumulate(row[2::nch]))]
-        else:
-            rec = ink_gate._unfilter(kind, row, prev, nch)
-            if grey:
-                flags = [1 if v < LUMA else 0 for v in rec[0::nch]]
-            else:
-                flags = [1 if WR[r] + WG[g] + WB[b] < LIM else 0
-                         for r, g, b in zip(rec[0::nch], rec[1::nch], rec[2::nch])]
-            prev = rec
-        total += sum(flags)
-        if y0 <= y < y1:
-            body += sum(flags[x0:x1])
+    total = flags.count(1)
+    body = sum(flags.count(1, y * w + x0, y * w + x1) for y in range(y0, y1))
     return body, (x1 - x0) * (y1 - y0), total, w * h
 
 
@@ -236,17 +203,15 @@ def main():
     ap.add_argument("--allowlist", default="",
                     help="tests/furniture-allowlist.json — ENFORCING mode (R-0803-407 P2b). "
                          "Without it this stays the report-only census R-0803-400 ordered.")
+    ap.add_argument("--png-dir", default="",
+                    help="a directory fresh for THIS run; reuses the pages ink_gate.py "
+                         "rendered into <png-dir>/<slug>/ (see ink_gate.render_pages)")
     ap.add_argument("--verbose", action="store_true")
     args = ap.parse_args()
 
-    tmp = tempfile.mkdtemp(prefix="furniture-")
+    tmp, owned, proc = ink_gate.render_pages(args, "furniture-")
     try:
-        proc = subprocess.run(
-            [args.typst, "compile", "--font-path", args.font_path,
-             "--format", "png", "--ppi", str(args.ppi),
-             args.entry, os.path.join(tmp, "p{0p}.png")],
-            capture_output=True, text=True)
-        if proc.returncode != 0:
+        if proc is not None and proc.returncode != 0:
             print(f"   ERROR furniture/render — {args.slug}: PNG export failed")
             sys.stderr.write(proc.stderr[-2000:])
             return 1
@@ -257,9 +222,9 @@ def main():
             return 1
 
         rows = []
-        for png in pages:
-            i = int(os.path.basename(png)[1:-4])
-            b, bpx, t, tpx = body_ink(png, i, args.ppi)
+        nums = [int(os.path.basename(png)[1:-4]) for png in pages]
+        measured = ink_gate.map_pages(body_ink, pages, nums, [args.ppi] * len(pages))
+        for i, (b, bpx, t, tpx) in zip(nums, measured):
             rows.append((100.0 * b / bpx, 100.0 * b / tpx, 100.0 * t / tpx, i))
             if args.verbose:
                 print(f"        p{i:<4d} body {rows[-1][0]:6.2f}%  "
@@ -371,7 +336,8 @@ def main():
         print(f"   ERROR furniture/shape — {args.slug}: {exc}")
         return 1
     finally:
-        shutil.rmtree(tmp, ignore_errors=True)
+        if owned:
+            shutil.rmtree(tmp, ignore_errors=True)
 
 
 if __name__ == "__main__":

@@ -25,19 +25,24 @@
 #morning-shma-blessings(
   sec: "Sh’ma & Its Blessings",
   id-stem: "rh-shacharit",
-  // R-0803-487(1): "both" -> "mhn". The weekday/Yom-Tov + bracketed-Shabbat pair is
+
   // replaced by Mishkan HaNefesh's single selection: Or olam kept and TAUGHT in the
   // footnote register, Hamei'ir cut after Psalms 104:24, one four-line Titbarach, Or chadash
   // and the seal — and NO El Adon, no Yotzer K'dushah, no weekday acrostic. With El Adon
   // and the K'dushah both gone there is no Shabbat-only material left in the blessing, so
   // MM-3's whole reason for the two-track device is spent for this volume.
+  declare-pairs: "rh",
   yotzer: "mhn",
   gold-seals: true,
-  // R-0803-488(5): false -> TRUE. Emet v'Yatziv becomes a PEER UNIT with its own rail
+  gold-run: true,
+  shma-jps: true,
+  imahot: true, emet-no-dash: true,
+  shma-hide-markers: true, shma-second-par-note: false,
+
   // entry and our house header, so the incipit אֱמֶת וְיַצִּיב keeps printing and severance
   // check U binds the header as it does for every other unit. Mi Chamocha keeps its
   // submark, exactly as in shirei-shabbat-SHACHARIT. A NAMED DEPARTURE from MHN, which
-  // heads neither — on Daniel's veto register. MK-15 (an emet-head: parameter) was
+
   // WITHDRAWN rather than added: the ruled shape IS the shipped startprayer arm, so the
   // parameter would have been defined, defaulted true and never passed false by any
   // caller — P11 dead code in a shared file. Recorded so it is not rebuilt.
@@ -46,25 +51,29 @@
   // THIS volume. It shared folio 77/78 with Emet v'Yatziv; both halves of the ruled
   // property are load-bearing — fresh AND no stranded page before it — so the page
   // it leaves behind is measured, not assumed.
+  shma-head-lift: 16pt,
+  shma-pair-spacing: 13pt,
   mi-chamocha-newpage: true,
-  // R-0803-488(3): MHN's central-block cut — Al avoteinu / Al harishonim / chok v'lo
+  mi-chamocha-at-song: true,
+
   // ya'avor, the Emet she'atah hu stanza, the Ezrat avoteinu stanza, and the plague
   // narrative, with uvchor'cha ga'alta cutting with its segment. What survives is MHN's
   // two movements: an acclamation, then the Exodus/Song movement into ga'al Yisra'el.
   emet-central: false,
   vahavta-name: "V’ahavta",
   vahavta-slug: "vahavta",
-  // R-0803-189 (2026-08-11): the machzor sets each English paragraph under the Hebrew it
+
   // translates — Ahavah Rabbah, the Sh'ma core (forwarded to maariv-shma), Emet v'Yatziv /
   // Mi Chamocha morning. Yotzer Or is parking-lot and unrestructured. The shared file's
   // default (false) keeps the Shabbat SHACHARIT volume byte-identical — WAVE-SH.
   interleave: true,
-  // R-0803-489(2) / MK-26: the Or chadash note's gated truth variant. Our shipped note reads
+
   // as though Reform's settled instinct were to cut the line — true of the Union Prayer Book
   // and Gates of Repentance, FALSE of the current CCAR machzor, whose selection this morning
   // has just adopted. A falsified note is a ruled defect class. The one factual claim is
   // dated to the two books it describes and the last sentence states what is now true; both
   // hearings are kept. The Shabbat-visible arm is byte-untouched, which is why this is a
-  // parameter and not an edit. Composed, and on Daniel's veto register.
+
   or-chadash-note: [_Or chadash_ — "a new light upon Zion" — is a later insertion, and prayer books have split over it. Read one way it is messianic and particular: a new light kindled for a rebuilt Zion, the reading that led classical Reform — the Union Prayer Book, and Gates of Repentance after it — to bracket or remove the line. Read another way the "renewed light" is universal: a longing for a dawn not yet arrived, a light promised to the whole world. The current Reform machzor keeps it in full, and so do we — letting both hearings stand.],
+  kuma-note: [Some rise at #emph[kuma] — “rise up.” Tzur Yisrael asks God to stand and repair the broken world; those who stand take the words as addressed to us, God’s agents in bringing that repair.],
 )
