@@ -62,7 +62,7 @@ content file begins with `#import "../../book.typ": *` (two levels up).
 | File | Units it holds |
 |---|---|
 | `frontmatter.typ` | Title page · welcome page ("This book is for you") · "How to use this siddur" spread |
-| `kabbalat-inline.typ` | Yedid Nefesh · Lighting the Shabbat Candles · Shalom Aleichem |
+| `kabbalat-inline.typ` | Lighting the Candles · Shalom Aleichem · Yedid Nefesh |
 | `psalms-A.typ` | Psalm 95 · Psalm 96 · Psalm 97 |
 | `psalms-B.typ` | Psalm 98 · Psalm 99 · Psalm 29 |
 | `ana-bkoach.typ` | Ana B'koach |

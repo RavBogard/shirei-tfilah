@@ -15,7 +15,7 @@ in the repo — no downloads, no installs. Fork it, and it builds your books.
 
 | Volume | | What it is | Pages |
 |---|---|---|---|
-| **Shirei Shabbat** | שִׁירֵי שַׁבָּת | Friday night — Kabbalat Shabbat & Ma'ariv, from Yedid Nefesh through Adon Olam, with festival, Hanukkah and Omer additions | 84 |
+| **Shirei Shabbat** | שִׁירֵי שַׁבָּת | Friday night — Kabbalat Shabbat & Ma'ariv, from candle lighting through Adon Olam, with festival, Hanukkah and Omer additions | 84 |
 | **Shirei Shabbat · Shabbat Morning** | שִׁירֵי שַׁבָּת | Shabbat morning — Birkot HaShachar, P'sukei D'zimra, Shacharit, and the full Torah service | 149 |
 | **Shirei Tshuvah** | שִׁירֵי תְּשׁוּבָה | A machzor for Rosh Hashanah, both days — evening and morning, the Shofar service, Mincha, Havdalah | 182 * |
 

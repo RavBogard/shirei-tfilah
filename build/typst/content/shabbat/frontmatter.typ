@@ -53,10 +53,7 @@ context {
   grid(columns:(1fr, 1fr), column-gutter: 26pt,
     { sect(0); sect(1)
       v(4pt); line(length: 30%, stroke: 0.6pt + GOLD); v(2pt)
-      set text(size: 9.5pt, fill: INK)
       set par(leading: 0.6em, justify: false)
-      [You do not have to be Jewish, or certain, to pray from this book. Stand, sit, sing or be silent.]
-      v(1pt)
       set text(size: 9pt, fill: MUT)
       [The small circle (°) marks a customary bow. #emph[Ch] is the sound that ends #emph[Bach], and #emph[tz] is the sound that ends #emph[cats].] },
     { sect(2); sect(3); sect(4)
