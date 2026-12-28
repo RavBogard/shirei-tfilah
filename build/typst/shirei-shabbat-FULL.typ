@@ -28,7 +28,7 @@
    1500s by the mystics of Tzfat, who walked into the fields at sunset to greet Shabbat as a bride.
    We begin with song and candlelight, move through the psalms that crown Creation, and rise to
    meet Shabbat with L’cha Dodi.],
-  ("Yedid Nefesh","Lighting the Candles","Shalom Aleichem","Psalm 95","Psalm 96","Psalm 97",
+  ("Lighting the Candles","Shalom Aleichem","Yedid Nefesh","Psalm 95","Psalm 96","Psalm 97",
    "Psalm 98","Psalm 99","Psalm 29","Ana B’koach","L’cha Dodi","Psalm 92","Psalm 93","Chatzi Kaddish"),
   epithet: [singing the week out, welcoming her in],
   id: "kabbalat@shabbat-maariv",

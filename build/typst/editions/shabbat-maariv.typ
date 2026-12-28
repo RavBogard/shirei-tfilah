@@ -23,7 +23,7 @@
 // unit-lookup in book.typ); the rail's expanded list renders from here too.
 #let _units=(
   (name:"Kabbalat Shabbat", units:(
-    "Yedid Nefesh","Lighting the Candles","Shalom Aleichem","Psalm 95",
+    "Lighting the Candles","Shalom Aleichem","Yedid Nefesh","Psalm 95",
     "Psalm 96","Psalm 97","Psalm 98","Psalm 99","Psalm 29","Ana B’koach",
     "L’cha Dodi","Psalm 92","Psalm 93","Chatzi Kaddish")),
   (name:"Sh’ma & Its Blessings", units:(
@@ -76,58 +76,58 @@
 // keys ("Seasonal Insertions", "Kiddush") cover the back-matter families and
 // stay unused until the rail learns back matter.
 #let _captions=(
-  "Yedid Nefesh": "We begin by longing for closeness, as one longs to be loved.",
-  "Lighting the Candles": "Two lights mark the moment the week ends and Shabbat begins.",
-  "Shalom Aleichem": "A song greeting the angels of Shabbat and asking their blessing of peace.",
-  "Psalm 95": "The call is to listen today.",
-  "Psalm 96": "All the earth is called to sing.",
-  "Psalm 97": "Justice is the foundation, and light is sown for those who do right.",
-  "Psalm 98": "The whole world makes music because justice is coming.",
-  "Psalm 99": "A holiness that loves justice.",
-  "Psalm 29": "The voice of the Eternal in the storm, ending in peace.",
-  "Ana B’koach": "A plea to be untied and set free.",
-  "L’cha Dodi": "We turn from the week and go out to welcome Shabbat as a bride.",
-  "Psalm 92": "It is good to give thanks, and Shabbat is the day for it.",
-  "Psalm 93": "The world stands firm above the rising waters.",
-  "Bar’chu": "The call to prayer: the shaliach tzibur calls, and the kahal answers.",
-  "Ma’ariv Aravim": "Wonder at the turning of day into night, and at our small place in it.",
-  "Ahavat Olam": "Love as mutual obligation to those before us, beside us, and still to come.",
-  "The Sh’ma": "The central verse of our teaching; the oneness of it all.",
-  "V’ahavta & Tzitzit": "What we teach our children shapes the world they inherit.",
-  "Emet v’Emunah": "We move from declaring oneness to striving toward freedom.",
-  "Mi Chamocha": "The song at the shore, the moment a people first sang itself free.",
-  "Hashkivenu": "Trust that there is shelter in the dark, even when we cannot see it yet.",
-  "V’shamru": "Shabbat is the sign of a promise kept in every generation.",
-  "Chatzi Kaddish": "A seam in the service: one movement closes, and the next begins.",
-  "The Amidah": "Three steps forward, as if entering a small room.",
-  "Imahot v’Avot": "We are connected to the past, and obligated to the present because of it.",
-  "G’vurot": "What do we owe those who come after us?",
-  "K’dushat HaShem": "Holiness is something people are called to seek every day.",
-  "K’dushat HaYom": "Rest is something everyone is owed, not something earned.",
-  "Avodah": "May the good we intend be the good others receive.",
-  "Modim": "Thanks for the daily wonders we stop noticing.",
-  "Shalom Rav": "A prayer for peace, in every season and at every hour.",
-  "Elohai N’tzor": "A prayer to guard the tongue, and room for whatever could not be said aloud.",
-  "Vayechulu": "Rest is how creation was finished.",
-  "Me’ein Sheva": "The seven blessings of the Amidah, in brief, sung aloud.",
-  "Kaddish Shalem": "A request that the prayers just offered be received.",
-  "Mi Shebeirach": "A prayer for healing of body and spirit.",
-  "Aleinu": "We bow and imagine a world made whole.",
+  "Lighting the Candles": "The candle blessing that begins Shabbat.",
+  "Shalom Aleichem": "A song for the angels said to come home with us on Friday night.",
+  "Yedid Nefesh": "A love song before the psalms begin.",
+  "Psalm 95": "The first of six psalms, one for each day of the week that is ending.",
+  "Psalm 96": "The second psalm: a call for all the earth to sing.",
+  "Psalm 97": "The third psalm: a picture of a world ruled by justice.",
+  "Psalm 98": "The fourth psalm: the song of the sea, the rivers, and the mountains.",
+  "Psalm 99": "The fifth psalm: praise for a world alight with justice.",
+  "Psalm 29": "The sixth psalm: the Divine Voice in the thunderstorm.",
+  "Ana B’koach": "A mystical poem where every word holds a letter of a Divine Name.",
+  "L’cha Dodi": "The song that welcomes Shabbat as a bride, written in Tzfat in the 1500s.",
+  "Psalm 92": "The psalm for Shabbat, sung by the Levites in the Temple.",
+  "Psalm 93": "The Levites’ psalm for Friday, the last psalm of Kabbalat Shabbat.",
+  "Bar’chu": "The call to prayer that opens the evening service.",
+  "Ma’ariv Aravim": "The first blessing before the Sh’ma: praise for the coming of evening.",
+  "Ahavat Olam": "The second blessing before the Sh’ma: the Eternal’s love, shown in the gift of Torah.",
+  "The Sh’ma": "The central statement of Jewish belief.",
+  "V’ahavta & Tzitzit": "Three passages of Torah: love, mitzvot, and the memory of the Exodus.",
+  "Emet v’Emunah": "The first blessing after the Sh’ma: freedom from Egypt.",
+  "Mi Chamocha": "The song Israel sang at the sea.",
+  "Hashkivenu": "The second blessing after the Sh’ma: shelter through the night.",
+  "V’shamru": "The Torah’s verses on Shabbat as a sign of the covenant.",
+  "Chatzi Kaddish": "The Half Kaddish, which marks the end of a section of the service.",
+  "The Amidah": "The central prayer of the service, said standing.",
+  "Imahot v’Avot": "The first blessing: our ancestors, by name.",
+  "G’vurot": "The second blessing: the power that gives and sustains life.",
+  "K’dushat HaShem": "The third blessing: the holiness of the Divine Name.",
+  "K’dushat HaYom": "The fourth blessing: the holiness of Shabbat.",
+  "Avodah": "The fifth blessing: a hope that our prayers are accepted.",
+  "Modim": "The sixth blessing: thanks for everyday miracles.",
+  "Shalom Rav": "The seventh and last blessing: a prayer for peace.",
+  "Elohai N’tzor": "A private prayer to end the Amidah.",
+  "Vayechulu": "The Torah’s account of the first Shabbat.",
+  "Me’ein Sheva": "The seven blessings of the Amidah in brief, said aloud.",
+  "Kaddish Shalem": "The Full Kaddish, which closes the main part of the service.",
+  "Mi Shebeirach": "The prayer for healing of body and spirit.",
+  "Aleinu": "A closing prayer: the hope for a repaired world.",
   "Mourner’s Kaddish": "A prayer of praise, said by those in mourning.",
-  "Birkat Kohanim": "Blessing is something every person can give.",
-  "Adon Olam": "A song of trust to carry us out the door.",
-  "Yigdal": "Maimonides’ thirteen principles, set to song.",
+  "Birkat Kohanim": "The blessing of the priests, from the Torah.",
+  "Adon Olam": "A closing song of trust.",
+  "Yigdal": "A closing song: Maimonides’ thirteen principles of faith.",
   "Seasonal Insertions": "Added on particular days of the year.",
-  "Ya’aleh V’yavo": "Added on particular days of the year.",
-  "Al HaNisim": "Added on particular days of the year.",
-  "Remember Us for Life": "Added on particular days of the year.",
-  "Counting the Omer": "Added on particular days of the year.",
-  "Festival Kiddush": "Added on particular days of the year.",
-  "Hanukkah Candles": "Added on particular days of the year.",
-  "Shehecheyanu": "A blessing for having lived to see this moment.",
-  "K’dushat HaYom for Festivals": "Added on particular days of the year.",
-  "Psalm 27": "The psalm of the season, said morning and evening from Elul through Sukkot.",
-  "Kiddush": "Time becomes holy when people stop and say so together.",
+  "Ya’aleh V’yavo": "An addition to the Amidah for Rosh Chodesh and festival weeks.",
+  "Al HaNisim": "An addition to the Amidah for Hanukkah: thanks for the miracles.",
+  "Remember Us for Life": "Additions to the Amidah from Rosh Hashanah through Yom Kippur.",
+  "Counting the Omer": "The nightly count from Pesach to Shavuot.",
+  "Festival Kiddush": "The blessing over wine for a festival.",
+  "Hanukkah Candles": "The blessings for the Hanukkah candles.",
+  "Shehecheyanu": "The blessing for festivals and first times.",
+  "K’dushat HaYom for Festivals": "The middle blessing of the Amidah for a festival.",
+  "Psalm 27": "The psalm of the season, from Elul through Sukkot.",
+  "Kiddush": "The blessing over wine that declares Shabbat holy.",
 )
 
 // ---------------- SPREAD flags (SPREAD-1/2) ----------------------------------
@@ -164,7 +164,6 @@
   // III · Amidah
   "The Amidah": false, "Imahot v’Avot": false, "G’vurot": false,
   "K’dushat HaShem": false, "K’dushat HaYom": false, "Avodah": false, "Modim": false,
-
   // reflow to be absorbed at the Amidah opener; R-364's class work delivered it first --
   // recovering the folio-8 leaf shifted the evening by two and moved Me'ein Sheva from a
   // recto start (leaf-turn mid-blessing) to phys 50, a verso, running to 51 and no further.
@@ -187,7 +186,6 @@
   for _u in _names { assert(_u in _spread, message: "manifest (shabbat-maariv): unit '" + _u + "' has no _spread entry") }
   for _k in _spread.keys() { assert(_k in _names, message: "manifest (shabbat-maariv): _spread key '" + _k + "' is not a unit in _units") }
   for _v in _aliases.values() { assert(_v in _names, message: "manifest (shabbat-maariv): alias target '" + _v + "' is not a unit in _units") }
-
   // comment: alias KEYS must stay straight. unit-lookup normalizes the stem to
   // straight BEFORE testing `stem in ed.aliases`, so a curly key can never match --
   // silently, with a green gate. (Alias VALUES do move with _units; the assert above
@@ -219,12 +217,10 @@
   printing: (mark: none, full: "First printing, 5787"),
   wordmark: "SHIREI SHABBAT",
   wordmark-he: "שִׁירֵי שַׁבָּת",
-  front-roman-from: 2,
   series: "Shirei Tfilah",   // AR-6: family line (2026-07-10) — both volumes carry it
   title: (en: "Shirei Shabbat", full: "Shirei Shabbat · Songs of Shabbat", he: "שִׁירֵי שַׁבָּת"),
   author: ("Rabbi Daniel Bogard", "Central Reform Congregation"),   // PDF metadata only
   opener-count: 4,
-
   // HANDOFF-CODE-WAVE1's per-item transfer rule. The mechanism is built and inert in
   // book.typ (`opener-list-count`, `opener-sibling-folios`, both default off); enabling it
   // here is a two-line change. It is NOT enabled because it reflows: measured, the fifth
@@ -234,7 +230,6 @@
   // phys 41 with the section's first prayer — so its grid has no slack at all.
   //   opener-list-count: 5,
   //   opener-sibling-folios: true,
-
   // behind three items used four times a year. The reorder was declined; instead the
   // collapsed rail entry for the back matter carries the Kiddush's live folio, so the
   // leader can find it from any page of the service without hunting. See book.typ's

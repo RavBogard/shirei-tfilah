@@ -1,33 +1,4 @@
 #import "../../book.typ": *
-// ===================== YEDID NEFESH =====================
-#startprayer("Yedid Nefesh", "יְדִיד נֶפֶשׁ", id: "kabbalat.yedid-nefesh@shabbat-maariv")
-#fit(1.0, gap: 12pt)[
-#v(0.5fr)
-#stanza("Yedid nefesh, Av harachaman, m’shoch avdach el r’tzonach. Yarutz avdach k’mo ayal, yishtachaveh mul hadarach. Ki ye’erav lo y’didutach, minofet tzuf v’chol ta’am.",
-  "יְדִיד נֶפֶשׁ, אָב הָרַחֲמָן, מְשֹׁךְ עַבְדָּךְ אֶל רְצוֹנָךְ. יָרוּץ עַבְדָּךְ כְּמוֹ אַיָּל, יִשְׁתַּחֲוֶה מוּל הֲדָרָךְ. כִּי יֶעֱרַב לוֹ יְדִידוּתָךְ, מִנֹּפֶת צוּף וְכָל טָעַם.", rows: ((4, 4, 4, 3, 4, 4), (4, 4, 4, 3, 4, 4)))
-#v(0.3fr)
-#engn(translates: 1, "Beloved of the soul, compassionate Source: draw me toward what You want of me. I would run like a deer to bow before Your splendor; Your love is sweeter to me than honey, than any taste.",
-  [#emph[Av harachaman] is literally “compassionate father.” #emph[Rachamim], compassion, comes from #emph[rechem], womb. The poem is traditionally attributed to Elazar Azikri (1533–1600) of Tzfat, a town in the Galilee. Its four stanzas begin with the four letters of the divine Name.])
-#v(0.9fr)
-#stanza("Hadur, na’eh, ziv ha’olam, nafshi cholat ahavatach. Ana, El na, r’fa na lah, b’har’ot lah no’am zivach. Az titchazek v’titrape, v’hayta lach shifchat olam.",
-  "הָדוּר, נָאֶה, זִיו הָעוֹלָם, נַפְשִׁי חוֹלַת אַהֲבָתָךְ. אָנָּא, אֵל נָא, רְפָא נָא לָהּ, בְּהַרְאוֹת לָהּ נֹעַם זִיוָךְ. אָז תִּתְחַזֵּק וְתִתְרַפֵּא, וְהָיְתָה לָךְ שִׁפְחַת עוֹלָם.", rows: ((4, 3, 6, 4, 3, 4), (4, 3, 6, 4, 3, 4)))
-#v(0.3fr)
-#eng(translates: 2, "Splendor and grace, radiance of the world: my soul is sick with love for You. Please, God, heal her by letting her glimpse the sweetness of Your light; then she will grow strong and be well, and be Yours forever.")
-#v(0.9fr)
-#pagebreak()   // two verses to a page, each with its English
-#v(0.9fr)
-#stanza("Vatik, yehemu rachamecha, v’chus na al ben ohavach. Ki zeh kameh nichsof nichsaf lir’ot b’tif’eret uzach. Ana, Eli, machmad libi, chusha na, v’al tit’alam.",
-  "וָתִיק, יֶהֱמוּ רַחֲמֶיךָ, וְחוּס נָא עַל בֵּן אוֹהֲבָךְ. כִּי זֶה כַּמֶּה נִכְסֹף נִכְסַף לִרְאוֹת בְּתִפְאֶרֶת עֻזָּךְ. אָנָּא, אֵלִי, מַחְמַד לִבִּי, חוּשָׁה נָּא, וְאַל תִּתְעַלָּם.", rows: ((3, 5, 5, 3, 4, 4), (3, 5, 5, 3, 4, 4)))
-#v(0.3fr)
-#eng(translates: 3, "Timeless One, please let Your mercy stir; have compassion on the child who loves You. So long, so deeply I have ached to see the beauty of Your strength. Please, my God, my heart’s desire: hurry, and do not hide.")
-#v(1fr)
-#stanza("Higaleh na ufros, chaviv, alai et sukat sh’lomach. Ta’ir eretz mik’vodach, nagila v’nism’cha vach. Maher, ahuv, ki va mo’ed, v’choneni kimei olam.",
-  "הִגָּלֵה נָא וּפְרֹשׂ, חָבִיב, עָלַי אֶת סֻכַּת שְׁלוֹמָךְ. תָּאִיר אֶרֶץ מִכְּבוֹדָךְ, נָגִילָה וְנִשְׂמְחָה בָךְ. מַהֵר, אָהוּב, כִּי בָא מוֹעֵד, וְחָנֵּנִי כִּימֵי עוֹלָם.", rows: ((4, 4, 3, 3, 5, 3), (4, 4, 3, 3, 5, 3)))
-#v(0.3fr)
-#eng(translates: 4, "Reveal Yourself, Beloved, and spread over me the shelter of Your peace. Let the earth shine with Your glory; we will delight and rejoice in You. Hurry, Beloved: the time has come; be gracious to me as in the days of old.")
-#v(1.3fr)
-]
-
 // ===================== LIGHTING THE CANDLES =====================
 #startprayer("Lighting the Candles", "הַדְלָקַת נֵרוֹת", id: "kabbalat.lighting-the-candles@shabbat-maariv")
 
@@ -68,8 +39,36 @@
   "בָּרְכוּנִי לְשָׁלוֹם, מַלְאֲכֵי הַשָּׁלוֹם, מַלְאֲכֵי עֶלְיוֹן, מִמֶּלֶךְ מַלְכֵי הַמְּלָכִים, הַקָּדוֹשׁ בָּרוּךְ הוּא.", rows: ((2, 2, 2, 3, 3), (2, 2, 2, 3, 3)))
 #stanza("Tzet’chem l’shalom, malachei hashalom, malachei elyon, mimelech malchei ham’lachim, haKadosh baruch hu.",
   "צֵאתְכֶם לְשָׁלוֹם, מַלְאֲכֵי הַשָּׁלוֹם, מַלְאֲכֵי עֶלְיוֹן, מִמֶּלֶךְ מַלְכֵי הַמְּלָכִים, הַקָּדוֹשׁ בָּרוּךְ הוּא.", rows: ((2, 2, 2, 3, 3), (2, 2, 2, 3, 3)))
-#eng(translates: 1, "Peace be upon you, ministering angels, angels of the Most High, sent by the Holy One of blessing.")
-#eng(translates: (2, 3), "Come in peace; bless me with peace.")
-#engn(translates: 4, "And when you take your leave, go in peace, angels of peace.",
+#engn(translates: (1, 4), "Peace be upon you, ministering angels, angels of the Most High, sent by the Holy One of blessing. Come in peace; bless me with peace. And when you take your leave, go in peace, angels of peace.",
   [The Talmud tells of two angels who accompany a person home on Friday night. If the lamp is lit and the table is set, the good angel says, “May it be so next Shabbat,” and the other must answer #emph[Amen] (Shabbat 119b). The song’s author is unknown.])
 ]
+
+// ===================== YEDID NEFESH =====================
+#startprayer("Yedid Nefesh", "יְדִיד נֶפֶשׁ", id: "kabbalat.yedid-nefesh@shabbat-maariv")
+#fit(1.0, gap: 12pt)[
+#v(0.5fr)
+#stanza("Yedid nefesh, Av harachaman, m’shoch avdach el r’tzonach. Yarutz avdach k’mo ayal, yishtachaveh mul hadarach. Ki ye’erav lo y’didutach, minofet tzuf v’chol ta’am.",
+  "יְדִיד נֶפֶשׁ, אָב הָרַחֲמָן, מְשֹׁךְ עַבְדָּךְ אֶל רְצוֹנָךְ. יָרוּץ עַבְדָּךְ כְּמוֹ אַיָּל, יִשְׁתַּחֲוֶה מוּל הֲדָרָךְ. כִּי יֶעֱרַב לוֹ יְדִידוּתָךְ, מִנֹּפֶת צוּף וְכָל טָעַם.", rows: ((4, 4, 4, 3, 4, 4), (4, 4, 4, 3, 4, 4)))
+#v(0.3fr)
+#engn(translates: 1, "Beloved of the soul, compassionate Source: draw me toward what You want of me. I would run like a deer to bow before Your splendor; Your love is sweeter to me than honey, than any taste.",
+  [#emph[Av harachaman] is literally “compassionate father.” #emph[Rachamim], compassion, comes from #emph[rechem], womb. The poem is traditionally attributed to Elazar Azikri (1533–1600) of Tzfat, a town in the Galilee. Its four stanzas begin with the four letters of the divine Name.])
+#v(0.9fr)
+#stanza("Hadur, na’eh, ziv ha’olam, nafshi cholat ahavatach. Ana, El na, r’fa na lah, b’har’ot lah no’am zivach. Az titchazek v’titrape, v’hayta lach shifchat olam.",
+  "הָדוּר, נָאֶה, זִיו הָעוֹלָם, נַפְשִׁי חוֹלַת אַהֲבָתָךְ. אָנָּא, אֵל נָא, רְפָא נָא לָהּ, בְּהַרְאוֹת לָהּ נֹעַם זִיוָךְ. אָז תִּתְחַזֵּק וְתִתְרַפֵּא, וְהָיְתָה לָךְ שִׁפְחַת עוֹלָם.", rows: ((4, 3, 6, 4, 3, 4), (4, 3, 6, 4, 3, 4)))
+#v(0.3fr)
+#eng(translates: 2, "Splendor and grace, radiance of the world: my soul is sick with love for You. Please, God, heal her by letting her glimpse the sweetness of Your light; then she will grow strong and be well, and be Yours forever.")
+#v(0.9fr)
+#pagebreak()   // two verses to a page, each with its English
+#v(0.9fr)
+#stanza("Vatik, yehemu rachamecha, v’chus na al ben ohavach. Ki zeh kameh nichsof nichsaf lir’ot b’tif’eret uzach. Ana, Eli, machmad libi, chusha na, v’al tit’alam.",
+  "וָתִיק, יֶהֱמוּ רַחֲמֶיךָ, וְחוּס נָא עַל בֵּן אוֹהֲבָךְ. כִּי זֶה כַּמֶּה נִכְסֹף נִכְסַף לִרְאוֹת בְּתִפְאֶרֶת עֻזָּךְ. אָנָּא, אֵלִי, מַחְמַד לִבִּי, חוּשָׁה נָּא, וְאַל תִּתְעַלָּם.", rows: ((3, 5, 5, 3, 4, 4), (3, 5, 5, 3, 4, 4)))
+#v(0.3fr)
+#eng(translates: 3, "Timeless One, please let Your mercy stir; have compassion on the child who loves You. So long, so deeply I have ached to see the beauty of Your strength. Please, my God, my heart’s desire: hurry, and do not hide.")
+#v(1fr)
+#stanza("Higaleh na ufros, chaviv, alai et sukat sh’lomach. Ta’ir eretz mik’vodach, nagila v’nism’cha vach. Maher, ahuv, ki va mo’ed, v’choneni kimei olam.",
+  "הִגָּלֵה נָא וּפְרֹשׂ, חָבִיב, עָלַי אֶת סֻכַּת שְׁלוֹמָךְ. תָּאִיר אֶרֶץ מִכְּבוֹדָךְ, נָגִילָה וְנִשְׂמְחָה בָךְ. מַהֵר, אָהוּב, כִּי בָא מוֹעֵד, וְחָנֵּנִי כִּימֵי עוֹלָם.", rows: ((4, 4, 3, 3, 5, 3), (4, 4, 3, 3, 5, 3)))
+#v(0.3fr)
+#eng(translates: 4, "Reveal Yourself, Beloved, and spread over me the shelter of Your peace. Let the earth shine with Your glory; we will delight and rejoice in You. Hurry, Beloved: the time has come; be gracious to me as in the days of old.")
+#v(1.3fr)
+]
+

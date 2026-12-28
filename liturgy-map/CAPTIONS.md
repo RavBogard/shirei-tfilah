@@ -4,6 +4,7 @@
 **Date: 2026-07-05 · Status: FINAL — spot-check of the 4 «revised» rows (Modim, Shalom Rav, Elohai N'tzor, Vayechulu) passed by Daniel 2026-07-05. All 41 captions approved.**
 **2026-07-06 update: the Aleinu caption was revised (see the «revised 2026-07-06» row below) after Daniel cut the "Al kein n'kaveh" paragraph from the printed Aleinu — the approved caption's "mending a broken world" no longer matched the page. New wording is Claude's, in the book's voice, awaiting Daniel's read.**
 **2026-11-11 update (Friday-night print review): fourteen evening rows revised — accuracy (Psalm 99 is not a "psalm of ascent" and is not the last; the Torah names no psalm; Vayechulu is the seventh day, not the first evening; Shalom Rav says nothing of sleep; Modim's "body's small mercies" is Asher Yatzar), duplication with the footnote (Me'ein Sheva, Mi Shebeirach), and the "six psalms" frame moved to the first psalm. Aleinu restores "The seal of every service" by Daniel's ruling of this date. The one "Seasonal Insertions" line is now wired to each of the six seasonal units (it printed on none, because no unit carries that name); Shehecheyanu gains its own. Each row is marked. The Shabbat-morning rows are untouched.**
+**2026-12-28 update (R-1228-print-5): every Friday-night caption rewritten. A caption now tells people, in a short phrase, the point of this part of the liturgy: education, not theology or poetry. In practice: a plain label of what the prayer is; "the Eternal" or "Divine", not "God"; never "hymn"; stop once the point is made. It replaces the voice described in the next paragraph for Friday night. The other books keep their captions until Daniel says otherwise.**
 
 Each caption is the one-line italic "what's happening now" line that hangs below the accordion, behind the short gold rule, and changes per unit. Voice per `01_STYLE_GUIDE.md` "Translation voice": intimate, embodied, historically grounded, never academic, never instructional — "we…" not "you should…". Each ≤ 20 words. HaShem conventions observed (no captions name the divine except by the book's own idiom).
 
@@ -17,20 +18,20 @@ Two approved reference captions (margin lab): *"Six psalms — one for each day 
 
 | Unit | Caption | Kavanah opening (dedupe) |
 |---|---|---|
-| Yedid Nefesh | *We begin by longing for closeness, as one longs to be loved.* | "The four stanzas open with letters that spell the four-letter Name…" |
-| Lighting the Candles | *Two lights mark the moment the week ends and Shabbat begins.* | "Kindling these lights is a mitzvah the Sages gave us…" *(revised 2026-11-11, Friday-night print review)* |
-| Shalom Aleichem | *A song greeting the angels of Shabbat and asking their blessing of peace.* | "The Talmud imagines two angels walking each of us home…" |
-| Psalm 95 | *The call is to listen today.* | "The psalm turns without warning from pure invitation…" *(revised 2026-11-11, Friday-night print review)* |
-| Psalm 96 | *All the earth is called to sing.* | "The song belongs to every people, not to us alone." *(2026-11-11)*; revised 2026-11-17, Daniel chose this line from three (R-1117-print-3) |
-| Psalm 97 | *Justice is the foundation, and light is sown for those who do right.* | "At its heart this coronation psalm plants a seed…" |
-| Psalm 98 | *The whole world makes music because justice is coming.* | "Here even nature is drawn into the choir…" *(revised 2026-11-11, Friday-night print review)* |
-| Psalm 99 | *A holiness that loves justice.* | "Three times this psalm calls God kadósh — holy…" *(revised 2026-11-11, Friday-night print review)* *(revised 2026-12-09, R-1208-print-9, Daniel's pick of five candidates; was "Holiness is found where people call out and are answered.")* |
-| Psalm 29 | *The voice of the Eternal in the storm, ending in peace.* | "Seven times this psalm thunders kol Adonai…" |
-| Ana B’koach | *A plea to be untied and set free.* | "Seven lines of six words each hide, in their opening letters…" |
-| L’cha Dodi | *We turn from the week and go out to welcome Shabbat as a bride.* | "Solomon Alkabetz signed this hymn by weaving his name…" |
-| Psalm 92 | *It is good to give thanks, and Shabbat is the day for it.* | "This is the only psalm in the whole book titled 'for the Sabbath day'…" *(revised 2026-11-11, Friday-night print review)* |
-| Psalm 93 | *The world stands firm above the rising waters.* | "Short and surging, this psalm answers the flood…" |
-| Chatzi Kaddish | *A seam in the service: one movement closes, and the next begins.* | *(same caption as its second printing, in the Sh'ma section; R-1226-print-24, 2026-12-26)* |
+| Lighting the Candles | *The candle blessing that begins Shabbat.* | "Kindling these lights is a mitzvah the Sages gave us…" *(revised 2026-11-11, Friday-night print review)* *(revised 2026-12-28, R-1228-print-5)* |
+| Shalom Aleichem | *A song for the angels said to come home with us on Friday night.* | "The Talmud imagines two angels walking each of us home…" *(revised 2026-12-28, R-1228-print-5)* |
+| Yedid Nefesh | *A love song before the psalms begin.* | "The four stanzas open with letters that spell the four-letter Name…" *(revised 2026-12-28, R-1228-print-2, Daniel’s wording)* *(revised 2026-12-28, R-1228-print-5)* |
+| Psalm 95 | *The first of six psalms, one for each day of the week that is ending.* | "The psalm turns without warning from pure invitation…" *(revised 2026-11-11, Friday-night print review)* *(revised 2026-12-28, R-1228-print-5)* |
+| Psalm 96 | *The second psalm: a call for all the earth to sing.* | "The song belongs to every people, not to us alone." *(2026-11-11)*; revised 2026-11-17, Daniel chose this line from three (R-1117-print-3) *(revised 2026-12-28, R-1228-print-5)* |
+| Psalm 97 | *The third psalm: a picture of a world ruled by justice.* | "At its heart this coronation psalm plants a seed…" *(revised 2026-12-28, R-1228-print-2, Daniel’s wording)* *(revised 2026-12-28, R-1228-print-5)* |
+| Psalm 98 | *The fourth psalm: the song of the sea, the rivers, and the mountains.* | "Here even nature is drawn into the choir…" *(revised 2026-11-11, Friday-night print review)* *(revised 2026-12-28, R-1228-print-5)* |
+| Psalm 99 | *The fifth psalm: praise for a world alight with justice.* | "Three times this psalm calls God kadósh — holy…" *(revised 2026-11-11, Friday-night print review)* *(revised 2026-12-09, R-1208-print-9, Daniel's pick of five candidates; was "Holiness is found where people call out and are answered.")* *(revised 2026-12-28, R-1228-print-5)* |
+| Psalm 29 | *The sixth psalm: the Divine Voice in the thunderstorm.* | "Seven times this psalm thunders kol Adonai…" *(revised 2026-12-28, R-1228-print-2, Daniel’s wording)* *(revised 2026-12-28, R-1228-print-5)* |
+| Ana B’koach | *A mystical poem where every word holds a letter of a Divine Name.* | "Seven lines of six words each hide, in their opening letters…" *(revised 2026-12-28, R-1228-print-5)* |
+| L’cha Dodi | *The song that welcomes Shabbat as a bride, written in Tzfat in the 1500s.* | "Solomon Alkabetz signed this hymn by weaving his name…" *(revised 2026-12-28, R-1228-print-5)* |
+| Psalm 92 | *The psalm for Shabbat, sung by the Levites in the Temple.* | "This is the only psalm in the whole book titled 'for the Sabbath day'…" *(revised 2026-11-11, Friday-night print review)* *(revised 2026-12-28, R-1228-print-5)* |
+| Psalm 93 | *The Levites’ psalm for Friday, the last psalm of Kabbalat Shabbat.* | "Short and surging, this psalm answers the flood…" *(revised 2026-12-28, R-1228-print-5)* |
+| Chatzi Kaddish | *The Half Kaddish, which marks the end of a section of the service.* | *(same caption as its second printing, in the Sh'ma section; R-1226-print-24, 2026-12-26)* *(revised 2026-12-28, R-1228-print-5)* |
 
 ---
 
@@ -38,16 +39,16 @@ Two approved reference captions (margin lab): *"Six psalms — one for each day 
 
 | Unit | Caption | Kavanah opening (dedupe) |
 |---|---|---|
-| Bar’chu | *The call to prayer: the shaliach tzibur calls, and the kahal answers.* | "Bar'chu is the formal call to public prayer…" *(Shabbat row takes the machzor text, R-0922-print-7 / R-0922-print-15, 2026-09-22)* *(revised 2026-11-11, Friday-night print review)* |
-| Ma’ariv Aravim | *Wonder at the turning of day into night, and at our small place in it.* | "The first blessing before the Sh'ma is a hymn to the daily miracle of nightfall." |
-| Ahavat Olam | *Love as mutual obligation to those before us, beside us, and still to come.* | "The second blessing reframes revelation as intimacy…" |
-| The Sh’ma | *The central verse of our teaching; the oneness of it all.* | "The scribes enlarged the ע of Sh'ma and the ד of echad…" *(Shabbat row takes the machzor text, R-0922-print-7 / R-0922-print-15, 2026-09-22)* |
-| V’ahavta & Tzitzit | *What we teach our children shapes the world they inherit.* | *(embedded in the Sh'ma unit; kavanah is the Sh'ma's — see above)* *(Friday night, R-1213-print-3)* |
-| Emet v’Emunah | *We move from declaring oneness to striving toward freedom.* | "This blessing links the Sh'ma to memory…" *(Shabbat row takes the machzor text, R-0922-print-7 / R-0922-print-15, 2026-09-22)* |
-| Mi Chamocha | *The song at the shore, the moment a people first sang itself free.* | *(embedded in Emet v'Emunah; kavanah names "the song Moses and Miriam sang" — see below on dedupe)* *(Shabbat row takes the machzor text, R-0922-print-7 / R-0922-print-15, 2026-09-22)* |
-| Hashkivenu | *Trust that there is shelter in the dark, even when we cannot see it yet.* | "Hashkivenu is the prayer of nightfall's vulnerability…" |
-| V’shamru | *Shabbat is the sign of a promise kept in every generation.* | "These verses from Exodus 31:16–17 name Shabbat as an ot, a 'sign'…" |
-| Chatzi Kaddish | *A seam in the service: one movement closes, and the next begins.* | "The Chatzi (Half) Kaddish marks a seam in the service…" *(Shabbat row takes the machzor text, R-0922-print-7 / R-0922-print-15, 2026-09-22)* |
+| Bar’chu | *The call to prayer that opens the evening service.* | "Bar'chu is the formal call to public prayer…" *(Shabbat row takes the machzor text, R-0922-print-7 / R-0922-print-15, 2026-09-22)* *(revised 2026-11-11, Friday-night print review)* *(revised 2026-12-28, R-1228-print-5)* |
+| Ma’ariv Aravim | *The first blessing before the Sh’ma: praise for the coming of evening.* | "The first blessing before the Sh'ma is a hymn to the daily miracle of nightfall." *(revised 2026-12-28, R-1228-print-5)* |
+| Ahavat Olam | *The second blessing before the Sh’ma: the Eternal’s love, shown in the gift of Torah.* | "The second blessing reframes revelation as intimacy…" *(revised 2026-12-28, R-1228-print-5)* |
+| The Sh’ma | *The central statement of Jewish belief.* | "The scribes enlarged the ע of Sh'ma and the ד of echad…" *(Shabbat row takes the machzor text, R-0922-print-7 / R-0922-print-15, 2026-09-22)* *(revised 2026-12-28, R-1228-print-5)* |
+| V’ahavta & Tzitzit | *Three passages of Torah: love, mitzvot, and the memory of the Exodus.* | *(embedded in the Sh'ma unit; kavanah is the Sh'ma's — see above)* *(Friday night, R-1213-print-3)* *(revised 2026-12-28, R-1228-print-5)* |
+| Emet v’Emunah | *The first blessing after the Sh’ma: freedom from Egypt.* | "This blessing links the Sh'ma to memory…" *(Shabbat row takes the machzor text, R-0922-print-7 / R-0922-print-15, 2026-09-22)* *(revised 2026-12-28, R-1228-print-5)* |
+| Mi Chamocha | *The song Israel sang at the sea.* | *(embedded in Emet v'Emunah; kavanah names "the song Moses and Miriam sang" — see below on dedupe)* *(Shabbat row takes the machzor text, R-0922-print-7 / R-0922-print-15, 2026-09-22)* *(revised 2026-12-28, R-1228-print-2, Daniel’s wording)* *(revised 2026-12-28, R-1228-print-5)* |
+| Hashkivenu | *The second blessing after the Sh’ma: shelter through the night.* | "Hashkivenu is the prayer of nightfall's vulnerability…" *(revised 2026-12-28, R-1228-print-5)* |
+| V’shamru | *The Torah’s verses on Shabbat as a sign of the covenant.* | "These verses from Exodus 31:16–17 name Shabbat as an ot, a 'sign'…" *(revised 2026-12-28, R-1228-print-5)* |
+| Chatzi Kaddish | *The Half Kaddish, which marks the end of a section of the service.* | "The Chatzi (Half) Kaddish marks a seam in the service…" *(Shabbat row takes the machzor text, R-0922-print-7 / R-0922-print-15, 2026-09-22)* *(revised 2026-12-28, R-1228-print-5)* |
 
 ---
 
@@ -55,19 +56,19 @@ Two approved reference captions (margin lab): *"Six psalms — one for each day 
 
 | Unit | Caption | Kavanah opening (dedupe) |
 |---|---|---|
-| The Amidah | *Three steps forward, as if entering a small room.* | *(section rubric, not a per-unit kavanah — "The silent Amidah — we rise and pray…")* |
+| The Amidah | *The central prayer of the service, said standing.* | *(section rubric, not a per-unit kavanah — "The silent Amidah — we rise and pray…")* *(revised 2026-12-28, R-1228-print-5)* |
 | We Open Our Lips | *Before we ask for anything, we ask only to be able to pray — one borrowed verse as the doorway in.* | "A single verse from Psalm 51 is the doorway into the Amidah." |
-| Imahot v’Avot | *We are connected to the past, and obligated to the present because of it.* | "The oldest layer of this blessing names only the patriarchs…" |
-| G’vurot | *What do we owe those who come after us?* | "This siddur prints both, side by side…" *(Friday night, R-1213-print-3)* |
-| K’dushat HaShem | *Holiness is something people are called to seek every day.* | "In a service with a minyan, this blessing expands into the communal Kedushah." |
-| K’dushat HaYom | *Rest is something everyone is owed, not something earned.* | "The middle blessing of every Amidah changes with the day…" |
-| Avodah | *May the good we intend be the good others receive.* | "This blessing once pleaded for the restoration of the Temple sacrifices…" *(Friday night, R-1213-print-3)* |
-| Modim **«revised»** | *Thanks for the daily wonders we stop noticing.* | "Modim is said with a slight bow, and tradition holds it is the one blessing a person must speak in their own voice…" *(revised 2026-11-11, Friday-night print review)* |
-| Shalom Rav **«revised»** | *A prayer for peace, in every season and at every hour.* | "The Amidah ends where it has been reaching all along — shalom…" *(revised 2026-11-11, Friday-night print review)* |
-| Elohai N’tzor **«revised»** | *A prayer to guard the tongue, and room for whatever could not be said aloud.* | "The Amidah closes not with a fixed blessing but with a private meditation…" |
-| Vayechulu **«revised»** | *Rest is how creation was finished.* | "Vayechulu is the Torah's own account of the first Shabbat (Genesis 2)." *(revised 2026-11-11, Friday-night print review)* |
-| Me’ein Sheva | *The seven blessings of the Amidah, in brief, sung aloud.* | "Me'ein Sheva — 'an echo of the seven' — folds the whole Shabbat Amidah into one blessing…" *(revised 2026-11-11, Friday-night print review)* |
-| Kaddish Shalem | *A request that the prayers just offered be received.* | "Kaddish comes in sizes. The Half-Kaddish marks a seam; this, the Full Kaddish, seals a whole service of prayer…" |
+| Imahot v’Avot | *The first blessing: our ancestors, by name.* | "The oldest layer of this blessing names only the patriarchs…" *(revised 2026-12-28, R-1228-print-5)* |
+| G’vurot | *The second blessing: the power that gives and sustains life.* | "This siddur prints both, side by side…" *(Friday night, R-1213-print-3)* *(revised 2026-12-28, R-1228-print-5)* |
+| K’dushat HaShem | *The third blessing: the holiness of the Divine Name.* | "In a service with a minyan, this blessing expands into the communal Kedushah." *(revised 2026-12-28, R-1228-print-5)* |
+| K’dushat HaYom | *The fourth blessing: the holiness of Shabbat.* | "The middle blessing of every Amidah changes with the day…" *(revised 2026-12-28, R-1228-print-5)* |
+| Avodah | *The fifth blessing: a hope that our prayers are accepted.* | "This blessing once pleaded for the restoration of the Temple sacrifices…" *(Friday night, R-1213-print-3)* *(revised 2026-12-28, R-1228-print-5)* |
+| Modim **«revised»** | *The sixth blessing: thanks for everyday miracles.* | "Modim is said with a slight bow, and tradition holds it is the one blessing a person must speak in their own voice…" *(revised 2026-11-11, Friday-night print review)* *(revised 2026-12-28, R-1228-print-5)* |
+| Shalom Rav **«revised»** | *The seventh and last blessing: a prayer for peace.* | "The Amidah ends where it has been reaching all along — shalom…" *(revised 2026-11-11, Friday-night print review)* *(revised 2026-12-28, R-1228-print-5)* |
+| Elohai N’tzor **«revised»** | *A private prayer to end the Amidah.* | "The Amidah closes not with a fixed blessing but with a private meditation…" *(revised 2026-12-28, R-1228-print-5)* |
+| Vayechulu **«revised»** | *The Torah’s account of the first Shabbat.* | "Vayechulu is the Torah's own account of the first Shabbat (Genesis 2)." *(revised 2026-11-11, Friday-night print review)* *(revised 2026-12-28, R-1228-print-5)* |
+| Me’ein Sheva | *The seven blessings of the Amidah in brief, said aloud.* | "Me'ein Sheva — 'an echo of the seven' — folds the whole Shabbat Amidah into one blessing…" *(revised 2026-11-11, Friday-night print review)* *(revised 2026-12-28, R-1228-print-5)* |
+| Kaddish Shalem | *The Full Kaddish, which closes the main part of the service.* | "Kaddish comes in sizes. The Half-Kaddish marks a seam; this, the Full Kaddish, seals a whole service of prayer…" *(revised 2026-12-28, R-1228-print-5)* |
 
 ---
 
@@ -75,13 +76,13 @@ Two approved reference captions (margin lab): *"Six psalms — one for each day 
 
 | Unit | Caption | Kavanah opening (dedupe) |
 |---|---|---|
-| Mi Shebeirach | *A prayer for healing of body and spirit.* | "The classical Mi Shebeirach was a blessing recited over individuals at the Torah…" *(revised 2026-11-11, Friday-night print review)* |
-| Aleinu | *We bow and imagine a world made whole.* | "Aleinu began as a coronation prayer for the High Holy Days…" *(Prior approved caption — "The charge that seals every service — we bow, then take up the ancient task of mending a broken world." — dangled once the "Al kein n'kaveh" / l'takken olam paragraph was cut, 2026-07-06.)* *(Shabbat row takes the machzor text, R-0803-588 applied in kind by R-0922-print-15, 2026-09-22. It drops "The seal of every service", which is true in this book; flagged to Daniel in RETURN-PHASE-A-SWEEP-2026-09-22.)* *(revised 2026-11-11, Friday-night print review)* *(Friday night, R-1213-print-3)* |
+| Mi Shebeirach | *The prayer for healing of body and spirit.* | "The classical Mi Shebeirach was a blessing recited over individuals at the Torah…" *(revised 2026-11-11, Friday-night print review)* *(revised 2026-12-28, R-1228-print-5)* |
+| Aleinu | *A closing prayer: the hope for a repaired world.* | "Aleinu began as a coronation prayer for the High Holy Days…" *(Prior approved caption — "The charge that seals every service — we bow, then take up the ancient task of mending a broken world." — dangled once the "Al kein n'kaveh" / l'takken olam paragraph was cut, 2026-07-06.)* *(Shabbat row takes the machzor text, R-0803-588 applied in kind by R-0922-print-15, 2026-09-22. It drops "The seal of every service", which is true in this book; flagged to Daniel in RETURN-PHASE-A-SWEEP-2026-09-22.)* *(revised 2026-11-11, Friday-night print review)* *(Friday night, R-1213-print-3)* *(revised 2026-12-28, R-1228-print-5)* |
 | Mourner’s Kaddish | *A prayer of praise, said by those in mourning.* | "The Kaddish never mentions death; it is a soaring praise of life…" *(Shabbat row takes the machzor text, R-0922-print-7 / R-0922-print-15, 2026-09-22)* *(R-1111-print-19, Friday night, Daniel 2026-11-11: “Mourners rise” removed, the last posture cue in that book; the morning book and the machzor keep the older line)* |
-| Birkat Kohanim | *Blessing is something every person can give.* | "This is the oldest blessing still in daily use…" |
-| Adon Olam | *A song of trust to carry us out the door.* | "A hymn of pure trust, sung to countless melodies." *(revised 2026-11-11, Friday-night print review)* |
-| Yigdal | *Maimonides’ thirteen principles, set to song.* | *(added 2026-11-12, R-1111-print-58; the morning book's line)* |
-| Kiddush | *Time becomes holy when people stop and say so together.* | "Kiddush means 'sanctification': we do not merely welcome Shabbat — we declare it holy, aloud, over a full cup…" *(moved here from the back matter 2026-11-12, R-1111-print-75)* |
+| Birkat Kohanim | *The blessing of the priests, from the Torah.* | "This is the oldest blessing still in daily use…" *(revised 2026-12-28, R-1228-print-5)* |
+| Adon Olam | *A closing song of trust.* | "A hymn of pure trust, sung to countless melodies." *(revised 2026-11-11, Friday-night print review)* *(revised 2026-12-28, R-1228-print-5)* |
+| Yigdal | *A closing song: Maimonides’ thirteen principles of faith.* | *(added 2026-11-12, R-1111-print-58; the morning book's line)* *(revised 2026-12-28, R-1228-print-5)* |
+| Kiddush | *The blessing over wine that declares Shabbat holy.* | "Kiddush means 'sanctification': we do not merely welcome Shabbat — we declare it holy, aloud, over a full cup…" *(moved here from the back matter 2026-11-12, R-1111-print-75)* *(revised 2026-12-28, R-1228-print-5)* |
 
 ---
 
@@ -90,15 +91,15 @@ Two approved reference captions (margin lab): *"Six psalms — one for each day 
 | Unit | Caption | Kavanah opening (dedupe) |
 |---|---|---|
 | Seasonal Insertions | *Added on particular days of the year.* | *(unit-level rubric: "The everyday Friday-night pages stay clean. These are the words we add…")* |
-| Ya’aleh V’yavo | *Added on particular days of the year.* | *(2026-11-11: the family line, printed on this unit — one caption for the family, Daniel 2026-07-05)* |
-| Al HaNisim | *Added on particular days of the year.* | *(2026-11-11: the family line, printed on this unit — one caption for the family, Daniel 2026-07-05)* |
-| Remember Us for Life | *Added on particular days of the year.* | *(2026-11-11: the family line, printed on this unit — one caption for the family, Daniel 2026-07-05)* |
-| Festival Kiddush | *Added on particular days of the year.* | *(2026-11-11: the family line, printed on this unit — one caption for the family, Daniel 2026-07-05)* |
-| Hanukkah Candles | *Added on particular days of the year.* | *(new 2026-12-09, R-1209-print-9: the family line, as on the other additions)* |
-| Shehecheyanu | *A blessing for having lived to see this moment.* | *(new 2026-11-11: the unit opens its own page and printed no caption)* |
-| K’dushat HaYom for Festivals | *Added on particular days of the year.* | *(new 2026-12-07, R-1207-print-6, DRAFT: the family line, as on the other additions)* |
-| Psalm 27 | *The psalm of the season, said morning and evening from Elul through Sukkot.* | *(new 2026-11-12, R-1111-print-82: the machzor's caption in kind, without its dash)* |
-| Counting the Omer | *Added on particular days of the year.* | *(2026-11-11: the family line, printed on this unit — one caption for the family, Daniel 2026-07-05)* |
+| Ya’aleh V’yavo | *An addition to the Amidah for Rosh Chodesh and festival weeks.* | *(2026-11-11: the family line, printed on this unit — one caption for the family, Daniel 2026-07-05)* *(revised 2026-12-28, R-1228-print-5)* |
+| Al HaNisim | *An addition to the Amidah for Hanukkah: thanks for the miracles.* | *(2026-11-11: the family line, printed on this unit — one caption for the family, Daniel 2026-07-05)* *(revised 2026-12-28, R-1228-print-5)* |
+| Remember Us for Life | *Additions to the Amidah from Rosh Hashanah through Yom Kippur.* | *(2026-11-11: the family line, printed on this unit — one caption for the family, Daniel 2026-07-05)* *(revised 2026-12-28, R-1228-print-5)* |
+| Festival Kiddush | *The blessing over wine for a festival.* | *(2026-11-11: the family line, printed on this unit — one caption for the family, Daniel 2026-07-05)* *(revised 2026-12-28, R-1228-print-5)* |
+| Hanukkah Candles | *The blessings for the Hanukkah candles.* | *(new 2026-12-09, R-1209-print-9: the family line, as on the other additions)* *(revised 2026-12-28, R-1228-print-5)* |
+| Shehecheyanu | *The blessing for festivals and first times.* | *(new 2026-11-11: the unit opens its own page and printed no caption)* *(revised 2026-12-28, R-1228-print-5)* |
+| K’dushat HaYom for Festivals | *The middle blessing of the Amidah for a festival.* | *(new 2026-12-07, R-1207-print-6, DRAFT: the family line, as on the other additions)* *(revised 2026-12-28, R-1228-print-5)* |
+| Psalm 27 | *The psalm of the season, from Elul through Sukkot.* | *(new 2026-11-12, R-1111-print-82: the machzor's caption in kind, without its dash)* *(revised 2026-12-28, R-1228-print-5)* |
+| Counting the Omer | *The nightly count from Pesach to Shavuot.* | *(2026-11-11: the family line, printed on this unit — one caption for the family, Daniel 2026-07-05)* *(revised 2026-12-28, R-1228-print-5)* |
 
 ---
 
@@ -139,62 +140,67 @@ sub-mark units.
 
 ```typst
 #let captions = (
-  "Yedid Nefesh": "We begin by longing for closeness, as one longs to be loved.",
-  "Lighting the Candles": "Two lights mark the moment the week ends and Shabbat begins.",
-  "Shalom Aleichem": "A song greeting the angels of Shabbat and asking their blessing of peace.",
-  "Psalm 95": "The call is to listen today.",
-  "Psalm 96": "All the earth is called to sing.",
-  "Psalm 97": "Justice is the foundation, and light is sown for those who do right.",
-  "Psalm 98": "The whole world makes music because justice is coming.",
-  "Psalm 99": "A holiness that loves justice.",
-  "Psalm 29": "The thunderstorm psalm that crowns the week — the world's roar resolving, in its final word, into peace.",
-  "Ana B'koach": "A plea to be untied and set free.",
-  "L'cha Dodi": "We turn from the week and go out to welcome Shabbat as a bride.",
-  "Psalm 92": "It is good to give thanks, and Shabbat is the day for it.",
-  "Psalm 93": "The world stands firm above the rising waters.",
+  "Lighting the Candles": "The candle blessing that begins Shabbat.",
+  "Shalom Aleichem": "A song for the angels said to come home with us on Friday night.",
+  "Yedid Nefesh": "A love song before the psalms begin.",
+  "Psalm 95": "The first of six psalms, one for each day of the week that is ending.",
+  "Psalm 96": "The second psalm: a call for all the earth to sing.",
+  "Psalm 97": "The third psalm: a picture of a world ruled by justice.",
+  "Psalm 98": "The fourth psalm: the song of the sea, the rivers, and the mountains.",
+  "Psalm 99": "The fifth psalm: praise for a world alight with justice.",
+  "Psalm 29": "The sixth psalm: the Divine Voice in the thunderstorm.",
+  "Ana B'koach": "A mystical poem where every word holds a letter of a Divine Name.",
+  "L'cha Dodi": "The song that welcomes Shabbat as a bride, written in Tzfat in the 1500s.",
+  "Psalm 92": "The psalm for Shabbat, sung by the Levites in the Temple.",
+  "Psalm 93": "The Levites’ psalm for Friday, the last psalm of Kabbalat Shabbat.",
   // (Shabbat row takes the machzor text, R-0922-print-7 / R-0922-print-15, 2026-09-22)
-  "Bar'chu": "The call to prayer: the shaliach tzibur calls, and the kahal answers.",
-  "Ma'ariv Aravim": "Wonder at the turning of day into night, and at our small place in it.",
-  "Ahavat Olam": "Love as mutual obligation to those before us, beside us, and still to come.",
+  "Bar'chu": "The call to prayer that opens the evening service.",
+  "Ma'ariv Aravim": "The first blessing before the Sh’ma: praise for the coming of evening.",
+  "Ahavat Olam": "The second blessing before the Sh’ma: the Eternal’s love, shown in the gift of Torah.",
   // (Shabbat row takes the machzor text, R-0922-print-7 / R-0922-print-15, 2026-09-22)
-  "The Sh'ma": "The central verse of our teaching; the oneness of it all.",
+  "The Sh'ma": "The central statement of Jewish belief.",
   // Friday night, R-1213-print-3
-  "V'ahavta & Tzitzit": "What we teach our children shapes the world they inherit.",
+  "V'ahavta & Tzitzit": "Three passages of Torah: love, mitzvot, and the memory of the Exodus.",
   // (Shabbat row takes the machzor text, R-0922-print-7 / R-0922-print-15, 2026-09-22)
-  "Emet v'Emunah": "We move from declaring oneness to striving toward freedom.",
+  "Emet v'Emunah": "The first blessing after the Sh’ma: freedom from Egypt.",
   // (Shabbat row takes the machzor text, R-0922-print-7 / R-0922-print-15, 2026-09-22)
-  "Mi Chamocha": "The song at the shore, the moment a people first sang itself free.",
-  "Hashkivenu": "Trust that there is shelter in the dark, even when we cannot see it yet.",
-  "V'shamru": "Shabbat is the sign of a promise kept in every generation.",
+  "Mi Chamocha": "The song Israel sang at the sea.",
+  "Hashkivenu": "The second blessing after the Sh’ma: shelter through the night.",
+  "V'shamru": "The Torah’s verses on Shabbat as a sign of the covenant.",
   // (Shabbat row takes the machzor text, R-0922-print-7 / R-0922-print-15, 2026-09-22)
-  "Chatzi Kaddish": "A seam in the service: one movement closes, and the next begins.",
-  "The Amidah": "Three steps forward, as if entering a small room.",
-  "Imahot v'Avot": "We are connected to the past, and obligated to the present because of it.",
-  "G'vurot": "What do we owe those who come after us?",
-  "K'dushat HaShem": "Holiness is something people are called to seek every day.",
-  "K'dushat HaYom": "Rest is something everyone is owed, not something earned.",
+  "Chatzi Kaddish": "The Half Kaddish, which marks the end of a section of the service.",
+  "The Amidah": "The central prayer of the service, said standing.",
+  "Imahot v'Avot": "The first blessing: our ancestors, by name.",
+  "G'vurot": "The second blessing: the power that gives and sustains life.",
+  "K'dushat HaShem": "The third blessing: the holiness of the Divine Name.",
+  "K'dushat HaYom": "The fourth blessing: the holiness of Shabbat.",
   // Friday night, R-1213-print-3
-  "Avodah": "May the good we intend be the good others receive.",
+  "Avodah": "The fifth blessing: a hope that our prayers are accepted.",
   // (machzor row updated per R-0803-582, 2026-08-28; Shabbat text queued post-RH)
-  "Modim": "Thanks for the daily wonders we stop noticing.",
-  "Shalom Rav": "A prayer for peace, in every season and at every hour.",
-  "Elohai N'tzor": "A prayer to guard the tongue, and room for whatever could not be said aloud.",
-  "Vayechulu": "Rest is how creation was finished.",
-  "Me'ein Sheva": "The seven blessings of the Amidah, in brief, sung aloud.",
-  "Kaddish Shalem": "A request that the prayers just offered be received.",
-  "Mi Shebeirach": "A prayer for healing of body and spirit.",
-  "Aleinu": "We bow and imagine a world made whole.",
+  "Modim": "The sixth blessing: thanks for everyday miracles.",
+  "Shalom Rav": "The seventh and last blessing: a prayer for peace.",
+  "Elohai N'tzor": "A private prayer to end the Amidah.",
+  "Vayechulu": "The Torah’s account of the first Shabbat.",
+  "Me'ein Sheva": "The seven blessings of the Amidah in brief, said aloud.",
+  "Kaddish Shalem": "The Full Kaddish, which closes the main part of the service.",
+  "Mi Shebeirach": "The prayer for healing of body and spirit.",
+  "Aleinu": "A closing prayer: the hope for a repaired world.",
   // (Shabbat row takes the machzor text, R-0922-print-7 / R-0922-print-15, 2026-09-22)
   "Mourner's Kaddish": "A prayer of praise, said by those in mourning.",
-  "Birkat Kohanim": "Blessing is something every person can give.",
-  "Adon Olam": "A song of trust to carry us out the door.",
-  "Yigdal": "Maimonides' thirteen principles, set to song.",
+  "Birkat Kohanim": "The blessing of the priests, from the Torah.",
+  "Adon Olam": "A closing song of trust.",
+  "Yigdal": "A closing song: Maimonides’ thirteen principles of faith.",
   "Seasonal Insertions": "Added on particular days of the year.",
-  "Hanukkah Candles": "Added on particular days of the year.",
-  "Shehecheyanu": "A blessing for having lived to see this moment.",
-  "K’dushat HaYom for Festivals": "Added on particular days of the year.",
-  "Psalm 27": "The psalm of the season, said morning and evening from Elul through Sukkot.",
-  "Kiddush": "Time becomes holy when people stop and say so together.",
+  "Hanukkah Candles": "The blessings for the Hanukkah candles.",
+  "Shehecheyanu": "The blessing for festivals and first times.",
+  "K’dushat HaYom for Festivals": "The middle blessing of the Amidah for a festival.",
+  "Psalm 27": "The psalm of the season, from Elul through Sukkot.",
+  "Kiddush": "The blessing over wine that declares Shabbat holy.",
+  "Counting the Omer": "The nightly count from Pesach to Shavuot.",
+  "Ya’aleh V’yavo": "An addition to the Amidah for Rosh Chodesh and festival weeks.",
+  "Al HaNisim": "An addition to the Amidah for Hanukkah: thanks for the miracles.",
+  "Remember Us for Life": "Additions to the Amidah from Rosh Hashanah through Yom Kippur.",
+  "Festival Kiddush": "The blessing over wine for a festival.",
 )
 ```
 

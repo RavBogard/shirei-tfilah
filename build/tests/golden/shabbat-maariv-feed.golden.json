@@ -8,7 +8,7 @@
     "1": [
       {
         "block": 0,
-        "unit": "kabbalat.yedid-nefesh@shabbat-maariv"
+        "unit": "kabbalat.lighting-the-candles@shabbat-maariv"
       }
     ],
     "10": [
@@ -73,8 +73,8 @@
     ],
     "2": [
       {
-        "block": 4,
-        "unit": "kabbalat.yedid-nefesh@shabbat-maariv"
+        "block": 0,
+        "unit": "kabbalat.shalom-aleichem@shabbat-maariv"
       }
     ],
     "20": [
@@ -144,7 +144,7 @@
     "3": [
       {
         "block": 0,
-        "unit": "kabbalat.lighting-the-candles@shabbat-maariv"
+        "unit": "kabbalat.yedid-nefesh@shabbat-maariv"
       }
     ],
     "30": [
@@ -209,8 +209,8 @@
     ],
     "4": [
       {
-        "block": 0,
-        "unit": "kabbalat.shalom-aleichem@shabbat-maariv"
+        "block": 4,
+        "unit": "kabbalat.yedid-nefesh@shabbat-maariv"
       }
     ],
     "40": [
@@ -568,150 +568,16 @@
     {
       "blocks": [
         {
-          "bare": "ידיד נפש, אב הרחמן, משך עבדך אל רצונך. ירוץ עבדך כמו איל, ישתחוה מול הדרך. כי יערב לו ידידותך, מנפת צוף וכל טעם.",
-          "folio": 1,
-          "he": "יְדִיד נֶפֶשׁ, אָב הָרַחֲמָן, מְשֹׁךְ עַבְדָּךְ אֶל רְצוֹנָךְ. יָרוּץ עַבְדָּךְ כְּמוֹ אַיָּל, יִשְׁתַּחֲוֶה מוּל הֲדָרָךְ. כִּי יֶעֱרַב לוֹ יְדִידוּתָךְ, מִנֹּפֶת צוּף וְכָל טָעַם.",
-          "phys": 4,
-          "tr": "Yedid nefesh, Av harachaman, m’shoch avdach el r’tzonach. Yarutz avdach k’mo ayal, yishtachaveh mul hadarach. Ki ye’erav lo y’didutach, minofet tzuf v’chol ta’am.",
-          "type": "stanza"
-        },
-        {
-          "en": "Beloved of the soul, compassionate Source: draw me toward what You want of me. I would run like a deer to bow before Your splendor; Your love is sweeter to me than honey, than any taste.",
-          "folio": 1,
-          "footnote": [
-            {
-              "em": [
-                {
-                  "t": "Av harachaman"
-                }
-              ]
-            },
-            {
-              "t": " "
-            },
-            {
-              "t": "is literally"
-            },
-            {
-              "t": " "
-            },
-            {
-              "t": "“compassionate father.”"
-            },
-            {
-              "t": " "
-            },
-            {
-              "em": [
-                {
-                  "t": "Rachamim"
-                }
-              ]
-            },
-            {
-              "t": ", compassion, comes from"
-            },
-            {
-              "t": " "
-            },
-            {
-              "em": [
-                {
-                  "t": "rechem"
-                }
-              ]
-            },
-            {
-              "t": ", womb. The poem is traditionally attributed to Elazar Azikri"
-            },
-            {
-              "t": " "
-            },
-            {
-              "t": "(1533–1600) of Tzfat, a town in the Galilee. Its four stanzas begin with the four letters of the divine Name."
-            }
-          ],
-          "phys": 4,
-          "translates": [
-            0
-          ],
-          "type": "english"
-        },
-        {
-          "bare": "הדור, נאה, זיו העולם, נפשי חולת אהבתך. אנא, אל נא, רפא נא לה, בהראות לה נעם זיוך. אז תתחזק ותתרפא, והיתה לך שפחת עולם.",
-          "folio": 1,
-          "he": "הָדוּר, נָאֶה, זִיו הָעוֹלָם, נַפְשִׁי חוֹלַת אַהֲבָתָךְ. אָנָּא, אֵל נָא, רְפָא נָא לָהּ, בְּהַרְאוֹת לָהּ נֹעַם זִיוָךְ. אָז תִּתְחַזֵּק וְתִתְרַפֵּא, וְהָיְתָה לָךְ שִׁפְחַת עוֹלָם.",
-          "phys": 4,
-          "tr": "Hadur, na’eh, ziv ha’olam, nafshi cholat ahavatach. Ana, El na, r’fa na lah, b’har’ot lah no’am zivach. Az titchazek v’titrape, v’hayta lach shifchat olam.",
-          "type": "stanza"
-        },
-        {
-          "en": "Splendor and grace, radiance of the world: my soul is sick with love for You. Please, God, heal her by letting her glimpse the sweetness of Your light; then she will grow strong and be well, and be Yours forever.",
-          "folio": 1,
-          "phys": 4,
-          "translates": [
-            2
-          ],
-          "type": "english"
-        },
-        {
-          "bare": "ותיק, יהמו רחמיך, וחוס נא על בן אוהבך. כי זה כמה נכסף נכסף לראות בתפארת עזך. אנא, אלי, מחמד לבי, חושה נא, ואל תתעלם.",
-          "folio": 2,
-          "he": "וָתִיק, יֶהֱמוּ רַחֲמֶיךָ, וְחוּס נָא עַל בֵּן אוֹהֲבָךְ. כִּי זֶה כַּמֶּה נִכְסֹף נִכְסַף לִרְאוֹת בְּתִפְאֶרֶת עֻזָּךְ. אָנָּא, אֵלִי, מַחְמַד לִבִּי, חוּשָׁה נָּא, וְאַל תִּתְעַלָּם.",
-          "phys": 5,
-          "tr": "Vatik, yehemu rachamecha, v’chus na al ben ohavach. Ki zeh kameh nichsof nichsaf lir’ot b’tif’eret uzach. Ana, Eli, machmad libi, chusha na, v’al tit’alam.",
-          "type": "stanza"
-        },
-        {
-          "en": "Timeless One, please let Your mercy stir; have compassion on the child who loves You. So long, so deeply I have ached to see the beauty of Your strength. Please, my God, my heart’s desire: hurry, and do not hide.",
-          "folio": 2,
-          "phys": 5,
-          "translates": [
-            4
-          ],
-          "type": "english"
-        },
-        {
-          "bare": "הגלה נא ופרש, חביב, עלי את סכת שלומך. תאיר ארץ מכבודך, נגילה ונשמחה בך. מהר, אהוב, כי בא מועד, וחנני כימי עולם.",
-          "folio": 2,
-          "he": "הִגָּלֵה נָא וּפְרֹשׂ, חָבִיב, עָלַי אֶת סֻכַּת שְׁלוֹמָךְ. תָּאִיר אֶרֶץ מִכְּבוֹדָךְ, נָגִילָה וְנִשְׂמְחָה בָךְ. מַהֵר, אָהוּב, כִּי בָא מוֹעֵד, וְחָנֵּנִי כִּימֵי עוֹלָם.",
-          "phys": 5,
-          "tr": "Higaleh na ufros, chaviv, alai et sukat sh’lomach. Ta’ir eretz mik’vodach, nagila v’nism’cha vach. Maher, ahuv, ki va mo’ed, v’choneni kimei olam.",
-          "type": "stanza"
-        },
-        {
-          "en": "Reveal Yourself, Beloved, and spread over me the shelter of Your peace. Let the earth shine with Your glory; we will delight and rejoice in You. Hurry, Beloved: the time has come; be gracious to me as in the days of old.",
-          "folio": 2,
-          "phys": 5,
-          "translates": [
-            6
-          ],
-          "type": "english"
-        }
-      ],
-      "caption": "We begin by longing for closeness, as one longs to be loved.",
-      "folios": [
-        1,
-        2
-      ],
-      "group": null,
-      "id": "kabbalat.yedid-nefesh@shabbat-maariv",
-      "name": "Yedid Nefesh",
-      "section": 0
-    },
-    {
-      "blocks": [
-        {
           "bare": "ברוך אתה יי אלהינו מלך העולם, אשר קדשנו במצותיו וצונו להדליק נר של שבת.",
-          "folio": 3,
+          "folio": 1,
           "he": "בָּרוּךְ אַתָּה יְיָ אֱלֹהֵינוּ מֶלֶךְ הָעוֹלָם, אֲשֶׁר קִדְּשָׁנוּ בְּמִצְוֹתָיו וְצִוָּנוּ לְהַדְלִיק נֵר שֶׁל שַׁבָּת.",
-          "phys": 6,
+          "phys": 4,
           "tr": "Baruch ata Adonai, Eloheinu melech ha’olam, asher kid’shanu b’mitzvotav v’tzivanu l’hadlik ner shel Shabbat.",
           "type": "stanza"
         },
         {
           "en": "Blessed are You, Eternal our God, Source of the universe, who calls us toward holiness as we kindle the lights of Shabbat.",
-          "folio": 3,
+          "folio": 1,
           "footnote": [
             {
               "t": "Lighting Shabbat candles is a rabbinic mitzvah, not one stated in the Torah. The Talmud, the classic collection of rabbinic teaching, says the Shabbat lamp comes before even the Hanukkah lamp and the Kiddush wine, because of"
@@ -812,15 +678,15 @@
               "type": "ritual"
             }
           ],
-          "phys": 6,
+          "phys": 4,
           "translates": [
             0
           ],
           "type": "english"
         },
         {
-          "folio": 3,
-          "phys": 6,
+          "folio": 1,
+          "phys": 4,
           "text": [
             {
               "t": "Why two candles? The Torah gives the Ten Commandments twice. About Shabbat, one telling says"
@@ -867,9 +733,9 @@
           "type": "rubric"
         }
       ],
-      "caption": "Two lights mark the moment the week ends and Shabbat begins.",
+      "caption": "The candle blessing that begins Shabbat.",
       "folios": [
-        3
+        1
       ],
       "group": null,
       "id": "kabbalat.lighting-the-candles@shabbat-maariv",
@@ -880,58 +746,39 @@
       "blocks": [
         {
           "bare": "שלום עליכם, מלאכי השרת, מלאכי עליון, ממלך מלכי המלכים, הקדוש ברוך הוא.",
-          "folio": 4,
+          "folio": 2,
           "he": "שָׁלוֹם עֲלֵיכֶם, מַלְאֲכֵי הַשָּׁרֵת, מַלְאֲכֵי עֶלְיוֹן, מִמֶּלֶךְ מַלְכֵי הַמְּלָכִים, הַקָּדוֹשׁ בָּרוּךְ הוּא.",
-          "phys": 7,
+          "phys": 5,
           "tr": "Shalom aleichem, malachei hasharet, malachei elyon, mimelech malchei ham’lachim, haKadosh baruch hu.",
           "type": "stanza"
         },
         {
           "bare": "בואכם לשלום, מלאכי השלום, מלאכי עליון, ממלך מלכי המלכים, הקדוש ברוך הוא.",
-          "folio": 4,
+          "folio": 2,
           "he": "בּוֹאֲכֶם לְשָׁלוֹם, מַלְאֲכֵי הַשָּׁלוֹם, מַלְאֲכֵי עֶלְיוֹן, מִמֶּלֶךְ מַלְכֵי הַמְּלָכִים, הַקָּדוֹשׁ בָּרוּךְ הוּא.",
-          "phys": 7,
+          "phys": 5,
           "tr": "Bo’achem l’shalom, malachei hashalom, malachei elyon, mimelech malchei ham’lachim, haKadosh baruch hu.",
           "type": "stanza"
         },
         {
           "bare": "ברכוני לשלום, מלאכי השלום, מלאכי עליון, ממלך מלכי המלכים, הקדוש ברוך הוא.",
-          "folio": 4,
+          "folio": 2,
           "he": "בָּרְכוּנִי לְשָׁלוֹם, מַלְאֲכֵי הַשָּׁלוֹם, מַלְאֲכֵי עֶלְיוֹן, מִמֶּלֶךְ מַלְכֵי הַמְּלָכִים, הַקָּדוֹשׁ בָּרוּךְ הוּא.",
-          "phys": 7,
+          "phys": 5,
           "tr": "Barchuni l’shalom, malachei hashalom, malachei elyon, mimelech malchei ham’lachim, haKadosh baruch hu.",
           "type": "stanza"
         },
         {
           "bare": "צאתכם לשלום, מלאכי השלום, מלאכי עליון, ממלך מלכי המלכים, הקדוש ברוך הוא.",
-          "folio": 4,
+          "folio": 2,
           "he": "צֵאתְכֶם לְשָׁלוֹם, מַלְאֲכֵי הַשָּׁלוֹם, מַלְאֲכֵי עֶלְיוֹן, מִמֶּלֶךְ מַלְכֵי הַמְּלָכִים, הַקָּדוֹשׁ בָּרוּךְ הוּא.",
-          "phys": 7,
+          "phys": 5,
           "tr": "Tzet’chem l’shalom, malachei hashalom, malachei elyon, mimelech malchei ham’lachim, haKadosh baruch hu.",
           "type": "stanza"
         },
         {
-          "en": "Peace be upon you, ministering angels, angels of the Most High, sent by the Holy One of blessing.",
-          "folio": 4,
-          "phys": 7,
-          "translates": [
-            0
-          ],
-          "type": "english"
-        },
-        {
-          "en": "Come in peace; bless me with peace.",
-          "folio": 4,
-          "phys": 7,
-          "translates": [
-            1,
-            2
-          ],
-          "type": "english"
-        },
-        {
-          "en": "And when you take your leave, go in peace, angels of peace.",
-          "folio": 4,
+          "en": "Peace be upon you, ministering angels, angels of the Most High, sent by the Holy One of blessing. Come in peace; bless me with peace. And when you take your leave, go in peace, angels of peace.",
+          "folio": 2,
           "footnote": [
             {
               "t": "The Talmud tells of two angels who accompany a person home on Friday night. If the lamp is lit and the table is set, the good angel says,"
@@ -959,20 +806,157 @@
               "t": "(Shabbat 119b). The song’s author is unknown."
             }
           ],
-          "phys": 7,
+          "phys": 5,
           "translates": [
+            0,
+            1,
+            2,
             3
           ],
           "type": "english"
         }
       ],
-      "caption": "A song greeting the angels of Shabbat and asking their blessing of peace.",
+      "caption": "A song for the angels said to come home with us on Friday night.",
       "folios": [
-        4
+        2
       ],
       "group": null,
       "id": "kabbalat.shalom-aleichem@shabbat-maariv",
       "name": "Shalom Aleichem",
+      "section": 0
+    },
+    {
+      "blocks": [
+        {
+          "bare": "ידיד נפש, אב הרחמן, משך עבדך אל רצונך. ירוץ עבדך כמו איל, ישתחוה מול הדרך. כי יערב לו ידידותך, מנפת צוף וכל טעם.",
+          "folio": 3,
+          "he": "יְדִיד נֶפֶשׁ, אָב הָרַחֲמָן, מְשֹׁךְ עַבְדָּךְ אֶל רְצוֹנָךְ. יָרוּץ עַבְדָּךְ כְּמוֹ אַיָּל, יִשְׁתַּחֲוֶה מוּל הֲדָרָךְ. כִּי יֶעֱרַב לוֹ יְדִידוּתָךְ, מִנֹּפֶת צוּף וְכָל טָעַם.",
+          "phys": 6,
+          "tr": "Yedid nefesh, Av harachaman, m’shoch avdach el r’tzonach. Yarutz avdach k’mo ayal, yishtachaveh mul hadarach. Ki ye’erav lo y’didutach, minofet tzuf v’chol ta’am.",
+          "type": "stanza"
+        },
+        {
+          "en": "Beloved of the soul, compassionate Source: draw me toward what You want of me. I would run like a deer to bow before Your splendor; Your love is sweeter to me than honey, than any taste.",
+          "folio": 3,
+          "footnote": [
+            {
+              "em": [
+                {
+                  "t": "Av harachaman"
+                }
+              ]
+            },
+            {
+              "t": " "
+            },
+            {
+              "t": "is literally"
+            },
+            {
+              "t": " "
+            },
+            {
+              "t": "“compassionate father.”"
+            },
+            {
+              "t": " "
+            },
+            {
+              "em": [
+                {
+                  "t": "Rachamim"
+                }
+              ]
+            },
+            {
+              "t": ", compassion, comes from"
+            },
+            {
+              "t": " "
+            },
+            {
+              "em": [
+                {
+                  "t": "rechem"
+                }
+              ]
+            },
+            {
+              "t": ", womb. The poem is traditionally attributed to Elazar Azikri"
+            },
+            {
+              "t": " "
+            },
+            {
+              "t": "(1533–1600) of Tzfat, a town in the Galilee. Its four stanzas begin with the four letters of the divine Name."
+            }
+          ],
+          "phys": 6,
+          "translates": [
+            0
+          ],
+          "type": "english"
+        },
+        {
+          "bare": "הדור, נאה, זיו העולם, נפשי חולת אהבתך. אנא, אל נא, רפא נא לה, בהראות לה נעם זיוך. אז תתחזק ותתרפא, והיתה לך שפחת עולם.",
+          "folio": 3,
+          "he": "הָדוּר, נָאֶה, זִיו הָעוֹלָם, נַפְשִׁי חוֹלַת אַהֲבָתָךְ. אָנָּא, אֵל נָא, רְפָא נָא לָהּ, בְּהַרְאוֹת לָהּ נֹעַם זִיוָךְ. אָז תִּתְחַזֵּק וְתִתְרַפֵּא, וְהָיְתָה לָךְ שִׁפְחַת עוֹלָם.",
+          "phys": 6,
+          "tr": "Hadur, na’eh, ziv ha’olam, nafshi cholat ahavatach. Ana, El na, r’fa na lah, b’har’ot lah no’am zivach. Az titchazek v’titrape, v’hayta lach shifchat olam.",
+          "type": "stanza"
+        },
+        {
+          "en": "Splendor and grace, radiance of the world: my soul is sick with love for You. Please, God, heal her by letting her glimpse the sweetness of Your light; then she will grow strong and be well, and be Yours forever.",
+          "folio": 3,
+          "phys": 6,
+          "translates": [
+            2
+          ],
+          "type": "english"
+        },
+        {
+          "bare": "ותיק, יהמו רחמיך, וחוס נא על בן אוהבך. כי זה כמה נכסף נכסף לראות בתפארת עזך. אנא, אלי, מחמד לבי, חושה נא, ואל תתעלם.",
+          "folio": 4,
+          "he": "וָתִיק, יֶהֱמוּ רַחֲמֶיךָ, וְחוּס נָא עַל בֵּן אוֹהֲבָךְ. כִּי זֶה כַּמֶּה נִכְסֹף נִכְסַף לִרְאוֹת בְּתִפְאֶרֶת עֻזָּךְ. אָנָּא, אֵלִי, מַחְמַד לִבִּי, חוּשָׁה נָּא, וְאַל תִּתְעַלָּם.",
+          "phys": 7,
+          "tr": "Vatik, yehemu rachamecha, v’chus na al ben ohavach. Ki zeh kameh nichsof nichsaf lir’ot b’tif’eret uzach. Ana, Eli, machmad libi, chusha na, v’al tit’alam.",
+          "type": "stanza"
+        },
+        {
+          "en": "Timeless One, please let Your mercy stir; have compassion on the child who loves You. So long, so deeply I have ached to see the beauty of Your strength. Please, my God, my heart’s desire: hurry, and do not hide.",
+          "folio": 4,
+          "phys": 7,
+          "translates": [
+            4
+          ],
+          "type": "english"
+        },
+        {
+          "bare": "הגלה נא ופרש, חביב, עלי את סכת שלומך. תאיר ארץ מכבודך, נגילה ונשמחה בך. מהר, אהוב, כי בא מועד, וחנני כימי עולם.",
+          "folio": 4,
+          "he": "הִגָּלֵה נָא וּפְרֹשׂ, חָבִיב, עָלַי אֶת סֻכַּת שְׁלוֹמָךְ. תָּאִיר אֶרֶץ מִכְּבוֹדָךְ, נָגִילָה וְנִשְׂמְחָה בָךְ. מַהֵר, אָהוּב, כִּי בָא מוֹעֵד, וְחָנֵּנִי כִּימֵי עוֹלָם.",
+          "phys": 7,
+          "tr": "Higaleh na ufros, chaviv, alai et sukat sh’lomach. Ta’ir eretz mik’vodach, nagila v’nism’cha vach. Maher, ahuv, ki va mo’ed, v’choneni kimei olam.",
+          "type": "stanza"
+        },
+        {
+          "en": "Reveal Yourself, Beloved, and spread over me the shelter of Your peace. Let the earth shine with Your glory; we will delight and rejoice in You. Hurry, Beloved: the time has come; be gracious to me as in the days of old.",
+          "folio": 4,
+          "phys": 7,
+          "translates": [
+            6
+          ],
+          "type": "english"
+        }
+      ],
+      "caption": "A love song before the psalms begin.",
+      "folios": [
+        3,
+        4
+      ],
+      "group": null,
+      "id": "kabbalat.yedid-nefesh@shabbat-maariv",
+      "name": "Yedid Nefesh",
       "section": 0
     },
     {
@@ -1089,7 +1073,7 @@
           "type": "english"
         }
       ],
-      "caption": "The call is to listen today.",
+      "caption": "The first of six psalms, one for each day of the week that is ending.",
       "folios": [
         5,
         6
@@ -1190,7 +1174,7 @@
           "type": "english"
         }
       ],
-      "caption": "All the earth is called to sing.",
+      "caption": "The second psalm: a call for all the earth to sing.",
       "folios": [
         7,
         8
@@ -1294,7 +1278,7 @@
           "type": "english"
         }
       ],
-      "caption": "Justice is the foundation, and light is sown for those who do right.",
+      "caption": "The third psalm: a picture of a world ruled by justice.",
       "folios": [
         9,
         10
@@ -1387,7 +1371,7 @@
           "type": "english"
         }
       ],
-      "caption": "The whole world makes music because justice is coming.",
+      "caption": "The fourth psalm: the song of the sea, the rivers, and the mountains.",
       "folios": [
         11,
         12
@@ -1504,7 +1488,7 @@
           "type": "english"
         }
       ],
-      "caption": "A holiness that loves justice.",
+      "caption": "The fifth psalm: praise for a world alight with justice.",
       "folios": [
         13,
         14
@@ -1628,7 +1612,7 @@
           "type": "english"
         }
       ],
-      "caption": "The voice of the Eternal in the storm, ending in peace.",
+      "caption": "The sixth psalm: the Divine Voice in the thunderstorm.",
       "folios": [
         15,
         16
@@ -1742,7 +1726,7 @@
           "type": "english"
         }
       ],
-      "caption": "A plea to be untied and set free.",
+      "caption": "A mystical poem where every word holds a letter of a Divine Name.",
       "folios": [
         17
       ],
@@ -2018,7 +2002,7 @@
           "type": "english"
         }
       ],
-      "caption": "We turn from the week and go out to welcome Shabbat as a bride.",
+      "caption": "The song that welcomes Shabbat as a bride, written in Tzfat in the 1500s.",
       "folios": [
         18,
         19,
@@ -2164,7 +2148,7 @@
           "type": "english"
         }
       ],
-      "caption": "It is good to give thanks, and Shabbat is the day for it.",
+      "caption": "The psalm for Shabbat, sung by the Levites in the Temple.",
       "folios": [
         21,
         22
@@ -2254,7 +2238,7 @@
           "type": "english"
         }
       ],
-      "caption": "The world stands firm above the rising waters.",
+      "caption": "The Levites’ psalm for Friday, the last psalm of Kabbalat Shabbat.",
       "folios": [
         23
       ],
@@ -2393,7 +2377,7 @@
           "type": "rubric"
         }
       ],
-      "caption": "A seam in the service: one movement closes, and the next begins.",
+      "caption": "The Half Kaddish, which marks the end of a section of the service.",
       "folios": [
         24,
         25
@@ -2491,7 +2475,7 @@
           "type": "english"
         }
       ],
-      "caption": "The call to prayer: the shaliach tzibur calls, and the kahal answers.",
+      "caption": "The call to prayer that opens the evening service.",
       "folios": [
         26
       ],
@@ -2569,7 +2553,7 @@
           "type": "english"
         }
       ],
-      "caption": "Wonder at the turning of day into night, and at our small place in it.",
+      "caption": "The first blessing before the Sh’ma: praise for the coming of evening.",
       "folios": [
         27
       ],
@@ -2647,7 +2631,7 @@
           "type": "english"
         }
       ],
-      "caption": "Love as mutual obligation to those before us, beside us, and still to come.",
+      "caption": "The second blessing before the Sh’ma: the Eternal’s love, shown in the gift of Torah.",
       "folios": [
         28
       ],
@@ -2690,7 +2674,7 @@
           "type": "display"
         }
       ],
-      "caption": "The central verse of our teaching; the oneness of it all.",
+      "caption": "The central statement of Jewish belief.",
       "folios": [
         29
       ],
@@ -2862,7 +2846,7 @@
           "type": "english"
         }
       ],
-      "caption": "What we teach our children shapes the world they inherit.",
+      "caption": "Three passages of Torah: love, mitzvot, and the memory of the Exodus.",
       "folios": [
         29,
         30,
@@ -2922,7 +2906,7 @@
           "type": "english"
         }
       ],
-      "caption": "We move from declaring oneness to striving toward freedom.",
+      "caption": "The first blessing after the Sh’ma: freedom from Egypt.",
       "folios": [
         33
       ],
@@ -3043,7 +3027,7 @@
           "type": "english"
         }
       ],
-      "caption": "The song at the shore, the moment a people first sang itself free.",
+      "caption": "The song Israel sang at the sea.",
       "folios": [
         34
       ],
@@ -3140,7 +3124,7 @@
           "type": "english"
         }
       ],
-      "caption": "Trust that there is shelter in the dark, even when we cannot see it yet.",
+      "caption": "The second blessing after the Sh’ma: shelter through the night.",
       "folios": [
         35
       ],
@@ -3266,7 +3250,7 @@
           "type": "english"
         }
       ],
-      "caption": "Shabbat is the sign of a promise kept in every generation.",
+      "caption": "The Torah’s verses on Shabbat as a sign of the covenant.",
       "folios": [
         36
       ],
@@ -3387,7 +3371,7 @@
           "type": "english"
         }
       ],
-      "caption": "A seam in the service: one movement closes, and the next begins.",
+      "caption": "The Half Kaddish, which marks the end of a section of the service.",
       "folios": [
         37
       ],
@@ -3542,7 +3526,7 @@
           "type": "english"
         }
       ],
-      "caption": "Three steps forward, as if entering a small room.",
+      "caption": "The central prayer of the service, said standing.",
       "folios": [
         38
       ],
@@ -3664,7 +3648,7 @@
           "type": "english"
         }
       ],
-      "caption": "We are connected to the past, and obligated to the present because of it.",
+      "caption": "The first blessing: our ancestors, by name.",
       "folios": [
         39
       ],
@@ -3805,7 +3789,7 @@
           "type": "english"
         }
       ],
-      "caption": "What do we owe those who come after us?",
+      "caption": "The second blessing: the power that gives and sustains life.",
       "folios": [
         40
       ],
@@ -3906,7 +3890,7 @@
           "type": "english"
         }
       ],
-      "caption": "Holiness is something people are called to seek every day.",
+      "caption": "The third blessing: the holiness of the Divine Name.",
       "folios": [
         41
       ],
@@ -4031,7 +4015,7 @@
           "type": "english"
         }
       ],
-      "caption": "Rest is something everyone is owed, not something earned.",
+      "caption": "The fourth blessing: the holiness of Shabbat.",
       "folios": [
         41,
         42
@@ -4120,7 +4104,7 @@
           "type": "english"
         }
       ],
-      "caption": "May the good we intend be the good others receive.",
+      "caption": "The fifth blessing: a hope that our prayers are accepted.",
       "folios": [
         43
       ],
@@ -4227,7 +4211,7 @@
           "type": "english"
         }
       ],
-      "caption": "Thanks for the daily wonders we stop noticing.",
+      "caption": "The sixth blessing: thanks for everyday miracles.",
       "folios": [
         44
       ],
@@ -4333,7 +4317,7 @@
           "type": "english"
         }
       ],
-      "caption": "A prayer for peace, in every season and at every hour.",
+      "caption": "The seventh and last blessing: a prayer for peace.",
       "folios": [
         45
       ],
@@ -4471,7 +4455,7 @@
           "type": "rubric"
         }
       ],
-      "caption": "A prayer to guard the tongue, and room for whatever could not be said aloud.",
+      "caption": "A private prayer to end the Amidah.",
       "folios": [
         46
       ],
@@ -4538,7 +4522,7 @@
           "type": "english"
         }
       ],
-      "caption": "Rest is how creation was finished.",
+      "caption": "The Torah’s account of the first Shabbat.",
       "folios": [
         47
       ],
@@ -4682,7 +4666,7 @@
           "type": "english"
         }
       ],
-      "caption": "The seven blessings of the Amidah, in brief, sung aloud.",
+      "caption": "The seven blessings of the Amidah in brief, said aloud.",
       "folios": [
         48,
         49,
@@ -4904,7 +4888,7 @@
           "type": "english"
         }
       ],
-      "caption": "A request that the prayers just offered be received.",
+      "caption": "The Full Kaddish, which closes the main part of the service.",
       "folios": [
         51,
         52
@@ -5065,7 +5049,7 @@
           "type": "english"
         }
       ],
-      "caption": "We bow and imagine a world made whole.",
+      "caption": "A closing prayer: the hope for a repaired world.",
       "folios": [
         53,
         54
@@ -5365,7 +5349,7 @@
           "type": "rubric"
         }
       ],
-      "caption": "Blessing is something every person can give.",
+      "caption": "The blessing of the priests, from the Torah.",
       "folios": [
         57,
         58
@@ -5481,7 +5465,7 @@
           "type": "rubric"
         }
       ],
-      "caption": "A song of trust to carry us out the door.",
+      "caption": "A closing song of trust.",
       "folios": [
         59,
         60
@@ -5673,7 +5657,7 @@
           "type": "english"
         }
       ],
-      "caption": "Maimonides’ thirteen principles, set to song.",
+      "caption": "A closing song: Maimonides’ thirteen principles of faith.",
       "folios": [
         61,
         62
@@ -5949,7 +5933,7 @@
           "type": "english"
         }
       ],
-      "caption": "Time becomes holy when people stop and say so together.",
+      "caption": "The blessing over wine that declares Shabbat holy.",
       "folios": [
         63,
         64
@@ -6128,7 +6112,7 @@
           "type": "english"
         }
       ],
-      "caption": "Added on particular days of the year.",
+      "caption": "The nightly count from Pesach to Shavuot.",
       "folios": [
         66
       ],
@@ -6239,7 +6223,7 @@
           "type": "english"
         }
       ],
-      "caption": "Added on particular days of the year.",
+      "caption": "An addition to the Amidah for Rosh Chodesh and festival weeks.",
       "folios": [
         67,
         68
@@ -6366,7 +6350,7 @@
           "type": "english"
         }
       ],
-      "caption": "Added on particular days of the year.",
+      "caption": "An addition to the Amidah for Hanukkah: thanks for the miracles.",
       "folios": [
         69,
         70
@@ -6557,7 +6541,7 @@
           "type": "english"
         }
       ],
-      "caption": "Added on particular days of the year.",
+      "caption": "Additions to the Amidah from Rosh Hashanah through Yom Kippur.",
       "folios": [
         71,
         72
@@ -6712,7 +6696,7 @@
           "type": "rubric"
         }
       ],
-      "caption": "Added on particular days of the year.",
+      "caption": "The blessing over wine for a festival.",
       "folios": [
         73,
         74
@@ -6769,7 +6753,7 @@
           "type": "english"
         }
       ],
-      "caption": "Added on particular days of the year.",
+      "caption": "The blessings for the Hanukkah candles.",
       "folios": [
         74
       ],
@@ -6941,7 +6925,7 @@
           "type": "english"
         }
       ],
-      "caption": "The psalm of the season, said morning and evening from Elul through Sukkot.",
+      "caption": "The psalm of the season, from Elul through Sukkot.",
       "folios": [
         75,
         76
@@ -7164,7 +7148,7 @@
           "type": "english"
         }
       ],
-      "caption": "Added on particular days of the year.",
+      "caption": "The middle blessing of the Amidah for a festival.",
       "folios": [
         77,
         78,
@@ -7234,7 +7218,7 @@
           "type": "english"
         }
       ],
-      "caption": "A blessing for having lived to see this moment.",
+      "caption": "The blessing for festivals and first times.",
       "folios": [
         79
       ],
@@ -7312,7 +7296,7 @@
           "type": "english"
         }
       ],
-      "caption": "A prayer for healing of body and spirit.",
+      "caption": "The prayer for healing of body and spirit.",
       "folios": [
         80
       ],
