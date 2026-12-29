@@ -43,6 +43,12 @@ if not day-table {
 stanza(_DAY-TR, _DAY-HE, label: "name the day", cond: true)
 } else {
   feed-mark((type:"stanza", tr:_DAY-TR, he:_DAY-HE, label:"name the day", gold:false, sung:false))
+  if LPMODE { block(width: 100%, inset: (left: 10pt), stroke: (left: 2pt + INK), {
+    for d in _choices { block(breakable: false, width: 100%, below: 16pt, {
+      text(size: 17pt, weight: "bold")[#d.when]
+      lp-stream(hb(d.he), text(size: TRSIZE, fill: TRINK)[#d.tr])
+    }) }
+  }) } else {
   block(breakable: false, width: 100%, above: 10pt, below: 10pt, inset: (left: 10pt, top: 1pt, bottom: 1pt),
     stroke: (left: 1.2pt + GOLD), {
     grid(columns: (74pt, 1fr, auto), column-gutter: 8pt, row-gutter: 7pt, align: (left + horizon, left + horizon, right + horizon),
@@ -51,10 +57,10 @@ stanza(_DAY-TR, _DAY-HE, label: "name the day", cond: true)
         text(size: TRSIZE, style: TRSTYLE, fill: TRINK)[#d.tr],
         hb(d.he, size: 13.5pt),
       )).flatten())
-  })
+  }) }
 }
 let _Z = () => {
-stanza("Zochreinu Adonai Eloheinu bo l’tova, ufokdeinu vo livracha, v’hoshi’einu vo l’chayim. Uvidvar y’shu’a v’rachamim chus v’chaneinu, v’rachem aleinu v’hoshi’einu, ki eilecha eineinu, ki El melech chanun v’rachum ata.",
+stanza("Zochreinu Adonai Eloheinu bo l’tova, ufokdeinu vo livracha, v’hoshi’einu vo l’chayim. Uvidvar y’shu’a v’rachamim chus v’choneinu, v’rachem aleinu v’hoshi’einu, ki eilecha eineinu, ki El melech chanun v’rachum ata.",
   "זָכְרֵנוּ יְיָ אֱלֹהֵינוּ בּוֹ לְטוֹבָה, וּפָקְדֵנוּ בוֹ לִבְרָכָה, וְהוֹשִׁיעֵנוּ בוֹ לְחַיִּים. וּבִדְבַר יְשׁוּעָה וְרַחֲמִים חוּס וְחָנֵּנוּ, וְרַחֵם עָלֵינוּ וְהוֹשִׁיעֵנוּ, כִּי אֵלֶיךָ עֵינֵינוּ, כִּי אֵל מֶלֶךְ חַנּוּן וְרַחוּם אָתָּה.")
 }
 let _E1 = () => {
@@ -72,7 +78,7 @@ if tail != none { tail() }
   chol-hamoed-note: true,
   intro: [On Rosh Chodesh and on the intermediate days of Pesach and Sukkot, in the Avodah blessing (from p. #folio-of("amidah.avodah@shabbat-maariv")). It is printed here with the rest of the blessing.],
   tail: () => {
-  stanza("El karov l’chol kor’av, p’neh el avadecha v’chaneinu. Sh’foch ruchacha aleinu, v’techezena eineinu b’shuvcha l’Tziyon b’rachamim.",
+  stanza("El karov l’chol kor’av, p’neh el avadecha v’choneinu. Sh’foch ruchacha aleinu, v’techezena eineinu b’shuvcha l’Tziyon b’rachamim.",
     "אֵל קָרוֹב לְכָל קֹרְאָיו, פְּנֵה אֶל עֲבָדֶיךָ וְחָנֵּנוּ. שְׁפֹךְ רוּחֲךָ עָלֵינוּ, וְתֶחֱזֶינָה עֵינֵינוּ בְּשׁוּבְךָ לְצִיּוֹן בְּרַחֲמִים.")
   chatimah("Baruch ata Adonai, hamachazir sh’chinato l’Tziyon.",
     "בָּרוּךְ אַתָּה יְיָ, הַמַּחֲזִיר שְׁכִינָתוֹ לְצִיּוֹן.")
@@ -189,7 +195,7 @@ backintro([From Rosh Hashanah through Yom Kippur, four lines are added to the Am
 xref-anchor("ten-days-avot")
 xref-anchor("ten-days-gvurot")
 fit(0.84, {
-block(breakable: false, width: 100%, {
+keeptail({
 backhead([First blessing · Imahot v’Avot], folio-of("amidah.avot-vimahot@shabbat-maariv"))
 stanza("Zochreinu l’chayim, melech chafetz bachayim, v’chotveinu b’sefer hachayim, l’ma’ancha Elohim chayim.",
   "זָכְרֵנוּ לְחַיִּים, מֶלֶךְ חָפֵץ בַּחַיִּים, וְכָתְבֵנוּ בְּסֵפֶר הַחַיִּים, לְמַעַנְךָ אֱלֹהִים חַיִּים.")
@@ -203,7 +209,7 @@ eng(translates: (2, 3), "You are our help, our rescue, our shield. °Blessed are
 backreturn([Return to the Amidah at G’vurot, p. #folio-of("amidah.gvurot@shabbat-maariv").])
 })
 backrule()
-block(breakable: false, width: 100%, {
+keeptail({
 backhead([Second blessing · G’vurot], folio-of("amidah.gvurot@shabbat-maariv"))
 stanza("Mi chamocha av harachamim, zocher y’tzurav l’chayim b’rachamim.",
   "מִי כָמוֹךָ אַב הָרַחֲמִים, זוֹכֵר יְצוּרָיו לְחַיִּים בְּרַחֲמִים.")
@@ -220,7 +226,7 @@ pagebreak(weak: true)
 xref-anchor("ten-days-modim")
 xref-anchor("ten-days-shalom")
 fit(0.92, {
-block(breakable: false, width: 100%, {
+keeptail({
 backhead([Modim], folio-of("amidah.modim@shabbat-maariv"))
 stanza("V’al kulam yitbarach v’yitromam shimcha malkeinu tamid l’olam va’ed. Uch’tov l’chayim tovim kol b’nei v’ritecha.",
   "וְעַל כֻּלָּם יִתְבָּרַךְ וְיִתְרוֹמַם שִׁמְךָ מַלְכֵּנוּ תָּמִיד לְעוֹלָם וָעֶד. וּכְתוֹב לְחַיִּים טוֹבִים כָּל בְּנֵי בְרִיתֶךָ.")
@@ -233,7 +239,7 @@ eng(translates: (8, 9), "Let all that lives give thanks to You, and praise Your 
 backreturn([Return to the Amidah at Shalom Rav, p. #folio-of("amidah.shalom-rav@shabbat-maariv").])
 })
 backrule()
-block(breakable: false, width: 100%, {
+keeptail({
 backhead([Shalom Rav], folio-of("amidah.shalom-rav@shabbat-maariv"))
 stanza("B’sefer chayim, b’racha v’shalom, ufarnasa tova, nizacher v’nikatev l’fanecha, anachnu v’chol am’cha beit Yisra’el, l’chayim tovim ulshalom.",
   "בְּסֵפֶר חַיִּים, בְּרָכָה וְשָׁלוֹם, וּפַרְנָסָה טוֹבָה, נִזָּכֵר וְנִכָּתֵב לְפָנֶיךָ, אֲנַחְנוּ וְכָל עַמְּךָ בֵּית יִשְׂרָאֵל, לְחַיִּים טוֹבִים וּלְשָׁלוֹם.")
@@ -254,28 +260,35 @@ backreturn([Return to the Amidah at Elohai N’tzor, p. #folio-of("amidah.eloha
 // Parameterized Wave B (Wave-A promotion pattern): code-mode body,
 // self-called at defaults below — the evening include is byte-identical.
 #let counting-the-omer(sec: "Additions", id: "seasonal.counting-the-omer@shabbat-maariv", under: false) = {
+let _lab = if LPMODE { 0pt } else { 4pt }
 let _inst = () => {
 conditional([From the second night of Pesach until the night before Shavuot begins, count the Omer: first the blessing, then the night’s count. The shaliach tzibur gives tonight’s number.], rule: not under, quiet: under)
 }
 if not under { _inst() }
 startprayer("Counting the Omer", "סְפִירַת הָעֹמֶר", sec: sec, id: id)
-if under { _inst() }
+if under { _inst(); v(_lab) }
 stanza("Baruch ata Adonai, Eloheinu melech ha’olam, asher kid’shanu b’mitzvotav v’tzivanu al s’firat ha’omer.",
   "בָּרוּךְ אַתָּה יְיָ אֱלֹהֵינוּ מֶלֶךְ הָעוֹלָם, אֲשֶׁר קִדְּשָׁנוּ בְּמִצְוֹתָיו וְצִוָּנוּ עַל סְפִירַת הָעֹמֶר.", label: "the blessing")
 eng(translates: 1, "Blessed are You, Eternal our God, Source of the universe, who calls us toward holiness as we count the Omer.")
+if under { v(_lab) }
 conditional([On each night, name that night’s count.], rule: not under)
+if under { v(_lab) }
 stanza("Hayom sh’nei yamim ba’omer.",
   "הַיּוֹם שְׁנֵי יָמִים בָּעֹמֶר.", label: "For example, on the second night", cond: true)
 engn-near(translates: 2, "Today is two days of the Omer.",
   [The Omer is counted each night for forty-nine nights, the seven weeks from the second night of Pesach to Shavuot (Leviticus 23:15–16). The count joins the barley harvest of Pesach to the wheat harvest, and the giving of the Torah, at Shavuot.])
 if not under { pagebreak(weak: true) }
-teachpage(fresh: false, source: "Leviticus 23:16 · Deuteronomy 16:9 · Menachot 66a · Sefer HaChinukh 306")[Why days and weeks? The Torah gives the count twice: “count fifty days” and “seven weeks shall you count.” The Talmud keeps both: it is a mitzvah to count the days and a mitzvah to count the weeks. A medieval teacher gives a reason for counting at all: a people freed from Egypt counted the days until Sinai.]
+teachpage(fresh: false, air: if under { 9pt } else { 15pt }, lead-in: if under { 0.74em } else { 0.86em },
+  source: "Leviticus 23:16 · Deuteronomy 16:9\nMenachot 66a · Sefer HaChinukh 306")[Why days and weeks? The Torah gives the count twice: “count fifty days” and “seven weeks shall you count.” The Talmud keeps both: it is a mitzvah to count the days and a mitzvah to count the weeks. A medieval teacher gives a reason for counting at all: a people freed from Egypt counted the days until Sinai.]
 conditional([From the seventh night on, the count names weeks too:], rule: not under)
+if under { v(_lab) }
 stanza("Hayom shiv’a yamim, shehem shavu’a echad ba’omer.",
   "הַיּוֹם שִׁבְעָה יָמִים שֶׁהֵם שָׁבוּעַ אֶחָד בָּעֹמֶר.", label: "the seventh night", cond: true)
+if under { v(_lab) }
 stanza("Hayom tish’a yamim, shehem shavu’a echad ushnei yamim ba’omer.",
   "הַיּוֹם תִּשְׁעָה יָמִים שֶׁהֵם שָׁבוּעַ אֶחָד וּשְׁנֵי יָמִים בָּעֹמֶר.", label: "the ninth night", cond: true)
 eng("Today is seven days, which are one week of the Omer. · Today is nine days, which are one week and two days of the Omer.")
+if under { backreturn([Return to Aleinu, p. #folio-of("concluding.aleinu@shabbat-maariv").]) }
 v(1fr)
 }
 
@@ -296,12 +309,15 @@ conditional(if under [Begin with Vayechulu on p. #folio-of(kiddush-id). Return 
 if not under { _inst() }
 startprayer("Festival Kiddush", "קִדּוּשׁ לְשַׁבָּת וְיוֹם טוֹב", sec: sec, id: id)
 if under { _inst() }
+if under { v(5pt) }
 stanza("Baruch ata Adonai, Eloheinu melech ha’olam, borei p’ri hagafen.",
   "בָּרוּךְ אַתָּה יְיָ אֱלֹהֵינוּ מֶלֶךְ הָעוֹלָם, בּוֹרֵא פְּרִי הַגָּפֶן.", label: "over the wine")
+if under { v(5pt) }
 stanza("Baruch ata Adonai, Eloheinu melech ha’olam, asher bachar banu mikol am, v’rom’manu mikol lashon, v’kid’shanu b’mitzvotav. Vatiten lanu Adonai Eloheinu b’ahava shabbatot limnucha umo’adim l’simcha, chagim uz’manim l’sason, et yom haShabbat hazeh v’et yom",
   "בָּרוּךְ אַתָּה יְיָ אֱלֹהֵינוּ מֶלֶךְ הָעוֹלָם, אֲשֶׁר בָּחַר בָּנוּ מִכָּל עָם, וְרוֹמְמָנוּ מִכָּל לָשׁוֹן, וְקִדְּשָׁנוּ בְּמִצְוֹתָיו. וַתִּתֶּן לָנוּ יְיָ אֱלֹהֵינוּ בְּאַהֲבָה שַׁבָּתוֹת לִמְנוּחָה וּמוֹעֲדִים לְשִׂמְחָה, חַגִּים וּזְמַנִּים לְשָׂשׂוֹן, אֶת יוֹם הַשַּׁבָּת הַזֶּה וְאֶת יוֹם")
 stanza("Chag haMatzot hazeh, z’man cheruteinu / Chag haShavu’ot hazeh, z’man matan torateinu / Chag haSukot hazeh, z’man simchateinu / haSh’mini Chag ha’Atzeret hazeh, z’man simchateinu,",
   "חַג הַמַּצּוֹת הַזֶּה, זְמַן חֵרוּתֵנוּ / חַג הַשָּׁבוּעוֹת הַזֶּה, זְמַן מַתַּן תּוֹרָתֵנוּ / חַג הַסֻּכּוֹת הַזֶּה, זְמַן שִׂמְחָתֵנוּ / הַשְּׁמִינִי חַג הָעֲצֶרֶת הַזֶּה, זְמַן שִׂמְחָתֵנוּ,", label: "name the festival", cond: true)
+if under { v(5pt) }
 stanza("b’ahava mikra kodesh, zecher litzi’at Mitzrayim. Ki vanu vacharta v’otanu kidashta mikol ha’amim, v’Shabbat umo’adei kodshecha b’ahava uvratzon b’simcha uvsason hinchaltanu.",
   "בְּאַהֲבָה מִקְרָא קֹדֶשׁ, זֵכֶר לִיצִיאַת מִצְרָיִם. כִּי בָנוּ בָחַרְתָּ וְאוֹתָנוּ קִדַּשְׁתָּ מִכָּל הָעַמִּים, וְשַׁבָּת וּמוֹעֲדֵי קָדְשֶׁךָ בְּאַהֲבָה וּבְרָצוֹן בְּשִׂמְחָה וּבְשָׂשׂוֹן הִנְחַלְתָּנוּ.")
 chatimah("Baruch ata Adonai, m’kadesh haShabbat v’Yisra’el v’haz’manim.",
@@ -311,7 +327,7 @@ eng(translates: 1, "Blessed are You, Eternal our God, Source of the universe, Cr
 eng(translates: (2, 4), "Blessed are You, Eternal our God, Source of the universe, who chose us from among all peoples, lifted us up among all tongues, and made us holy with Your mitzvot. In love You gave us, Eternal our God, Shabbatot for rest and seasons for gladness, festivals and set times for joy: this Shabbat, and this day of the Festival of Matzot, the season of our freedom / this day of the Festival of Shavuot, the season of the giving of our Torah / this day of the Festival of Sukkot, the season of our rejoicing / this eighth day, the Festival of Atzeret, the season of our rejoicing; in love, a sacred gathering, a remembrance of the going-out from Egypt. For You chose us and made us holy from among all peoples, and gave us Your holy Shabbat and festivals, in love and favor, in gladness and joy, as our inheritance.")
 engn-near(translates: 5, "Blessed are You, Eternal One, who makes Shabbat, Israel, and the seasons holy.",
   [When a festival falls on Shabbat, Kiddush names both and ends “who makes Shabbat, Israel, and the seasons holy.” Shabbat is named first because its holiness is fixed, while the festivals depend on Israel setting the calendar (Beitzah 17a; Pesachim 117b).])
-if under { rubric([For Shehecheyanu after Festival Kiddush, see p. #folio-of("seasonal.shehecheyanu@shabbat-maariv").]) }
+if under { rubric([On the first night, add Shehecheyanu, p. #folio-of("seasonal.shehecheyanu@shabbat-maariv"). Then bread, p. #folio-of("seasonal.hamotzi@shabbat-maariv"), or Aleinu, p. #folio-of("concluding.aleinu@shabbat-maariv").]) }
 }
 #fit(0.88, gap: 7pt, festival-kiddush(under: true))
 
@@ -337,6 +353,7 @@ backreturn([On the first night, add the Shehecheyanu, p. #folio-of("seasonal.she
 // Parameterized Wave B (Wave-A promotion pattern): code-mode body,
 // self-called at defaults below — the evening include is byte-identical.
 #let shehecheyanu(sec: "Additions", id: "seasonal.shehecheyanu@shabbat-maariv", under: false, lead: 34pt,
+    centered: false,
     cue: [On the opening nights of a festival, and at any first, we add the Shehecheyanu:]) = {
 context { if ss-edition.get().at("shehecheyanu-own-page", default: false) { pagebreak(weak: true) } }
 let _inst = () => {
@@ -345,10 +362,20 @@ conditional(cue, rule: not under, quiet: under)
 v(lead, weak: true)
 if not under { _inst() }
 startprayer("Shehecheyanu", "שֶׁהֶחֱיָנוּ", sec: sec, id: id)
-if under { _inst() }
-stanza("Baruch ata Adonai, Eloheinu melech ha’olam, shehecheyanu v’kiy’manu v’higi’anu laz’man hazeh.",
-  "בָּרוּךְ אַתָּה יְיָ אֱלֹהֵינוּ מֶלֶךְ הָעוֹלָם, שֶׁהֶחֱיָנוּ וְקִיְּמָנוּ וְהִגִּיעָנוּ לַזְּמַן הַזֶּה.", label: "the blessing")
-engn-near(translates: 1, "Blessed are You, Eternal our God, Source of the universe, who has kept us alive, sustained us, and brought us to this moment.",
-  [#emph[Shehecheyanu] is said on the opening nights of a festival, on eating a new fruit of the season, on wearing new clothes, and at other first occasions (Eruvin 40b; Mishnah Berakhot 9:3).])
+if under and not centered { _inst() }
+let _tr = "Baruch ata Adonai, Eloheinu melech ha’olam, shehecheyanu v’kiy’manu v’higi’anu laz’man hazeh."
+let _he = "בָּרוּךְ אַתָּה יְיָ אֱלֹהֵינוּ מֶלֶךְ הָעוֹלָם, שֶׁהֶחֱיָנוּ וְקִיְּמָנוּ וְהִגִּיעָנוּ לַזְּמַן הַזֶּה."
+let _en = "Blessed are You, Eternal our God, Source of the universe, who has kept us alive, sustained us, and brought us to this moment."
+let _nt = [#emph[Shehecheyanu] is said on the opening nights of a festival, on eating a new fruit of the season, on wearing new clothes, and at other first occasions (Eruvin 40b; Mishnah Berakhot 9:3).]
+if centered {
+  v(5pt)
+  set par(leading: if LPMODE { 9pt } else { 6pt })
+  dline(size: 20pt, trsize: 12.8pt, _tr, _he, display: ([Baruch ata Adonai, Eloheinu melech ha’olam, \ shehecheyanu v’kiy’manu v’higi’anu laz’man hazeh.], [בָּרוּךְ אַתָּה יְיָ אֱלֹהֵינוּ מֶלֶךְ הָעוֹלָם, \ שֶׁהֶחֱיָנוּ וְקִיְּמָנוּ וְהִגִּיעָנוּ לַזְּמַן הַזֶּה.]))
+  if not LPMODE { v(-6pt) }
+  dcenter(width: 100%, fit(if LPMODE {1} else {1.03}, engn(translates: 1, _en, _nt, display: [Blessed are You, Eternal our God, Source of the universe, \ who has kept us alive, sustained us, and brought us to this moment.])))
+} else {
+  stanza(_tr, _he, label: "the blessing")
+  engn-near(translates: 1, _en, _nt)
+}
 }
 #fit(0.92, gap: 10pt, hanukkah-candles())

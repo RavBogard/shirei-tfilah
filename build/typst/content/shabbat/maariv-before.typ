@@ -11,9 +11,12 @@
 #dcenter[#eng(translates: 1, "°Bless the Eternal, Source of blessing.")]
 #v(32pt)
 #dline(call-response: true, size: 25pt, trsize: 15pt, "°Baruch Adonai ham’vorach l’olam va’ed.",
-  "בָּרוּךְ יְיָ הַמְבֹרָךְ לְעוֹלָם וָעֶד.", label: "All")
+  "בָּרוּךְ יְיָ הַמְבֹרָךְ לְעוֹלָם וָעֶד.", label: "All",
+  display: ([#text(fill: if LPMODE { TRINK } else { GOLDD }, weight: "bold")[°Baruch Adonai ham’vorach l’olam va’ed.]], [#text(fill: if LPMODE { TWID } else { GOLDD }, weight: "bold")[°בָּרוּךְ יְיָ הַמְבֹרָךְ לְעוֹלָם וָעֶד.]]))
 #dcenter[#engn(translates: 2, "°Blessed is the Eternal, Source of blessing, now and forever.",
   [The leader calls and the kahal (congregation) answers. The small circle (°) marks a customary bow. Bar’chu is one of the prayers that need a minyan of ten (Mishnah Megillah 4:3). The Talmud derives the rule from the verse “I will be made holy among the people of Israel” (Leviticus 22:32; Megillah 23b).])]
+#v(6pt)
+#rubric("The shaliach tzibur repeats the answer.", display: text(size: 10.5pt, fill: MUT)[The shaliach tzibur repeats the answer.])
 #v(20pt)
 #dorn()
 #v(1.2fr)
@@ -33,7 +36,7 @@
 ]
 #eng(translates: 1, "Blessed are You, Eternal our God, Source of the universe, who brings on evening with a word. Wisdom opens the gates of the sky; understanding turns the seasons, setting the stars in their courses across the dome of the heavens.")
 #eng(translates: 2, "Day becomes night, light rolling away before darkness and darkness before light, as day passes and night comes on, a line drawn between them. Source of all being is the Name of the Holy One.")
-#engn(translates: (3, 4), "Living and enduring God, unchanging through all time: may Oneness hold us, now and forever. Blessed are You, Eternal One, who brings on the evening.",
+#engn(translates: (3, 4), "Living and enduring God, unchanging through all time: hold us, now and forever. Blessed are You, Eternal One, who brings on the evening.",
   [The first of the two blessings before the evening Sh’ma. It praises God for the change from day to night, and it speaks in the present tense, of something that happens every evening.])
 ]
 

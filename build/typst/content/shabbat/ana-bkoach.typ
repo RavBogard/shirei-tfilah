@@ -9,10 +9,10 @@
 #stanza("Ana b’koach g’dulat y’mincha tatir tz’rura. Kabel rinat am’cha, sag’veinu, tahareinu, nora.",
   "אָנָּא בְּכֹחַ גְּדֻלַּת יְמִינְךָ תַּתִּיר צְרוּרָה. קַבֵּל רִנַּת עַמְּךָ, שַׂגְּבֵנוּ, טַהֲרֵנוּ, נוֹרָא.", rows: ((4, 2, 3, 3), (4, 2, 3, 3)))
 #v(5pt)
-#stanza("Na gibor, dorshei yichudcha k’vavat shomrem. Barchem, taharem, rachamem, tzidkatcha tamid gomlem.",
+#stanza("Na gibor, dor’shei yichudcha k’vavat shomrem. Barchem, taharem, rachamem, tzidkatcha tamid gomlem.",
   "נָא גִבּוֹר, דּוֹרְשֵׁי יִחוּדְךָ כְּבָבַת שָׁמְרֵם. בָּרְכֵם, טַהֲרֵם, רַחֲמֵם, צִדְקָתְךָ תָּמִיד גָּמְלֵם.", rows: ((4, 2, 3, 3), (4, 2, 3, 3)))
 #v(5pt)
-#stanza("Chasin kadosh, b’rov tuvcha nahel adatecha. Yachid ge’eh, l’am’cha p’neh, zochrei k’dushatecha.",
+#stanza("Chasin kadosh, b’rov tuvcha nahel adatecha. Yachid ge’eh, l’am’cha p’neh, zoch’rei k’dushatecha.",
   "חֲסִין קָדוֹשׁ, בְּרֹב טוּבְךָ נַהֵל עֲדָתֶךָ. יָחִיד גֵּאֶה, לְעַמְּךָ פְּנֵה, זוֹכְרֵי קְדֻשָּׁתֶךָ.", rows: ((4, 2, 4, 2), (4, 2, 4, 2)))
 
 #v(5pt)

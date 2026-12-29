@@ -6,7 +6,7 @@
   "טוֹב לְהֹדוֹת לַיְיָ, וּלְזַמֵּר לְשִׁמְךָ עֶלְיוֹן. לְהַגִּיד בַּבֹּקֶר חַסְדֶּךָ, וֶאֱמוּנָתְךָ בַּלֵּילוֹת. עֲלֵי־עָשׂוֹר וַעֲלֵי־נָבֶל, עֲלֵי הִגָּיוֹן בְּכִנּוֹר.", rows: ((3, 3, 3, 2, 4, 3), (3, 3, 3, 2, 2, 3)))
 #stanza("Ki simachtani Adonai b’fo’olecha, b’ma’asei yadecha aranen. Mah gadlu ma’asecha Adonai, m’od amku machsh’votecha.",
   "כִּי שִׂמַּחְתַּנִי יְיָ בְּפׇעֳלֶךָ, בְּמַעֲשֵׂי יָדֶיךָ אֲרַנֵּן. מַה־גָּדְלוּ מַעֲשֶׂיךָ יְיָ, מְאֹד עָמְקוּ מַחְשְׁבֹתֶיךָ.", rows: ((4, 3, 4, 3), (4, 3, 3, 3)))
-#stanza("Ish ba’ar lo yeda, uch’sil lo yavin et zot. Bifroach r’sha’im k’mo esev, vayatzitzu kol po’alei aven, l’hishamdam adei ad. V’ata marom l’olam Adonai. Ki hineh oyvecha Adonai, ki hineh oyvecha yovedu, yitpardu kol po’alei aven.",
+#stanza("Ish ba’ar lo yeda, uch’sil lo yavin et zot. Bifroach r’sha’im k’mo esev, vayatzitzu kol po’alei aven, l’hishamdam adei ad. V’ata marom l’olam Adonai. Ki hineh oy’vecha Adonai, ki hineh oy’vecha yovedu, yitpardu kol po’alei aven.",
   "אִישׁ־בַּעַר לֹא יֵדָע, וּכְסִיל לֹא־יָבִין אֶת־זֹאת. בִּפְרֹחַ רְשָׁעִים כְּמוֹ־עֵשֶׂב, וַיָּצִיצוּ כׇּל־פֹּעֲלֵי אָוֶן, לְהִשָּׁמְדָם עֲדֵי־עַד. וְאַתָּה מָרוֹם לְעֹלָם יְיָ. כִּי הִנֵּה אֹיְבֶיךָ יְיָ, כִּי־הִנֵּה אֹיְבֶיךָ יֹאבֵדוּ, יִתְפָּרְדוּ כׇּל־פֹּעֲלֵי אָוֶן.", rows: ((4, 5, 4, 4, 3, 4, 4, 4, 4), (3, 3, 3, 3, 2, 4, 4, 3, 3)))
 #stanza("Vatarem kir’em karni, baloti b’shemen ra’anan. Vatabet eini b’shurai, bakamim alai m’re’im tishma’na oznai.",
   "וַתָּרֶם כִּרְאֵים קַרְנִי, בַּלֹּתִי בְּשֶׁמֶן רַעֲנָן. וַתַּבֵּט עֵינִי בְּשׁוּרָי, בַּקָּמִים עָלַי מְרֵעִים תִּשְׁמַעְנָה אׇזְנָי.", rows: ((3, 3, 3, 3, 2), (3, 3, 3, 3, 2)))

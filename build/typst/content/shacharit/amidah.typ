@@ -110,7 +110,7 @@
   [The middle blessing of every Amidah changes with the day; on Shabbat it becomes this meditation on rest, sealing the same plea across morning and evening — #emph[grant us Your holy Shabbat as our inheritance].])
 
 #startprayer("R’tzei", unit: "Avodah", "עֲבוֹדָה", sec: "Amidah", id: "amidah.avodah@shabbat-maariv")
-#stanza("R’tzeh Adonai Eloheinu b’am’cha Yisra’el. Utfilatam b’ahava t’kabel b’ratzon, ut’hi l’ratzon tamid avodat Yisra’el amecha. El karov l’chol kor’av, p’neh el avadecha v’chaneinu. Sh’foch ruchacha aleinu,",
+#stanza("R’tzeh Adonai Eloheinu b’am’cha Yisra’el. Utfilatam b’ahava t’kabel b’ratzon, ut’hi l’ratzon tamid avodat Yisra’el amecha. El karov l’chol kor’av, p’neh el avadecha v’choneinu. Sh’foch ruchacha aleinu,",
   "רְצֵה יְיָ אֱלֹהֵינוּ בְּעַמְּךָ יִשְׂרָאֵל. וּתְפִלָּתָם בְּאַהֲבָה תְקַבֵּל בְּרָצוֹן, וּתְהִי לְרָצוֹן תָּמִיד עֲבוֹדַת יִשְׂרָאֵל עַמֶּךָ. אֵל קָרוֹב לְכָל קֹרְאָיו, פְּנֵה אֶל עֲבָדֶיךָ וְחָנֵּנוּ. שְׁפֹךְ רוּחֲךָ עָלֵינוּ,")
 #seasonmark[Ya’aleh V’yavo — on Rosh Chodesh & festivals, see p. #folio-of("seasonal.rise-and-come@shabbat-shacharit")]
 #stanza("V’techezena eineinu b’shuvcha l’Tziyon b’rachamim. Baruch ata Adonai, hamachazir sh’chinato l’Tziyon.",

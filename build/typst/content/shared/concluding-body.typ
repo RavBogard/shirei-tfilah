@@ -46,6 +46,8 @@
                   written-label: true,
                   air: false,
                   bow-mark-english: false,
+                  nearer-english: false,
+                  peaks: false,
                   ) = [
 
 #startprayer("Aleinu", "עָלֵינוּ", sec: sec, newpage: true, id: id)
@@ -56,14 +58,12 @@
 // open spread, and its folio bookkeeping. Cite R-0803-454 before adding a second gutter: true.
 #let ALEINU1-TR-A = "Aleinu l’shabeach la’adon hakol, latet g’dula l’yotzer b’reshit, shelo asanu k’goyei ha’aratzot, v’lo samanu k’mishp’chot ha’adama; shelo sam chelkeinu kahem, v’goraleinu k’chol hamonam. Va’anachnu "
 #let ALEINU1-TR-B = "kor’im umishtachavim umodim, lifnei melech malchei ham’lachim, haKadosh baruch hu."
-#let ALEINU-E1 = (if open-note == none { eng } else { (s, translates: none) => engn(s, open-note, translates: translates) })(translates: 1, "It is upon us to acknowledge the Oneness of Creation, and to celebrate the majesty of it all: we who were not made like the nations of the lands, nor set like the families of the earth; whose portion is not theirs, whose lot is our own. And so we " + (if bow-mark-english { "°" } else { "" }) + "bend, and bow, and give thanks before what is beyond every power, the Holy One of blessing.")
-#let ALEINU-E2 = eng(translates: 2, "The heavens stretched wide, the earth set on its foundations, glory and strength filling the highest heights: this is our God; there is no other" + (if none-else { ", none else at all" } else { "" }) + ". As it is written in the Torah: Know this day and take it to heart, that the Eternal is God in the heavens above and on the earth below; there is no other.")
+#let ALEINU-E1 = (if open-note == none { eng } else { (s, translates: none) => engn(s, open-note, translates: translates, placed: LPMODE) })(translates: if peaks { (1, 2) } else { 1 }, (if nearer-english { "It is upon us to praise the Source of all, and to declare the greatness of the One who formed creation: " } else { "It is upon us to acknowledge the Oneness of Creation, and to celebrate the majesty of it all: " }) + "we who were not made like the nations of the lands, nor set like the families of the earth; whose portion is not theirs, whose lot is our own. And so we " + (if bow-mark-english { "°" } else { "" }) + "bend, and bow, and give thanks before what is beyond every power, the Holy One of blessing.")
+#let ALEINU-E2 = eng(translates: if peaks { 3 } else { 2 }, "The heavens stretched wide, the earth set on its foundations, glory and strength filling the highest heights: this is our God; there is no other" + (if none-else { ", none else at all" } else { "" }) + ". As it is written in the Torah: Know this day and take it to heart, that the Eternal is God in the heavens above and on the earth below; there is no other.")
 #let ALEINU-E3 = []
 #let ALEINU-E4 = []
 #let ALEINU-E5 = context {
-  let _E5 = "And so we hope in You, Eternal our God: soon to see the splendor of Your strength, when every idol and false god is swept from the earth, and the world is mended whole in the oneness of Shaddai. All who live will call on Your " + nm() + ", and earth’s wrongdoers will turn back to You. Let the world come to know that every knee bends and every tongue swears true before You. Before You, Eternal our God, may all bow low, honor Your " + nm() + ", and take on together the obligation of Oneness, soon and always. All is Yours, and forever You endure in glory, as it is written in Your Torah: The Eternal will reign forever and ever. And it is said: the Eternal shall be sovereign over all the earth; on that day the Eternal shall be One, and the " + nm() + " One."
-
-
+  let _E5 = "And so we hope in You, Eternal our God: soon to see the splendor of Your strength, when every idol and false god is swept from the earth, and the world is " + (if nearer-english { "repaired under the reign of Shaddai" } else { "mended whole in the oneness of Shaddai" }) + ". All who live will call on Your " + nm() + ", and earth’s wrongdoers will turn back to You. Let the world come to know that every knee bends and every tongue swears true before You. Before You, Eternal our God, may all bow low, honor Your " + nm() + ", and take on together " + (if nearer-english { "the obligations of Your covenant" } else { "the obligation of Oneness" }) + ", soon and always. All is Yours, and forever You endure in glory, as it is written in Your Torah: The Eternal will reign forever and ever. And it is said: the Eternal shall be sovereign over all the earth; on that day the Eternal shall be One, and the " + nm() + " One."
   // altogether; put the collision with the colophon's emendation promise (R-352(2)), he kept
   // one line. So the teaching content goes -- coronation history, shelo asanu, l'takken olam
   // -- and what remains is the sentence the colophon's promise depends on.
@@ -71,8 +71,8 @@
   // ~66-word tier-2 text's 407 characters, only 200 fit on the page above; 207 spilled. Two
   // non-text levers were re-measured on the 76-page tree and BOTH fail C/spread -- keeptail on
   // E2..E5, and moving the note off the unit tail onto E1. See the R-243.3 note below.
-  if censors-note { engn(translates: (3, 5), _E5,
-    [The line the censors struck, #emph[shehem mishtachavim l’hevel varik], “for they bow to emptiness and void,” is not printed here.]) } else { eng(translates: (3, 5), _E5) }
+  if censors-note { engn(translates: if peaks { (4, 7) } else { (3, 5) }, _E5,
+    [The line the censors struck, #emph[shehem mishtachavim l’hevel varik], “for they bow to emptiness and void,” is not printed here.]) } else { eng(translates: if peaks { (4, 7) } else { (3, 5) }, _E5) }
 }
 // R-0803-197 REISSUE (2026-08-11): the drawn ritual-glyph inside a feed-bearing translit
 // broke extract_feed.py's loud contract (Code hand-back §9.3, unmapped box(stack)+h). The
@@ -81,8 +81,18 @@
 // actual word happens"; a character it is. Default path byte-identical as before.
 // R-0803-458(2): mark re-seated onto the line it governs (was a standalone gutter call).
 // R-0803-458(2): FIX-A / R-0803-454's gutter exception retires with the channel itself.
-#stanza(if bow-mark { ALEINU1-TR-A + "°" + ALEINU1-TR-B } else { ALEINU1-TR-A + ALEINU1-TR-B },
-  "עָלֵינוּ לְשַׁבֵּחַ לַאֲדוֹן הַכֹּל לָתֵת גְּדֻלָּה לְיוֹצֵר בְּרֵאשִׁית שֶׁלֹּא עָשָׂנוּ כְּגוֹיֵי הָאֲרָצוֹת וְלֹא שָׂמָנוּ כְּמִשְׁפְּחוֹת הָאֲדָמָה שֶׁלֹּא שָׂם חֶלְקֵנוּ כָּהֶם וְגוֹרָלֵנוּ כְּכָל הֲמוֹנָם. וַאֲנַחְנוּ כּוֹרְעִים וּמִשְׁתַּחֲוִים וּמוֹדִים לִפְנֵי מֶלֶךְ מַלְכֵי הַמְּלָכִים הַקָּדוֹשׁ בָּרוּךְ הוּא.", rows: ((4, 4, 4, 4, 4, 3, 2, 2, 4, 3), (4, 4, 4, 4, 4, 3, 2, 2, 4, 3)))
+#if LPMODE and open-note != none { lp-direction(open-note) }   // large print: a page-turning direction is read before the prayer, not in the back
+#let ALEINU1-HE = "עָלֵינוּ לְשַׁבֵּחַ לַאֲדוֹן הַכֹּל לָתֵת גְּדֻלָּה לְיוֹצֵר בְּרֵאשִׁית שֶׁלֹּא עָשָׂנוּ כְּגוֹיֵי הָאֲרָצוֹת וְלֹא שָׂמָנוּ כְּמִשְׁפְּחוֹת הָאֲדָמָה שֶׁלֹּא שָׂם חֶלְקֵנוּ כָּהֶם וְגוֹרָלֵנוּ כְּכָל הֲמוֹנָם. וַאֲנַחְנוּ כּוֹרְעִים וּמִשְׁתַּחֲוִים וּמוֹדִים לִפְנֵי מֶלֶךְ מַלְכֵי הַמְּלָכִים הַקָּדוֹשׁ בָּרוּךְ הוּא."
+#if peaks {
+  let k = ALEINU1-HE.position("וַאֲנַחְנוּ")
+  stanza(ALEINU1-TR-A.replace(" Va’anachnu ", ""), ALEINU1-HE.slice(0, k).trim(), rows: ((4, 4, 4, 4, 4, 3), (4, 4, 4, 4, 4, 3)))
+  if not LPMODE { v(9pt) }
+  fit(if LPMODE {1} else {1.17}, gap: if LPMODE {none} else {5pt}, stanza("Va’anachnu " + (if bow-mark { "°" } else { "" }) + ALEINU1-TR-B, ALEINU1-HE.slice(k), rows: ((2, 2, 4, 3), (2, 2, 4, 3))))
+  if not LPMODE { v(5pt) }
+} else {
+  stanza(if bow-mark { ALEINU1-TR-A + "°" + ALEINU1-TR-B } else { ALEINU1-TR-A + ALEINU1-TR-B },
+  ALEINU1-HE, rows: ((4, 4, 4, 4, 4, 3, 2, 2, 4, 3), (4, 4, 4, 4, 4, 3, 2, 2, 4, 3)))
+}
 #if interleave { ALEINU-E1 }
 #if seam-break { seam-teach; pagebreak(weak: true) }
 #stanza("Shehu noteh shamayim v’yosed aretz, umoshav y’karo bashamayim mima’al, ushchinat uzo b’govhei m’romim. Hu Eloheinu ein od, emet malkeinu efes zulato, kakatuv b’torato: v’yada’ta hayom vahashevota el l’vavecha, ki Adonai hu ha’Elohim bashamayim mima’al v’al ha’aretz mitachat, ein od.",
@@ -94,9 +104,18 @@
 #stanza("Yakiru v’yed’u kol yosh’vei tevel, ki l’cha tichra kol berech, tishava kol lashon. L’fanecha Adonai Eloheinu yichr’u v’yipolu, v’lichvod shimcha y’kar yitenu, vikab’lu chulam et ol malchutecha, v’timloch aleihem m’hera l’olam va’ed. Ki hamalchut shel’cha hi, ul’olmei ad timloch b’chavod, kakatuv b’toratecha: Adonai yimloch l’olam va’ed.",
   "יַכִּירוּ וְיֵדְעוּ כָּל יוֹשְׁבֵי תֵבֵל, כִּי לְךָ תִכְרַע כָּל בֶּרֶךְ, תִּשָּׁבַע כָּל לָשׁוֹן. לְפָנֶיךָ יְיָ אֱלֹהֵינוּ יִכְרְעוּ וְיִפֹּלוּ, וְלִכְבוֹד שִׁמְךָ יְקָר יִתֵּנוּ, וִיקַבְּלוּ כֻלָּם אֶת עֹל מַלְכוּתֶךָ, וְתִמְלֹךְ עֲלֵיהֶם מְהֵרָה לְעוֹלָם וָעֶד. כִּי הַמַּלְכוּת שֶׁלְּךָ הִיא, וּלְעוֹלְמֵי עַד תִּמְלוֹךְ בְּכָבוֹד, כַּכָּתוּב בְּתוֹרָתֶךָ: יְיָ יִמְלֹךְ לְעֹלָם וָעֶד.", rows: ((5, 5, 3, 3, 2, 4, 5, 3, 2, 4, 4, 2, 4), (5, 5, 3, 3, 2, 4, 5, 3, 2, 4, 4, 2, 4)))
 #if interleave { ALEINU-E4 }
-#chatimah("V’ne’emar: v’haya Adonai l’melech al kol ha’aretz, bayom hahu yihyeh Adonai echad ushmo echad.",
-  "וְנֶאֱמַר: וְהָיָה יְיָ לְמֶלֶךְ עַל כָּל הָאָרֶץ, בַּיּוֹם הַהוּא יִהְיֶה יְיָ אֶחָד וּשְׁמוֹ אֶחָד.", rows: ((3, 4, 5, 2), (3, 4, 5, 2)))
-#if interleave { if air { v(5pt); v(0.4fr) }; ALEINU-E5; if air { v(1fr) } }
+#let ALEINU5 = ("V’ne’emar: v’haya Adonai l’melech al kol ha’aretz, bayom hahu yihyeh Adonai echad ushmo echad.",
+  "וְנֶאֱמַר: וְהָיָה יְיָ לְמֶלֶךְ עַל כָּל הָאָרֶץ, בַּיּוֹם הַהוּא יִהְיֶה יְיָ אֶחָד וּשְׁמוֹ אֶחָד.")
+#if peaks {
+  let (a, b) = (ALEINU5.at(0).position("bayom"), ALEINU5.at(1).position("בַּיּוֹם"))
+  chatimah(ALEINU5.at(0).slice(0, a).trim(), ALEINU5.at(1).slice(0, b).trim(), rows: ((3, 4), (3, 4)))
+  if not LPMODE { v(5pt) }
+  if LPMODE { chatimah(ALEINU5.at(0).slice(a), ALEINU5.at(1).slice(b)) } else { dline(seal: true, size: 20pt, trsize: 13pt, ALEINU5.at(0).slice(a), ALEINU5.at(1).slice(b)) }
+} else {
+  chatimah(..ALEINU5, rows: ((3, 4, 5, 2), (3, 4, 5, 2)))
+}
+#if interleave { if air { v(if peaks { 4pt } else { 10pt }); v(0.4fr); fit(if peaks and not LPMODE { 0.95 } else { 0.975 }, ALEINU-E5) } else { ALEINU-E5 };
+  if air { v(1fr) } }
 // R-0803-369 (2026-08-16) RE-MEASURED THIS COLLISION on the 76-page tree, since the numbers
 // below were taken at 78 pages. It still holds, and the locus is now evening phys 58 (folio 52).
 // Three levers measured, all three fail:
@@ -133,6 +152,7 @@
                       hide-notes: false,
                       p4-newleaf: false,
                       eng-break: false,
+                      spread: false,
                       ) = [
 // R-0803-206 (2026-08-11): English blocks bound once; emitted grouped (default) or under
 // their Aramaic (interleave: true) — no wording changes — WAVE-MIN.
@@ -148,20 +168,24 @@
 #startprayer("Mourner’s Kaddish", "קַדִּישׁ יָתוֹם", sec: sec, newpage: true, id: id)
 
 // R-0803-471(3): individual practice -> footnote, never an instruction on the page.
-#stanza(label: (if mourner-label { "Mourners" } else { none }), condnote: (if rise-note { [Mourners rise, in body or in spirit; all who wish may stand with them.] } else { none }), "Yitgadal v’yitkadash sh’meh raba. (Amen.) B’alma di v’ra chir’uteh, v’yamlich malchuteh b’chayeichon uvyomeichon uvchayei d’chol beit Yisra’el, ba’agala uvizman kariv, v’imru: Amen.",
-  "יִתְגַּדַּל וְיִתְקַדַּשׁ שְׁמֵהּ רַבָּא. (אָמֵן.) בְּעָלְמָא דִּי־בְרָא כִרְעוּתֵהּ וְיַמְלִיךְ מַלְכוּתֵהּ בְּחַיֵּיכוֹן וּבְיוֹמֵיכוֹן וּבְחַיֵּי דְכָל־בֵּית יִשְׂרָאֵל בַּעֲגָלָא וּבִזְמַן קָרִיב וְאִמְרוּ אָמֵן.")
+#if spread { answers-cue(); v(if LPMODE {2pt} else {8pt}) }
+#answers(on: spread)[#stanza(label: (if mourner-label { "Mourners" } else { none }), condnote: (if rise-note { [Mourners rise, in body or in spirit; all who wish may stand with them.] } else { none }), answers-say("Yitgadal v’yitkadash sh’meh raba. (Amen.) B’alma di v’ra chir’uteh, v’yamlich malchuteh b’chayeichon uvyomeichon uvchayei d’chol beit Yisra’el, ba’agala uvizman kariv, v’imru: Amen.", on: spread),
+  answers-say("יִתְגַּדַּל וְיִתְקַדַּשׁ שְׁמֵהּ רַבָּא. (אָמֵן.) בְּעָלְמָא דִּי־בְרָא כִרְעוּתֵהּ וְיַמְלִיךְ מַלְכוּתֵהּ בְּחַיֵּיכוֹן וּבְיוֹמֵיכוֹן וּבְחַיֵּי דְכָל־בֵּית יִשְׂרָאֵל בַּעֲגָלָא וּבִזְמַן קָרִיב וְאִמְרוּ אָמֵן.", on: spread), rows: ((4, 1, 4, 2, 2, 4, 3, 2), (4, 1, 3, 2, 2, 3, 3, 2)))]
+#if spread and not LPMODE { v(9pt) }
 #if interleave [#MK-E1]
-#stanza("Y’he sh’meh raba m’varach l’alam ul’almei almaya.",
-  "יְהֵא שְׁמֵהּ רַבָּא מְבָרַךְ לְעָלַם וּלְעָלְמֵי עָלְמַיָּא.", label: "All")
+#answers(on: spread, all: true)[#stanza("Y’he sh’meh raba m’varach l’alam ul’almei almaya.",
+  "יְהֵא שְׁמֵהּ רַבָּא מְבָרַךְ לְעָלַם וּלְעָלְמֵי עָלְמַיָּא.", label: "All", rows: ((4, 3), (4, 3)))]
+#if spread and not LPMODE { v(9pt) }
 #context {
   if ss-edition.get().at("kaddish-doubled", default: false) [
   #stanza("Yitbarach v’yishtabach v’yitpa’ar v’yitromam v’yitnase v’yit’hadar v’yit’aleh v’yit’halal sh’meh d’kudsha b’rich hu, l’eila ul’eila mikol birchata v’shirata, tushb’chata v’nechamata da’amiran b’alma, v’imru: Amen.",
     "יִתְבָּרַךְ וְיִשְׁתַּבַּח וְיִתְפָּאַר וְיִתְרוֹמַם וְיִתְנַשֵּׂא וְיִתְהַדָּר וְיִתְעַלֶּה וְיִתְהַלָּל שְׁמֵהּ דְקוּדְשָׁא בְּרִיךְ הוּא, לְעֵלָּא וּלְעֵלָּא מִכָּל בִּרְכָתָא וְשִׁירָתָא, תֻּשְׁבְּחָתָא וְנֶחָמָתָא דַּאֲמִירָן בְּעָלְמָא, וְאִמְרוּ אָמֵן.")
   ] else [
   #if leila-foot [
-  #stanza(label: (if mourner-label { "Mourners" } else { none }), "Yitbarach v’yishtabach v’yitpa’ar v’yitromam v’yitnase v’yit’hadar v’yit’aleh v’yit’halal sh’meh d’kudsha b’rich hu, l’eila min kol birchata v’shirata, tushb’chata v’nechamata da’amiran b’alma, v’imru: Amen.",
+  #answers(on: spread)[#stanza(label: (if mourner-label { "Mourners" } else { none }), "Yitbarach v’yishtabach v’yitpa’ar v’yitromam v’yitnase v’yit’hadar v’yit’aleh v’yit’halal sh’meh d’kudsha b’rich hu, l’eila min kol birchata v’shirata, tushb’chata v’nechamata da’amiran b’alma, v’imru: Amen.",
     "יִתְבָּרַךְ וְיִשְׁתַּבַּח וְיִתְפָּאַר וְיִתְרוֹמַם וְיִתְנַשֵּׂא וְיִתְהַדָּר וְיִתְעַלֶּה וְיִתְהַלָּל שְׁמֵהּ דְקוּדְשָׁא בְּרִיךְ הוּא לְעֵלָּא מִן־כָּל־בִּרְכָתָא וְשִׁירָתָא תֻּשְׁבְּחָתָא וְנֶחָמָתָא דַּאֲמִירָן בְּעָלְמָא וְאִמְרוּ אָמֵן.",
-    note: tendays-leila-note("לְעֵלָּא וּלְעֵלָּא מִכָּל", oseh: (if oseh-note { "עוֹשֶׂה הַשָּׁלוֹם" } else { none })), note-at: ("l’eila", "לְעֵלָּא", "tendays-leila-mourners"))
+    note: tendays-leila-note("לְעֵלָּא וּלְעֵלָּא מִכָּל", oseh: (if oseh-note and not spread { "עוֹשֶׂה הַשָּׁלוֹם" } else { none })), note-at: ("l’eila", "לְעֵלָּא", "tendays-leila-mourners"),
+    rows: ((2, 3, 3, 4, 5, 2, 2, 2), (2, 3, 3, 4, 3, 2, 2, 2)))]
   ] else [
   #seasonmark[Ten Days: l’eila ul’eila, see p. #folio-of("ten-days-leila")]
   #stanza("Yitbarach v’yishtabach v’yitpa’ar v’yitromam v’yitnase v’yit’hadar v’yit’aleh v’yit’halal sh’meh d’kudsha b’rich hu, l’eila min kol birchata v’shirata, tushb’chata v’nechamata da’amiran b’alma, v’imru: Amen.",
@@ -171,8 +195,13 @@
 }
 #if interleave [#MK-E2]
 #if p4-newleaf { pagebreak() }
-#stanza("Y’he sh’lama raba min sh’maya, v’chayim aleinu v’al kol Yisra’el, v’imru: Amen.",
-  "יְהֵא שְׁלָמָא רַבָּא מִן שְׁמַיָּא, וְחַיִּים עָלֵינוּ וְעַל כָּל יִשְׂרָאֵל, וְאִמְרוּ אָמֵן.")
+#if spread {
+  if not LPMODE { v(12pt); text(size: 10.5pt, style: "italic", fill: MUT)[← Continues on the facing page] }
+  engbreak()   // the rule stands level with the title's rule across the opening
+}
+#answers(on: spread)[#stanza(label: if spread { "Mourners" } else { none }, "Y’he sh’lama raba min sh’maya, v’chayim aleinu v’al kol Yisra’el, v’imru: Amen.",
+  "יְהֵא שְׁלָמָא רַבָּא מִן שְׁמַיָּא, וְחַיִּים עָלֵינוּ וְעַל כָּל יִשְׂרָאֵל, וְאִמְרוּ אָמֵן.", rows: ((5, 5, 2), (5, 5, 2)))]
+#if spread { v(6pt) }
 // RH-1A-4 (Daniel, 2026-07-26): "it should reflect liturgically proper behavior...
 // machzor is ONLY used during the 10 days" — so in the machzor the Ten-Days seal
 // prints INLINE with no year-round alternative, off the same edition flag MAAR-4
@@ -183,14 +212,22 @@
   #chatimah("Oseh hashalom bimromav, hu ya’aseh shalom aleinu, v’al kol Yisra’el, v’al kol yosh’vei tevel, v’imru: Amen.",
     "עֹשֶׂה הַשָּׁלוֹם בִּמְרוֹמָיו, הוּא יַעֲשֶׂה שָׁלוֹם עָלֵינוּ, וְעַל כָּל יִשְׂרָאֵל, וְעַל כָּל יוֹשְׁבֵי תֵבֵל, וְאִמְרוּ אָמֵן.")
   ] else [
-  #goldline(bow-oseh() + "Oseh shalom bimromav, hu ya’aseh shalom aleinu, v’al kol Yisra’el, v’al kol yosh’vei tevel, v’imru: Amen.",
-    "עוֹשֶׂה שָׁלוֹם בִּמְרוֹמָיו, הוּא יַעֲשֶׂה שָׁלוֹם עָלֵינוּ, וְעַל כָּל יִשְׂרָאֵל, וְעַל כָּל יוֹשְׁבֵי תֵבֵל, וְאִמְרוּ אָמֵן.", rows: ((3, 4, 3, 6), (3, 4, 3, 6)))
+  #let _os = ("Oseh shalom bimromav, hu ya’aseh shalom aleinu, v’al kol Yisra’el, v’al kol yosh’vei tevel, v’imru: Amen.",
+    "עוֹשֶׂה שָׁלוֹם בִּמְרוֹמָיו, הוּא יַעֲשֶׂה שָׁלוֹם עָלֵינוּ, וְעַל כָּל יִשְׂרָאֵל, וְעַל כָּל יוֹשְׁבֵי תֵבֵל, וְאִמְרוּ אָמֵן.")
+  #if spread { answers(stanza(bow-oseh() + _os.at(0), _os.at(1), rows: ((3, 4, 3, 4, 2), (3, 4, 3, 4, 2)),
+    note: if oseh-note [From Rosh Hashanah through Yom Kippur, say #emph[Oseh haShalom], #hb("עוֹשֶׂה הַשָּׁלוֹם", size: 10.5pt), #box[“who makes the peace.”]] else { none },
+    note-at: ("Oseh shalom", "עוֹשֶׂה שָׁלוֹם", "tendays-oseh-mourners"))) } else {
+    goldline(bow-oseh() + _os.at(0), _os.at(1), rows: ((3, 4, 3, 6), (3, 4, 3, 6))) }
   ]
 }
 #if not interleave and bind-english [
   #keeptail[#MK-E1#MK-E2#MK-E3]
 ]
-#if not (not interleave and bind-english) [
+#if spread {
+  if not LPMODE { v(1fr); align(center, line(length: 60pt, stroke: 0.7pt + GOLD)); v(1fr) }
+  fit(0.95)[#MK-E1#MK-E2#MK-E3]
+}
+#if not (not interleave and bind-english) and not spread [
 #if eng-break { engbreak() }
 #if eng-lead != none { eng-lead }
 #if not interleave [#MK-E1]
@@ -307,7 +344,7 @@
 #v(if verse-lines { 11pt } else { 7pt })
 #block(breakable: false, width: 100%, {
   let verse(i, he, tr, gold-he: false, gold-tr: false) = {
-    if i > 0 { v(if verse-lines { 15pt } else { 11pt }) }
+    if i > 0 { v(if verse-lines { 15pt } else { 11pt }) } else if LPMODE { v(10pt) }
     let sizes = if verse-lines { (size: 17pt, trsize: 12pt) } else { (:) }
     bk-row(he, tr, gold-he: gold-he, gold-tr: gold-tr, ..sizes)
     feed-mark((type: "trope", tr: tr, he: he, label: none, gold: gold-he), brk: false)
@@ -335,29 +372,34 @@
 // bytes (shabbat-maariv unchanged); machzor callers pass a day-true variant.
 #let adon-olam(sec: "Concluding", id: "concluding.adon-olam@shabbat-maariv", gathered: false,
   four-line: false, drop-note: false,
+  verse-gap: none,
   eng-break: true,
   eng-fit: none,
   note: [Often credited to Solomon ibn Gabirol of eleventh-century Spain; its author is unknown. Its closing lines, "into Your hand I entrust my spirit… I will not fear," are also said at bedtime and at the end of life.]) = [
 #startprayer("Adon Olam", "אֲדוֹן עוֹלָם", sec: sec, newpage: true, id: id)
 #stanza("Adon olam asher malach, b’terem kol y’tzir nivra. L’et na’asa v’cheftzo kol, azai melech sh’mo nikra.",
-  "אֲדוֹן עוֹלָם אֲשֶׁר מָלַךְ, בְּטֶרֶם כָּל יְצִיר נִבְרָא. לְעֵת נַעֲשָׂה בְחֶפְצוֹ כֹּל, אֲזַי מֶלֶךְ שְׁמוֹ נִקְרָא.", four-line: four-line)
+  "אֲדוֹן עוֹלָם אֲשֶׁר מָלַךְ, בְּטֶרֶם כָּל יְצִיר נִבְרָא. לְעֵת נַעֲשָׂה בְחֶפְצוֹ כֹּל, אֲזַי מֶלֶךְ שְׁמוֹ נִקְרָא.", four-line: four-line, rows: ((4, 4, 4, 4), (4, 4, 4, 4)))
+#if verse-gap != none { v(verse-gap) }
 #stanza("V’acharei kichlot hakol, l’vado yimloch nora. V’hu haya v’hu hoveh, v’hu yihyeh b’tif’ara.",
-  "וְאַחֲרֵי כִּכְלוֹת הַכֹּל, לְבַדּוֹ יִמְלֹךְ נוֹרָא. וְהוּא הָיָה וְהוּא הֹוֶה, וְהוּא יִהְיֶה בְּתִפְאָרָה.", four-line: four-line)
+  "וְאַחֲרֵי כִּכְלוֹת הַכֹּל, לְבַדּוֹ יִמְלֹךְ נוֹרָא. וְהוּא הָיָה וְהוּא הֹוֶה, וְהוּא יִהְיֶה בְּתִפְאָרָה.", four-line: four-line, rows: ((3, 3, 4, 3), (3, 3, 4, 3)))
 #let AO-E1 = context eng(translates: (1, 2), "Eternal One of all, who was before any form was created; when all was made by Your will, then was Your " + nm() + " made known. And after all has ceased to be, You alone endure, beyond all awe. You were, You are, You will be in glory.")
 #if not gathered { AO-E1 }
+#if verse-gap != none { v(verse-gap) }
 #stanza("V’hu echad v’ein sheni, l’hamshil lo l’hachbira. B’li reshit b’li tachlit, v’lo ha’oz v’hamisra.",
-  "וְהוּא אֶחָד וְאֵין שֵׁנִי, לְהַמְשִׁיל לוֹ לְהַחְבִּירָה. בְּלִי רֵאשִׁית בְּלִי תַכְלִית, וְלוֹ הָעֹז וְהַמִּשְׂרָה.", four-line: four-line)
+  "וְהוּא אֶחָד וְאֵין שֵׁנִי, לְהַמְשִׁיל לוֹ לְהַחְבִּירָה. בְּלִי רֵאשִׁית בְּלִי תַכְלִית, וְלוֹ הָעֹז וְהַמִּשְׂרָה.", four-line: four-line, rows: ((4, 3, 4, 3), (4, 3, 4, 3)))
+#if verse-gap != none { v(verse-gap) }
 #stanza("V’hu Eli v’chai go’ali, v’tzur chevli b’et tzara. V’hu nisi umanos li, m’nat kosi b’yom ekra.",
-  "וְהוּא אֵלִי וְחַי גּוֹאֲלִי, וְצוּר חֶבְלִי בְּעֵת צָרָה. וְהוּא נִסִּי וּמָנוֹס לִי, מְנָת כּוֹסִי בְּיוֹם אֶקְרָא.", four-line: four-line)
+  "וְהוּא אֵלִי וְחַי גּוֹאֲלִי, וְצוּר חֶבְלִי בְּעֵת צָרָה. וְהוּא נִסִּי וּמָנוֹס לִי, מְנָת כּוֹסִי בְּיוֹם אֶקְרָא.", four-line: four-line, rows: ((4, 4, 4, 4), (4, 4, 4, 4)))
 #let AO-E2 = eng(translates: (3, 4), "You are One; there is no second to compare or set beside You. Without beginning, without end: Yours is the strength, and Yours all that is. You are my God, my living Redeemer, my Rock in time of trouble; my banner, my refuge, the portion of my cup on the day I call.")
 #if not gathered { AO-E2 }
 // R-0803-471(10) (Daniel, 2026-08-18): the closing stanza leaves the gold. Gold means a
 // convergence the room arrives at together; Adon Olam is sung whole, so the last stanza is
 // not a convergence — it is the end of the song. sealn() is chatimah's ink-only sibling, so
 // the seal keeps its shape, its weight and its feed type and loses only the colour.
+#if verse-gap != none { v(verse-gap) }
 #sealn("B’yado afkid ruchi, b’et ishan v’a’ira. V’im ruchi g’viyati, Adonai li v’lo ira.",
   "בְּיָדוֹ אַפְקִיד רוּחִי, בְּעֵת אִישַׁן וְאָעִירָה. וְעִם רוּחִי גְּוִיָּתִי, יְיָ לִי וְלֹא אִירָא.",
-  four-line: four-line, plain: four-line)
+  four-line: four-line, plain: four-line, rows: ((3, 3, 3, 4), (3, 3, 3, 4)))
 #let AO-E3S = "Into Your hand I entrust my spirit, when I sleep and when I wake; and with my spirit, my body too. The Eternal is with me; I will not fear."
 #let AO-E3 = if drop-note { eng(translates: 5, AO-E3S) } else { engn(translates: 5, AO-E3S, note) }
 #if gathered [#(if eng-break { engbreak() })#(if eng-fit != none { fit(eng-fit.at(0), gap: eng-fit.at(1), [#AO-E1#AO-E2#AO-E3]) } else [#AO-E1#AO-E2#AO-E3])] else [#AO-E3]

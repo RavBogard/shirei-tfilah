@@ -19,7 +19,7 @@ Two approved reference captions (margin lab): *"Six psalms — one for each day 
 | Unit | Caption | Kavanah opening (dedupe) |
 |---|---|---|
 | Lighting the Candles | *The candle blessing that begins Shabbat.* | "Kindling these lights is a mitzvah the Sages gave us…" *(revised 2026-11-11, Friday-night print review)* *(revised 2026-12-28, R-1228-print-5)* |
-| Shalom Aleichem | *A song for the angels said to come home with us on Friday night.* | "The Talmud imagines two angels walking each of us home…" *(revised 2026-12-28, R-1228-print-5)* |
+| Shalom Aleichem | *The song that greets the angels of Friday night.* | "The Talmud imagines two angels walking each of us home…" *(revised 2026-12-29, R-1229-print-1)* |
 | Yedid Nefesh | *A love song before the psalms begin.* | "The four stanzas open with letters that spell the four-letter Name…" *(revised 2026-12-28, R-1228-print-2, Daniel’s wording)* *(revised 2026-12-28, R-1228-print-5)* |
 | Psalm 95 | *The first of six psalms, one for each day of the week that is ending.* | "The psalm turns without warning from pure invitation…" *(revised 2026-11-11, Friday-night print review)* *(revised 2026-12-28, R-1228-print-5)* |
 | Psalm 96 | *The second psalm: a call for all the earth to sing.* | "The song belongs to every people, not to us alone." *(2026-11-11)*; revised 2026-11-17, Daniel chose this line from three (R-1117-print-3) *(revised 2026-12-28, R-1228-print-5)* |
@@ -96,7 +96,7 @@ Two approved reference captions (margin lab): *"Six psalms — one for each day 
 | Remember Us for Life | *Additions to the Amidah from Rosh Hashanah through Yom Kippur.* | *(2026-11-11: the family line, printed on this unit — one caption for the family, Daniel 2026-07-05)* *(revised 2026-12-28, R-1228-print-5)* |
 | Festival Kiddush | *The blessing over wine for a festival.* | *(2026-11-11: the family line, printed on this unit — one caption for the family, Daniel 2026-07-05)* *(revised 2026-12-28, R-1228-print-5)* |
 | Hanukkah Candles | *The blessings for the Hanukkah candles.* | *(new 2026-12-09, R-1209-print-9: the family line, as on the other additions)* *(revised 2026-12-28, R-1228-print-5)* |
-| Shehecheyanu | *The blessing for festivals and first times.* | *(new 2026-11-11: the unit opens its own page and printed no caption)* *(revised 2026-12-28, R-1228-print-5)* |
+| Shehecheyanu | *The blessing for festivals and new things.* | *(new 2026-11-11: the unit opens its own page and printed no caption)* *(revised 2026-12-28, R-1228-print-5, -9)* |
 | K’dushat HaYom for Festivals | *The middle blessing of the Amidah for a festival.* | *(new 2026-12-07, R-1207-print-6, DRAFT: the family line, as on the other additions)* *(revised 2026-12-28, R-1228-print-5)* |
 | Psalm 27 | *The psalm of the season, from Elul through Sukkot.* | *(new 2026-11-12, R-1111-print-82: the machzor's caption in kind, without its dash)* *(revised 2026-12-28, R-1228-print-5)* |
 | Counting the Omer | *The nightly count from Pesach to Shavuot.* | *(2026-11-11: the family line, printed on this unit — one caption for the family, Daniel 2026-07-05)* *(revised 2026-12-28, R-1228-print-5)* |
@@ -141,7 +141,7 @@ sub-mark units.
 ```typst
 #let captions = (
   "Lighting the Candles": "The candle blessing that begins Shabbat.",
-  "Shalom Aleichem": "A song for the angels said to come home with us on Friday night.",
+  "Shalom Aleichem": "The song that greets the angels of Friday night.",
   "Yedid Nefesh": "A love song before the psalms begin.",
   "Psalm 95": "The first of six psalms, one for each day of the week that is ending.",
   "Psalm 96": "The second psalm: a call for all the earth to sing.",
@@ -192,7 +192,7 @@ sub-mark units.
   "Yigdal": "A closing song: Maimonides’ thirteen principles of faith.",
   "Seasonal Insertions": "Added on particular days of the year.",
   "Hanukkah Candles": "The blessings for the Hanukkah candles.",
-  "Shehecheyanu": "The blessing for festivals and first times.",
+  "Shehecheyanu": "The blessing for festivals and new things.",
   "K’dushat HaYom for Festivals": "The middle blessing of the Amidah for a festival.",
   "Psalm 27": "The psalm of the season, from Elul through Sukkot.",
   "Kiddush": "The blessing over wine that declares Shabbat holy.",

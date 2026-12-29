@@ -18,16 +18,21 @@
   "לִפְלֵיטָה לְטוֹבָה לְחֵן וּלְחֶסֶד וּלְרַחֲמִים, לְחַיִּים וּלְשָׁלוֹם בְּיוֹם")
 #stanza("Chag haMatzot hazeh / Chag haShavu’ot hazeh / Chag haSukot hazeh / haSh’mini Chag ha’Atzeret hazeh.",
   "חַג הַמַּצּוֹת הַזֶּה / חַג הַשָּׁבוּעוֹת הַזֶּה / חַג הַסֻּכּוֹת הַזֶּה / הַשְּׁמִינִי חַג הָעֲצֶרֶת הַזֶּה.", label: "name the festival", cond: true)
-#stanza("Zochreinu Adonai Eloheinu bo l’tova, ufokdeinu vo livracha, v’hoshi’einu vo l’chayim. Uvidvar y’shu’a v’rachamim chus v’chaneinu, v’rachem aleinu v’hoshi’einu, ki eilecha eineinu, ki El melech chanun v’rachum ata.",
+#v(5pt)
+#stanza("Zochreinu Adonai Eloheinu bo l’tova, ufokdeinu vo livracha, v’hoshi’einu vo l’chayim. Uvidvar y’shu’a v’rachamim chus v’choneinu, v’rachem aleinu v’hoshi’einu, ki eilecha eineinu, ki El melech chanun v’rachum ata.",
   "זָכְרֵנוּ יְיָ אֱלֹהֵינוּ בּוֹ לְטוֹבָה, וּפָקְדֵנוּ בוֹ לִבְרָכָה, וְהוֹשִׁיעֵנוּ בוֹ לְחַיִּים. וּבִדְבַר יְשׁוּעָה וְרַחֲמִים חוּס וְחָנֵּנוּ, וְרַחֵם עָלֵינוּ וְהוֹשִׁיעֵנוּ, כִּי אֵלֶיךָ עֵינֵינוּ, כִּי אֵל מֶלֶךְ חַנּוּן וְרַחוּם אָתָּה.")
+#v(5pt)
 #stanza("V’hasi’einu Adonai Eloheinu et birkat mo’adecha l’chayim ulshalom, l’simcha ulsason, ka’asher ratzita v’amarta l’var’cheinu.",
   "וְהַשִּׂיאֵנוּ יְיָ אֱלֹהֵינוּ אֶת בִּרְכַּת מוֹעֲדֶיךָ לְחַיִּים וּלְשָׁלוֹם, לְשִׂמְחָה וּלְשָׂשׂוֹן, כַּאֲשֶׁר רָצִיתָ וְאָמַרְתָּ לְבָרְכֵנוּ.")
+#v(5pt)
 #stanza("Eloheinu ve’lohei imoteinu va’avoteinu, r’tzeh vimnuchateinu, kad’sheinu b’mitzvotecha, v’ten chelkeinu b’toratecha, sab’einu mituvecha, v’sam’cheinu bishu’atecha, v’taher libeinu l’ovd’cha be’emet. V’hanchileinu Adonai Eloheinu b’ahava uvratzon, b’simcha uvsason, Shabbat umo’adei kodshecha, v’yism’chu v’cha Yisra’el m’kad’shei sh’mecha.",
   "אֱלֹהֵינוּ וֵאלֹהֵי אִמּוֹתֵינוּ וַאֲבוֹתֵינוּ, רְצֵה בִמְנוּחָתֵנוּ, קַדְּשֵׁנוּ בְּמִצְוֹתֶיךָ, וְתֵן חֶלְקֵנוּ בְּתוֹרָתֶךָ, שַׂבְּעֵנוּ מִטּוּבֶךָ, וְשַׂמְּחֵנוּ בִּישׁוּעָתֶךָ, וְטַהֵר לִבֵּנוּ לְעָבְדְּךָ בֶּאֱמֶת. וְהַנְחִילֵנוּ יְיָ אֱלֹהֵינוּ בְּאַהֲבָה וּבְרָצוֹן, בְּשִׂמְחָה וּבְשָׂשׂוֹן, שַׁבָּת וּמוֹעֲדֵי קָדְשֶׁךָ, וְיִשְׂמְחוּ בְךָ יִשְׂרָאֵל מְקַדְּשֵׁי שְׁמֶךָ.")
+#v(3pt)
 #chatimah("Baruch ata Adonai, m’kadesh haShabbat v’Yisra’el v’haz’manim.",
   "בָּרוּךְ אַתָּה יְיָ, מְקַדֵּשׁ הַשַּׁבָּת וְיִשְׂרָאֵל וְהַזְּמַנִּים.")
 #rubric([The Amidah continues with Avodah, p. #folio-of("amidah.avodah@shabbat-maariv").])
 #pagebreak(weak: true)
+#fit(if LPMODE {1} else {0.965}, gap: if LPMODE {none} else {5pt})[
 #eng(translates: 1, "You chose us from among all peoples, and loved us, and wanted us; You lifted us up among all tongues and made us holy through Your mitzvot, and drew us near to Your service, and called Your great and holy Name over us.")
 #eng(translates: (2, 4), "In love You gave us, Eternal our God, Shabbatot for rest and seasons for gladness, festivals and set times for joy: this Shabbat, and this day of the Festival of Matzot, the season of our freedom / this day of the Festival of Shavuot, the season of the giving of our Torah / this day of the Festival of Sukkot, the season of our rejoicing / this eighth day, the Festival of Atzeret, the season of our rejoicing; in love, a sacred gathering, a remembrance of the going-out from Egypt.")
 #eng(translates: (5, 7), "Our God and God of our ancestors, may the memory of us rise and come and reach You; be seen, accepted, and heard; be counted and remembered: the memory of us and of our ancestors, the memory of Yerushalayim Your holy city, and the memory of all Your people the house of Israel, for deliverance and goodness, for grace, kindness, and compassion, for life and for peace, on this day of the Festival of Matzot / the Festival of Shavuot / the Festival of Sukkot / this eighth day, the Festival of Atzeret.")
@@ -35,4 +40,5 @@
 #eng(translates: 9, "Bring upon us, Eternal our God, the blessing of Your festivals, for life and for peace, for gladness and for joy, as You wished and promised to bless us.")
 #engn(translates: (10, 11), "Our God and God of our ancestors, take pleasure in our rest. Make us holy through Your mitzvot and give us our portion in Your Torah; fill us with Your goodness, gladden us with Your saving help, and make our hearts pure to serve You in truth. In love and favor, in gladness and joy, Eternal our God, grant us Your holy Shabbat and festivals as our inheritance, and let Israel, who make Your Name holy, rejoice in You. Blessed are You, Eternal One, who makes Shabbat, Israel, and the seasons holy.",
   [Only the middle blessing changes for a festival on Shabbat (Beitzah 17a).])
+]
 ]

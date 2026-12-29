@@ -34,11 +34,10 @@
 #stanza("Az y’ran’nu kol atzei ya’ar. Lifnei Adonai ki va, ki va lishpot ha’aretz, yishpot tevel b’tzedek, v’amim be’emunato.",
   "אָז יְרַנְּנוּ כׇּל־עֲצֵי־יָעַר. לִפְנֵי יְיָ כִּי בָא, כִּי בָא לִשְׁפֹּט הָאָרֶץ, יִשְׁפֹּט־תֵּבֵל בְּצֶדֶק וְעַמִּים בֶּאֱמוּנָתוֹ.", rows: ((5, 4, 4, 3, 2), (3, 4, 4, 2, 2)))
 #v(10pt)
-#eng(translates: 1, "Sing to the Eternal a new song; sing, all the earth. Sing and bless the Name; tell the good news of rescue day after day. Declare the glory of the Eternal among the nations, the wonders of the Most High among all peoples. For great is the Eternal and greatly to be praised, awesome beyond all powers.")
+#eng(translates: 1, "Sing to the Eternal a new song; sing, all the earth. Sing and bless the Name; tell of the Eternal’s rescue day after day. Declare the glory of the Eternal among the nations, the wonders of the Most High among all peoples. For great is the Eternal and greatly to be praised, awesome beyond all powers.")
 #eng(translates: 2, "The gods of the nations are hollow, but the Eternal made the heavens. Splendor and majesty go before HaShem; strength and beauty fill the holy place. Give to the Eternal, all you families of peoples; give glory and strength. Give the glory due the Name; lift up an offering and come into the courts of the Eternal.")
 #eng(translates: 3, "Bow to the Eternal in the beauty of holiness; let the whole earth tremble before the Most High. Say among the nations: the Eternal reigns! The world stands firm and will not fall; the peoples will be judged with fairness. Let the heavens rejoice and the earth be glad; let the sea thunder and all that fills it. Let the fields exult and everything in them.")
 #engn(translates: 4, "Then all the trees of the forest will sing before the Eternal, who comes, who comes to set the earth right, judging the world with justice and the peoples in faithfulness.",
-
   // was the sole content of evening folio 8, and R-364 rules that no page may carry a
   // footnote as its only content, ever.
   [The psalm calls on all the earth to sing, not Israel alone: the sea, the fields and the trees are named beside the nations. Nearly the same text appears in 1 Chronicles 16:23–33.])
@@ -49,7 +48,7 @@
 #fit(1.0)[
 #stanza("Adonai malach, tagel ha’aretz, yism’chu iyim rabim. Anan va’arafel s’vivav, tzedek umishpat m’chon kis’o. Esh l’fanav telech, ut’lahet saviv tzarav. He’iru v’rakav tevel, ra’ata vatachel ha’aretz.",
   "יְיָ מָלָךְ, תָּגֵל הָאָרֶץ, יִשְׂמְחוּ אִיִּים רַבִּים. עָנָן וַעֲרָפֶל סְבִיבָיו, צֶדֶק וּמִשְׁפָּט מְכוֹן כִּסְאוֹ. אֵשׁ לְפָנָיו תֵּלֵךְ, וּתְלַהֵט סָבִיב צָרָיו. הֵאִירוּ בְרָקָיו תֵּבֵל, רָאֲתָה וַתָּחֵל הָאָרֶץ.", rows: ((4, 3, 3, 4, 3, 3, 3, 3), (4, 3, 3, 4, 3, 3, 3, 3)))
-#stanza("Harim kadonag namasu milifnei Adonai, milifnei adon kol ha’aretz. Higidu hashamayim tzidko, v’ra’u chol ha’amim k’vodo. Yevoshu kol ovdei fesel, hamit’hal’lim ba’elilim, hishtachavu lo kol elohim. Sham’a vatismach Tziyon, vatagelna b’not Yehuda, l’ma’an mishpatecha Adonai.",
+#stanza("Harim kadonag namasu milifnei Adonai, milifnei adon kol ha’aretz. Higidu hashamayim tzidko, v’ra’u chol ha’amim k’vodo. Yevoshu kol ov’dei fesel, hamit’hal’lim ba’elilim, hishtachavu lo kol elohim. Sham’a vatismach Tziyon, vatagelna b’not Yehuda, l’ma’an mishpatecha Adonai.",
   "הָרִים כַּדּוֹנַג נָמַסּוּ מִלִּפְנֵי יְיָ, מִלִּפְנֵי אֲדוֹן כׇּל־הָאָרֶץ. הִגִּידוּ הַשָּׁמַיִם צִדְקוֹ, וְרָאוּ כׇל־הָעַמִּים כְּבוֹדוֹ. יֵבֹשׁוּ כׇּל־עֹבְדֵי פֶסֶל, הַמִּתְהַלְלִים בָּאֱלִילִים, הִשְׁתַּחֲווּ־לוֹ כׇּל־אֱלֹהִים. שָׁמְעָה וַתִּשְׂמַח צִיּוֹן, וַתָּגֵלְנָה בְּנוֹת יְהוּדָה, לְמַעַן מִשְׁפָּטֶיךָ יְיָ.", rows: ((3, 2, 4, 3, 4, 4, 2, 4, 3, 3, 3), (3, 2, 3, 3, 3, 3, 2, 2, 3, 3, 3)))
 #stanza("Ki ata Adonai elyon al kol ha’aretz, m’od na’aleta al kol elohim. Ohavei Adonai sin’u ra, shomer nafshot chasidav, miyad r’sha’im yatzilem.",
   "כִּי־אַתָּה יְיָ עֶלְיוֹן עַל־כׇּל־הָאָרֶץ, מְאֹד נַעֲלֵיתָ עַל־כׇּל־אֱלֹהִים. אֹהֲבֵי יְיָ שִׂנְאוּ־רָע, שֹׁמֵר נַפְשׁוֹת חֲסִידָיו, מִיַּד רְשָׁעִים יַצִּילֵם.", rows: ((4, 3, 5, 4, 3, 3), (3, 1, 3, 3, 3, 3)))

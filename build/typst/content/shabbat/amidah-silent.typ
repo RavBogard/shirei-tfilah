@@ -1,19 +1,25 @@
 #import "../../book.typ": *
 
 // ===================== OPENING · Adonai s’fatai =====================
-#startprayer("Adonai S’fatai", unit: "The Amidah", "אֲדֹנָי שְׂפָתַי", sec: "Amidah", id: "amidah.the-silent-amidah@shabbat-maariv")
+#startprayer("The Amidah", "עֲמִידָה", sec: "Amidah", id: "amidah.the-silent-amidah@shabbat-maariv")
 #v(1fr)
+#rubric("Stand with feet together. Three steps forward, and begin in silence.",
+  display: text(size: 10.5pt, fill: MUT)[Stand with feet together. Three steps forward, and begin in silence.])
+#v(14pt)
 #dorn()
-#v(22pt)
-#dline(size: 26pt, trsize: 12.5pt, measure: 66%, "Adonai, s’fatai tiftach, ufi yagid t’hilatecha.",
+#v(18pt)
+#[
+#set par(leading: 18pt)
+#dline(size: 33pt, trsize: 13.5pt, "Adonai, s’fatai tiftach, ufi yagid t’hilatecha.",
   "אֲדֹנָי, שְׂפָתַי תִּפְתָּח, וּפִי יַגִּיד תְּהִלָּתֶךָ.",
+  display: ("Adonai, s’fatai tiftach, ufi yagid t’hilatecha.", [אֲדֹנָי, \ שְׂפָתַי תִּפְתָּח, \ וּפִי יַגִּיד תְּהִלָּתֶךָ.]),
   note: [The Amidah is traditionally said standing, feet together, and in silence. Traditionally one takes three steps forward before it and three steps back after it. The small circle (°) marks each customary bow: bend at #emph[Baruch] or #emph[Modim], and stand straight again at the Divine Name (Berakhot 10b, 12a, 34a; Yoma 53b). Hannah is the model: her lips moved, and her voice was not heard (1 Samuel 1:13; Berakhot 31a).])
-#v(6pt)
-#dcenter[#engn(translates: 1, "Adonai, open my lips, that my mouth may declare Your praise.",
-  [This verse is Psalm 51:17. The Talmud counts it as part of the Amidah, said before the first blessing (Berakhot 4b). On a festival that falls on Friday night, the blessing on p. #folio-of("seasonal.festival-amidah@shabbat-maariv") is said in place of K’dushat HaYom (p. #folio-of("amidah.kdushat-hayom@shabbat-maariv")).])]
-#v(22pt)
+]
+#dcenter(width: 100%)[#fit(if LPMODE {1} else {1.19})[#engn(translates: 1, "Adonai, open my lips, that my mouth may declare Your praise.",
+  [This verse is Psalm 51:17. The Talmud counts it as part of the Amidah, said before the first blessing (Berakhot 4b). On a festival that falls on Friday night, the blessing on p. #folio-of("seasonal.festival-amidah@shabbat-maariv") is said in place of K’dushat HaYom (p. #folio-of("amidah.kdushat-hayom@shabbat-maariv")).])]]
+#v(16pt)
 #dorn()
-#v(1.5fr)
+#v(1.3fr)
 
 // ===================== 1 · AVOT V’IMAHOT =====================
 #startprayer("Imahot v’Avot", "אִמָּהוֹת וְאָבוֹת", sec: "Amidah", id: "amidah.avot-vimahot@shabbat-maariv")
@@ -46,8 +52,10 @@
 #fit(0.9)[
 // אֲדֹנָי in "l'olam Adonai" is the received text (not the Name) — conscious exception to the יְיָ rule. Logged 2026-07-08.
 #stanza("Ata gibor l’olam Adonai, m’chayeh hakol/meitim ata, rav l’hoshi’a.",
-  "אַתָּה גִּבּוֹר לְעוֹלָם אֲדֹנָי, מְחַיֵּה הַכֹּל/מֵתִים אַתָּה, רַב לְהוֹשִׁיעַ.")
-#season-rows((("Winter", "mashiv haruach umorid hagashem", "מַשִּׁיב הָרוּחַ וּמוֹרִיד הַגֶּשֶׁם", "You cause the wind to blow and the rain to fall."),
+  "אַתָּה גִּבּוֹר לְעוֹלָם אֲדֹנָי, מְחַיֵּה הַכֹּל/מֵתִים אַתָּה, רַב לְהוֹשִׁיעַ.",
+  note: [Choose one wording each time. #emph[M’chayeh hakol], “who gives life to all,” is the Reform wording. #emph[M’chayeh hameitim], “who revives the dead,” is traditional.],
+  note-at: ("hakol/meitim", "הַכֹּל/מֵתִים", "mchayeh-choice"), note-num: true)
+#season-rows((("Winter", "mashiv haruach umorid hagashem", "מַשִּׁיב הָרוּחַ וּמוֹרִיד הַגָּשֶׁם", "You cause the wind to blow and the rain to fall."),
   ("Summer", "morid hatal", "מוֹרִיד הַטָּל", "You cause the dew to fall.")),
   [Winter: from the night after Sh’mini Atzeret through the first night of Pesach. Summer: from the second night of Pesach through Sh’mini Atzeret.], "winter-summer")
 #stanza("M’chalkel chayim b’chesed, m’chayeh hakol/meitim b’rachamim rabim, somech nof’lim, v’rofe cholim, umatir asurim, umkayem emunato lishenei afar. Mi chamocha ba’al g’vurot, umi domeh lach, melech memit umchayeh umatzmiach y’shu’a.",
@@ -62,8 +70,7 @@
 ]
 #v(0.4fr)
 #eng(translates: 1, "You are forever mighty; You give life to all / revive the dead, and Your saving power is great. (In winter: You cause the wind to blow and the rain to fall. In summer: You cause the dew to fall.) You sustain the living with love, giving life to all / reviving the dead with great compassion; You hold up the falling, heal the sick, free the captive, and keep faith with those who sleep in the dust.")
-#engn(translates: (5, 6), "Who is like You, Source of all power? Who can compare to You, who bring death and life and make rescue blossom? You are faithful to give life to all / to revive the dead. Blessed are You, Eternal One, who gives life to all / who revives the dead.",
-  [Choose one wording each time. #emph[M’chayeh hakol], “who gives life to all,” is the Reform wording. #emph[M’chayeh hameitim], “who revives the dead,” is traditional.])
+#eng(translates: (5, 6), "Who is like You, Source of all power? Who can compare to You, who bring death and life and make rescue blossom? You are faithful to give life to all / to revive the dead. Blessed are You, Eternal One, who gives life to all / who revives the dead.")
 #v(1fr)
 ]
 
@@ -78,16 +85,18 @@
   note: tendays-melech-note("הַמֶּלֶךְ הַקָּדוֹשׁ"), note-key: "tendays-melech")
 ]
 #engn(translates: (1, 2), "You are holy, and Your Name is holy, and those who seek holiness praise You every day. Blessed are You, Eternal One, the holy God.",
-  [In the daytime repetition, the Kedushah adds the angels’ “holy, holy, holy.” At night there is no repetition (Shulchan Arukh, the standard code of Jewish law, Orach Chayim 237:1).])
+  [In the daytime repetition, the Kedushah adds the angels’ “holy, holy, holy.” At night there is no repetition (Shulchan Arukh, Orach Chayim 237:1).])
 ]
 
 // ===================== 4 · K’DUSHAT HAYOM =====================
-#v(-10pt)
+#v(-4pt)
 #startprayer("K’dushat HaYom", "קְדֻשַּׁת הַיּוֹם", sec: "Amidah", id: "amidah.kdushat-hayom@shabbat-maariv")
+#v(-6pt)
 #fit(0.9, gap: 10pt)[
-#rubric([On a festival, turn to p. #folio-of("seasonal.festival-amidah@shabbat-maariv") for this blessing.])
+#rubric([On a festival day, but not its intermediate days, turn to p. #folio-of("seasonal.festival-amidah@shabbat-maariv") for this blessing.])
 #stanza("Ata kidashta et yom hash’vi’i lishmecha, tachlit ma’aseh shamayim va’aretz, uverachto mikol hayamim, v’kidashto mikol haz’manim, v’chen katuv b’toratecha:",
   "אַתָּה קִדַּשְׁתָּ אֶת יוֹם הַשְּׁבִיעִי לִשְׁמֶךָ, תַּכְלִית מַעֲשֵׂה שָׁמַיִם וָאָרֶץ, וּבֵרַכְתּוֹ מִכָּל הַיָּמִים, וְקִדַּשְׁתּוֹ מִכָּל הַזְּמַנִּים, וְכֵן כָּתוּב בְּתוֹרָתֶךָ:")
+#if LPMODE { pagebreak(weak: true) }   // large print: Vayechulu whole on one page
 #stanza([Vay’chulu hashamayim v’ha’aretz v’chol tz’va’am. Vay’chal Elohim bayom hash’vi’i m’lachto asher asa, vayishbot bayom hash’vi’i mikol m’lachto asher asa. Vay’varech Elohim et yom hash’vi’i vay’kadesh oto, ki vo shavat mikol m’lachto asher bara Elohim la’asot.],
   [וַיְכֻלּוּ הַשָּׁמַיִם וְהָאָרֶץ וְכׇל־צְבָאָם. וַיְכַל אֱלֹהִים בַּיּוֹם הַשְּׁבִיעִי מְלַאכְתּוֹ אֲשֶׁר עָשָׂה, וַיִּשְׁבֹּת בַּיּוֹם הַשְּׁבִיעִי מִכׇּל־מְלַאכְתּוֹ אֲשֶׁר עָשָׂה. וַיְבָרֶךְ אֱלֹהִים אֶת־יוֹם הַשְּׁבִיעִי וַיְקַדֵּשׁ אֹתוֹ, כִּי בוֹ שָׁבַת מִכׇּל־מְלַאכְתּוֹ אֲשֶׁר־בָּרָא אֱלֹהִים לַעֲשׂוֹת.])
 #keeptail[
@@ -112,7 +121,7 @@
   note: [On Rosh Chodesh and on the intermediate days of Pesach and Sukkot, continue on p. #folio-of("seasonal.rise-and-come@shabbat-maariv").],
   note-at: ("amecha.", "עַמֶּךָ.", "yaaleh-avodah"))
 #keeptail[
-#stanza("El karov l’chol kor’av, p’neh el avadecha v’chaneinu. Sh’foch ruchacha aleinu, v’techezena eineinu b’shuvcha l’Tziyon b’rachamim.",
+#stanza("El karov l’chol kor’av, p’neh el avadecha v’choneinu. Sh’foch ruchacha aleinu, v’techezena eineinu b’shuvcha l’Tziyon b’rachamim.",
   "אֵל קָרוֹב לְכָל קֹרְאָיו, פְּנֵה אֶל עֲבָדֶיךָ וְחָנֵּנוּ. שְׁפֹךְ רוּחֲךָ עָלֵינוּ, וְתֶחֱזֶינָה עֵינֵינוּ בְּשׁוּבְךָ לְצִיּוֹן בְּרַחֲמִים.")
 #chatimah("Baruch ata Adonai, hamachazir sh’chinato l’Tziyon.",
   "בָּרוּךְ אַתָּה יְיָ, הַמַּחֲזִיר שְׁכִינָתוֹ לְצִיּוֹן.")
@@ -129,11 +138,13 @@
 #fit(0.82, gap: 5pt)[
 #stanza("°Modim anachnu lach, sha’ata hu Adonai Eloheinu ve’lohei imoteinu va’avoteinu l’olam va’ed. Tzur chayeinu, magen yish’einu ata hu l’dor vador. Nodeh l’cha unsaper t’hilatecha, al chayeinu ham’surim b’yadecha, v’al nishmoteinu hap’kudot lach, v’al nisecha sheb’chol yom imanu, v’al nifl’otecha v’tovotecha sheb’chol et, erev vavoker v’tzohorayim.",
   "מוֹדִים אֲנַחְנוּ לָךְ, שָׁאַתָּה הוּא יְיָ אֱלֹהֵינוּ וֵאלֹהֵי אִמּוֹתֵינוּ וַאֲבוֹתֵינוּ לְעוֹלָם וָעֶד. צוּר חַיֵּינוּ, מָגֵן יִשְׁעֵנוּ אַתָּה הוּא לְדוֹר וָדוֹר. נוֹדֶה לְּךָ וּנְסַפֵּר תְּהִלָּתֶךָ, עַל חַיֵּינוּ הַמְּסוּרִים בְּיָדֶךָ, וְעַל נִשְׁמוֹתֵינוּ הַפְּקוּדוֹת לָךְ, וְעַל נִסֶּיךָ שֶׁבְּכָל יוֹם עִמָּנוּ, וְעַל נִפְלְאוֹתֶיךָ וְטוֹבוֹתֶיךָ שֶׁבְּכָל עֵת, עֶרֶב וָבֹקֶר וְצָהֳרָיִם.")
+#v(4pt)
 #stanza("Hatov ki lo chalu rachamecha, v’hamrachem ki lo tamu chasadecha, me’olam kivinu lach.",
   "הַטּוֹב כִּי לֹא כָלוּ רַחֲמֶיךָ, וְהַמְרַחֵם כִּי לֹא תַמּוּ חֲסָדֶיךָ, מֵעוֹלָם קִוִּינוּ לָךְ.",
   note: [On Hanukkah, continue on p. #folio-of("seasonal.for-the-miracles@shabbat-maariv"). From Rosh Hashanah through Yom Kippur, continue on p. #folio-of("ten-days-modim").],
   note-at: ("lach.", "לָךְ.", "tendays-modim"))
-#block(breakable:false)[
+#v(4pt)
+#keeptail[
   #stanza("V’al kulam yitbarach v’yitromam shimcha malkeinu tamid l’olam va’ed. V’chol hachayim yoducha sela, vihal’lu et shimcha be’emet, ha’El y’shu’ateinu v’ezrateinu sela.",
     "וְעַל כֻּלָּם יִתְבָּרַךְ וְיִתְרוֹמַם שִׁמְךָ מַלְכֵּנוּ תָּמִיד לְעוֹלָם וָעֶד. וְכֹל הַחַיִּים יוֹדוּךָ סֶלָה, וִיהַלְלוּ אֶת שִׁמְךָ בֶּאֱמֶת, הָאֵל יְשׁוּעָתֵנוּ וְעֶזְרָתֵנוּ סֶלָה.")
   #chatimah("°Baruch ata Adonai, hatov shimcha ulcha na’eh l’hodot.",
@@ -153,27 +164,39 @@
   note-at: ("bishlomecha.", "בִּשְׁלוֹמֶךָ.", "tendays-shalom"))
 #chatimah("Baruch ata Adonai, ham’varech et amo Yisra’el bashalom.",
   "בָּרוּךְ אַתָּה יְיָ, הַמְבָרֵךְ אֶת עַמּוֹ יִשְׂרָאֵל בַּשָּׁלוֹם.")
-#v(0.4fr)
+#v(if LPMODE { 0pt } else { 2pt })
 #engn(translates: (1, 2), "Grant abundant peace to Your people Israel forever, for You are the Source of all peace. May it be good in Your eyes to bless Your people Israel, in every season and at every hour, with Your peace. Blessed are You, Eternal One, who blesses Your people Israel with peace.",
   [#emph[Shalom Rav] is the form of the blessing for peace said in the evening; the morning service uses the longer #emph[Sim Shalom] (Isserles on Shulchan Arukh, Orach Chayim 127:2). #emph[Shalom] comes from a root meaning whole. Peace is the last request of every Amidah.])
-#v(1fr)
+#if not LPMODE { v(1pt) }
 
 // ===================== CLOSING · Elohai N’tzor =====================
 #startprayer("Elohai N’tzor", "אֱלֹהַי נְצוֹר", sec: "Amidah", id: "amidah.elohai-ntzor@shabbat-maariv")
-#fit(0.86, gap: 6pt)[
+#if not LPMODE { v(-4pt) }
+#fit(if LPMODE {1} else {0.86}, gap: if LPMODE {none} else {5pt})[
 #stanza("Elohai, n’tzor l’shoni mera, usfatai midaber mirma, v’limkal’lai nafshi tidom, v’nafshi ke’afar lakol tihyeh. P’tach libi b’toratecha, uvmitzvotecha tirdof nafshi.",
   "אֱלֹהַי, נְצוֹר לְשׁוֹנִי מֵרָע, וּשְׂפָתַי מִדַּבֵּר מִרְמָה, וְלִמְקַלְלַי נַפְשִׁי תִדּוֹם, וְנַפְשִׁי כֶּעָפָר לַכֹּל תִּהְיֶה. פְּתַח לִבִּי בְּתוֹרָתֶךָ, וּבְמִצְוֹתֶיךָ תִּרְדֹּף נַפְשִׁי.")
+#eng(translates: 1, "My God, guard my tongue from evil and my lips from speaking deceit. To those who curse me, let my soul stay silent; let my soul be humble as the dust before all. Open my heart to Your Torah, that my soul may pursue Your mitzvot.")
+]
+#if not LPMODE { pagebreak() }
+#fit(if LPMODE {1} else {0.92}, gap: if LPMODE {none} else {7pt})[
 #stanza("V’chol hachosh’vim alai ra’a, m’hera hafer atzatam v’kalkel machashavtam. Aseh l’ma’an sh’mecha, aseh l’ma’an y’minecha, aseh l’ma’an k’dushatecha, aseh l’ma’an toratecha. L’ma’an yechal’tzun y’didecha, hoshi’a y’mincha va’aneni.",
   "וְכֹל הַחוֹשְׁבִים עָלַי רָעָה, מְהֵרָה הָפֵר עֲצָתָם וְקַלְקֵל מַחֲשַׁבְתָּם. עֲשֵׂה לְמַעַן שְׁמֶךָ, עֲשֵׂה לְמַעַן יְמִינֶךָ, עֲשֵׂה לְמַעַן קְדֻשָּׁתֶךָ, עֲשֵׂה לְמַעַן תּוֹרָתֶךָ. לְמַעַן יֵחָלְצוּן יְדִידֶיךָ, הוֹשִׁיעָה יְמִינְךָ וַעֲנֵנִי.")
+#eng(translates: 2, "And all who plan evil against me, quickly undo their designs and unravel their schemes. Act for the sake of Your Name; act for the sake of Your right hand; act for the sake of Your holiness; act for the sake of Your Torah. That those You love may be freed, let Your right hand save. Answer me.")
+#if not LPMODE { v(4pt) }
 #stanza("Yihyu l’ratzon imrei fi v’hegyon libi l’fanecha, Adonai tzuri v’go’ali.",
   "יִהְיוּ לְרָצוֹן אִמְרֵי פִי וְהֶגְיוֹן לִבִּי לְפָנֶיךָ, יְיָ צוּרִי וְגוֹאֲלִי.")
+#eng(translates: 3, "May the words of my mouth and the meditation of my heart be acceptable before You, Eternal One, my Rock and my Redeemer.")
+#if LPMODE { v(14pt) } else { v(1fr) }
+#dorn()
+#v(7pt)
+#rubric("Here we add our own prayers, in silence.", display: text(size: 13pt, fill: MUT)[Here we add our own prayers, in silence.])
+#v(7pt)
+#dorn()
+#if LPMODE { v(14pt) } else { v(1fr) }
 #stanza("°Oseh shalom bimromav, hu ya’aseh shalom aleinu, v’al kol Yisra’el, v’al kol yosh’vei tevel, v’imru: Amen.",
   "עוֹשֶׂה שָׁלוֹם בִּמְרוֹמָיו, הוּא יַעֲשֶׂה שָׁלוֹם עָלֵינוּ, וְעַל כָּל יִשְׂרָאֵל, וְעַל כָּל יוֹשְׁבֵי תֵבֵל, וְאִמְרוּ אָמֵן.", rows: ((3, 4, 3, 6), (3, 4, 3, 6)))
-#eng(translates: 1, "My God, guard my tongue from evil and my lips from speaking deceit. To those who curse me, let my soul stay silent; let my soul be humble as the dust before all. Open my heart to Your Torah, that my soul may pursue Your mitzvot.")
-#eng(translates: 2, "And all who plan evil against me, quickly undo their designs and unravel their schemes. Act for the sake of Your Name; act for the sake of Your right hand; act for the sake of Your holiness; act for the sake of Your Torah. That those You love may be freed, let Your right hand save. Answer me.")
-#eng(translates: 3, "May the words of my mouth and the meditation of my heart be acceptable before You, Eternal One, my Rock and my Redeemer.")
 #engn(translates: 4, "°May the One who makes peace in the high places make peace for us, for all Israel, and for all who dwell on earth, and say: Amen.",
-  [The Amidah closes with the private prayer of one sage, Mar son of Ravina (Berakhot 17a). Personal prayers may be added here, in silence. From Rosh Hashanah through Yom Kippur, say #emph[Oseh haShalom], #hb("עוֹשֶׂה הַשָּׁלוֹם", size: 9.5pt), “who makes the peace.”])
+  [The Amidah closes with the private prayer of one sage, Mar son of Ravina (Berakhot 17a). From Rosh Hashanah through Yom Kippur, say #emph[Oseh haShalom], #hb("עוֹשֶׂה הַשָּׁלוֹם", size: 9.5pt), “who makes the peace.”])
 #rubric([The shaliach tzibur resumes at Vayechulu, p. #folio-of("amidah.vayechulu@shabbat-maariv").])
 ]
 

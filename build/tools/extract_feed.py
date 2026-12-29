@@ -70,6 +70,11 @@ def convert_span(node):
     if f == "box" and isinstance(node.get("body"), dict) \
             and node["body"].get("func") == "polygon":
         return []
+    # A bare box around words (R-1228-print-7: a Hebrew phrase in a note kept on one line) is
+    # layout only. Its body is converted like any other content, so its text reaches the feed
+    # and anything unknown inside it still raises.
+    if f == "box" and set(node) == {"func", "body"} and isinstance(node["body"], dict):
+        return convert_span(node["body"])
     if f == "sequence":
         out = []
         for c in node.get("children", []): out.extend(convert_span(c))

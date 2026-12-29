@@ -9,8 +9,10 @@
  "prefix_collision": {
   "_comment": "The per-section id-prefix invariant: units in one manifest section share a prefix, and prefixes are distinct across sections OF THE SAME SERVICE (R-0803-382(2)).",
   "sections": [
-   "shabbat-maariv:concluding"
+   "shabbat-maariv:concluding",
+   "shabbat-maariv:seasonal"
   ],
+  "live_2026_12_29": "R-1229-print-8 (Daniel, 2026-12-29, Kiddush moves before Aleinu): Kiddush is now the FIRST unit of Concluding, and it keeps its id seasonal.kiddush, which is held outside this repo (the web reader). Section #3 therefore reads its prefix from that id, and matches Additions. The same mixed prefix was already reported while Kiddush closed the section; only the order changed. Clears when the id is re-keyed.",
   "live_2026_11_12": "R-1111-print-59 (Daniel, 2026-11-12): Mi Shebeirach moves to the back of the Friday-night book, so the healing prayer, whose id keeps its concluding. prefix, prints in the back section beside the seasonal.* ids. The id is NOT re-keyed, although R-0803-444(8) below is the precedent for re-keying: this id is held outside this repo (the web reader, volumes.json miId, the gitignored licensed file that carries it), so re-keying it is a cross-repo change and is left for a deliberate wave. Clears when the id is re-keyed.",
   "why": "RETIRED 2026-08-17 by R-0803-444(8). The id was the stale one, not the invariant: shofar.hineni@rh-shacharit printed in section #5 'Awakening' from R-0803-198 onward while carrying The Shofar Service's stem, and both sections sit in service #1 so per-service scoping could never help. Renamed to awakening.hineni@rh-shacharit; no printed byte moved. That cleared BOTH halves at once — this entry and the 'section #5 Awakening has mixed id-prefixes' line, which were always the same unit reported twice.",
   "retired_by": "R-0803-444(8), landed with the id re-keyed in required-units.json and the golden."

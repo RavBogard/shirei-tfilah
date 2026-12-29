@@ -34,8 +34,8 @@
     "K’dushat HaYom","Avodah","Modim","Shalom Rav","Elohai N’tzor",
     "Vayechulu","Me’ein Sheva","Kaddish Shalem")),
   (name:"Concluding", units:(
-    "Aleinu","Mourner’s Kaddish","Birkat Kohanim",
-    "Adon Olam","Yigdal","Kiddush")),
+    "Kiddush","Aleinu","Mourner’s Kaddish","Birkat Kohanim",
+    "Adon Olam","Yigdal")),
   // v8 A12: back-matter section so the rail stops falsely showing "Concluding"
   // across the seasonal/Kiddush pages. Not one of the four evening movements,
   // so the section OPENERS list only the first `opener-count` sections; the
@@ -77,7 +77,7 @@
 // stay unused until the rail learns back matter.
 #let _captions=(
   "Lighting the Candles": "The candle blessing that begins Shabbat.",
-  "Shalom Aleichem": "A song for the angels said to come home with us on Friday night.",
+  "Shalom Aleichem": "The song that greets the angels of Friday night.",
   "Yedid Nefesh": "A love song before the psalms begin.",
   "Psalm 95": "The first of six psalms, one for each day of the week that is ending.",
   "Psalm 96": "The second psalm: a call for all the earth to sing.",
@@ -124,7 +124,7 @@
   "Counting the Omer": "The nightly count from Pesach to Shavuot.",
   "Festival Kiddush": "The blessing over wine for a festival.",
   "Hanukkah Candles": "The blessings for the Hanukkah candles.",
-  "Shehecheyanu": "The blessing for festivals and first times.",
+  "Shehecheyanu": "The blessing for festivals and new things.",
   "K’dushat HaYom for Festivals": "The middle blessing of the Amidah for a festival.",
   "Psalm 27": "The psalm of the season, from Elul through Sukkot.",
   "Kiddush": "The blessing over wine that declares Shabbat holy.",
@@ -235,6 +235,9 @@
   // leader can find it from any page of the service without hunting. See book.typ's
   // collapsed-line branch — the folio is resolved by folio-of(), never typed.
   rail-folio: (:),
+  even-english: true,   // a paragraph with a footnote number keeps the line spacing of the others
+  plain-nomark: true,   // a note with no number in the text prints without one (the Sh’ma, p. 29)
+  rail-tab-tracking: ("Concluding": 0.35pt),   // the longest tab word sits as far from the cut as the rest
   bow-oseh: true,
   bow-both-columns: true,
   notes-both-columns: true,
@@ -250,7 +253,7 @@
   groups: _groups,
   unit-page: true,
   unit-page-pack: ("Additions",),
-  unit-page-join: ("V’ahavta & Tzitzit", "K’dushat HaYom", "Me’ein Sheva"),
+  unit-page-join: ("V’ahavta & Tzitzit", "K’dushat HaYom", "Me’ein Sheva", "Elohai N’tzor"),
   type-scale: 1.09,
   divine-caps: true,
   gold-seals-only: true,
@@ -263,4 +266,6 @@
   eng-facing-rule: true,
   shehecheyanu-own-page: false,
   teach-pages: true,
+  lp-tight: (5, 15, 23, 33, 50, 53, 54, 55, 66, 69, 73, 75, 76, 78, 80),   // large print: pages whose passages set closer, so no prayer ends alone on a page
+  lp-top-set: true,
 )

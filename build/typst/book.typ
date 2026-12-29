@@ -67,11 +67,19 @@
 #let _lp-blockno = counter("lp-blockno")
 #let _lp-parity-break(brk) = {
   if LPMODE and _lpbreak-set.len() > 0 {
-    _lp-blockno.step()
     if brk {
-      context { if _lpbreak-set.at(str(_lp-blockno.get().first()), default: false) { pagebreak(weak: true) } }
+      context {
+        let c = _lp-blockno.get()
+        let headed = c.len() > 1 and c.at(1) > 0
+        if not headed and _lpbreak-set.at(str(c.first() + 1), default: false) { pagebreak(weak: true) }
+      }
     }
+    _lp-blockno.step()
   }
+}
+#let lp-headbreak() = if LPMODE and _lpbreak-set.len() > 0 {
+  context { if _lpbreak-set.at(str(_lp-blockno.get().first() + 1), default: false) { pagebreak(weak: true) } }
+  _lp-blockno.step(level: 2)
 }
 
 // ---------------- palette (two colors: indigo + gold on parchment) ----------
@@ -93,8 +101,8 @@
 #let TRSTYLE=if LPMODE {"normal"} else {"italic"}
 #let TRWEIGHT=if LPMODE {"regular"} else {"semibold"}   // the emphasis weight, neutralised in LP
 #let HEWEIGHT=if LPMODE {"regular"} else {500}
-#let LPLEAD-EN=0.86em      // English and transliteration
-#let LPLEAD-HE=1.00em      // pointed Hebrew wants more: niqqud hangs below the baseline
+#let LPLEAD-EN=0.80em      // English and transliteration
+#let LPLEAD-HE=0.88em      // pointed Hebrew wants more: niqqud hangs below the baseline
 //
 //
 #let lp-notes = state("lp-notes", ())
@@ -122,7 +130,6 @@
 #let GUT=MARGIN-OUT - RAILW  // ≈0.27in glyph gutter between text block and rail
 #let RAILPAD=0.16in          // breathing room between rail text and trimmed edge
 #let COLLAPSED-STEP=0.5in    // fixed slot height of a collapsed section line.
-
 #let BLEED=true              // fore-edge bleed tab on/off (vendor fallback: false
                              // + small inset tweak, see Phase 0.1)
 #let BLEEDW=0.125in          // bleed allowance beyond the trimmed edge
@@ -247,21 +254,29 @@
 // since the page counter resets at Kabbalat Shabbat. The opener precedes its
 // units, so this is a forward reference; Typst resolves it in its fixed-point
 // layout passes. MUST be called inside #context. Returns none if no mark yet.
+#let _lp-refs = if LPMODE { sys.inputs.at("lpfolios", default: "").split(",") } else { () }
+#let _folio-at(loc) = {
+  let p = loc.page()
+  let l = if p <= _lp-refs.len() { _lp-refs.at(p - 1) } else { "" }
+  if l != "" { l } else { counter(page).at(loc).first() }
+}
 #let unit-folio(sec, unit)={
   let ms=query(<ss-unit>).filter(m => m.value.sec==sec and m.value.unit==unit)
-  if ms.len()>0 { counter(page).at(ms.first().location()).first() } else { none }
+  if ms.len()>0 and LPMODE { _folio-at(ms.first().location()) }
+  else if ms.len()>0 { counter(page).at(ms.first().location()).first() } else { none }
 }
 
 // ---------------- small helpers (identical to pre-merge book.typ) -------------
-#let hb(s, size: HBSIZE, weight: "regular", fill: TWID)=text(font:"David Libre", lang:"he", dir:rtl, fill:fill, size:size, weight:weight)[#s]
-#let hbt(s, size: auto, fill: TWID)= if size != auto { text(font:"Ezra SIL", lang:"he", dir:rtl, fill:fill, size:size)[#s] } else { context text(font:"Ezra SIL", lang:"he", dir:rtl, fill:fill, size:ss-edition.get().at("trope-size", default: HBSIZE))[#s] }
+#let _lp-hesize(size) = if LPMODE and type(size) == length and size.em == 0 and size < 16pt { 20pt } else { size }
+#let hb(s, size: HBSIZE, weight: "regular", fill: TWID)=text(font:"David Libre", lang:"he", dir:rtl, fill:fill, size:_lp-hesize(size), weight:weight)[#s]
+#let hbt(s, size: auto, fill: TWID)= if LPMODE and size == auto { text(font:"Ezra SIL", lang:"he", dir:rtl, fill:fill, size:HBSIZE)[#s] } else if size != auto { text(font:"Ezra SIL", lang:"he", dir:rtl, fill:fill, size:size)[#s] } else { context text(font:"Ezra SIL", lang:"he", dir:rtl, fill:fill, size:ss-edition.get().at("trope-size", default: HBSIZE))[#s] }
 // ---------------- Friday-night print (2026-11-11): edition-gated layout helpers ----------
 //
 #let _hel(key, body) = context {
   let L = ss-edition.get().at(key, default: none)
   if L == none { body } else { block(spacing: 0pt, width: 100%, { set par(leading: L); body }) }
 }
-#let engbreak() = context {
+#let engbreak() = if LPMODE { none } else { context {
   let ed = ss-edition.get()
   if ed.at("eng-facing", default: false) {
     pagebreak(weak: true)
@@ -274,20 +289,26 @@
       })
     }
   }
-}
-#let teachpage(body, source: none, fresh: true, lead: 1fr, tail: 1.35fr, close: true) = context {
+} }
+#let teachpage(body, source: none, fresh: true, lead: 1fr, tail: 1.35fr, close: true, air: 15pt, lead-in: 0.86em) = context {
   if ss-edition.get().at("teach-pages", default: false) {
     if fresh { pagebreak(weak: true) }
     feed-mark((type: "rubric", text: body))
+    if LPMODE {
+      line(length: 22%, stroke: 1.4pt + GOLD)
+      block(width: 100%, sticky: true, text(size: ENGSIZE, fill: ENGINK)[#body])
+      if source != none { block(width: 100%, text(size: 16pt, fill: MUT)[#source]) }
+      return
+    }
     v(lead)
     align(center, block(width: 82%, {
       line(length: 22%, stroke: 0.8pt + GOLD)
-      v(15pt)
-      set par(leading: 0.86em, justify: false)
+      v(air)
+      set par(leading: lead-in, justify: false)
       set align(center)
       text(size: 12.5pt, fill: ENGINK)[#body]
       if source != none { v(11pt); text(size: 7.5pt, tracking: 1.6pt, fill: GOLDD, weight: "bold")[#upper(source)] }
-      if close { v(15pt); line(length: 22%, stroke: 0.8pt + GOLD) }
+      if close { v(air); line(length: 22%, stroke: 0.8pt + GOLD) }
     }))
     v(tail)
   }
@@ -407,7 +428,6 @@
     .trim().replace("\u{2019}", "'")
   if stem in ed.aliases { stem = lower(ed.aliases.at(stem)).replace("\u{2019}", "'") }
   let hit = none
-
   // (startprayer/submark derive it from cursec, the section the document is actually
   // inside; see the note there). It is the whole answer to "two services, one display
   // name": with a service in hand, a `sec:` reference can be resolved inside the
@@ -416,7 +436,6 @@
   // every direct caller that does not pass it — and then every pass below behaves
   // exactly as it did before this ruling.
   let insvc = (i) => svc == none or service-of(ed, i) == svc
-
   // EXACT match. When the caller names its section (startprayer/submark pass `sec:`),
   // an exact unit-name match WITHIN the section of that name wins first — so a name
   // reused across services (the machzor's Ma'ariv / morning / Mincha) resolves to the
@@ -446,7 +465,6 @@
       if hit != none { break }
     }
   }
-
   // named section: an exact unit-name match anywhere in this service. This is the pass
   // that makes a cross-service misroute IMPOSSIBLE rather than merely avoided. Pass 0
   // handles a well-formed `sec:`; a call whose `sec:` is absent, stale or misspelled
@@ -478,7 +496,6 @@
     if hit != none { break }
   }
   }
-
   // inside the caller's service first, for the same reason Pass 0b exists: a prefix
   // match is the weakest evidence in this resolver, and the weakest evidence is
   // exactly where a volume-wide search is most likely to land in the wrong service.
@@ -578,12 +595,12 @@
 #let folio-of(target) = [#metadata((folio-ref: target))#context {
   let x = query(<ss-xref>).filter(m => m.value.key == target)
   if x.len() > 0 {
-    let n = counter(page).at(x.first().location()).first()
+    let n = _folio-at(x.first().location())
     [#n#metadata((target: target, folio: n))<ss-folio-ref>]
   } else {
     let u = query(<ss-unit>).filter(m => m.value.at("id", default: none) == target)
     if u.len() > 0 {
-      let n = counter(page).at(u.first().location()).first()
+      let n = _folio-at(u.first().location())
       [#n#metadata((target: target, folio: n))<ss-folio-ref>]
     } else {
       [?#metadata((
@@ -614,7 +631,7 @@
               left: if outer-right {7pt} else {RAILPAD + bw},
               right: if outer-right {RAILPAD + bw} else {7pt}),
             align(if outer-right {left} else {right},
-              text(size:7.2pt, weight:"bold", fill:PARCH, tracking:0.6pt)[#upper(ed.at("rail-labels", default: (:)).at(s.name, default: s.name))])))))
+              text(size:7.2pt, weight:"bold", fill:PARCH, tracking:ed.at("rail-tab-tracking", default: (:)).at(s.name, default: 0.6pt))[#upper(ed.at("rail-labels", default: (:)).at(s.name, default: s.name))])))))
       v(6pt)
       // --- expanded unit list, current unit marked with the gold bar ---
       block(width:RAILW, inset:(
@@ -632,7 +649,6 @@
       v(9pt)
     } else {
       // --- collapsed line, fixed slot height ---
-
       // collapsed rail entry, for a section a reader HUNTS for rather than arrives at.
       // The evening's Kiddush runs fifty times a year and sits behind three items used
       // four times a year; rather than reorder the back matter (declined), the rail says
@@ -673,7 +689,6 @@
             left: if outer-right {7pt} else {RAILPAD},
             right: if outer-right {RAILPAD} else {7pt}),
           align(if outer-right {left} else {right},
-
             // five-service book this line is the only thing on a body page that answers
             // "which service", and at 6.5pt it measured 4.84:1 rendered. 8.5pt in the
             // darkened gold keeps the rail's own ink and clears the AA floor.
@@ -685,8 +700,6 @@
     // --- "what's happening now" caption, below the accordion ---
     if cap!="" {
       v(capgap)
-
-
       // this caption bound is the surviving half of the pair, and it survives because the
       // caption still prints.
       // The tier ladder below is a best-effort fit, not a guarantee — when
@@ -706,7 +719,6 @@
     }
   })
   let RAIL-TIERS = (
-
     // that cannot fit it falls to 4.6pt — the former tier 0 — and renders exactly as it
     // did before this ruling, never tighter. Flat 7.5pt was rejected by measurement
     // (it demoted 30 busy morning-book page-contexts to the 3.0pt tier).
@@ -718,7 +730,6 @@
   let _maxh = PAGEH - RAIL-DY - RAILBOT
   let _pick = RAIL-TIERS.last()
   for t in RAIL-TIERS { if measure(railbody(..t)).height <= _maxh { _pick = t; break } }
-
   // _maxh, the caption is lifted by exactly the overshoot rather than printed off the paper.
   // Zero on every page that fits, so this is inert wherever the ladder already worked.
   let _over = measure(railbody(.._pick)).height - _maxh
@@ -796,7 +807,10 @@
     let u = lp-curunit.get()
     lp-notes.update(arr => arr + ((body: body, lead: u),))
   }
-} else { box(width: 0pt, clip: true, hide(footnote(body))) }
+} else { context {
+  let f = if ss-edition.get().at("plain-nomark", default: false) { footnote(numbering: _ => none, body) } else { footnote(body) }
+  box(width: 0pt, clip: true, hide(f))
+} }
 #let ritmarks(label, nomark: false) = if label == none { (none, none) } else {(
   { feed-mark((type:"ritual", label:label), brk: false); if nomark { footnote-nomark(label) } else { footnote(label) } },
   none,
@@ -827,7 +841,7 @@
 
 #let unscaled(body) = context {
   let ts = ss-edition.get().at("type-scale", default: none)
-  if ts == none { body } else { show text: set text(size: 1em / ts); body }
+  if ts == none or LPMODE { body } else { show text: set text(size: 1em / ts); body }
 }
 
 // ---------------- sub-marks -----------------------------------------------------
@@ -838,9 +852,8 @@
 // rail's gold bar and the caption switch from this exact line onward; a page
 // carrying both units marks the later one, per the locked rail semantics.
 // `name` must resolve in UNITS (ALIASES apply); typos fail loudly at compile.
-#let submark(name, id: none, sec: none, newpage: false)=context{
+#let submark(name, id: none, sec: none, newpage: false, titled-above: false)=context{
   let ed=ss-edition.get()
-
   // section the document is currently inside — set by the sectionopener that preceded
   // these includes, then by each startprayer — so service-of(cursec) is the caller's
   // own service without any content file having to name it. See startprayer.
@@ -855,13 +868,13 @@
   // open on a verso; they differ only in what the gate enforces. All flags false until
   // SPREAD-2/3 flip them, so inert for now.
   let _sp=ed-lookup(ed.at("spread", default:(:)), id, hit.name, false)
-
   // `newpage:` mirrors startprayer's — a WEAK break, taken after the state
   // update and before the mark, so the state is set for the page-start readers
   // (the footer) and the mark anchors to the unit's first page. DEFAULTED FALSE,
   // so every existing submark call site is byte-identical; one call site passes
   // true (the machzor's Mi Chamocha, which shared a page with Emet v'Yatziv).
   if _sp == true or _sp in ("scene", "open", "rise") { pagebreak(to:"even") }
+  else if LPBREAK-SUB and titled-above { }
   else if LPBREAK-SUB { pagebreak(weak:true) }   // FIX-2 rule 1, the sub-unit half
   else if newpage { pagebreak(weak:true) }
   else if unit-page-break(ed, hit) { pagebreak(weak:true) }
@@ -909,9 +922,18 @@
 // were labelled for free, while Uch'tov sits mid-sentence in V'al kulam's chatimah. Default
 // none, so every existing call is byte-identical.
 // ---------------- LP-2: the single content stream ----------------------------
+#let _lp-tight() = LPMODE and {
+  let want = ss-edition.get().at("lp-tight", default: ())
+  let n = _lp-blockno.get().first()
+  want.len() > 0 and want.contains(1 + _lpbreak-set.keys().filter(k => int(k) <= n).len())
+}
+#let _lp-gap(loose, close) = context v(if _lp-tight() { close } else { loose })
+#let lp-label(label, cue, cond, note: none) = if label != none or cue != none {
+  block(sticky: true, breakable: false, above: 0pt, below: 12pt, { eyebrowcue(label, cue, cond: cond); if note != none { footnote(note) } })
+}
 #let lp-stream(hebrew, translit) = {
-  block(width:100%, { set par(leading: LPLEAD-HE); align(right, hebrew) })
-  v(5pt)
+  block(width:100%, { set par(leading: LPLEAD-HE); set text(dir: rtl); align(right, hebrew) })
+  v(3pt)
   block(width:100%, { set par(leading: LPLEAD-EN); translit })
 }
 
@@ -942,19 +964,35 @@
   context if ss-edition.get().at("bow-both-columns", default: false) { bowhe(translit, hebrew) } else { hebrew }
 }
 
+#let _rowlevel = state("rowlevel", false)
+#let rowlead = state("rowlead", none)
 #let rowgrid(translit, hebrew, rows, lat, heb, lead-key, cols) = context {
   let ts = rowparts(translit, rows.at(0))
   let hs = rowparts(if ss-edition.get().at("bow-both-columns", default: false) { bowhe(translit, hebrew) } else { hebrew }, rows.at(1))
   assert(ts.len() == hs.len(), message: "rows: the two columns name different numbers of lines: " + translit)
-  let L = ss-edition.get().at(lead-key, default: 0.62em)
+  let L = if rowlead.get() != none { rowlead.get() } else { ss-edition.get().at(lead-key, default: 0.62em) }
   let n = ts.len()
+  let level = _rowlevel.get()
   layout(size => stack(dir: ttb, spacing: L, ..range(n).map(i => {
     let l = { set par(leading: 0.62em, hanging-indent: 1em); lat(ts.at(i), i == n - 1) }
     let r = { set text(dir: rtl); set par(leading: L, hanging-indent: 1em); set align(right); heb(hs.at(i), i == n - 1) }
     let w = measure(lat(ts.at(i), false)).width + 6pt
     let fits = w + measure(heb(hs.at(i), false)).width + 3pt + (if i == n - 1 { 6pt } else { 0pt }) <= size.width
-    grid(columns: if fits { (w + (if i == n - 1 { 6pt } else { 0pt }), 1fr) } else { cols }, column-gutter: if fits { 0pt } else { 18pt }, align: (left+top, right+top), l, r)
+    grid(columns: if fits { (w + (if i == n - 1 { 6pt } else { 0pt }), 1fr) } else { cols }, column-gutter: if fits { 0pt } else { 18pt }, align: (left+top, right+top),
+      if level and fits { move(dy: measure(heb(hs.at(i), false)).height - measure(lat(ts.at(i), false)).height, l) } else { l }, r)
   })))
+}
+
+#let _lp-lines(translit, hebrew, rows) = {
+  if rows == none { (translit, bowline(translit, hebrew)) } else {
+    let ts = rowparts(translit, rows.at(0))
+    let hs = rowparts(hebrew, rows.at(1))
+    assert(ts.len() == hs.len(), message: "rows: the two columns name different numbers of lines: " + translit)
+    let sung(broken, plain) = context if ss-edition.get().at("sung-lines", default: false) { broken } else { plain }
+    let bowed = context if ss-edition.get().at("bow-both-columns", default: false) {
+      rowparts(bowhe(translit, hebrew), rows.at(1)).join(linebreak()) } else { hs.join(linebreak()) }
+    (sung(ts.join(linebreak()), translit), sung(bowed, bowline(translit, hebrew)))
+  }
 }
 
 #let _starmark(sz, col) = {
@@ -977,8 +1015,23 @@
     super(text(font: "Libertinus Serif", lang: "en", dir: ltr, fill: GOLDD, weight: "bold")[#n])
   }
 }
+#let lp-direction(note) = block(width: 100%, breakable: false, above: 14pt, below: 14pt,
+  inset: (left: 10pt, y: 5pt), stroke: (left: 2pt + INK), {
+    set par(leading: LPLEAD-EN)
+    text(size: 17pt, fill: INK)[#_starmark(10.5pt, GOLDD)#h(5pt)#note]
+  })
 #let season-rows(rows, note, key) = {
   for r in rows { feed-mark((type:"seasonal", cue:r.at(0), tr:r.at(1), he:r.at(2), en:r.at(3))) }
+  if LPMODE {
+    for r in rows {
+      block(width: 100%, inset: (left: 10pt, y: 5pt), stroke: (left: 2pt + INK), {
+        eyebrowsm(r.at(0))
+        lp-stream(hb(r.at(2)), text(size: TRSIZE, style: TRSTYLE, fill: TRINK)[#r.at(1)])
+      })
+    }
+    lp-direction(note)
+    return
+  }
   block(breakable: false, width: 100%, below: if LPMODE {12pt} else {10pt}, grid(columns:(1.12fr,1fr), column-gutter:12pt, align:(left+top,right+top),
     { set par(leading: 0.62em)
       for (i, r) in rows.enumerate() {
@@ -995,16 +1048,16 @@
         h(4pt); eyebrowsm(r.at(0))
       } }))
 }
-#let backhead(title, from) = block(sticky: true, breakable: false, above: if LPMODE {16pt} else {12pt}, below: if LPMODE {12pt} else {9pt}, {
+#let backhead(title, from) = lp-headbreak() + block(sticky: true, breakable: false, above: if LPMODE {16pt} else {12pt}, below: if LPMODE {12pt} else {9pt}, {
   text(size: if LPMODE {18pt} else {11.5pt}, weight: "bold", fill: TWID)[#title]
   h(1fr)
-  text(size: if LPMODE {14pt} else {8.5pt}, fill: MUT)[from p. #from]
+  text(size: if LPMODE {17pt} else {8.5pt}, fill: MUT)[from p. #from]
   v(if LPMODE {4pt} else {3pt})
 })
-#let backreturn(body) = block(breakable: false, width: 100%, above: if LPMODE {10pt} else {6pt}, below: if LPMODE {14pt} else {9pt},
-  align(right, text(size: if LPMODE {16pt} else {10pt}, style: "italic", fill: GOLDD)[#body]))
+#let backreturn(body) = block(breakable: false, width: 100%, above: if LPMODE {9pt} else {6pt}, below: if LPMODE {14pt} else {9pt},
+  align(if LPMODE {left} else {right}, text(size: if LPMODE {17pt} else {10pt}, style: TRSTYLE, fill: GOLDD, overhang: false)[#body]))
 #let backrule() = { line(length: 100%, stroke: 0.5pt + FAINT) }
-#let backintro(body) = block(sticky: true, width: 100%, below: if LPMODE {14pt} else {11pt}, text(size: if LPMODE {16pt} else {10pt}, style: "italic", fill: MUT)[#body])
+#let backintro(body) = { block(sticky: true, width: 100%, below: if LPMODE {14pt} else {11pt}, text(size: if LPMODE {17pt} else {10pt}, style: TRSTYLE, fill: MUT)[#body]); if LPMODE { v(8pt) } }
 #let _fnstar() = box(height: 0pt, move(dy: -0.62em, _starmark(if LPMODE {8pt} else {4.8pt}, GOLDD)))
 #let _starfoot(note, key) = [#footnote(numbering: _ => _fnstar(), note)#std.label(key)#counter(footnote).update(n => n - 1)]
 #let _starref(key) = footnote(numbering: _ => _fnstar(), std.label(key))
@@ -1012,14 +1065,12 @@
               note: none, note-key: none,
               rows: none,
               fork: ("who gives life to all", "who revives the dead"))={
-
   // output and feed, so no unflagged call site moves.
   let _rm = ritmarks(ritual)
   // emitted WITHOUT the key when unlabelled, so the evening book's golden feed fixture
   // (the only golden fixture in the repo) stays byte-identical
   if label == none and tr2 == none and cue == none and note == none { feed-mark((type:"chatimah", tr:tr, he:he, gold:true)) }
   else {
-
     let _m=(type:"chatimah", tr:tr, he:he, gold:true)
     if label != none { _m.insert("label", label) }
     if tr2 != none { _m.insert("tr2", tr2); _m.insert("fork", fork) }
@@ -1028,8 +1079,8 @@
     feed-mark(_m)
   }
   let hebrew = he
+  let (_ltr, _lhe) = if LPMODE { _lp-lines(tr, he, rows) } else { (none, none) }
   let he = bowline(tr, he)
-
   // English follows immediately; folio 29's Shalom Rav severed exactly there. A seal is two
   // to four lines, so binding it to what follows costs almost nothing and cannot strand a
   // long prayer.
@@ -1039,14 +1090,15 @@
     if LPMODE {
       lp-stream(
         [#_rm.at(1)#lp-sealmark()#h(4pt)#text(font:"David Libre", lang:"he", dir:rtl,
-           fill:GOLDD, weight:HEWEIGHT, size:HBSIZE)[#he]],
+           fill:GOLDD, weight:HEWEIGHT, size:HBSIZE)[#_lhe]],
         [#_rm.at(0)#condmark(condnote)#lp-sealmark()#h(4pt)
-         #if tr2 == none { text(size:TRSIZE, style:TRSTYLE, weight:TRWEIGHT, fill:GOLDD)[#tr] } else {
+         #if tr2 == none { text(size:TRSIZE, style:TRSTYLE, weight:TRWEIGHT, fill:GOLDD)[#_ltr] } else {
            eyebrowsm(fork.at(0)); linebreak()
            text(size:TRSIZE, style:TRSTYLE, weight:TRWEIGHT, fill:GOLDD)[#tr]
            v(3pt); eyebrowsm(fork.at(1)); linebreak()
            text(size:TRSIZE, style:TRSTYLE, weight:TRWEIGHT, fill:GOLDD)[#tr2]
          }])
+      if note != none { lp-direction(note) }
     } else {
     let _rows = if rows != none {
       assert(note == none and tr2 == none, message: "chatimah(rows:) takes no note: or tr2:")
@@ -1092,13 +1144,11 @@
 // only). Additive helper — no existing volume calls it, so all prior output is
 // byte-identical. feed-mark records gold:false.
 #let sealn(tr, he, label: none, cond: false, cue: none, ritual: none, condnote: none,
-           four-line: false, plain: false)={
-
+           four-line: false, plain: false, rows: none)={
   // output and feed, so no unflagged call site moves.
   let _rm = ritmarks(ritual)
   let _tr = if four-line { fourline(tr) } else { tr }
   let _he = if four-line { fourline(he) } else { he }
-
   // is inserted into the feed dict ONLY when present — absent = byte-identical
   // feed (evening golden, CHECK 10). Hebrew weight is already medium here.
   let _m=(type:"chatimah", tr:tr, he:he, gold:false)
@@ -1116,12 +1166,19 @@
         [#_rm.at(0)#condmark(condnote)#_m#text(size:TRSIZE, style:TRSTYLE,
            weight:"regular", fill: if plain { TRINK } else { INK })[#_tr]])
     } else {
-    grid(columns:(1fr,1.05fr), column-gutter:18pt, align:(left+top,right+top),
+    let _rows = if rows != none { rowgrid(tr, he, rows,
+      (t, last) => [#text(size:11pt, style:"italic", weight: if plain { "regular" } else { "semibold" },
+        fill: if plain { rgb("#4a4a52") } else { INK })[#t]#if last [#_rm.at(0)#condmark(condnote)]],
+      (h, last) => text(font:"David Libre", lang:"he", dir:rtl, fill:TWID,
+        weight: if plain { "regular" } else { "medium" }, size:14.5pt)[#h#if last { _rm.at(1) }],
+      "he-leading", (1fr, 1.05fr)) }
+    let _wrapped = grid(columns:(1fr,1.05fr), column-gutter:18pt, align:(left+top,right+top),
       [#set par(leading:0.8em); #_rm.at(0)#condmark(condnote)#text(size:11pt, style:"italic",
          weight: if plain { "regular" } else { "semibold" },
          fill: if plain { rgb("#4a4a52") } else { INK })[#_tr]],
       [#_hel("he-leading", [#_rm.at(1)#text(font:"David Libre", lang:"he", dir:rtl, fill:TWID,
          weight: if plain { "regular" } else { "medium" }, size:14.5pt)[#_he]])])
+    if rows == none { _wrapped } else { context if ss-edition.get().at("sung-lines", default: false) { _rows } else { _wrapped } }
     }
   });
 }
@@ -1145,7 +1202,6 @@
 //
 // Additive: no existing call site changes, so all prior output stays byte-identical.
 #let sealnt(tr, he, ritual: none)={
-
   // output and feed, so no unflagged call site moves.
   let _rm = ritmarks(ritual)
   feed-mark((type:"chatimah", tr:tr, he:he, gold:false))
@@ -1255,6 +1311,7 @@
 
 #let lp-omit(n) = { if LPMODE { feed-mark((type:"lp-omit", n:n)) } }
 
+#let lp-headblank() = if LPMODE { [#metadata(none)<lp-headblank>] }
 #let lp-runninghead = context {
   if started.get() and not railoff.get() and not railbare.get() {
     let ed = ss-edition.get()
@@ -1271,8 +1328,12 @@
     let both = if s == none { "" } else {
       s.name + (if unit-name != none { " · " + unit-name } else { "" }) }
     let name = if both.len() <= 38 or unit-name == none { both } else { unit-name }
+    if query(<lp-headblank>).any(m => m.location().page() == pg) { name = "" }
     let folio = lp-folio-label(pg, counter(page).at(here()).first())
     let outer-right = calc.even(pg)
+    set text(size: ENGSIZE)
+    set block(spacing: 1.2em)
+    set par(spacing: 1.2em)
     block(width: 100%, {
       let nm = text(size: 16pt, weight: "bold", fill: INK)[#upper(name)]
       let fl = text(size: 24pt, weight: "bold", fill: INK)[#folio]
@@ -1391,16 +1452,19 @@
 
 // ---------------- page wrapper ------------------------------------------------
 #let book(body, edition: none, bleed: BLEEDON)={
-  set document(title: edition.title.full, author: edition.at("author", default: ()))
+  set document(title: edition.title.full + if LPMODE { " · Large Print" } else { "" }, author: edition.at("author", default: ()))
   if LPMODE {
     // ---------------- LP-2: the large-print page -----------------------------
     set page(width:8.5in, height:11in, fill:PARCH, binding:right,
-      margin:(outside:0.8in, inside:1.1in, top:1.35in, bottom:0.8in),
+      margin:(outside:0.8in, inside:1.1in, top:1.35in, bottom:if edition.at("lp-top-set", default: false) {0.65in} else {0.8in}),
       header: lp-runninghead,
       header-ascent: 14pt,
       footer: none)
     set text(font:"Libertinus Serif", size:ENGSIZE, fill:INK, lang:"en", hyphenate: false)
     set par(leading:LPLEAD-EN, justify: false)
+    show "°": it => context if ss-edition.get().at("bow-both-columns", default: false) {
+      text(font: "Libertinus Serif", style: "normal", weight: "bold", size: 1.3em, baseline: 0.12em, it)
+    } else { it }
     show footnote: it => {
       box(baseline: 0pt, {
         lp-notes.update(arr => arr + ((body: it.body, lead: none),))
@@ -1414,7 +1478,6 @@
     body
     lp-endnotes()
   } else {
-
   // default path reproduces today's 7x10 output EXACTLY — proved byte-identical
   // under a fixed creation timestamp on all three volumes. With bleed on, the MEDIA
   // box grows by BLEEDW on every side AND every margin grows by the same BLEEDW, so
@@ -1423,7 +1486,6 @@
   // fore-edge tab rect) run off the trim into the strip.
   // Typst 0.13.1 emits no TrimBox/BleedBox: tools/bleed_postprocess.py stamps them
   // after the compile, and that step is REQUIRED for any bleed file that leaves the
-
   let BL = if bleed { BLEEDW } else { 0pt }
   let TS = edition.at("type-scale", default: none)
   let unscale(c) = if TS == none { c } else { context {
@@ -1437,7 +1499,6 @@
     footer-descent: if bleed {0.255in} else {30%},
     background: unscale(context{
       counter(footnote).update(0)   // footnotes restart each page
-
       if started.get() and not railoff.get() and not railbare.get() {
         let outer-right=calc.even(here().page())
         // rail flush to the trimmed edge — the glyph gutter is the space left
@@ -1458,10 +1519,8 @@
   // A7 (layout CRITICAL): footnote entries must not split across a page turn.
   // Per-page counter reset (background, above) made continuations unnumbered
   // orphans (f9→10). Forbid breaking a single note across pages.
-
   // entry — the entry's own paragraph still splits at a leaf turn, which is the TAIL the
   // gate reports. Wrapping the entry in an unbreakable block makes the entry itself atomic.
-
   // first-line indent and ran every wrapped line back to the flush left edge, so a two-line
   // note read as two unrelated fragments ("the 2nd line isn't as indented as the first").
   // The marker now hangs and the note's text block aligns under itself on every line.
@@ -1469,12 +1528,11 @@
     set par(hanging-indent: 1.1em, justify: false)
     it
   })
-
-
   set footnote.entry(indent: 0pt)
   set footnote.entry(separator: line(length:30%, stroke:0.6pt+GOLD))
   show "°": it => context if ss-edition.get().at("bow-both-columns", default: false) {
-    text(font: "Libertinus Serif", style: "normal", weight: "bold", fill: GOLDD, size: 1.3em, baseline: 0.12em, it)
+    text(font: "Libertinus Serif", style: "normal", weight: "bold", fill: GOLDD, size: 1.3em, baseline: 0.12em,
+      top-edge: "baseline", bottom-edge: "baseline", it)
   } else { it }
   // AR-1: publish the edition manifest before any body content, so every page's
   // rail/footer/helpers read it. It precedes all body nodes (hence every page),
@@ -1513,9 +1571,7 @@
 // standfirst is ever wanted again that is a new ruling, not a revival of this one.
 #let sec-eyebrow(en) = text(size: if LPMODE {16pt} else {8pt}, tracking: 2pt, fill: GOLDD, weight: "bold")[#upper(en)]
 #let sectionopener(idx, en, he, blurb, items, cue: none, epithet: none, id: none, compact: false, bare: false, onerow: true, gutter: 0pt, titleleaf: false,
-
     // rather than the literal it was. Default 34pt, so every existing call site is
-
     // amended knowingly -- see shirei-tshuvah-FULL.typ for the geometry).
     leafsize: 34pt,
     titlescale: 1,
@@ -1526,7 +1582,6 @@
   // never claims the previous section's last page.
   cursec.update(idx); curunit.update(-1); caption.update("")
   started.update(true)
-
   // Machzor folio 33 printed the single word "Concluding" and its gold rule on an otherwise
   // empty page. Mechanism: the opener takes a weak break, and the section's FIRST unit is
   // verso-pinned (Kaddish Shalem, spread: true — since cleared), so its pagebreak(to:"even") jumped a
@@ -1546,22 +1601,17 @@
   { let m=(sec: idx, unit: -1, cap: ""); if id != none { m.insert("id", id) }; unit-mark(m) }
   pdf-bookmark(1, en)
   feed-mark((type:"section", idx:idx, en:en, he:he, blurb:blurb, cue:cue, epithet:epithet, id:id))
-
   // bare: true emits the same states, pagebreak, unit-mark and feed-mark as
   // above (unchanged payload/id — the rail, footer and golden feed keep their
   // section semantics), then ONLY the title lockup (en/he heading + gold rule)
   // in the existing compact/full metrics — no blurb, no items grid, no cue,
   // no epithet. Default false: byte-identical to today's opener.
-
   // opener to a bare title lockup, which left the blurb, the cue and the unit grid still
   // authored in the FULL files and printing nowhere. Where the first unit carries its own
   // rubric a reader is fine; where it does not, the page gave a title, a gold rule and
   // nothing else at exactly the moment the room is being told what is about to happen. The
   // cue alone comes back — one italic line, the smallest thing that answers the defect, and a
-
-
   // OPENER'S TITLE IS ONE ROW. The transliteration and the Hebrew share a single row —
-
   // outright) — with the gold rule beneath and minimal gaps. Measured: the block goes
   // 108.25pt -> 45.33pt, which is most of a page turn's worth of paper across fifteen
   // openers, and is why A7's heading question was asked at all. Two details of the
@@ -1576,22 +1626,19 @@
   // one-row geometry can hold: "Erev Rosh Hashanah · Ma'ariv", whose transliteration wraps
   // to three lines beside its Hebrew and so saves nothing (measured 108.58pt, i.e. worse
   // than stacked). R-394's standalone opener page supersedes that exception in Wave D.
-
   // page of its own, in the title page's own idiom (frontmatter.typ's lockup metrics, the
   // same ones the MORNING TITLE LEAF at shirei-tshuvah-FULL.typ:151 already borrows), and
   // the service starts on the next page. Everything above this branch is unchanged — the
   // same state updates, the same weak pagebreak, the same <ss-unit> mark and the same
   // feed-mark payload/id — so the rail, the footer, folio-of() and the golden feed keep
   // their section semantics exactly; only the printed lockup differs. Where this is used
-
   // retire.
   if notitle { return }
   if eyebrow {
-    block(sticky: true, breakable: false, below: 7pt, sec-eyebrow(en))
+    block(sticky: true, breakable: false, below: if LPMODE {16pt} else {7pt}, sec-eyebrow(en))
     return
   }
   if titleleaf {
-
     // state read from page.background resolves at one end of the page or the other depending
     // on where the update sits, and the two candidate placements disagree (measured: the
     // update before the closing break left the rail printing; the update after it would have
@@ -1634,7 +1681,6 @@
       }
       if cue != none { text(size:if LPMODE {17pt} else {10pt}, style:if LPMODE {"normal"} else {"italic"}, fill:MUT)[#cue]; v(14pt) }
     } else {
-
       // measured at the compact sizes — the only bare arm any volume calls — and no call
       // site reaches this one, so a one-row variant here would ship unmeasured gaps for
       // nobody. Whichever way it is written the output is identical today; when a volume
@@ -1662,7 +1708,6 @@
           // service's sections. Guard: no `services` layer → the former
           // slice(0, opener-count), so single-service volumes stay byte-identical.
           let _svcs=ed.at("services", default:none)
-
           // reader already knew which section held it — every opener listed its siblings as
           // bare grey words with no folio, and the evening's fifth block (Seasonal &
           // Kiddush, which holds the Kiddush) was on no opener at all. Both fixes are
@@ -1712,7 +1757,6 @@
           // service's sections. Guard: no `services` layer → the former
           // slice(0, opener-count), so single-service volumes stay byte-identical.
           let _svcs=ed.at("services", default:none)
-
           // branch above; both default off, so no volume that omits them changes.
           let _n=ed.at("opener-list-count", default: ed.opener-count)
           let _sibf=ed.at("opener-sibling-folios", default: false)
@@ -1753,7 +1797,6 @@
   // inside context so hit/cap can read the edition manifest. The block emits
   // only invisible state-update nodes — same position/behavior as the former
   // plain updates, so layout is unchanged.
-
   // none should have to: the document is already inside one. `cursec` is set by the
   // sectionopener that precedes a section's includes (state-before-pagebreak, above)
   // and then by each startprayer in turn, so at the moment a prayer resolves, cursec
@@ -1797,7 +1840,6 @@
     let ed=ss-edition.get()
     let hit=unit-lookup(ed, en, unit: unit, sec: sec, svc: service-of(ed, cursec.get()))
     let sp=if hit != none { ed-lookup(ed.at("spread", default:(:)), id, hit.name, false) } else { false }
-
     // flag set by sectionopener and read here to suppress this break made the EVENING volume
     // non-convergent ("layout did not converge within 5 attempts"). Reading state in flow to
     // decide a pagebreak is the same feedback loop as the withdrawn startlow(); Typst cannot
@@ -1806,6 +1848,7 @@
     let up = ed.at("unit-page", default: false)
     if up and hit != none and hit.unit == 0 { sp = false }
     if sp == true or sp in ("scene", "open", "rise") { pagebreak(to:"even") }
+    else if LPBREAK-UNIT and up and hit != none and hit.unit == 0 { }
     else if LPBREAK-UNIT { pagebreak(weak:true) }
     else if newpage and not (up and hit != none and hit.unit == 0) { pagebreak(weak:true) }
     else if unit-page-break(ed, hit) { pagebreak(weak:true) }
@@ -1838,15 +1881,13 @@
   }
   context {
     let ed=ss-edition.get()
-    if not ed.at("unit-page", default: false) { _marks(ed); v(9pt) }
+    if LPMODE or not ed.at("unit-page", default: false) { _marks(ed); v(9pt) }
   }
-
   // `eyebrow(sec)` names the section above the prayer title. The rail already prints that
   // same name as the current-section bleed tab (entry(), the i==sec branch) on every page,
   // and under the tab it prints the section's unit list. On a SINGLE-UNIT section those are
   // the same words three times within inches of each other — which is what WAVE-A2's rename
   // exposed on the machzor's folio 1, where a fourth copy (the candle blessing's own stanza
-
   // The eyebrow is the copy that carries no information the rail has not already given, so
   // it is the copy that goes.
   //
@@ -1862,10 +1903,7 @@
   // first-unit-wins picks this unit's own mark. Comparison runs the resolver's own
   // normalization (lower/trim/curly-fold) so a straight-vs-curly apostrophe cannot smuggle
   // the duplicate back in. Suppression takes the eyebrow's trailing 5pt with it — an
-
   // exactly one line's height and nothing else about it moves.
-
-
   // on renders: "you get the 'sh'ma & its blessings' and then below it in gold it says it
   // again ... we know we're there from the guide on the side of the page. lets get rid of
   // this entire category." The rail prints the current section as a bleed tab on EVERY page
@@ -1873,7 +1911,6 @@
   // page did not already have twice. Measured: ev 82->78, mo 158->153, mz 266 — the line it
   // took per unit paid for the whole of Wave E.
   //
-
   // section opener's own lockup already sets these very words (Kiddush, Candle Lighting,
   // Havdalah, Tashlich), the unit header is the second copy and does not print either; the
   // rail still marks the unit, and the gold rule the header carried is set by the opener.
@@ -1886,14 +1923,14 @@
     if up and dup { v(9pt) }
     if not dup {
       block(breakable:false, sticky:true, {
-        if up { v(9pt) }
+        if up and not LPMODE { v(9pt) }
         grid(columns:(1fr,auto), align:(left+bottom,right+bottom), column-gutter:12pt,
           text(size:if LPMODE { if sub {21pt} else {27pt} } else { if sub {14pt} else {18pt} },weight:"bold",fill:TWID)[#en],
           hb(text(weight:"bold")[#he], size:if LPMODE { if sub {23pt} else {29pt} } else { if sub {15pt} else {19pt} }))
-        v(4pt); line(length:100%, stroke:(if LPMODE {1.2pt+GOLD} else {0.7pt+GOLD})); v(if LPMODE {13pt} else {9pt})
+        v(4pt); line(length:100%, stroke:(if LPMODE {1.2pt+GOLD} else {0.7pt+GOLD})); v(if LPMODE { if ed.at("lp-top-set", default: false) {4pt} else {13pt} } else {9pt})
       })
     }
-    if up { _marks(ed) }
+    if up and not LPMODE { _marks(ed) }
   }
 }
 
@@ -1929,7 +1966,7 @@
 // ---------------- body helpers (identical to pre-merge book.typ) ----------------
 #let rubric(s, display: none)={
   feed-mark((type:"rubric", text:s))
-  block(width:100%, align(center, text(size:if LPMODE {17pt} else {10pt}, style:if LPMODE {"normal"} else {"italic"}, fill:INK)[#if display == none { s } else { display }]))
+  block(width:100%, align(center, text(size:if LPMODE {17pt} else {10pt}, style:if LPMODE {"normal"} else {"italic"}, fill:INK)[#if display == none or LPMODE { s } else { display }]))
 }
 
 // R-0803-448(1) (Daniel, 2026-08-17): THE CONDITIONAL REGISTER, corpus-wide. V3 of
@@ -1944,7 +1981,7 @@
 #let _condeyebrow(s) = text(size:if LPMODE {16pt} else {8pt}, tracking:2pt, fill:MUT, weight:"bold")[#upper(s)]
 #let conditional(s, rule: true, quiet: false)={
   feed-mark((type:"rubric", text:s))
-  if quiet { block(width:100%, sticky:true, breakable:false, above: if LPMODE {12pt} else {8pt}, below: if LPMODE {10pt} else {7pt}, text(size: if LPMODE {16pt} else {10pt}, style: "italic", fill: MUT)[#s]); return }
+  if quiet { block(width:100%, sticky:true, breakable:false, above: if LPMODE {12pt} else {8pt}, below: if LPMODE {10pt} else {7pt}, text(size: if LPMODE {17pt} else {10pt}, style: TRSTYLE, fill: MUT)[#s]); if LPMODE { v(8pt) }; return }
   block(width:100%, sticky:true, breakable:false, {
     _condeyebrow(s)
     if rule {
@@ -1975,50 +2012,77 @@
   let i = s.position(sub)
   if i == none { [#s#mark] } else { [#s.slice(0, i + sub.len())#mark#s.slice(i + sub.len())] }
 }
-#let tendays-leila-note(he, oseh: none) = if oseh == none [From Rosh Hashanah through Yom Kippur, say #emph[l’eila ul’eila mikol], #hb(he, size: 10.5pt), “far, far beyond.”] else [From Rosh Hashanah through Yom Kippur, say #emph[l’eila ul’eila mikol], #hb(he, size: 10.5pt), “far, far beyond,” and at the end #emph[Oseh haShalom], #hb(oseh, size: 10.5pt), “who makes the peace.”]
+#let tendays-leila-note(he, oseh: none) = if oseh == none [From Rosh Hashanah through Yom Kippur, say #emph[l’eila ul’eila mikol], #hb(he, size: 10.5pt), #box[“far, far beyond.”]] else [From Rosh Hashanah through Yom Kippur, say #emph[l’eila ul’eila mikol], #hb(he, size: 10.5pt), “far, far beyond,” and at the end #emph[Oseh haShalom], #hb(oseh, size: 10.5pt), “who makes the peace.”]
 #let tendays-melech-note(he, say: false) = [From Rosh Hashanah through Yom Kippur, #if say [say] else [this line ends] #emph[haMelech hakadosh], #hb(he, size: 10.5pt), “the holy Sovereign.”]
+#let labeltab(s) = block(above: 0pt, below: 0pt, sticky: true, box(fill: GOLDD, inset: (x: 7pt, y: 3.6pt),
+  text(size: 8.5pt, tracking: 1.2pt, weight: "bold", fill: PARCH)[#upper(s)]))
 #let stanza(tr, he, label: none, cond: false, gold: false, sung: false, tr2: none, acro: none, cue: none,
             ritual: none, condnote: none, note: none, four-line: false, note-at: none, line-groups: none, tr-line-groups: none, cols: (1fr, 1.05fr), rows: none,
+            label-cue: none,
+            label-tab: false,
+            verses: none, verse-size: (16.6pt, 10.8pt),
+            label-note: none, note-num: false,
             fork: ("who gives life to all", "who revives the dead"))={
   let _tr = if tr-line-groups != none { grouplines(tr, tr-line-groups) } else if four-line { fourline(tr) } else { tr }
   let _he = if line-groups != none { grouplines(he, line-groups) } else if four-line { fourline(he) } else { he }
-
   // output and feed, so no unflagged call site moves.
+  let (_ltr, _lhe) = if not LPMODE { (none, none) } else if rows != none { _lp-lines(tr, he, rows) } else { (_tr, bowline(tr, _he)) }
   let _rm = ritmarks(ritual)
   let _cn = condmark(condnote)
   let _m=(type:"stanza", tr:tr, he:he, label:(if label != none { label } else { acro }),
           gold:gold, sung:sung)
   if note != none { _m.insert("footnote", note) }
+  if label-note != none { _m.insert("footnote", label-note) }
+  let _nfoot = if note-num { (n, k) => [#footnote(n)#std.label(k)] } else { _starfoot }
+  let _nref = if note-num { k => footnote(std.label(k)) } else { _starref }
   if tr2 != none { _m.insert("tr2", tr2); _m.insert("fork", fork) }
-
   // site's feed stays byte-identical and check 10 sees exactly the ruled set and no more.
   if cue != none { _m.insert("cue", cue) }
+  if label-cue != none { _m.insert("cue", label-cue) }
   feed-mark(_m)
-
   // (THE SONG AT THE SEA, TEN DAYS OF AWE); those are the stanzas whose translation was
   // severing across the leaf turn. Unlabelled stanzas stay breakable, so long prayers
   // still fill their pages.
-  block(breakable:LPMODE, sticky: label != none, {
-    if label!=none or cue!=none { eyebrowcue(label, cue, cond: cond); v(2pt) }
+  block(breakable:LPMODE, sticky: label != none and not LPMODE, {
+    if LPMODE { lp-label(label, cue, cond, note: label-note); if label-cue != none { block(width: 100%, sticky: true, above: 0pt, below: 12pt, align(right, text(size: 17pt)[#label-cue])) } }
+    else if label-cue != none { block(width: 100%, above: 5pt, below: 12pt, grid(columns: (auto, 1fr), align: (left + bottom, right + bottom),
+      { eyebrowsm(label); if label-note != none { footnote(label-note) } }, text(size: 10.5pt, style: "italic", fill: MUT)[#label-cue])) } else if label-tab and label != none { labeltab(label); v(1pt) } else if verses != none and label != none { block(width: 100%, align(center, eyebrowsm(label))); v(1pt); align(center, line(length: 18%, stroke: 0.8pt + GOLD)); v(3pt) }
+    else if label!=none or cue!=none { eyebrowcue(label, cue, cond: cond); if label-note != none { footnote(label-note) }; v(2pt) }
     if LPMODE {
       lp-stream(
-        [#_rm.at(1)#if gold { [#lp-sealmark(size: 8pt)#h(3pt)] }#hb(_he, fill: TWID, weight: HEWEIGHT)],
+        [#_rm.at(1)#if gold { [#lp-sealmark(size: 8pt)#h(3pt)] }#hb(_lhe, fill: TWID, weight: HEWEIGHT)],
         [#_rm.at(0)#_cn
          #if acro != none {
            text(font:"David Libre", lang:"he", dir:rtl, size:16pt, fill:MUT)[#acro]
            h(6pt)
          }
-         #if tr2 == none { text(size:TRSIZE, style:TRSTYLE, fill:TRINK)[#_tr#if note != none { footnote(note) }] } else {
+         #if tr2 == none { text(size:TRSIZE, style:TRSTYLE, fill:TRINK)[#_ltr#if note != none and (note-at == none or note-num) { footnote(note) }] } else {
            eyebrowsm(fork.at(0)); linebreak(); text(size:TRSIZE, style:TRSTYLE, fill:TRINK)[#tr]
            v(3pt); eyebrowsm(fork.at(1)); linebreak(); text(size:TRSIZE, style:TRSTYLE, fill:TRINK)[#tr2]
          }])
+      if note != none and note-at != none and not note-num { lp-direction(note) }
+    } else if verses != none {
+      assert(acro == none and tr2 == none and ritual == none and condnote == none and (note == none or note-at != none),
+        message: "stanza(verses:) takes a note only with note-at:, and no acro:, tr2:, ritual: or condnote:")
+      let ts = rowparts(tr, verses.flatten())
+      let hs = rowparts(he, verses.flatten())
+      let i = 0
+      for (k, v-lines) in verses.enumerate() {
+        let (t, h) = (ts.slice(i, i + v-lines.len()), hs.slice(i, i + v-lines.len()))
+        i += v-lines.len()
+        if k > 0 { v(4pt) }
+        let mark(s, sub, m) = if s.contains(sub) { _noteat(s, sub, m) } else { s }
+        block(width: 100%, align(center, { set par(leading: 0.42em); hb(h.map(l => if note == none { l } else { mark(l, note-at.at(1), _nref(note-at.at(2))) }).join(linebreak()), size: verse-size.at(0)) }))
+        v(-1pt)
+        block(width: 100%, align(center, { set par(leading: 0.5em); text(size: verse-size.at(1), style: "italic", fill: TRINK)[#t.map(l => if note == none { l } else { mark(l, note-at.at(0), _nfoot(note, note-at.at(2))) }).join(linebreak())] }))
+      }
     } else {
     let _rows = if rows != none {
       assert(acro == none and tr2 == none, message: "stanza(rows:) takes no acro: or tr2:")
       let at = note != none and note-at != none
       rowgrid(tr, he, rows,
-        (t, last) => [#text(size:11pt, style:"italic", fill:rgb("#4a4a52"))[#if at and t.contains(note-at.at(0)) { _noteat(t, note-at.at(0), _starfoot(note, note-at.at(2))) } else { t }#if last and note != none and not at { footnote(note) }]#if last [#_rm.at(0)#_cn]],
-        (h, last) => hb(if at and h.contains(note-at.at(1)) { _noteat(h, note-at.at(1), _starref(note-at.at(2))) } else if last and not at and (note != none or condnote != none or ritual != none) { [#h#_hemark()] } else { h },
+        (t, last) => [#text(size:11pt, style:"italic", fill:rgb("#4a4a52"))[#if at and t.contains(note-at.at(0)) { _noteat(t, note-at.at(0), _nfoot(note, note-at.at(2))) } else { t }#if last and note != none and not at { footnote(note) }]#if last [#_rm.at(0)#_cn]],
+        (h, last) => hb(if at and h.contains(note-at.at(1)) { _noteat(h, note-at.at(1), _nref(note-at.at(2))) } else if last and not at and (note != none or condnote != none or ritual != none) { [#h#_hemark()] } else { h },
           fill: if gold { GOLDD } else { TWID }, weight: if gold or sung { 500 } else { "regular" }),
         "he-leading", cols)
     }
@@ -2029,11 +2093,10 @@
          text(font:"David Libre", lang:"he", dir:rtl, size:9.5pt, fill:MUT)[#acro]
          h(5pt)
        }
-       #if tr2 == none { text(size:11pt, style:"italic", fill:rgb("#4a4a52"))[#if note != none and note-at != none { _noteat(_tr, note-at.at(0), _starfoot(note, note-at.at(2))) } else [#_tr#if note != none { footnote(note) }]] } else {
+       #if tr2 == none { text(size:11pt, style:"italic", fill:rgb("#4a4a52"))[#if note != none and note-at != none { _noteat(_tr, note-at.at(0), _nfoot(note, note-at.at(2))) } else [#_tr#if note != none { footnote(note) }]] } else {
          eyebrowsm(fork.at(0)); linebreak(); text(size:11pt, style:"italic", fill:rgb("#4a4a52"))[#tr]
          v(3pt); eyebrowsm(fork.at(1)); linebreak(); text(size:11pt, style:"italic", fill:rgb("#4a4a52"))[#tr2]
        }#context { if ss-edition.get().at("notes-both-columns", default: false) [#_rm.at(0)#_cn] }],
-
       // recording since the convergence marks were built. Gold Hebrew sets at 500 —
       // DavidLibre-Medium, the same weight chatimah() already uses — so the nine gilded
       // stanzas stop drifting across three weights for one meaning. The gold weight FLOOR
@@ -2042,28 +2105,28 @@
       // three special shapes (the seasonstar glyph, the hand-built chatimah in
       // psukei-reserve, and the Ashrei device) keep their own by the same ruling.
       // The LATIN column is deliberately untouched: the drafted change is the hb() half,
-
-      [#_hel("he-leading", [#_rm.at(1)#hb(if note != none and note-at != none { _noteat(_he, note-at.at(1), _starref(note-at.at(2))) } else if note != none or condnote != none or ritual != none { [#bowline(tr, _he)#_hemark()] } else { bowline(tr, _he) }, fill: if gold { GOLDD } else { TWID },
+      [#_hel("he-leading", [#_rm.at(1)#hb(if note != none and note-at != none { _noteat(_he, note-at.at(1), _nref(note-at.at(2))) } else if note != none or condnote != none or ritual != none { [#bowline(tr, _he)#_hemark()] } else { bowline(tr, _he) }, fill: if gold { GOLDD } else { TWID },
          weight: if gold or sung { 500 } else { "regular" })])])
     if rows == none { _wrapped } else { context if ss-edition.get().at("sung-lines", default: false) { _rows } else { _wrapped } }
     }
-  }); v(if LPMODE {11pt} else {3pt})
+  }); if LPMODE { _lp-gap(11pt, 0pt) } else { v(3pt) }
 }
 // trope stanza: Ezra SIL cantillated Hebrew (hbt), translit left. Promoted
 // 2026-07-10 from five byte-identical local copies (maariv-shma, concluding-body,
 // maariv-after, kiddush, amidah-vayechulu). Differs from stanza() only in hbt vs hb.
-#let ts(tr, he, label: none, cond: false, gold: false, cue: none, ritual: none, condnote: none, rows: none)={
-
+#let ts(tr, he, label: none, cond: false, gold: false, cue: none, ritual: none, condnote: none, rows: none, label-tab: false)={
   // output and feed, so no unflagged call site moves.
   let _rm = ritmarks(ritual)
   let _m=(type:"trope", tr:tr, he:he, label:label, gold:gold)
   if cue != none { _m.insert("cue", cue) }
   feed-mark(_m)
-  block(breakable:LPMODE, sticky: label != none, {
-    if label!=none or cue!=none{ eyebrowcue(label, cue, cond: cond); v(2pt) }
+  let (_ltr, _lhe) = if LPMODE { _lp-lines(tr, he, rows) } else { (none, none) }
+  block(breakable:LPMODE, sticky: label != none and not LPMODE, {
+    if LPMODE { lp-label(label, cue, cond) } else if label-tab and label != none { labeltab(label); v(1pt) } else if label!=none or cue!=none{ eyebrowcue(label, cue, cond: cond); v(2pt) }
     if LPMODE {
-      lp-stream([#_rm.at(1)#hbt(he)],
-        [#_rm.at(0)#condmark(condnote)#text(size:TRSIZE, style:TRSTYLE, fill:TRINK)[#tr]])
+      v(12pt)   // Ezra SIL's marks stand above the height Typst gives its line
+      lp-stream([#_rm.at(1)#hbt(_lhe)],
+        [#_rm.at(0)#condmark(condnote)#text(size:TRSIZE, style:TRSTYLE, fill:TRINK)[#_ltr]])
     } else {
     let _rows = if rows != none {
       rowgrid(tr, he, rows,
@@ -2076,15 +2139,25 @@
       [#_hel("trope-leading", [#_rm.at(1)#hbt(he)])])
     if rows == none { _wrapped } else { context if ss-edition.get().at("sung-lines", default: false) { _rows } else { _wrapped } }
     }
-  }); v(if LPMODE {11pt} else {3pt})
+  }); if LPMODE { _lp-gap(11pt, 0pt) } else { v(3pt) }
 }
 // ---------------- one prayer, one page (Daniel, 2026-11-11, review of draft 2) -----------
-#let fit(k, body, gap: none) = {
+#let fit(k, body, gap: none) = if LPMODE { body } else {
   show text: set text(size: k * 1em)
   set block(spacing: gap) if gap != none
   set par(spacing: gap) if gap != none
   body
 }
+#let answers(body, k: 1, all: false, on: true) = if not on { body } else if all {
+  show text: set text(weight: "bold", fill: GOLDD)
+  _rowlevel.update(true); body; _rowlevel.update(false)
+} else { context {
+  let z = if LPMODE { 1em } else { 1em / (k * ss-edition.get().at("type-scale", default: 1)) }
+  show regex("\\(?Amen\\.\\)?|b’rich hu|\\(?אָמֵן\\.\\)?|בְּרִיךְ הוּא"): set text(weight: "bold", fill: GOLDD, size: z)
+  _rowlevel.update(true); body; _rowlevel.update(false)
+} }
+#let answers-say(t, on: true) = if on { t.replace("(Amen.)", "Amen.").replace("(אָמֵן.)", "אָמֵן.") } else { t }
+#let answers-cue() = block(below: if LPMODE {6pt} else {0pt}, sticky: true, if LPMODE { text(size: 17pt, style: TRSTYLE, fill: MUT)[Everyone answers the words in bold.] } else { text(size: 9.5pt, style: "italic", fill: MUT)[Everyone answers the words in gold.] })
 #let dline(tr, he, label: none, trope: false, seal: false, size: 19pt, trsize: 11.5pt, ritual: none, note: none, measure: none, trmeasure: none, call-response: false, display: none) = {
   let _rm = ritmarks(ritual)
   if seal { feed-mark((type:"chatimah", tr:tr, he:he, gold:true)) }
@@ -2093,6 +2166,25 @@
     let _m = (type:"stanza", tr:tr, he:he, label:label, gold:false, sung:false)
     if note != none { _m.insert("footnote", note) }
     feed-mark(_m)
+  }
+  if LPMODE {
+    let big = size >= 24pt
+    let turn(s) = if type(s) == str { s.replace("\u{2002} ", "\n").replace("\u{2002}", "\n") } else { s }
+    let (t, h) = if display != none { display.map(turn) } else { (tr, he) }
+    h = bowline(t, h)
+    let hs = if big { 32pt } else { HBSIZE }
+    if label != none { block(sticky: true, above: 14pt, below: 10pt, eyebrowsm(label)) }
+    if trope { v(12pt) }
+    block(width: 100%, sticky: true, {
+      set par(leading: LPLEAD-HE)
+      align(right, [#_rm.at(1)#if seal { [#lp-sealmark()#std.h(4pt)] }#if trope { hbt(h, size: hs) } else { hb(h, size: hs) }])
+    })
+    block(width: 100%, {
+      set par(leading: LPLEAD-EN)
+      [#_rm.at(0)#if seal { [#lp-sealmark()#std.h(4pt)] }#text(size: if big { 21pt } else { TRSIZE }, style: TRSTYLE, fill: TRINK)[#t]#if note != none { footnote(note) }]
+    })
+    v(8pt)
+    return
   }
   if display != none { (tr, he) = display }
   he = bowline(tr, he)
@@ -2113,8 +2205,8 @@
   }))
   v(3pt)
 }
-#let dcenter(body, width: 86%) = align(center, block(width: width, { set align(center); body }))
-#let dorn() = align(center, line(length: 18%, stroke: 0.8pt + GOLD))
+#let dcenter(body, width: 86%) = if LPMODE { body } else { align(center, block(width: width, { set align(center); body })) }
+#let dorn() = if LPMODE { none } else { align(center, line(length: 18%, stroke: 0.8pt + GOLD)) }
 
 // ---------------- gold marks the seal (Daniel, 2026-11-11) ----------------------
 #let goldline(translit, hebrew, rows: none, ..args) = context {
@@ -2126,7 +2218,7 @@
 //
 //
 //
-#let eng(s, gold: false, translates: none, display: none)={ feed-mark(_engmark((type:"english", en:s, gold:gold), translates)); v(1pt); block(breakable:LPMODE, width:100%, text(size:ENGSIZE, fill:ENGINK)[#if display == none { s } else { display }]); v(if LPMODE {9pt} else {4pt}) }
+#let eng(s, gold: false, translates: none, display: none)={ feed-mark(_engmark((type:"english", en:s, gold:gold), translates)); v(1pt); block(breakable:LPMODE, width:100%, text(size:ENGSIZE, fill:ENGINK)[#if display == none or LPMODE { s } else { display }]); if LPMODE { _lp-gap(9pt, 0pt) } else { v(4pt) } }
 #let note(s)={ footnote[#s] }
 // R-0803-243.3, the tail half. A translation that fits at the foot of a page but whose
 // footnote does not leaves the note to spill onto the far side of the leaf — and Typst
@@ -2139,8 +2231,13 @@
 // vanish in a compact printing, and a block with nothing in it still emits block spacing.
 #let keeptail(body)={ if body != [] { if LPMODE { body } else { block(breakable:false, width:100%, body) } } }
 // english line with its teaching-note marker anchored inline at the end of the text
-#let engn(s, n, nomark: false, translates: none)={ feed-mark(_engmark((type:"english", en:s, footnote:n), translates)); v(1pt); block(breakable:LPMODE, width:100%, text(size:ENGSIZE, fill:ENGINK)[#s#if nomark { footnote-nomark(n) } else { footnote(n) }]); v(if LPMODE {9pt} else {4pt}) }
-#let engn2(s1, n1, s2, n2, nomark: false, translates: none)={ feed-mark(_engmark((type:"english", en:s1 + " " + s2, footnote:[#n1 #n2]), translates)); v(1pt); block(breakable:LPMODE, width:100%, text(size:ENGSIZE, fill:ENGINK)[#s1#if nomark { footnote-nomark(n1) } else { footnote(n1) } #s2#if nomark { footnote-nomark(n2) } else { footnote(n2) }]); v(if LPMODE {9pt} else {4pt}) }
+#let _engbody(body) = context if ss-edition.get().at("even-english", default: false) and not LPMODE {
+  let one = measure(text(size:ENGSIZE)[x]).height
+  let two = measure(block(width: 1pt, text(size:ENGSIZE)[x x])).height
+  block(breakable:LPMODE, width:100%, { set par(leading: two - 2*one); text(size:ENGSIZE, fill:ENGINK, body) })
+} else { block(breakable:LPMODE, width:100%, text(size:ENGSIZE, fill:ENGINK, body)) }
+#let engn(s, n, nomark: false, translates: none, placed: false, display: none)={ feed-mark(_engmark((type:"english", en:s, footnote:n), translates)); v(1pt); _engbody[#if display == none { s } else { display }#if placed { none } else if nomark { footnote-nomark(n) } else { footnote(n) }]; if LPMODE { _lp-gap(9pt, 0pt) } else { v(4pt) } }
+#let engn2(s1, n1, s2, n2, nomark: false, translates: none)={ feed-mark(_engmark((type:"english", en:s1 + " " + s2, footnote:[#n1 #n2]), translates)); v(1pt); _engbody[#s1#if nomark { footnote-nomark(n1) } else { footnote(n1) } #s2#if nomark { footnote-nomark(n2) } else { footnote(n2) }]; if LPMODE { _lp-gap(9pt, 0pt) } else { v(4pt) } }
 // R-0803-471(4) (Daniel, 2026-08-18) — NO TEACHING NOTE PRINTS IN THE BODY OF A PAGE.
 // engn-near existed to dodge a footnote area: D2's "marooned footnotes" fix set the note
 // IN FLOW, directly under its line, so a short unit could not strand a floor note under a
@@ -2274,7 +2371,6 @@
 #let track(label, body, short: none)={
   feed-mark((type:"rubric", text:label))
   v(4pt)
-
   // page. Bracketing Psalms 92/93 left "ON SHABBAT" alone at the foot of the previous leaf
   // while the psalm it governs began overleaf. `sticky` is the book's own answer to this —
   // startprayer's heading block already carries it.
@@ -2287,3 +2383,10 @@
     _trackrule(), _tracktag("end " + if short == none { label } else { short })))
   v(5pt)
 }
+
+// ---------------- large print: no stretched space (kept LAST in this file) -----------------
+#let v = if LPMODE {
+  (amount, ..a) => if type(amount) == fraction {
+    context if not ss-edition.get().at("lp-top-set", default: false) { std.v(amount, ..a) }
+  } else { std.v(amount, ..a) }
+} else { std.v }

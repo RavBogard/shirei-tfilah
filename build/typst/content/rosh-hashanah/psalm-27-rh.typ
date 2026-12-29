@@ -51,7 +51,8 @@
 #let D(s) = if not nodash { s } else {
   s.replace(" — whom should I fear?", ": whom should I fear?")
    .replace(" — whom should I dread?", ": whom should I dread?")
-   .replace(" — my foes, my enemies — it is they", ", my foes and my enemies, it is they")
+   .replace("When evildoers close in on me to devour my flesh — my foes, my enemies — it is they",
+     "When evildoers, my foes and my enemies, close in on me to devour my flesh, it is they")
    .replace(" — even then, I trust.", ", even then I trust.")
    .replace(" — only this do I seek:", ", only this do I seek:")
    .replace("shouts of joy — I will sing", "shouts of joy; I will sing")
@@ -138,11 +139,8 @@
 // Same laundering as the evening Aleinu; the note goes back for shortening.
 #let B14en = if v("14") { [
 #engn(translates: 7, D("Hope in the Eternal. Be strong, and let your heart take courage — and hope in the Eternal."),
-
   // completion set its tail stranded folio 42 the same way, and HaMelech's spread:"rise" turned
   // that +1 into +2 (RUNWAY-4 return §4.1).
-
-
   // breaks off mid-sentence; every manuscript crowns lulei, 'if not,' with scribal dots (not set
   // here).") with the full drop PRE-APPROVED as fallback if the compression did not recover both
   // pages. Measured in an isolated worktree: the compression leaves 259pp / 10 furniture leaves —
