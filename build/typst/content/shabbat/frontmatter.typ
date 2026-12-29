@@ -1,4 +1,5 @@
 #import "../../book.typ": *
+#import "sounds-line.typ": sounds-line
 // ===================== TITLE PAGE =====================
 #{
   set align(center)
@@ -55,7 +56,7 @@ context {
       v(4pt); line(length: 30%, stroke: 0.6pt + GOLD); v(2pt)
       set par(leading: 0.6em, justify: false)
       set text(size: 9pt, fill: MUT)
-      [The small circle (°) marks a customary bow. #emph[Ch] is the sound that ends #emph[Bach], and #emph[tz] is the sound that ends #emph[cats].] },
+      [The small circle (°) marks a customary bow. #sounds-line] },
     { sect(2); sect(3); sect(4)
       row([Colophon], folio-of("colophon@shabbat-maariv")) })
 }

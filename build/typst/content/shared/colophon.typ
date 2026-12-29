@@ -35,7 +35,6 @@
     Reform Congregation, St. Louis: liturgy curated and arranged, translations,
     transliterations, teaching notes, and design.],
   series: none,
-
   // stands on. none-defaulted, so #colophon() is still a no-op in the evening.
   standing-on: none,
   printing: none,
@@ -48,14 +47,13 @@
   ragged: false,
   healing-via: "mi-shebeirach",
   licensed-hedge: true,
-
   // siddurim byte-identical; the machzor passes "machzor" so its sources sentence and
   // its making paragraph both say what the reader is holding.
   self-noun: "siddur",
   making-open: [This is, as far as we can tell, the first siddur that was coded rather
     than merely edited.],
+  making-public: [The complete source and the record of every decision are public.],
   making-close: [build a siddur of their own from it],
-
   // sentence used to be a whole prose string each volume hand-wrote, and in the licensed
   // lane it said "Translations and transliterations are original to this siddur" on the
   // same page as a paragraph crediting the Mi Shebeirach to Debbie Friedman and Drorah
@@ -65,7 +63,6 @@
   //   sources-lead   — the volume's own Hebrew-provenance sentence.
   //   sources-except — carve-outs the volume knows about (e.g. the machzor's RJPS
   //                    readings). The healing carve-out is NOT passed: it is derived.
-
   // sentence is true of both lanes without either lane naming the other's contents.
   sources-lead: [Hebrew texts follow the Masoretic text and standard siddurim, verified against
     Sefaria, with emendations this book names where they occur.],
@@ -133,8 +130,6 @@
   ]
   if art-credit != none { v(gap); text(size:if LPMODE {16pt} else {10.5pt})[#art-credit] }
   v(gap)
-
-
   // (DRAFT-PACKET-ADDENDUM.md §2R). It replaces the old "Typeset in Typst…" block
   // whole; Typst is still credited, inside the sentence that explains what it is.
   // Wrapping and the #emph on the URL are the only Code decisions here.
@@ -146,8 +141,7 @@
     partner in the coding was Claude#if ai-gloss [, an AI,] else [,] which drafted, checked, measured, typeset, and
     kept the minutes of every ruling. #if home == none [The complete source and the record of every decision
     are public, at #emph[github.com/RavBogard/shirei-shabbat-siddur], where anyone may
-    read how this book was made, send corrections, or #making-close.] else [The complete source and
-    the record of every decision are public. Begin at #emph[#home], where anyone may read how this
+    read how this book was made, send corrections, or #making-close.] else [#making-public Begin at #emph[#home], where anyone may read how this
     book was made or #making-close.]
   ]
   } else {

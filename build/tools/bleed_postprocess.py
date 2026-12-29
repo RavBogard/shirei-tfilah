@@ -20,6 +20,11 @@ TrimBox and an ArtBox; a bound book page is a trim page, so TrimBox is the corre
 and ArtBox must not be present. /CropBox is deliberately left absent -- it then defaults
 to MediaBox, which is what a press RIP wants to image.
 
+And sets the catalog's /ViewerPreferences /Direction to /R2L (R-1228-print-7). Every volume
+here is bound on the right (book.typ, `binding: right`), and Typst writes /L2R from the
+document's `lang: "en"`, so a two-page preview paired the wrong pages. It does not change
+the order of the pages or what is on them.
+
 Refuses to run on a page whose MediaBox is still the bare 7x10 trim: that means the
 volume was compiled WITHOUT bleed, and stamping a TrimBox equal to the MediaBox would
 tell the printer "this file has bleed" when it has none -- the exact lie PB-1 is about.
@@ -41,7 +46,7 @@ that is about to be sent to a printer. It also means the operation is verifiable
 subtraction: the first N bytes of the output are byte-identical to the input.
 
 NOT in scope here (vendor side per R-0803-136): CMYK conversion, ICC output intent,
-PDF/X-1a or PDF/X-4 conformance keys. This step is box geometry only; it is deliberately
+PDF/X-1a or PDF/X-4 conformance keys. This step is box geometry and the reading direction only; it is deliberately
 a pure metadata edit and touches no content stream.
 """
 import os
@@ -146,6 +151,19 @@ def _trailer_bits(data):
         int(size), int(sx.group(1))
 
 
+def _right_to_left(catalog, num):
+    """The catalog dict with /ViewerPreferences /Direction /R2L; refuses a shape it does not know."""
+    if b"/ViewerPreferences" not in catalog:
+        body = catalog.rstrip()
+        if not body.endswith(b">>"):
+            raise PdfShapeError(f"catalog object {num}: dict does not end in >>")
+        return body[:-2].rstrip() + b"\n  /ViewerPreferences << /Direction /R2L >>\n>>"
+    new, n = re.subn(rb"/Direction\s*/(?:L2R|R2L)", b"/Direction /R2L", catalog)
+    if n != 1:
+        raise PdfShapeError(f"catalog object {num}: {n} /Direction keys, expected one")
+    return new
+
+
 def stamp(src, dst=None, trim_w=7.0, trim_h=10.0, bleed=0.125, verbose=True):
     dst = dst or src
     data = Path(src).read_bytes()
@@ -178,6 +196,8 @@ def stamp(src, dst=None, trim_w=7.0, trim_h=10.0, bleed=0.125, verbose=True):
         sys.exit(f"{src}: mixed page geometry {sorted(seen)} — refusing")
 
     root, info, idv, size, prev = _trailer_bits(data)
+    rootnum = int(root.split()[0])
+    revised[rootnum] = _right_to_left(_dict_slice(objs[rootnum][0], rootnum), rootnum)
 
     out = bytearray(data)
     if not out.endswith(b"\n"):

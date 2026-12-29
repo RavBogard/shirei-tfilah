@@ -79,7 +79,7 @@
     ],
     "20": [
       {
-        "block": 15,
+        "block": 17,
         "unit": "kabbalat.lcha-dodi@shabbat-maariv"
       }
     ],
@@ -135,10 +135,6 @@
       {
         "block": 0,
         "unit": "shma.the-shma@shabbat-maariv"
-      },
-      {
-        "block": 0,
-        "unit": "shma.vahavta-tzitzit@shabbat-maariv"
       }
     ],
     "3": [
@@ -149,13 +145,13 @@
     ],
     "30": [
       {
-        "block": 4,
+        "block": 0,
         "unit": "shma.vahavta-tzitzit@shabbat-maariv"
       }
     ],
     "31": [
       {
-        "block": 7,
+        "block": 6,
         "unit": "shma.vahavta-tzitzit@shabbat-maariv"
       }
     ],
@@ -251,11 +247,15 @@
       {
         "block": 0,
         "unit": "amidah.shalom-rav@shabbat-maariv"
+      },
+      {
+        "block": 0,
+        "unit": "amidah.elohai-ntzor@shabbat-maariv"
       }
     ],
     "46": [
       {
-        "block": 0,
+        "block": 2,
         "unit": "amidah.elohai-ntzor@shabbat-maariv"
       }
     ],
@@ -304,43 +304,43 @@
     "53": [
       {
         "block": 0,
-        "unit": "concluding.aleinu@shabbat-maariv"
+        "unit": "seasonal.kiddush@shabbat-maariv"
       }
     ],
     "54": [
       {
-        "block": 4,
-        "unit": "concluding.aleinu@shabbat-maariv"
+        "block": 10,
+        "unit": "seasonal.kiddush@shabbat-maariv"
       }
     ],
     "55": [
       {
         "block": 0,
-        "unit": "concluding.mourners-kaddish@shabbat-maariv"
+        "unit": "concluding.aleinu@shabbat-maariv"
       }
     ],
     "56": [
       {
         "block": 5,
-        "unit": "concluding.mourners-kaddish@shabbat-maariv"
+        "unit": "concluding.aleinu@shabbat-maariv"
       }
     ],
     "57": [
       {
         "block": 0,
-        "unit": "concluding.priestly-blessing@shabbat-maariv"
+        "unit": "concluding.mourners-kaddish@shabbat-maariv"
       }
     ],
     "58": [
       {
-        "block": 7,
-        "unit": "concluding.priestly-blessing@shabbat-maariv"
+        "block": 3,
+        "unit": "concluding.mourners-kaddish@shabbat-maariv"
       }
     ],
     "59": [
       {
         "block": 0,
-        "unit": "concluding.adon-olam@shabbat-maariv"
+        "unit": "concluding.priestly-blessing@shabbat-maariv"
       }
     ],
     "6": [
@@ -351,32 +351,32 @@
     ],
     "60": [
       {
-        "block": 5,
-        "unit": "concluding.adon-olam@shabbat-maariv"
+        "block": 7,
+        "unit": "concluding.priestly-blessing@shabbat-maariv"
       }
     ],
     "61": [
       {
         "block": 0,
-        "unit": "concluding.yigdal@shabbat-maariv"
+        "unit": "concluding.adon-olam@shabbat-maariv"
       }
     ],
     "62": [
       {
-        "block": 13,
-        "unit": "concluding.yigdal@shabbat-maariv"
+        "block": 5,
+        "unit": "concluding.adon-olam@shabbat-maariv"
       }
     ],
     "63": [
       {
         "block": 0,
-        "unit": "seasonal.kiddush@shabbat-maariv"
+        "unit": "concluding.yigdal@shabbat-maariv"
       }
     ],
     "64": [
       {
-        "block": 10,
-        "unit": "seasonal.kiddush@shabbat-maariv"
+        "block": 13,
+        "unit": "concluding.yigdal@shabbat-maariv"
       }
     ],
     "66": [
@@ -645,7 +645,7 @@
               "t": " "
             },
             {
-              "t": "(Shulchan Arukh, Orach Chayim 263"
+              "t": "(Shulchan Arukh, the standard code of Jewish law, Orach Chayim 263"
             },
             {
               "t": ":"
@@ -816,7 +816,7 @@
           "type": "english"
         }
       ],
-      "caption": "A song for the angels said to come home with us on Friday night.",
+      "caption": "The song that greets the angels of Friday night.",
       "folios": [
         2
       ],
@@ -1118,7 +1118,7 @@
           "type": "stanza"
         },
         {
-          "en": "Sing to the Eternal a new song; sing, all the earth. Sing and bless the Name; tell the good news of rescue day after day. Declare the glory of the Eternal among the nations, the wonders of the Most High among all peoples. For great is the Eternal and greatly to be praised, awesome beyond all powers.",
+          "en": "Sing to the Eternal a new song; sing, all the earth. Sing and bless the Name; tell of the Eternal’s rescue day after day. Declare the glory of the Eternal among the nations, the wonders of the Most High among all peoples. For great is the Eternal and greatly to be praised, awesome beyond all powers.",
           "folio": 8,
           "phys": 11,
           "translates": [
@@ -1199,7 +1199,7 @@
           "folio": 9,
           "he": "הָרִים כַּדּוֹנַג נָמַסּוּ מִלִּפְנֵי יְיָ, מִלִּפְנֵי אֲדוֹן כׇּל־הָאָרֶץ. הִגִּידוּ הַשָּׁמַיִם צִדְקוֹ, וְרָאוּ כׇל־הָעַמִּים כְּבוֹדוֹ. יֵבֹשׁוּ כׇּל־עֹבְדֵי פֶסֶל, הַמִּתְהַלְלִים בָּאֱלִילִים, הִשְׁתַּחֲווּ־לוֹ כׇּל־אֱלֹהִים. שָׁמְעָה וַתִּשְׂמַח צִיּוֹן, וַתָּגֵלְנָה בְּנוֹת יְהוּדָה, לְמַעַן מִשְׁפָּטֶיךָ יְיָ.",
           "phys": 12,
-          "tr": "Harim kadonag namasu milifnei Adonai, milifnei adon kol ha’aretz. Higidu hashamayim tzidko, v’ra’u chol ha’amim k’vodo. Yevoshu kol ovdei fesel, hamit’hal’lim ba’elilim, hishtachavu lo kol elohim. Sham’a vatismach Tziyon, vatagelna b’not Yehuda, l’ma’an mishpatecha Adonai.",
+          "tr": "Harim kadonag namasu milifnei Adonai, milifnei adon kol ha’aretz. Higidu hashamayim tzidko, v’ra’u chol ha’amim k’vodo. Yevoshu kol ov’dei fesel, hamit’hal’lim ba’elilim, hishtachavu lo kol elohim. Sham’a vatismach Tziyon, vatagelna b’not Yehuda, l’ma’an mishpatecha Adonai.",
           "type": "stanza"
         },
         {
@@ -1637,7 +1637,7 @@
           "folio": 17,
           "he": "נָא גִבּוֹר, דּוֹרְשֵׁי יִחוּדְךָ כְּבָבַת שָׁמְרֵם. בָּרְכֵם, טַהֲרֵם, רַחֲמֵם, צִדְקָתְךָ תָּמִיד גָּמְלֵם.",
           "phys": 20,
-          "tr": "Na gibor, dorshei yichudcha k’vavat shomrem. Barchem, taharem, rachamem, tzidkatcha tamid gomlem.",
+          "tr": "Na gibor, dor’shei yichudcha k’vavat shomrem. Barchem, taharem, rachamem, tzidkatcha tamid gomlem.",
           "type": "stanza"
         },
         {
@@ -1645,7 +1645,7 @@
           "folio": 17,
           "he": "חֲסִין קָדוֹשׁ, בְּרֹב טוּבְךָ נַהֵל עֲדָתֶךָ. יָחִיד גֵּאֶה, לְעַמְּךָ פְּנֵה, זוֹכְרֵי קְדֻשָּׁתֶךָ.",
           "phys": 20,
-          "tr": "Chasin kadosh, b’rov tuvcha nahel adatecha. Yachid ge’eh, l’am’cha p’neh, zochrei k’dushatecha.",
+          "tr": "Chasin kadosh, b’rov tuvcha nahel adatecha. Yachid ge’eh, l’am’cha p’neh, zoch’rei k’dushatecha.",
           "type": "stanza"
         },
         {
@@ -1805,7 +1805,7 @@
           "verse": "3 · Mikdash melech"
         },
         {
-          "en": "Holy sanctuary, crowned city, rise up, come out of the ruins. Too long have you dwelt in the valley of tears; now you will be held with tenderness.",
+          "en": "Holy sanctuary, crowned city, rise up, come out of the ruins. Too long have you dwelt in the valley of tears; now the Eternal will have compassion on you.",
           "folio": 18,
           "phys": 21,
           "translates": [
@@ -1872,11 +1872,30 @@
           "verse": "6 · Lo tevoshi"
         },
         {
-          "en": "Do not be ashamed, do not be disgraced. Why so bowed down, why do you moan? In you the poor of my people find shelter, and the city shall be rebuilt on its own ground.",
+          "en": "Do not be ashamed, do not be disgraced. Why so bowed down, why do you sigh? In you the poor of my people find shelter, and the city shall be rebuilt on its own ground.",
           "folio": 19,
           "phys": 22,
           "translates": [
             11
+          ],
+          "type": "english"
+        },
+        {
+          "bare": "והיו למשסה שסיך, ורחקו כל מבלעיך. ישיש עליך אלהיך, כמשוש חתן על כלה.",
+          "folio": 19,
+          "he": "וְהָיוּ לִמְשִׁסָּה שֹׁסָיִךְ, וְרָחֲקוּ כָּל מְבַלְּעָיִךְ. יָשִׂישׂ עָלַיִךְ אֱלֹהָיִךְ, כִּמְשׂוֹשׂ חָתָן עַל כַּלָּה.",
+          "label": "7 · V’hayu limshisa",
+          "phys": 22,
+          "tr": "V’hayu limshisa shosayich, v’rachaku kol m’val’ayich. Yasis alayich Elohayich, kimsos chatan al kala.",
+          "type": "stanza",
+          "verse": "7 · V’hayu limshisa"
+        },
+        {
+          "en": "Those who plundered you will themselves be plundered, and all who would devour you kept far away. Your God will rejoice over you as one rejoices over a beloved.",
+          "folio": 19,
+          "phys": 22,
+          "translates": [
+            13
           ],
           "type": "english"
         },
@@ -1889,25 +1908,6 @@
           "tr": "L’cha dodi likrat kala, p’nei Shabbat n’kab’la.",
           "type": "stanza",
           "verse": "Refrain"
-        },
-        {
-          "bare": "והיו למשסה שסיך, ורחקו כל מבלעיך. ישיש עליך אלהיך, כמשוש חתן על כלה.",
-          "folio": 20,
-          "he": "וְהָיוּ לִמְשִׁסָּה שֹׁסָיִךְ, וְרָחֲקוּ כָּל מְבַלְּעָיִךְ. יָשִׂישׂ עָלַיִךְ אֱלֹהָיִךְ, כִּמְשׂוֹשׂ חָתָן עַל כַּלָּה.",
-          "label": "7 · V’hayu limshisa",
-          "phys": 23,
-          "tr": "V’hayu limshisa shosayich, v’rachaku kol m’val’ayich. Yasis alayich Elohayich, kimsos chatan al kala.",
-          "type": "stanza",
-          "verse": "7 · V’hayu limshisa"
-        },
-        {
-          "en": "Those who plundered you will themselves be plundered, and all who would devour you kept far away. Your God will rejoice over you as one rejoices over a beloved.",
-          "folio": 20,
-          "phys": 23,
-          "translates": [
-            13
-          ],
-          "type": "english"
         },
         {
           "bare": "ימין ושמאל תפרוצי, ואת יי תעריצי. על יד איש בן פרצי, ונשמחה ונגילה.",
@@ -1930,57 +1930,11 @@
         },
         {
           "bare": "בואי בשלום עטרת בעלה, גם בשמחה ובצהלה. תוך אמוני עם סגלה, בואי כלה, בואי כלה, בואי כלה שבת מלכתא.",
-          "folio": 20,
-          "he": "בּוֹאִי בְשָׁלוֹם עֲטֶרֶת בַּעְלָהּ, גַּם בְּשִׂמְחָה וּבְצָהֳלָה. תּוֹךְ אֱמוּנֵי עַם סְגֻלָּה, בּוֹאִי כַלָּה, בּוֹאִי כַלָּה, בּוֹאִי כַלָּה שַׁבָּת מַלְכְּתָא.",
-          "label": "9 · Bo’i v’shalom",
-          "phys": 23,
-          "tr": "°Bo’i v’shalom ateret ba’lah, gam b’simcha uvtzohola. Toch emunei am s’gula, bo’i chala, bo’i chala, bo’i chala Shabbat malk’ta.",
-          "type": "stanza",
-          "verse": "9 · Bo’i v’shalom"
-        },
-        {
-          "en": "°Come in peace, crown of your beloved, in gladness and in joyful song, among the faithful of a treasured people. Come, bride; come, bride; come, bride: Shabbat, the queen.",
+          "cue": "We rise and turn toward the door to welcome Shabbat.",
           "folio": 20,
           "footnote": [
             {
-              "t": "For the last verse, the kahal"
-            },
-            {
-              "t": " "
-            },
-            {
-              "t": "(congregation) traditionally rises and turns toward the door. Mourners in the week of shiva traditionally come in after the song, and the kahal says to them"
-            },
-            {
-              "t": ":"
-            },
-            {
-              "t": " "
-            },
-            {
-              "em": [
-                {
-                  "t": "HaMakom y’nachem etchem b’toch sh’ar avelei Tziyon viYrushalayim"
-                }
-              ]
-            },
-            {
-              "t": ","
-            },
-            {
-              "t": " "
-            },
-            {
-              "t": "הַמָּקוֹם יְנַחֵם אֶתְכֶם בְּתוֹךְ שְׁאָר אֲבֵלֵי צִיּוֹן וִירוּשָׁלָיִם"
-            },
-            {
-              "t": ","
-            },
-            {
-              "t": " "
-            },
-            {
-              "t": "“May the Holy One comfort you among all who mourn for Zion and Jerusalem.” Solomon Alkabetz of Tzfat wrote L’cha Dodi in the 1500s. The first Hebrew letters of verses 1–8 spell his name, Shlomo HaLevi. The picture of Shabbat as a bride is older. The Talmud tells of Rabbi Yannai, who would dress for Shabbat and call out,"
+              "t": "Solomon Alkabetz of Tzfat wrote L’cha Dodi in the 1500s. The first Hebrew letters of verses 1–8 spell his name, Shlomo HaLevi. The picture of Shabbat as a bride is older. The Talmud tells of Rabbi Yannai, who would dress for Shabbat and call out,"
             },
             {
               "t": " "
@@ -1995,9 +1949,46 @@
               "t": "(Shabbat 119a)."
             }
           ],
+          "he": "בּוֹאִי בְשָׁלוֹם עֲטֶרֶת בַּעְלָהּ, גַּם בְּשִׂמְחָה וּבְצָהֳלָה. תּוֹךְ אֱמוּנֵי עַם סְגֻלָּה, בּוֹאִי כַלָּה, בּוֹאִי כַלָּה, בּוֹאִי כַלָּה שַׁבָּת מַלְכְּתָא.",
+          "label": "9 · Bo’i v’shalom",
+          "phys": 23,
+          "tr": "°Bo’i v’shalom ateret ba’lah, gam b’simcha uvtzohola. Toch emunei am s’gula, bo’i chala, bo’i chala, bo’i chala Shabbat malk’ta.",
+          "type": "stanza",
+          "verse": "9 · Bo’i v’shalom"
+        },
+        {
+          "en": "°Come in peace, crown of your beloved, in gladness and in joyful song, among the faithful of a treasured people. Come, bride; come, bride; come, bride: Shabbat, the queen.",
+          "folio": 20,
           "phys": 23,
           "translates": [
-            16
+            17
+          ],
+          "type": "english"
+        },
+        {
+          "folio": 20,
+          "phys": 23,
+          "text": [
+            {
+              "t": "When mourners in the week of shiva come in, the kahal says to them:"
+            }
+          ],
+          "type": "rubric"
+        },
+        {
+          "bare": "המקום ינחם אתכם בתוך שאר אבלי ציון וירושלים.",
+          "folio": 20,
+          "he": "הַמָּקוֹם יְנַחֵם אֶתְכֶם בְּתוֹךְ שְׁאָר אֲבֵלֵי צִיּוֹן וִירוּשָׁלָיִם.",
+          "phys": 23,
+          "tr": "HaMakom y’nachem etchem b’toch sh’ar avelei Tziyon viYrushalayim.",
+          "type": "stanza"
+        },
+        {
+          "en": "May the Holy One comfort you among all who mourn for Zion and Jerusalem.",
+          "folio": 20,
+          "phys": 23,
+          "translates": [
+            18
           ],
           "type": "english"
         }
@@ -2044,7 +2035,7 @@
           "folio": 21,
           "he": "אִישׁ־בַּעַר לֹא יֵדָע, וּכְסִיל לֹא־יָבִין אֶת־זֹאת. בִּפְרֹחַ רְשָׁעִים כְּמוֹ־עֵשֶׂב, וַיָּצִיצוּ כׇּל־פֹּעֲלֵי אָוֶן, לְהִשָּׁמְדָם עֲדֵי־עַד. וְאַתָּה מָרוֹם לְעֹלָם יְיָ. כִּי הִנֵּה אֹיְבֶיךָ יְיָ, כִּי־הִנֵּה אֹיְבֶיךָ יֹאבֵדוּ, יִתְפָּרְדוּ כׇּל־פֹּעֲלֵי אָוֶן.",
           "phys": 24,
-          "tr": "Ish ba’ar lo yeda, uch’sil lo yavin et zot. Bifroach r’sha’im k’mo esev, vayatzitzu kol po’alei aven, l’hishamdam adei ad. V’ata marom l’olam Adonai. Ki hineh oyvecha Adonai, ki hineh oyvecha yovedu, yitpardu kol po’alei aven.",
+          "tr": "Ish ba’ar lo yeda, uch’sil lo yavin et zot. Bifroach r’sha’im k’mo esev, vayatzitzu kol po’alei aven, l’hishamdam adei ad. V’ata marom l’olam Adonai. Ki hineh oy’vecha Adonai, ki hineh oy’vecha yovedu, yitpardu kol po’alei aven.",
           "type": "stanza"
         },
         {
@@ -2250,14 +2241,14 @@
     {
       "blocks": [
         {
-          "bare": "יתגדל ויתקדש שמה רבא. (אמן.) בעלמא דיברא כרעותה וימליך מלכותה בחייכון וביומיכון ובחיי דכלבית ישראל בעגלא ובזמן קריב ואמרו אמן.",
+          "bare": "יתגדל ויתקדש שמה רבא. אמן. בעלמא דיברא כרעותה וימליך מלכותה בחייכון וביומיכון ובחיי דכלבית ישראל בעגלא ובזמן קריב ואמרו אמן.",
           "folio": 24,
-          "he": "יִתְגַּדַּל וְיִתְקַדַּשׁ שְׁמֵהּ רַבָּא. (אָמֵן.) בְּעָלְמָא דִּי־בְרָא כִרְעוּתֵהּ וְיַמְלִיךְ מַלְכוּתֵהּ בְּחַיֵּיכוֹן וּבְיוֹמֵיכוֹן וּבְחַיֵּי דְכָל־בֵּית יִשְׂרָאֵל בַּעֲגָלָא וּבִזְמַן קָרִיב וְאִמְרוּ אָמֵן.",
-          "label": "Shaliach tzibur",
+          "he": "יִתְגַּדַּל וְיִתְקַדַּשׁ שְׁמֵהּ רַבָּא. אָמֵן. בְּעָלְמָא דִּי־בְרָא כִרְעוּתֵהּ וְיַמְלִיךְ מַלְכוּתֵהּ בְּחַיֵּיכוֹן וּבְיוֹמֵיכוֹן וּבְחַיֵּי דְכָל־בֵּית יִשְׂרָאֵל בַּעֲגָלָא וּבִזְמַן קָרִיב וְאִמְרוּ אָמֵן.",
+          "label": "Shaliach tzibur · Leader",
           "phys": 27,
-          "tr": "Yitgadal v’yitkadash sh’meh raba. (Amen.) B’alma di v’ra chir’uteh, v’yamlich malchuteh b’chayeichon uvyomeichon uvchayei d’chol beit Yisra’el, ba’agala uvizman kariv, v’imru: Amen.",
+          "tr": "Yitgadal v’yitkadash sh’meh raba. Amen. B’alma di v’ra chir’uteh, v’yamlich malchuteh b’chayeichon uvyomeichon uvchayei d’chol beit Yisra’el, ba’agala uvizman kariv, v’imru: Amen.",
           "type": "stanza",
-          "verse": "Shaliach tzibur"
+          "verse": "Shaliach tzibur · Leader"
         },
         {
           "bare": "יהא שמה רבא מברך לעלם ולעלמי עלמיא.",
@@ -2473,6 +2464,16 @@
             2
           ],
           "type": "english"
+        },
+        {
+          "folio": 26,
+          "phys": 29,
+          "text": [
+            {
+              "t": "The shaliach tzibur repeats the answer."
+            }
+          ],
+          "type": "rubric"
         }
       ],
       "caption": "The call to prayer that opens the evening service.",
@@ -2538,7 +2539,7 @@
           "type": "english"
         },
         {
-          "en": "Living and enduring God, unchanging through all time: may Oneness hold us, now and forever. Blessed are You, Eternal One, who brings on the evening.",
+          "en": "Living and enduring God, unchanging through all time: hold us, now and forever. Blessed are You, Eternal One, who brings on the evening.",
           "folio": 27,
           "footnote": [
             {
@@ -2687,26 +2688,26 @@
       "blocks": [
         {
           "bare": "ואהבת את יי אלהיך בכללבבך ובכלנפשך ובכלמאדך והיו הדברים האלה אשר אנכי מצוך היום עללבבך ושננתם לבניך ודברת בם בשבתך בביתך ובלכתך בדרך ובשכבך ובקומך",
-          "folio": 29,
+          "folio": 30,
           "he": "וְאָ֣הַבְתָּ֔ אֵ֖ת יְיָ֣ אֱלֹהֶ֑יךָ בְּכׇל־לְבָבְךָ֥ וּבְכׇל־נַפְשְׁךָ֖ וּבְכׇל־מְאֹדֶֽךָ׃ וְהָי֞וּ הַדְּבָרִ֣ים הָאֵ֗לֶּה אֲשֶׁ֨ר אָנֹכִ֧י מְצַוְּךָ֛ הַיּ֖וֹם עַל־לְבָבֶֽךָ׃ וְשִׁנַּנְתָּ֣ם לְבָנֶ֔יךָ וְדִבַּרְתָּ֖ בָּ֑ם בְּשִׁבְתְּךָ֤ בְּבֵיתֶ֙ךָ֙ וּבְלֶכְתְּךָ֣ בַדֶּ֔רֶךְ וּֽבְשׇׁכְבְּךָ֖ וּבְקוּמֶֽךָ׃",
           "label": "V’ahavta",
-          "phys": 32,
+          "phys": 33,
           "tr": "V’ahavta et Adonai Elohecha, b’chol l’vavcha uvchol nafsh’cha uvchol m’odecha. V’hayu had’varim ha’eleh asher anochi m’tzav’cha hayom al l’vavecha. V’shinantam l’vanecha v’dibarta bam, b’shivt’cha b’veitecha uvlecht’cha vaderech, uvshochb’cha uvkumecha.",
           "type": "trope",
           "verse": "V’ahavta"
         },
         {
           "bare": "וקשרתם לאות עלידך והיו לטטפת בין עיניך וכתבתם עלמזזות ביתך ובשעריך",
-          "folio": 29,
+          "folio": 30,
           "he": "וּקְשַׁרְתָּ֥ם לְא֖וֹת עַל־יָדֶ֑ךָ וְהָי֥וּ לְטֹטָפֹ֖ת בֵּ֥ין עֵינֶֽיךָ׃ וּכְתַבְתָּ֛ם עַל־מְזֻז֥וֹת בֵּיתֶ֖ךָ וּבִשְׁעָרֶֽיךָ׃",
-          "phys": 32,
+          "phys": 33,
           "tr": "Uk’shartam l’ot al yadecha, v’hayu l’totafot bein einecha. Uch’tavtam al m’zuzot beitecha uvish’arecha.",
           "type": "trope"
         },
         {
           "en": "You shall love the Eternal your God with all your heart and with all your soul and with all your might. Take to heart these instructions with which I charge you this day. Impress them upon your children. Recite them when you stay at home and when you are away, when you lie down and when you get up.",
-          "folio": 29,
-          "phys": 32,
+          "folio": 30,
+          "phys": 33,
           "translates": [
             0
           ],
@@ -2714,8 +2715,8 @@
         },
         {
           "en": "Bind them as a sign on your hand and let them serve as a symbol on your forehead; inscribe them on the doorposts of your house and on your gates.",
-          "folio": 29,
-          "phys": 32,
+          "folio": 30,
+          "phys": 33,
           "translates": [
             1
           ],
@@ -2742,18 +2743,10 @@
         },
         {
           "bare": "השמרו לכם פן יפתה לבבכם וסרתם ועבדתם אלהים אחרים והשתחויתם להם וחרה אףיי בכם ועצר אתהשמים ולאיהיה מטר והאדמה לא תתן אתיבולה ואבדתם מהרה מעל הארץ הטבה אשר יי נתן לכם",
-          "folio": 30,
-          "he": "הִשָּֽׁמְר֣וּ לָכֶ֔ם פֶּ֥ן יִפְתֶּ֖ה לְבַבְכֶ֑ם וְסַרְתֶּ֗ם וַעֲבַדְתֶּם֙ אֱלֹהִ֣ים אֲחֵרִ֔ים וְהִשְׁתַּחֲוִיתֶ֖ם לָהֶֽם׃ וְחָרָ֨ה אַף־יְיָ֜ בָּכֶ֗ם וְעָצַ֤ר אֶת־הַשָּׁמַ֙יִם֙ וְלֹֽא־יִהְיֶ֣ה מָטָ֔ר וְהָ֣אֲדָמָ֔ה לֹ֥א תִתֵּ֖ן אֶת־יְבוּלָ֑הּ וַאֲבַדְתֶּ֣ם מְהֵרָ֗ה מֵעַל֙ הָאָ֣רֶץ הַטֹּבָ֔ה אֲשֶׁ֥ר יְיָ֖ נֹתֵ֥ן לָכֶֽם׃",
-          "phys": 33,
-          "tr": "Hisham’ru lachem pen yifteh l’vavchem, v’sartem va’avadtem elohim acherim v’hishtachavitem lahem. V’chara af Adonai bachem, v’atzar et hashamayim v’lo yihyeh matar, v’ha’adama lo titen et y’vulah, va’avadtem m’hera me’al ha’aretz hatova asher Adonai noten lachem.",
-          "type": "trope"
-        },
-        {
-          "bare": "ושמתם אתדברי אלה עללבבכם ועלנפשכם וקשרתם אתם לאות עלידכם והיו לטוטפת בין עיניכם ולמדתם אתם אתבניכם לדבר בם בשבתך בביתך ובלכתך בדרך ובשכבך ובקומך וכתבתם עלמזוזות ביתך ובשעריך למען ירבו ימיכם וימי בניכם על האדמה אשר נשבע יי לאבתיכם לתת להם כימי השמים עלהארץ",
           "folio": 31,
-          "he": "וְשַׂמְתֶּם֙ אֶת־דְּבָרַ֣י אֵ֔לֶּה עַל־לְבַבְכֶ֖ם וְעַֽל־נַפְשְׁכֶ֑ם וּקְשַׁרְתֶּ֨ם אֹתָ֤ם לְאוֹת֙ עַל־יֶדְכֶ֔ם וְהָי֥וּ לְטוֹטָפֹ֖ת בֵּ֥ין עֵינֵיכֶֽם׃ וְלִמַּדְתֶּ֥ם אֹתָ֛ם אֶת־בְּנֵיכֶ֖ם לְדַבֵּ֣ר בָּ֑ם בְּשִׁבְתְּךָ֤ בְּבֵיתֶ֙ךָ֙ וּבְלֶכְתְּךָ֣ בַדֶּ֔רֶךְ וּֽבְשׇׁכְבְּךָ֖ וּבְקוּמֶֽךָ׃ וּכְתַבְתָּ֛ם עַל־מְזוּז֥וֹת בֵּיתֶ֖ךָ וּבִשְׁעָרֶֽיךָ׃ לְמַ֨עַן יִרְבּ֤וּ יְמֵיכֶם֙ וִימֵ֣י בְנֵיכֶ֔ם עַ֚ל הָֽאֲדָמָ֔ה אֲשֶׁ֨ר נִשְׁבַּ֧ע יְיָ֛ לַאֲבֹתֵיכֶ֖ם לָתֵ֣ת לָהֶ֑ם כִּימֵ֥י הַשָּׁמַ֖יִם עַל־הָאָֽרֶץ׃",
+          "he": "הִשָּֽׁמְר֣וּ לָכֶ֔ם פֶּ֥ן יִפְתֶּ֖ה לְבַבְכֶ֑ם וְסַרְתֶּ֗ם וַעֲבַדְתֶּם֙ אֱלֹהִ֣ים אֲחֵרִ֔ים וְהִשְׁתַּחֲוִיתֶ֖ם לָהֶֽם׃ וְחָרָ֨ה אַף־יְיָ֜ בָּכֶ֗ם וְעָצַ֤ר אֶת־הַשָּׁמַ֙יִם֙ וְלֹֽא־יִהְיֶ֣ה מָטָ֔ר וְהָ֣אֲדָמָ֔ה לֹ֥א תִתֵּ֖ן אֶת־יְבוּלָ֑הּ וַאֲבַדְתֶּ֣ם מְהֵרָ֗ה מֵעַל֙ הָאָ֣רֶץ הַטֹּבָ֔ה אֲשֶׁ֥ר יְיָ֖ נֹתֵ֥ן לָכֶֽם׃",
           "phys": 34,
-          "tr": "V’samtem et d’varai eleh al l’vavchem v’al nafsh’chem, uk’shartem otam l’ot al yedchem, v’hayu l’totafot bein eineichem. V’limadtem otam et b’neichem l’daber bam, b’shivt’cha b’veitecha uvlecht’cha vaderech, uvshochb’cha uvkumecha. Uch’tavtam al m’zuzot beitecha uvish’arecha. L’ma’an yirbu y’meichem vimei v’neichem al ha’adama asher nishba Adonai la’avoteichem latet lahem, kimei hashamayim al ha’aretz.",
+          "tr": "Hisham’ru lachem pen yifteh l’vavchem, v’sartem va’avadtem elohim acherim v’hishtachavitem lahem. V’chara af Adonai bachem, v’atzar et hashamayim v’lo yihyeh matar, v’ha’adama lo titen et y’vulah, va’avadtem m’hera me’al ha’aretz hatova asher Adonai noten lachem.",
           "type": "trope"
         },
         {
@@ -2771,11 +2764,19 @@
           "type": "english"
         },
         {
-          "en": "Therefore impress these My words upon your very heart: bind them as a sign on your hand and let them serve as a symbol on your forehead, and teach them to your children—reciting them when you stay at home and when you are away, when you lie down and when you get up; and inscribe them on the doorposts of your house and on your gates—to the end that you and your children may endure, in the land that the Eternal swore to your fathers to assign to them, as long as there is a heaven over the earth.",
+          "bare": "ושמתם אתדברי אלה עללבבכם ועלנפשכם וקשרתם אתם לאות עלידכם והיו לטוטפת בין עיניכם ולמדתם אתם אתבניכם לדבר בם בשבתך בביתך ובלכתך בדרך ובשכבך ובקומך וכתבתם עלמזוזות ביתך ובשעריך למען ירבו ימיכם וימי בניכם על האדמה אשר נשבע יי לאבתיכם לתת להם כימי השמים עלהארץ",
+          "folio": 31,
+          "he": "וְשַׂמְתֶּם֙ אֶת־דְּבָרַ֣י אֵ֔לֶּה עַל־לְבַבְכֶ֖ם וְעַֽל־נַפְשְׁכֶ֑ם וּקְשַׁרְתֶּ֨ם אֹתָ֤ם לְאוֹת֙ עַל־יֶדְכֶ֔ם וְהָי֥וּ לְטוֹטָפֹ֖ת בֵּ֥ין עֵינֵיכֶֽם׃ וְלִמַּדְתֶּ֥ם אֹתָ֛ם אֶת־בְּנֵיכֶ֖ם לְדַבֵּ֣ר בָּ֑ם בְּשִׁבְתְּךָ֤ בְּבֵיתֶ֙ךָ֙ וּבְלֶכְתְּךָ֣ בַדֶּ֔רֶךְ וּֽבְשׇׁכְבְּךָ֖ וּבְקוּמֶֽךָ׃ וּכְתַבְתָּ֛ם עַל־מְזוּז֥וֹת בֵּיתֶ֖ךָ וּבִשְׁעָרֶֽיךָ׃ לְמַ֨עַן יִרְבּ֤וּ יְמֵיכֶם֙ וִימֵ֣י בְנֵיכֶ֔ם עַ֚ל הָֽאֲדָמָ֔ה אֲשֶׁ֨ר נִשְׁבַּ֧ע יְיָ֛ לַאֲבֹתֵיכֶ֖ם לָתֵ֣ת לָהֶ֑ם כִּימֵ֥י הַשָּׁמַ֖יִם עַל־הָאָֽרֶץ׃",
+          "phys": 34,
+          "tr": "V’samtem et d’varai eleh al l’vavchem v’al nafsh’chem, uk’shartem otam l’ot al yedchem, v’hayu l’totafot bein eineichem. V’limadtem otam et b’neichem l’daber bam, b’shivt’cha b’veitecha uvlecht’cha vaderech, uvshochb’cha uvkumecha. Uch’tavtam al m’zuzot beitecha uvish’arecha. L’ma’an yirbu y’meichem vimei v’neichem al ha’adama asher nishba Adonai la’avoteichem latet lahem, kimei hashamayim al ha’aretz.",
+          "type": "trope"
+        },
+        {
+          "en": "Therefore impress these My words upon your very heart: bind them as a sign on your hand and let them serve as a symbol on your forehead, and teach them to your children—reciting them when you stay at home and when you are away, when you lie down and when you get up; and inscribe them on the doorposts of your house and on your gates—to the end that you and your children may endure, in the land that the Eternal swore to your ancestors to assign to them, as long as there is a heaven over the earth.",
           "folio": 31,
           "phys": 34,
           "translates": [
-            7
+            8
           ],
           "type": "english"
         },
@@ -2848,7 +2849,6 @@
       ],
       "caption": "Three passages of Torah: love, mitzvot, and the memory of the Exodus.",
       "folios": [
-        29,
         30,
         31,
         32
@@ -2865,7 +2865,7 @@
           "folio": 33,
           "he": "אֱמֶת וֶאֱמוּנָה כָּל־זֹאת וְקַיָּם עָלֵינוּ כִּי הוּא יְיָ אֱלֹהֵינוּ וְאֵין זוּלָתוֹ וַאֲנַחְנוּ יִשְׂרָאֵל עַמּוֹ. הַפּוֹדֵנוּ מִיַּד מְלָכִים מַלְכֵּנוּ הַגּוֹאֲלֵנוּ מִכַּף כָּל־הֶעָרִיצִים.",
           "phys": 36,
-          "tr": "Emet v’emunah kol zot v’kayam aleinu, ki hu Adonai Eloheinu v’ein zulato, va’anachnu Yisra’el amo. Hapodeinu miyad m’lachim malkeinu, hago’aleinu mikaf kol he’aritzim.",
+          "tr": "Emet v’emuna kol zot v’kayam aleinu, ki hu Adonai Eloheinu v’ein zulato, va’anachnu Yisra’el amo. Hapodeinu miyad m’lachim, malkeinu hago’aleinu mikaf kol he’aritzim.",
           "type": "stanza"
         },
         {
@@ -3043,7 +3043,7 @@
           "folio": 35,
           "he": "הַשְׁכִּיבֵנוּ יְיָ אֱלֹהֵינוּ לְשָׁלוֹם, וְהַעֲמִידֵנוּ שׁוֹמְרֵנוּ לְחַיִּים, וּפְרוֹשׂ עָלֵינוּ סֻכַּת שְׁלוֹמֶךָ, וְתַקְּנֵנוּ בְּעֵצָה טוֹבָה מִלְּפָנֶיךָ, וְהוֹשִׁיעֵנוּ לְמַעַן שְׁמֶךָ.",
           "phys": 38,
-          "tr": "Hashkivenu Adonai Eloheinu l’shalom, v’ha’amideinu shomreinu l’chayim, ufros aleinu sukat sh’lomecha, v’tak’neinu b’etza tova mil’fanecha, v’hoshi’einu l’ma’an sh’mecha.",
+          "tr": "Hashkivenu Adonai Eloheinu l’shalom, v’ha’amideinu shom’reinu l’chayim, ufros aleinu sukat sh’lomecha, v’tak’neinu b’etza tova mil’fanecha, v’hoshi’einu l’ma’an sh’mecha.",
           "type": "stanza"
         },
         {
@@ -3051,7 +3051,7 @@
           "folio": 35,
           "he": "וְהָגֵן בַּעֲדֵנוּ, וְהָסֵר מֵעָלֵינוּ אוֹיֵב, דֶּבֶר וְחֶרֶב, וְרָעָב וְיָגוֹן, וּבְצֵל כְּנָפֶיךָ תַּסְתִּירֵנוּ, כִּי אֵל שׁוֹמְרֵנוּ וּמַצִּילֵנוּ אָתָּה, כִּי אֵל מֶלֶךְ חַנּוּן וְרַחוּם אָתָּה.",
           "phys": 38,
-          "tr": "V’hagen ba’adeinu, v’haser me’aleinu oyev, dever v’cherev, v’ra’av v’yagon, uvtzel k’nafecha tastireinu, ki El shomreinu umatzileinu ata, ki El melech chanun v’rachum ata.",
+          "tr": "V’hagen ba’adeinu, v’haser me’aleinu oyev, dever v’cherev, v’ra’av v’yagon, uvtzel k’nafecha tastireinu, ki El shom’reinu umatzileinu ata, ki El melech chanun v’rachum ata.",
           "type": "stanza"
         },
         {
@@ -3262,12 +3262,12 @@
     {
       "blocks": [
         {
-          "bare": "יתגדל ויתקדש שמה רבא. (אמן.) בעלמא דיברא כרעותה וימליך מלכותה בחייכון וביומיכון ובחיי דכלבית ישראל בעגלא ובזמן קריב ואמרו אמן.",
+          "bare": "יתגדל ויתקדש שמה רבא. אמן. בעלמא דיברא כרעותה וימליך מלכותה בחייכון וביומיכון ובחיי דכלבית ישראל בעגלא ובזמן קריב ואמרו אמן.",
           "folio": 37,
-          "he": "יִתְגַּדַּל וְיִתְקַדַּשׁ שְׁמֵהּ רַבָּא. (אָמֵן.) בְּעָלְמָא דִּי־בְרָא כִרְעוּתֵהּ וְיַמְלִיךְ מַלְכוּתֵהּ בְּחַיֵּיכוֹן וּבְיוֹמֵיכוֹן וּבְחַיֵּי דְכָל־בֵּית יִשְׂרָאֵל בַּעֲגָלָא וּבִזְמַן קָרִיב וְאִמְרוּ אָמֵן.",
+          "he": "יִתְגַּדַּל וְיִתְקַדַּשׁ שְׁמֵהּ רַבָּא. אָמֵן. בְּעָלְמָא דִּי־בְרָא כִרְעוּתֵהּ וְיַמְלִיךְ מַלְכוּתֵהּ בְּחַיֵּיכוֹן וּבְיוֹמֵיכוֹן וּבְחַיֵּי דְכָל־בֵּית יִשְׂרָאֵל בַּעֲגָלָא וּבִזְמַן קָרִיב וְאִמְרוּ אָמֵן.",
           "label": "Shaliach tzibur",
           "phys": 40,
-          "tr": "Yitgadal v’yitkadash sh’meh raba. (Amen.) B’alma di v’ra chir’uteh, v’yamlich malchuteh b’chayeichon uvyomeichon uvchayei d’chol beit Yisra’el, ba’agala uvizman kariv, v’imru: Amen.",
+          "tr": "Yitgadal v’yitkadash sh’meh raba. Amen. B’alma di v’ra chir’uteh, v’yamlich malchuteh b’chayeichon uvyomeichon uvchayei d’chol beit Yisra’el, ba’agala uvizman kariv, v’imru: Amen.",
           "type": "stanza",
           "verse": "Shaliach tzibur"
         },
@@ -3382,6 +3382,16 @@
     },
     {
       "blocks": [
+        {
+          "folio": 38,
+          "phys": 41,
+          "text": [
+            {
+              "t": "Stand with feet together. Three steps forward, and begin in silence."
+            }
+          ],
+          "type": "rubric"
+        },
         {
           "bare": "אדני, שפתי תפתח, ופי יגיד תהלתך.",
           "folio": 38,
@@ -3521,7 +3531,7 @@
           ],
           "phys": 41,
           "translates": [
-            0
+            1
           ],
           "type": "english"
         }
@@ -3662,6 +3672,49 @@
         {
           "bare": "אתה גבור לעולם אדני, מחיה הכל/מתים אתה, רב להושיע.",
           "folio": 40,
+          "footnote": [
+            {
+              "t": "Choose one wording each time."
+            },
+            {
+              "t": " "
+            },
+            {
+              "em": [
+                {
+                  "t": "M’chayeh hakol"
+                }
+              ]
+            },
+            {
+              "t": ","
+            },
+            {
+              "t": " "
+            },
+            {
+              "t": "“who gives life to all,” is the Reform wording."
+            },
+            {
+              "t": " "
+            },
+            {
+              "em": [
+                {
+                  "t": "M’chayeh hameitim"
+                }
+              ]
+            },
+            {
+              "t": ","
+            },
+            {
+              "t": " "
+            },
+            {
+              "t": "“who revives the dead,” is traditional."
+            }
+          ],
           "he": "אַתָּה גִּבּוֹר לְעוֹלָם אֲדֹנָי, מְחַיֵּה הַכֹּל/מֵתִים אַתָּה, רַב לְהוֹשִׁיעַ.",
           "phys": 43,
           "tr": "Ata gibor l’olam Adonai, m’chayeh hakol/meitim ata, rav l’hoshi’a.",
@@ -3672,7 +3725,7 @@
           "cue": "Winter",
           "en": "You cause the wind to blow and the rain to fall.",
           "folio": 40,
-          "he": "מַשִּׁיב הָרוּחַ וּמוֹרִיד הַגֶּשֶׁם",
+          "he": "מַשִּׁיב הָרוּחַ וּמוֹרִיד הַגָּשֶׁם",
           "phys": 43,
           "tr": "mashiv haruach umorid hagashem",
           "type": "seasonal"
@@ -3738,49 +3791,6 @@
         {
           "en": "Who is like You, Source of all power? Who can compare to You, who bring death and life and make rescue blossom? You are faithful to give life to all / to revive the dead. Blessed are You, Eternal One, who gives life to all / who revives the dead.",
           "folio": 40,
-          "footnote": [
-            {
-              "t": "Choose one wording each time."
-            },
-            {
-              "t": " "
-            },
-            {
-              "em": [
-                {
-                  "t": "M’chayeh hakol"
-                }
-              ]
-            },
-            {
-              "t": ","
-            },
-            {
-              "t": " "
-            },
-            {
-              "t": "“who gives life to all,” is the Reform wording."
-            },
-            {
-              "t": " "
-            },
-            {
-              "em": [
-                {
-                  "t": "M’chayeh hameitim"
-                }
-              ]
-            },
-            {
-              "t": ","
-            },
-            {
-              "t": " "
-            },
-            {
-              "t": "“who revives the dead,” is traditional."
-            }
-          ],
           "phys": 43,
           "translates": [
             4,
@@ -3873,7 +3883,7 @@
               "t": " "
             },
             {
-              "t": "(Shulchan Arukh, the standard code of Jewish law, Orach Chayim 237"
+              "t": "(Shulchan Arukh, Orach Chayim 237"
             },
             {
               "t": ":"
@@ -3906,7 +3916,7 @@
           "phys": 44,
           "text": [
             {
-              "t": "On a festival, turn to p."
+              "t": "On a festival day, but not its intermediate days, turn to p."
             },
             {
               "t": " "
@@ -4054,7 +4064,7 @@
           "folio": 43,
           "he": "אֵל קָרוֹב לְכָל קֹרְאָיו, פְּנֵה אֶל עֲבָדֶיךָ וְחָנֵּנוּ. שְׁפֹךְ רוּחֲךָ עָלֵינוּ, וְתֶחֱזֶינָה עֵינֵינוּ בְּשׁוּבְךָ לְצִיּוֹן בְּרַחֲמִים.",
           "phys": 46,
-          "tr": "El karov l’chol kor’av, p’neh el avadecha v’chaneinu. Sh’foch ruchacha aleinu, v’techezena eineinu b’shuvcha l’Tziyon b’rachamim.",
+          "tr": "El karov l’chol kor’av, p’neh el avadecha v’choneinu. Sh’foch ruchacha aleinu, v’techezena eineinu b’shuvcha l’Tziyon b’rachamim.",
           "type": "stanza"
         },
         {
@@ -4330,11 +4340,20 @@
       "blocks": [
         {
           "bare": "אלהי, נצור לשוני מרע, ושפתי מדבר מרמה, ולמקללי נפשי תדום, ונפשי כעפר לכל תהיה. פתח לבי בתורתך, ובמצותיך תרדף נפשי.",
-          "folio": 46,
+          "folio": 45,
           "he": "אֱלֹהַי, נְצוֹר לְשׁוֹנִי מֵרָע, וּשְׂפָתַי מִדַּבֵּר מִרְמָה, וְלִמְקַלְלַי נַפְשִׁי תִדּוֹם, וְנַפְשִׁי כֶּעָפָר לַכֹּל תִּהְיֶה. פְּתַח לִבִּי בְּתוֹרָתֶךָ, וּבְמִצְוֹתֶיךָ תִּרְדֹּף נַפְשִׁי.",
-          "phys": 49,
+          "phys": 48,
           "tr": "Elohai, n’tzor l’shoni mera, usfatai midaber mirma, v’limkal’lai nafshi tidom, v’nafshi ke’afar lakol tihyeh. P’tach libi b’toratecha, uvmitzvotecha tirdof nafshi.",
           "type": "stanza"
+        },
+        {
+          "en": "My God, guard my tongue from evil and my lips from speaking deceit. To those who curse me, let my soul stay silent; let my soul be humble as the dust before all. Open my heart to Your Torah, that my soul may pursue Your mitzvot.",
+          "folio": 45,
+          "phys": 48,
+          "translates": [
+            0
+          ],
+          "type": "english"
         },
         {
           "bare": "וכל החושבים עלי רעה, מהרה הפר עצתם וקלקל מחשבתם. עשה למען שמך, עשה למען ימינך, עשה למען קדשתך, עשה למען תורתך. למען יחלצון ידידיך, הושיעה ימינך וענני.",
@@ -4345,6 +4364,15 @@
           "type": "stanza"
         },
         {
+          "en": "And all who plan evil against me, quickly undo their designs and unravel their schemes. Act for the sake of Your Name; act for the sake of Your right hand; act for the sake of Your holiness; act for the sake of Your Torah. That those You love may be freed, let Your right hand save. Answer me.",
+          "folio": 46,
+          "phys": 49,
+          "translates": [
+            2
+          ],
+          "type": "english"
+        },
+        {
           "bare": "יהיו לרצון אמרי פי והגיון לבי לפניך, יי צורי וגואלי.",
           "folio": 46,
           "he": "יִהְיוּ לְרָצוֹן אִמְרֵי פִי וְהֶגְיוֹן לִבִּי לְפָנֶיךָ, יְיָ צוּרִי וְגוֹאֲלִי.",
@@ -4353,39 +4381,31 @@
           "type": "stanza"
         },
         {
+          "en": "May the words of my mouth and the meditation of my heart be acceptable before You, Eternal One, my Rock and my Redeemer.",
+          "folio": 46,
+          "phys": 49,
+          "translates": [
+            4
+          ],
+          "type": "english"
+        },
+        {
+          "folio": 46,
+          "phys": 49,
+          "text": [
+            {
+              "t": "Here we add our own prayers, in silence."
+            }
+          ],
+          "type": "rubric"
+        },
+        {
           "bare": "עושה שלום במרומיו, הוא יעשה שלום עלינו, ועל כל ישראל, ועל כל יושבי תבל, ואמרו אמן.",
           "folio": 46,
           "he": "עוֹשֶׂה שָׁלוֹם בִּמְרוֹמָיו, הוּא יַעֲשֶׂה שָׁלוֹם עָלֵינוּ, וְעַל כָּל יִשְׂרָאֵל, וְעַל כָּל יוֹשְׁבֵי תֵבֵל, וְאִמְרוּ אָמֵן.",
           "phys": 49,
           "tr": "°Oseh shalom bimromav, hu ya’aseh shalom aleinu, v’al kol Yisra’el, v’al kol yosh’vei tevel, v’imru: Amen.",
           "type": "stanza"
-        },
-        {
-          "en": "My God, guard my tongue from evil and my lips from speaking deceit. To those who curse me, let my soul stay silent; let my soul be humble as the dust before all. Open my heart to Your Torah, that my soul may pursue Your mitzvot.",
-          "folio": 46,
-          "phys": 49,
-          "translates": [
-            0
-          ],
-          "type": "english"
-        },
-        {
-          "en": "And all who plan evil against me, quickly undo their designs and unravel their schemes. Act for the sake of Your Name; act for the sake of Your right hand; act for the sake of Your holiness; act for the sake of Your Torah. That those You love may be freed, let Your right hand save. Answer me.",
-          "folio": 46,
-          "phys": 49,
-          "translates": [
-            1
-          ],
-          "type": "english"
-        },
-        {
-          "en": "May the words of my mouth and the meditation of my heart be acceptable before You, Eternal One, my Rock and my Redeemer.",
-          "folio": 46,
-          "phys": 49,
-          "translates": [
-            2
-          ],
-          "type": "english"
         },
         {
           "en": "°May the One who makes peace in the high places make peace for us, for all Israel, and for all who dwell on earth, and say: Amen.",
@@ -4398,7 +4418,7 @@
               "t": " "
             },
             {
-              "t": "(Berakhot 17a). Personal prayers may be added here, in silence. From Rosh Hashanah through Yom Kippur, say"
+              "t": "(Berakhot 17a). From Rosh Hashanah through Yom Kippur, say"
             },
             {
               "t": " "
@@ -4431,7 +4451,7 @@
           ],
           "phys": 49,
           "translates": [
-            3
+            7
           ],
           "type": "english"
         },
@@ -4457,6 +4477,7 @@
       ],
       "caption": "A private prayer to end the Amidah.",
       "folios": [
+        45,
         46
       ],
       "group": null,
@@ -4466,6 +4487,16 @@
     },
     {
       "blocks": [
+        {
+          "folio": 47,
+          "phys": 50,
+          "text": [
+            {
+              "t": "The silence ends. We stand and say this together."
+            }
+          ],
+          "type": "rubric"
+        },
         {
           "bare": "ויכלו השמים והארץ וכלצבאם ויכל אלהים ביום השביעי מלאכתו אשר עשה וישבת ביום השביעי מכלמלאכתו אשר עשה ויברך אלהים אתיום השביעי ויקדש אתו כי בו שבת מכלמלאכתו אשרברא אלהים לעשות",
           "folio": 47,
@@ -4517,7 +4548,7 @@
           ],
           "phys": 50,
           "translates": [
-            0
+            1
           ],
           "type": "english"
         }
@@ -4595,11 +4626,11 @@
             }
           ],
           "he": "מָגֵן אִמָּהוֹת וְאָבוֹת בִּדְבָרוֹ, מְחַיֵּה הַכֹּל/מֵתִים בְּמַאֲמָרוֹ, הָאֵל הַקָּדוֹשׁ שֶׁאֵין כָּמוֹהוּ, הַמֵּנִיחַ לְעַמּוֹ בְּיוֹם שַׁבַּת קָדְשׁוֹ, כִּי בָם רָצָה לְהָנִיחַ לָהֶם. לְפָנָיו נַעֲבוֹד בְּיִרְאָה וָפַחַד, וְנוֹדֶה לִשְׁמוֹ בְּכָל יוֹם תָּמִיד מֵעֵין הַבְּרָכוֹת. אֵל הַהוֹדָאוֹת, אֲדוֹן הַשָּׁלוֹם, מְקַדֵּשׁ הַשַּׁבָּת וּמְבָרֵךְ שְׁבִיעִי, וּמֵנִיחַ בִּקְדֻשָּׁה לְעַם מְדֻשְּׁנֵי עֹנֶג, זֵכֶר לְמַעֲשֵׂה בְרֵאשִׁית.",
-          "label": "Magen Avot · All",
+          "label": "Magen Avot · Everyone sings",
           "phys": 52,
-          "tr": "Magen imahot v’avot bidvaro, m’chayeh hakol/meitim b’ma’amaro, ha’El hakadosh she’ein kamohu, hameniach l’amo b’yom Shabbat kodsho, ki vam ratza l’haniach lahem. L’fanav na’avod b’yir’a vafachad, v’nodeh lishmo b’chol yom tamid me’ein hab’rachot. El hahoda’ot, Adon hashalom, m’kadesh haShabbat umvarech sh’vi’i, umeniach bikdusha l’am m’dushnei oneg, zecher l’ma’aseh v’reshit.",
+          "tr": "Magen imahot v’avot bidvaro, m’chayeh hakol/meitim b’ma’amaro, ha’El hakadosh she’ein kamohu, hameniach l’amo b’yom Shabbat kodsho, ki vam ratza l’haniach lahem. L’fanav na’avod b’yir’a vafachad, v’nodeh lishmo b’chol yom tamid me’ein hab’rachot. El hahoda’ot, Adon hashalom, m’kadesh haShabbat umvarech sh’vi’i, umeniach bikdusha l’am m’dush’nei oneg, zecher l’ma’aseh v’reshit.",
           "type": "stanza",
-          "verse": "Magen Avot · All"
+          "verse": "Magen Avot · Everyone sings"
         },
         {
           "en": "Shield of our ancestors by a word; giving life to all / reviving the dead by a spoken promise. The Holy One beyond compare delights in this people and gives them rest on Shabbat. Before the Eternal we serve in awe and trembling, giving thanks to the Name every day, always: an echo of all the blessings. God of all gratitude, Source of peace, who hallows Shabbat and blesses the seventh day, giving rest in holiness to a people brimming with delight, a remembrance of creation.",
@@ -4680,12 +4711,12 @@
     {
       "blocks": [
         {
-          "bare": "יתגדל ויתקדש שמה רבא. (אמן.) בעלמא דיברא כרעותה וימליך מלכותה בחייכון וביומיכון ובחיי דכלבית ישראל בעגלא ובזמן קריב ואמרו אמן.",
+          "bare": "יתגדל ויתקדש שמה רבא. אמן. בעלמא דיברא כרעותה וימליך מלכותה בחייכון וביומיכון ובחיי דכלבית ישראל בעגלא ובזמן קריב ואמרו אמן.",
           "folio": 51,
-          "he": "יִתְגַּדַּל וְיִתְקַדַּשׁ שְׁמֵהּ רַבָּא. (אָמֵן.) בְּעָלְמָא דִּי־בְרָא כִרְעוּתֵהּ וְיַמְלִיךְ מַלְכוּתֵהּ בְּחַיֵּיכוֹן וּבְיוֹמֵיכוֹן וּבְחַיֵּי דְכָל־בֵּית יִשְׂרָאֵל בַּעֲגָלָא וּבִזְמַן קָרִיב וְאִמְרוּ אָמֵן.",
+          "he": "יִתְגַּדַּל וְיִתְקַדַּשׁ שְׁמֵהּ רַבָּא. אָמֵן. בְּעָלְמָא דִּי־בְרָא כִרְעוּתֵהּ וְיַמְלִיךְ מַלְכוּתֵהּ בְּחַיֵּיכוֹן וּבְיוֹמֵיכוֹן וּבְחַיֵּי דְכָל־בֵּית יִשְׂרָאֵל בַּעֲגָלָא וּבִזְמַן קָרִיב וְאִמְרוּ אָמֵן.",
           "label": "Shaliach tzibur",
           "phys": 54,
-          "tr": "Yitgadal v’yitkadash sh’meh raba. (Amen.) B’alma di v’ra chir’uteh, v’yamlich malchuteh b’chayeichon uvyomeichon uvchayei d’chol beit Yisra’el, ba’agala uvizman kariv, v’imru: Amen.",
+          "tr": "Yitgadal v’yitkadash sh’meh raba. Amen. B’alma di v’ra chir’uteh, v’yamlich malchuteh b’chayeichon uvyomeichon uvchayei d’chol beit Yisra’el, ba’agala uvizman kariv, v’imru: Amen.",
           "type": "stanza",
           "verse": "Shaliach tzibur"
         },
@@ -4774,9 +4805,11 @@
           "bare": "תתקבל צלותהון ובעותהון דכל בית ישראל קדם אבוהון די בשמיא, ואמרו אמן.",
           "folio": 52,
           "he": "תִּתְקַבֵּל צְלוֹתְהוֹן וּבָעוּתְהוֹן דְּכָל בֵּית יִשְׂרָאֵל קֳדָם אֲבוּהוֹן דִּי בִשְׁמַיָּא, וְאִמְרוּ אָמֵן.",
+          "label": "Shaliach tzibur",
           "phys": 55,
           "tr": "Titkabel tz’lot’hon uva’ut’hon d’chol beit Yisra’el kodam avuhon di vishmaya, v’imru: Amen.",
-          "type": "stanza"
+          "type": "stanza",
+          "verse": "Shaliach tzibur"
         },
         {
           "bare": "יהא שלמא רבא מן שמיא, וחיים עלינו ועל כל ישראל, ואמרו אמן.",
@@ -4835,49 +4868,6 @@
             },
             {
               "t": ", the Full Kaddish, closes a whole service of prayer, and the Half Kaddish a part of one. On Friday night the Full Kaddish follows Me’ein Sheva."
-            },
-            {
-              "t": " "
-            },
-            {
-              "strong": [
-                {
-                  "t": "Before Aleinu"
-                }
-              ]
-            },
-            {
-              "t": " "
-            },
-            {
-              "t": "we may turn to p."
-            },
-            {
-              "t": " "
-            },
-            {
-              "t": "80"
-            },
-            {
-              "t": " "
-            },
-            {
-              "t": "for Mi Shebeirach, the prayer for healing. From the second night of Pesach until the night before Shavuot begins we count the Omer"
-            },
-            {
-              "t": " "
-            },
-            {
-              "t": "(p."
-            },
-            {
-              "t": " "
-            },
-            {
-              "t": "66"
-            },
-            {
-              "t": ")."
             }
           ],
           "phys": 55,
@@ -4901,777 +4891,8 @@
     {
       "blocks": [
         {
-          "bare": "עלינו לשבח לאדון הכל לתת גדלה ליוצר בראשית שלא עשנו כגויי הארצות ולא שמנו כמשפחות האדמה שלא שם חלקנו כהם וגורלנו ככל המונם. ואנחנו כורעים ומשתחוים ומודים לפני מלך מלכי המלכים הקדוש ברוך הוא.",
-          "folio": 53,
-          "he": "עָלֵינוּ לְשַׁבֵּחַ לַאֲדוֹן הַכֹּל לָתֵת גְּדֻלָּה לְיוֹצֵר בְּרֵאשִׁית שֶׁלֹּא עָשָׂנוּ כְּגוֹיֵי הָאֲרָצוֹת וְלֹא שָׂמָנוּ כְּמִשְׁפְּחוֹת הָאֲדָמָה שֶׁלֹּא שָׂם חֶלְקֵנוּ כָּהֶם וְגוֹרָלֵנוּ כְּכָל הֲמוֹנָם. וַאֲנַחְנוּ כּוֹרְעִים וּמִשְׁתַּחֲוִים וּמוֹדִים לִפְנֵי מֶלֶךְ מַלְכֵי הַמְּלָכִים הַקָּדוֹשׁ בָּרוּךְ הוּא.",
-          "phys": 56,
-          "tr": "Aleinu l’shabeach la’adon hakol, latet g’dula l’yotzer b’reshit, shelo asanu k’goyei ha’aratzot, v’lo samanu k’mishp’chot ha’adama; shelo sam chelkeinu kahem, v’goraleinu k’chol hamonam. Va’anachnu °kor’im umishtachavim umodim, lifnei melech malchei ham’lachim, haKadosh baruch hu.",
-          "type": "stanza"
-        },
-        {
-          "en": "It is upon us to acknowledge the Oneness of Creation, and to celebrate the majesty of it all: we who were not made like the nations of the lands, nor set like the families of the earth; whose portion is not theirs, whose lot is our own. And so we °bend, and bow, and give thanks before what is beyond every power, the Holy One of blessing.",
-          "folio": 53,
-          "footnote": [
-            {
-              "t": "“Not made like the nations”"
-            },
-            {
-              "t": ":"
-            },
-            {
-              "t": " "
-            },
-            {
-              "t": "we hear this not as superiority but as a particular calling. The small circle"
-            },
-            {
-              "t": " "
-            },
-            {
-              "t": "(°) marks a customary bow."
-            },
-            {
-              "t": " "
-            },
-            {
-              "strong": [
-                {
-                  "t": "After Aleinu"
-                }
-              ]
-            },
-            {
-              "t": " "
-            },
-            {
-              "t": "we add Psalm"
-            },
-            {
-              "t": " 27 from Rosh Chodesh Elul through Sukkot"
-            },
-            {
-              "t": " "
-            },
-            {
-              "t": "(p."
-            },
-            {
-              "t": " "
-            },
-            {
-              "t": "75"
-            },
-            {
-              "t": ")."
-            }
-          ],
-          "phys": 56,
-          "translates": [
-            0
-          ],
-          "type": "english"
-        },
-        {
-          "bare": "שהוא נוטה שמים ויוסד ארץ, ומושב יקרו בשמים ממעל, ושכינת עזו בגבהי מרומים. הוא אלהינו אין עוד, אמת מלכנו אפס זולתו, ככתוב בתורתו: וידעת היום והשבת אל לבבך, כי יי הוא האלהים בשמים ממעל ועל הארץ מתחת, אין עוד.",
-          "folio": 53,
-          "he": "שֶׁהוּא נוֹטֶה שָׁמַיִם וְיוֹסֵד אָרֶץ, וּמוֹשַׁב יְקָרוֹ בַּשָּׁמַיִם מִמַּעַל, וּשְׁכִינַת עֻזּוֹ בְּגָבְהֵי מְרוֹמִים. הוּא אֱלֹהֵינוּ אֵין עוֹד, אֱמֶת מַלְכֵּנוּ אֶפֶס זוּלָתוֹ, כַּכָּתוּב בְּתוֹרָתוֹ: וְיָדַעְתָּ הַיּוֹם וַהֲשֵׁבֹתָ אֶל לְבָבֶךָ, כִּי יְיָ הוּא הָאֱלֹהִים בַּשָּׁמַיִם מִמַּעַל וְעַל הָאָרֶץ מִתָּחַת, אֵין עוֹד.",
-          "phys": 56,
-          "tr": "Shehu noteh shamayim v’yosed aretz, umoshav y’karo bashamayim mima’al, ushchinat uzo b’govhei m’romim. Hu Eloheinu ein od, emet malkeinu efes zulato, kakatuv b’torato: v’yada’ta hayom vahashevota el l’vavecha, ki Adonai hu ha’Elohim bashamayim mima’al v’al ha’aretz mitachat, ein od.",
-          "type": "stanza"
-        },
-        {
-          "en": "The heavens stretched wide, the earth set on its foundations, glory and strength filling the highest heights: this is our God; there is no other. As it is written in the Torah: Know this day and take it to heart, that the Eternal is God in the heavens above and on the earth below; there is no other.",
           "folio": 53,
           "phys": 56,
-          "translates": [
-            2
-          ],
-          "type": "english"
-        },
-        {
-          "bare": "על כן נקוה לך יי אלהינו, לראות מהרה בתפארת עזך, להעביר גלולים מן הארץ, והאלילים כרות יכרתון, לתקן עולם במלכות שדי. וכל בני בשר יקראו בשמך, להפנות אליך כל רשעי ארץ.",
-          "folio": 54,
-          "he": "עַל כֵּן נְקַוֶּה לְךָ יְיָ אֱלֹהֵינוּ, לִרְאוֹת מְהֵרָה בְּתִפְאֶרֶת עֻזֶּךָ, לְהַעֲבִיר גִּלּוּלִים מִן הָאָרֶץ, וְהָאֱלִילִים כָּרוֹת יִכָּרֵתוּן, לְתַקֵּן עוֹלָם בְּמַלְכוּת שַׁדַּי. וְכָל בְּנֵי בָשָׂר יִקְרְאוּ בִשְׁמֶךָ, לְהַפְנוֹת אֵלֶיךָ כָּל רִשְׁעֵי אָרֶץ.",
-          "phys": 57,
-          "tr": "Al ken n’kaveh l’cha Adonai Eloheinu, lir’ot m’hera b’tif’eret uzecha, l’ha’avir gilulim min ha’aretz, v’ha’elilim karot yikaretun, l’taken olam b’malchut Shaddai. V’chol b’nei vasar yikr’u vishmecha, l’hafnot eilecha kol rish’ei aretz.",
-          "type": "stanza"
-        },
-        {
-          "bare": "יכירו וידעו כל יושבי תבל, כי לך תכרע כל ברך, תשבע כל לשון. לפניך יי אלהינו יכרעו ויפלו, ולכבוד שמך יקר יתנו, ויקבלו כלם את על מלכותך, ותמלך עליהם מהרה לעולם ועד. כי המלכות שלך היא, ולעולמי עד תמלוך בכבוד, ככתוב בתורתך: יי ימלך לעלם ועד.",
-          "folio": 54,
-          "he": "יַכִּירוּ וְיֵדְעוּ כָּל יוֹשְׁבֵי תֵבֵל, כִּי לְךָ תִכְרַע כָּל בֶּרֶךְ, תִּשָּׁבַע כָּל לָשׁוֹן. לְפָנֶיךָ יְיָ אֱלֹהֵינוּ יִכְרְעוּ וְיִפֹּלוּ, וְלִכְבוֹד שִׁמְךָ יְקָר יִתֵּנוּ, וִיקַבְּלוּ כֻלָּם אֶת עֹל מַלְכוּתֶךָ, וְתִמְלֹךְ עֲלֵיהֶם מְהֵרָה לְעוֹלָם וָעֶד. כִּי הַמַּלְכוּת שֶׁלְּךָ הִיא, וּלְעוֹלְמֵי עַד תִּמְלוֹךְ בְּכָבוֹד, כַּכָּתוּב בְּתוֹרָתֶךָ: יְיָ יִמְלֹךְ לְעֹלָם וָעֶד.",
-          "phys": 57,
-          "tr": "Yakiru v’yed’u kol yosh’vei tevel, ki l’cha tichra kol berech, tishava kol lashon. L’fanecha Adonai Eloheinu yichr’u v’yipolu, v’lichvod shimcha y’kar yitenu, vikab’lu chulam et ol malchutecha, v’timloch aleihem m’hera l’olam va’ed. Ki hamalchut shel’cha hi, ul’olmei ad timloch b’chavod, kakatuv b’toratecha: Adonai yimloch l’olam va’ed.",
-          "type": "stanza"
-        },
-        {
-          "bare": "ונאמר: והיה יי למלך על כל הארץ, ביום ההוא יהיה יי אחד ושמו אחד.",
-          "folio": 54,
-          "gold": true,
-          "he": "וְנֶאֱמַר: וְהָיָה יְיָ לְמֶלֶךְ עַל כָּל הָאָרֶץ, בַּיּוֹם הַהוּא יִהְיֶה יְיָ אֶחָד וּשְׁמוֹ אֶחָד.",
-          "phys": 57,
-          "tr": "V’ne’emar: v’haya Adonai l’melech al kol ha’aretz, bayom hahu yihyeh Adonai echad ushmo echad.",
-          "type": "chatimah"
-        },
-        {
-          "en": "And so we hope in You, Eternal our God: soon to see the splendor of Your strength, when every idol and false god is swept from the earth, and the world is mended whole in the oneness of Shaddai. All who live will call on Your Name, and earth’s wrongdoers will turn back to You. Let the world come to know that every knee bends and every tongue swears true before You. Before You, Eternal our God, may all bow low, honor Your Name, and take on together the obligation of Oneness, soon and always. All is Yours, and forever You endure in glory, as it is written in Your Torah: The Eternal will reign forever and ever. And it is said: the Eternal shall be sovereign over all the earth; on that day the Eternal shall be One, and the Name One.",
-          "folio": 54,
-          "footnote": [
-            {
-              "t": "The line the censors struck,"
-            },
-            {
-              "t": " "
-            },
-            {
-              "em": [
-                {
-                  "t": "shehem mishtachavim l’hevel varik"
-                }
-              ]
-            },
-            {
-              "t": ","
-            },
-            {
-              "t": " "
-            },
-            {
-              "t": "“for they bow to emptiness and void,” is not printed here."
-            }
-          ],
-          "phys": 57,
-          "translates": [
-            4,
-            5,
-            6
-          ],
-          "type": "english"
-        }
-      ],
-      "caption": "A closing prayer: the hope for a repaired world.",
-      "folios": [
-        53,
-        54
-      ],
-      "group": null,
-      "id": "concluding.aleinu@shabbat-maariv",
-      "name": "Aleinu",
-      "section": 3
-    },
-    {
-      "blocks": [
-        {
-          "bare": "יתגדל ויתקדש שמה רבא. (אמן.) בעלמא דיברא כרעותה וימליך מלכותה בחייכון וביומיכון ובחיי דכלבית ישראל בעגלא ובזמן קריב ואמרו אמן.",
-          "folio": 55,
-          "he": "יִתְגַּדַּל וְיִתְקַדַּשׁ שְׁמֵהּ רַבָּא. (אָמֵן.) בְּעָלְמָא דִּי־בְרָא כִרְעוּתֵהּ וְיַמְלִיךְ מַלְכוּתֵהּ בְּחַיֵּיכוֹן וּבְיוֹמֵיכוֹן וּבְחַיֵּי דְכָל־בֵּית יִשְׂרָאֵל בַּעֲגָלָא וּבִזְמַן קָרִיב וְאִמְרוּ אָמֵן.",
-          "label": "Mourners",
-          "phys": 58,
-          "tr": "Yitgadal v’yitkadash sh’meh raba. (Amen.) B’alma di v’ra chir’uteh, v’yamlich malchuteh b’chayeichon uvyomeichon uvchayei d’chol beit Yisra’el, ba’agala uvizman kariv, v’imru: Amen.",
-          "type": "stanza",
-          "verse": "Mourners"
-        },
-        {
-          "bare": "יהא שמה רבא מברך לעלם ולעלמי עלמיא.",
-          "folio": 55,
-          "he": "יְהֵא שְׁמֵהּ רַבָּא מְבָרַךְ לְעָלַם וּלְעָלְמֵי עָלְמַיָּא.",
-          "label": "All",
-          "phys": 58,
-          "tr": "Y’he sh’meh raba m’varach l’alam ul’almei almaya.",
-          "type": "stanza",
-          "verse": "All"
-        },
-        {
-          "bare": "יתברך וישתבח ויתפאר ויתרומם ויתנשא ויתהדר ויתעלה ויתהלל שמה דקודשא בריך הוא לעלא מןכלברכתא ושירתא תשבחתא ונחמתא דאמירן בעלמא ואמרו אמן.",
-          "folio": 55,
-          "footnote": [
-            {
-              "t": "From Rosh Hashanah through Yom Kippur, say"
-            },
-            {
-              "t": " "
-            },
-            {
-              "em": [
-                {
-                  "t": "l’eila ul’eila mikol"
-                }
-              ]
-            },
-            {
-              "t": ","
-            },
-            {
-              "t": " "
-            },
-            {
-              "t": "לְעֵלָּא וּלְעֵלָּא מִכָּל"
-            },
-            {
-              "t": ","
-            },
-            {
-              "t": " "
-            },
-            {
-              "t": "“far, far beyond,” and at the end"
-            },
-            {
-              "t": " "
-            },
-            {
-              "em": [
-                {
-                  "t": "Oseh haShalom"
-                }
-              ]
-            },
-            {
-              "t": ","
-            },
-            {
-              "t": " "
-            },
-            {
-              "t": "עוֹשֶׂה הַשָּׁלוֹם"
-            },
-            {
-              "t": ","
-            },
-            {
-              "t": " "
-            },
-            {
-              "t": "“who makes the peace.”"
-            }
-          ],
-          "he": "יִתְבָּרַךְ וְיִשְׁתַּבַּח וְיִתְפָּאַר וְיִתְרוֹמַם וְיִתְנַשֵּׂא וְיִתְהַדָּר וְיִתְעַלֶּה וְיִתְהַלָּל שְׁמֵהּ דְקוּדְשָׁא בְּרִיךְ הוּא לְעֵלָּא מִן־כָּל־בִּרְכָתָא וְשִׁירָתָא תֻּשְׁבְּחָתָא וְנֶחָמָתָא דַּאֲמִירָן בְּעָלְמָא וְאִמְרוּ אָמֵן.",
-          "label": "Mourners",
-          "phys": 58,
-          "tr": "Yitbarach v’yishtabach v’yitpa’ar v’yitromam v’yitnase v’yit’hadar v’yit’aleh v’yit’halal sh’meh d’kudsha b’rich hu, l’eila min kol birchata v’shirata, tushb’chata v’nechamata da’amiran b’alma, v’imru: Amen.",
-          "type": "stanza",
-          "verse": "Mourners"
-        },
-        {
-          "bare": "יהא שלמא רבא מן שמיא, וחיים עלינו ועל כל ישראל, ואמרו אמן.",
-          "folio": 55,
-          "he": "יְהֵא שְׁלָמָא רַבָּא מִן שְׁמַיָּא, וְחַיִּים עָלֵינוּ וְעַל כָּל יִשְׂרָאֵל, וְאִמְרוּ אָמֵן.",
-          "phys": 58,
-          "tr": "Y’he sh’lama raba min sh’maya, v’chayim aleinu v’al kol Yisra’el, v’imru: Amen.",
-          "type": "stanza"
-        },
-        {
-          "bare": "עושה שלום במרומיו, הוא יעשה שלום עלינו, ועל כל ישראל, ועל כל יושבי תבל, ואמרו אמן.",
-          "folio": 55,
-          "he": "עוֹשֶׂה שָׁלוֹם בִּמְרוֹמָיו, הוּא יַעֲשֶׂה שָׁלוֹם עָלֵינוּ, וְעַל כָּל יִשְׂרָאֵל, וְעַל כָּל יוֹשְׁבֵי תֵבֵל, וְאִמְרוּ אָמֵן.",
-          "phys": 58,
-          "tr": "°Oseh shalom bimromav, hu ya’aseh shalom aleinu, v’al kol Yisra’el, v’al kol yosh’vei tevel, v’imru: Amen.",
-          "type": "stanza"
-        },
-        {
-          "en": "May the great Name be made great and holy in the world that was created by divine will. May a world made whole take hold in your lifetime and in your days and in the life of all the house of Israel, swiftly and soon, and say: Amen.",
-          "folio": 56,
-          "phys": 59,
-          "translates": [
-            0
-          ],
-          "type": "english"
-        },
-        {
-          "en": "May the great Name be blessed forever and to all eternity. Blessed and praised, glorified and exalted, raised and honored, uplifted and celebrated be the Name of the Holy One of blessing, far beyond any blessing or song, any praise or consolation that can be spoken in the world, and say: Amen.",
-          "folio": 56,
-          "phys": 59,
-          "translates": [
-            1,
-            2
-          ],
-          "type": "english"
-        },
-        {
-          "en": "May great peace from heaven, and life, be upon us and upon all Israel, and say: Amen. °May the One who makes peace in the high places make peace for us, for all Israel, and for all who dwell on earth, and say: Amen.",
-          "folio": 56,
-          "footnote": [
-            {
-              "t": "The Kaddish does not mention death. It is a prayer of praise, in Aramaic, the everyday language of those who first said it"
-            },
-            {
-              "t": " "
-            },
-            {
-              "t": "(Tosafot on Berakhot 3a). This book adds"
-            },
-            {
-              "t": " "
-            },
-            {
-              "em": [
-                {
-                  "t": "v’al kol yosh’vei tevel"
-                }
-              ]
-            },
-            {
-              "t": ","
-            },
-            {
-              "t": " "
-            },
-            {
-              "t": "“and upon all who dwell on earth,” to its closing prayer for peace."
-            }
-          ],
-          "phys": 59,
-          "translates": [
-            3,
-            4
-          ],
-          "type": "english"
-        },
-        {
-          "folio": 56,
-          "phys": 59,
-          "text": [
-            {
-              "t": "When we answer the Kaddish together, the Holy One, too, grieves for those missing from the family table."
-            }
-          ],
-          "type": "rubric"
-        }
-      ],
-      "caption": "A prayer of praise, said by those in mourning.",
-      "folios": [
-        55,
-        56
-      ],
-      "group": null,
-      "id": "concluding.mourners-kaddish@shabbat-maariv",
-      "name": "Mourner’s Kaddish",
-      "section": 3
-    },
-    {
-      "blocks": [
-        {
-          "folio": 57,
-          "phys": 60,
-          "text": [
-            {
-              "t": "In many homes on Friday night, parents rest their hands on their children’s heads and say these words."
-            }
-          ],
-          "type": "rubric"
-        },
-        {
-          "bare": "ישמך/ישימך אלהים כשרה רבקה לאה רחל בלהה וזלפה, כאפרים וכמנשה.",
-          "folio": 57,
-          "he": "יְשִׂמְךָ/יְשִׂימֵךְ אֱלֹהִים כְּשָׂרָה רִבְקָה לֵאָה רָחֵל בִּלְהָה וְזִלְפָּה, כְּאֶפְרַיִם וְכִמְנַשֶּׁה.",
-          "phys": 60,
-          "tr": "Y’simcha/Y’simech Elohim k’Sara, Rivka, Le’a, Rachel, Bilha v’Zilpa, k’Efrayim v’chiM’nashe.",
-          "type": "stanza"
-        },
-        {
-          "en": "May God make you like Sarah, Rebecca, Leah, Rachel, Bilhah and Zilpah, like Ephraim and Manasseh.",
-          "folio": 57,
-          "phys": 60,
-          "translates": [
-            1
-          ],
-          "type": "english"
-        },
-        {
-          "bare": "יברכך יי וישמרך",
-          "folio": 57,
-          "gold": true,
-          "he": "יְבָרֶכְךָ֥ יְיָ֖ וְיִשְׁמְרֶֽךָ׃",
-          "phys": 60,
-          "tr": "Y’varech’cha Adonai v’yishm’recha.",
-          "type": "trope"
-        },
-        {
-          "bare": "יאר יי  פניו אליך ויחנך",
-          "folio": 57,
-          "gold": true,
-          "he": "יָאֵ֨ר יְיָ֧ ׀ פָּנָ֛יו אֵלֶ֖יךָ וִֽיחֻנֶּֽךָּ׃",
-          "phys": 60,
-          "tr": "Ya’er Adonai panav eilecha vichuneka.",
-          "type": "trope"
-        },
-        {
-          "bare": "ישא יי  פניו אליך וישם לך שלום",
-          "folio": 57,
-          "gold": true,
-          "he": "יִשָּׂ֨א יְיָ֤ ׀ פָּנָיו֙ אֵלֶ֔יךָ וְיָשֵׂ֥ם לְךָ֖ שָׁלֽוֹם׃",
-          "phys": 60,
-          "tr": "Yisa Adonai panav eilecha v’yasem l’cha shalom.",
-          "type": "trope"
-        },
-        {
-          "en": "May the Eternal bless you and keep you.\nMay the Holy One’s face shine upon you and be gracious to you.\nMay HaShem’s face turn toward you and grant you peace.",
-          "folio": 57,
-          "footnote": [
-            {
-              "t": "These words are Numbers 6"
-            },
-            {
-              "t": ":"
-            },
-            {
-              "t": "24–26. For most of Jewish history the kohanim, the priests, said them over the people, as Aaron and his sons were commanded"
-            },
-            {
-              "t": " "
-            },
-            {
-              "t": "(Numbers 6"
-            },
-            {
-              "t": ":"
-            },
-            {
-              "t": "23). In many traditional communities they still do."
-            }
-          ],
-          "phys": 60,
-          "translates": [
-            3,
-            4,
-            5
-          ],
-          "type": "english"
-        },
-        {
-          "folio": 58,
-          "phys": 61,
-          "text": [
-            {
-              "t": "In 1979, in a burial cave at Ketef Hinnom outside the walls of Jerusalem’s Old City, archaeologists found two tiny silver scrolls, rolled tight to be worn as amulets. Some twenty-six centuries later, we still bless one another with words found on that silver."
-            }
-          ],
-          "type": "rubric"
-        }
-      ],
-      "caption": "The blessing of the priests, from the Torah.",
-      "folios": [
-        57,
-        58
-      ],
-      "group": null,
-      "id": "concluding.priestly-blessing@shabbat-maariv",
-      "name": "Birkat Kohanim",
-      "section": 3
-    },
-    {
-      "blocks": [
-        {
-          "bare": "אדון עולם אשר מלך, בטרם כל יציר נברא. לעת נעשה בחפצו כל, אזי מלך שמו נקרא.",
-          "folio": 59,
-          "he": "אֲדוֹן עוֹלָם אֲשֶׁר מָלַךְ, בְּטֶרֶם כָּל יְצִיר נִבְרָא. לְעֵת נַעֲשָׂה בְחֶפְצוֹ כֹּל, אֲזַי מֶלֶךְ שְׁמוֹ נִקְרָא.",
-          "phys": 62,
-          "tr": "Adon olam asher malach, b’terem kol y’tzir nivra. L’et na’asa v’cheftzo kol, azai melech sh’mo nikra.",
-          "type": "stanza"
-        },
-        {
-          "bare": "ואחרי ככלות הכל, לבדו ימלך נורא. והוא היה והוא הוה, והוא יהיה בתפארה.",
-          "folio": 59,
-          "he": "וְאַחֲרֵי כִּכְלוֹת הַכֹּל, לְבַדּוֹ יִמְלֹךְ נוֹרָא. וְהוּא הָיָה וְהוּא הֹוֶה, וְהוּא יִהְיֶה בְּתִפְאָרָה.",
-          "phys": 62,
-          "tr": "V’acharei kichlot hakol, l’vado yimloch nora. V’hu haya v’hu hoveh, v’hu yihyeh b’tif’ara.",
-          "type": "stanza"
-        },
-        {
-          "bare": "והוא אחד ואין שני, להמשיל לו להחבירה. בלי ראשית בלי תכלית, ולו העז והמשרה.",
-          "folio": 59,
-          "he": "וְהוּא אֶחָד וְאֵין שֵׁנִי, לְהַמְשִׁיל לוֹ לְהַחְבִּירָה. בְּלִי רֵאשִׁית בְּלִי תַכְלִית, וְלוֹ הָעֹז וְהַמִּשְׂרָה.",
-          "phys": 62,
-          "tr": "V’hu echad v’ein sheni, l’hamshil lo l’hachbira. B’li reshit b’li tachlit, v’lo ha’oz v’hamisra.",
-          "type": "stanza"
-        },
-        {
-          "bare": "והוא אלי וחי גואלי, וצור חבלי בעת צרה. והוא נסי ומנוס לי, מנת כוסי ביום אקרא.",
-          "folio": 59,
-          "he": "וְהוּא אֵלִי וְחַי גּוֹאֲלִי, וְצוּר חֶבְלִי בְּעֵת צָרָה. וְהוּא נִסִּי וּמָנוֹס לִי, מְנָת כּוֹסִי בְּיוֹם אֶקְרָא.",
-          "phys": 62,
-          "tr": "V’hu Eli v’chai go’ali, v’tzur chevli b’et tzara. V’hu nisi umanos li, m’nat kosi b’yom ekra.",
-          "type": "stanza"
-        },
-        {
-          "bare": "בידו אפקיד רוחי, בעת אישן ואעירה. ועם רוחי גויתי, יי לי ולא אירא.",
-          "folio": 59,
-          "he": "בְּיָדוֹ אַפְקִיד רוּחִי, בְּעֵת אִישַׁן וְאָעִירָה. וְעִם רוּחִי גְּוִיָּתִי, יְיָ לִי וְלֹא אִירָא.",
-          "phys": 62,
-          "tr": "B’yado afkid ruchi, b’et ishan v’a’ira. V’im ruchi g’viyati, Adonai li v’lo ira.",
-          "type": "chatimah"
-        },
-        {
-          "en": "Eternal One of all, who was before any form was created; when all was made by Your will, then was Your Name made known. And after all has ceased to be, You alone endure, beyond all awe. You were, You are, You will be in glory.",
-          "folio": 60,
-          "phys": 63,
-          "translates": [
-            0,
-            1
-          ],
-          "type": "english"
-        },
-        {
-          "en": "You are One; there is no second to compare or set beside You. Without beginning, without end: Yours is the strength, and Yours all that is. You are my God, my living Redeemer, my Rock in time of trouble; my banner, my refuge, the portion of my cup on the day I call.",
-          "folio": 60,
-          "phys": 63,
-          "translates": [
-            2,
-            3
-          ],
-          "type": "english"
-        },
-        {
-          "en": "Into Your hand I entrust my spirit, when I sleep and when I wake; and with my spirit, my body too. The Eternal is with me; I will not fear.",
-          "folio": 60,
-          "footnote": [
-            {
-              "em": [
-                {
-                  "t": "Adon Olam"
-                }
-              ]
-            },
-            {
-              "t": " "
-            },
-            {
-              "t": "is sung to many melodies. It is often credited to Solomon ibn Gabirol of eleventh-century Spain, but its author is unknown."
-            }
-          ],
-          "phys": 63,
-          "translates": [
-            4
-          ],
-          "type": "english"
-        },
-        {
-          "folio": 60,
-          "phys": 63,
-          "text": [
-            {
-              "t": "The last stanza echoes Psalm 31"
-            },
-            {
-              "t": ":"
-            },
-            {
-              "t": " "
-            },
-            {
-              "t": "“Into Your hand I entrust my spirit.” The Talmud names that verse as one to say before sleep."
-            }
-          ],
-          "type": "rubric"
-        }
-      ],
-      "caption": "A closing song of trust.",
-      "folios": [
-        59,
-        60
-      ],
-      "group": null,
-      "id": "concluding.adon-olam@shabbat-maariv",
-      "name": "Adon Olam",
-      "section": 3
-    },
-    {
-      "blocks": [
-        {
-          "bare": "יגדל אלהים חי וישתבח, נמצא ואין עת אל מציאותו.",
-          "folio": 61,
-          "he": "יִגְדַּל אֱלֹהִים חַי וְיִשְׁתַּבַּח, נִמְצָא וְאֵין עֵת אֶל מְצִיאוּתוֹ.",
-          "phys": 64,
-          "tr": "Yigdal Elohim chai v’yishtabach, nimtza v’ein et el m’tzi’uto.",
-          "type": "stanza"
-        },
-        {
-          "bare": "אחד ואין יחיד כיחודו, נעלם וגם אין סוף לאחדותו.",
-          "folio": 61,
-          "he": "אֶחָד וְאֵין יָחִיד כְּיִחוּדוֹ, נֶעְלָם וְגַם אֵין סוֹף לְאַחְדוּתוֹ.",
-          "phys": 64,
-          "tr": "Echad v’ein yachid k’yichudo, ne’elam v’gam ein sof l’achduto.",
-          "type": "stanza"
-        },
-        {
-          "bare": "אין לו דמות הגוף ואינו גוף, לא נערך אליו קדשתו.",
-          "folio": 61,
-          "he": "אֵין לוֹ דְמוּת הַגּוּף וְאֵינוֹ גוּף, לֹא נַעֲרֹךְ אֵלָיו קְדֻשָּׁתוֹ.",
-          "phys": 64,
-          "tr": "Ein lo d’mut haguf v’eino guf, lo na’aroch elav k’dushato.",
-          "type": "stanza"
-        },
-        {
-          "bare": "קדמון לכל דבר אשר נברא, ראשון ואין ראשית לראשיתו.",
-          "folio": 61,
-          "he": "קַדְמוֹן לְכָל דָּבָר אֲשֶׁר נִבְרָא, רִאשׁוֹן וְאֵין רֵאשִׁית לְרֵאשִׁיתוֹ.",
-          "phys": 64,
-          "tr": "Kadmon l’chol davar asher nivra, rishon v’ein reshit l’reshito.",
-          "type": "stanza"
-        },
-        {
-          "bare": "הנו אדון עולם לכל נוצר, יורה גדלתו ומלכותו.",
-          "folio": 61,
-          "he": "הִנּוֹ אֲדוֹן עוֹלָם לְכָל נוֹצָר, יוֹרֶה גְדֻלָּתוֹ וּמַלְכוּתוֹ.",
-          "phys": 64,
-          "tr": "Hino adon olam l’chol notzar, yoreh g’dulato umalchuto.",
-          "type": "stanza"
-        },
-        {
-          "bare": "שפע נבואתו נתנו, אל אנשי סגלתו ותפארתו.",
-          "folio": 61,
-          "he": "שֶׁפַע נְבוּאָתוֹ נְתָנוֹ, אֶל אַנְשֵׁי סְגֻלָּתוֹ וְתִפְאַרְתּוֹ.",
-          "phys": 64,
-          "tr": "Shefa n’vu’ato n’tano, el anshei s’gulato v’tif’arto.",
-          "type": "stanza"
-        },
-        {
-          "bare": "לא קם בישראל כמשה עוד, נביא ומביט את תמונתו.",
-          "folio": 61,
-          "he": "לֹא קָם בְּיִשְׂרָאֵל כְּמֹשֶׁה עוֹד, נָבִיא וּמַבִּיט אֶת תְּמוּנָתוֹ.",
-          "phys": 64,
-          "tr": "Lo kam b’Yisra’el k’Moshe od, navi umabit et t’munato.",
-          "type": "stanza"
-        },
-        {
-          "bare": "תורת אמת נתן לעמו אל, על יד נביאו נאמן ביתו.",
-          "folio": 61,
-          "he": "תּוֹרַת אֱמֶת נָתַן לְעַמּוֹ אֵל, עַל יַד נְבִיאוֹ נֶאֱמַן בֵּיתוֹ.",
-          "phys": 64,
-          "tr": "Torat emet natan l’amo El, al yad n’vi’o ne’eman beito.",
-          "type": "stanza"
-        },
-        {
-          "bare": "לא יחליף האל ולא ימיר דתו, לעולמים לזולתו.",
-          "folio": 61,
-          "he": "לֹא יַחֲלִיף הָאֵל וְלֹא יָמִיר דָּתוֹ, לְעוֹלָמִים לְזוּלָתוֹ.",
-          "phys": 64,
-          "tr": "Lo yachalif ha’El v’lo yamir dato, l’olamim l’zulato.",
-          "type": "stanza"
-        },
-        {
-          "bare": "צופה ויודע סתרינו, מביט לסוף דבר בקדמותו.",
-          "folio": 61,
-          "he": "צוֹפֶה וְיוֹדֵעַ סְתָרֵינוּ, מַבִּיט לְסוֹף דָּבָר בְּקַדְמוּתוֹ.",
-          "phys": 64,
-          "tr": "Tzofeh v’yode’a s’tareinu, mabit l’sof davar b’kadmuto.",
-          "type": "stanza"
-        },
-        {
-          "bare": "גומל לאיש חסד כמפעלו, נותן לרשע רע כרשעתו.",
-          "folio": 61,
-          "he": "גּוֹמֵל לְאִישׁ חֶסֶד כְּמִפְעָלוֹ, נוֹתֵן לְרָשָׁע רַע כְּרִשְׁעָתוֹ.",
-          "phys": 64,
-          "tr": "Gomel l’ish chesed k’mif’alo, noten l’rasha ra k’rish’ato.",
-          "type": "stanza"
-        },
-        {
-          "bare": "ישלח לקץ הימין משיחנו, לפדות מחכי קץ ישועתו.",
-          "folio": 61,
-          "he": "יִשְׁלַח לְקֵץ הַיָּמִין מְשִׁיחֵנוּ, לִפְדּוֹת מְחַכֵּי קֵץ יְשׁוּעָתוֹ.",
-          "phys": 64,
-          "tr": "Yishlach l’ketz hayamin m’shicheinu, lifdot m’chakei ketz y’shu’ato.",
-          "type": "stanza"
-        },
-        {
-          "bare": "מתים יחיה אל ברב חסדו, ברוך עדי עד שם תהלתו.",
-          "folio": 61,
-          "he": "מֵתִים יְחַיֶּה אֵל בְּרֹב חַסְדּוֹ, בָּרוּךְ עֲדֵי עַד שֵׁם תְּהִלָּתוֹ.",
-          "phys": 64,
-          "tr": "Meitim y’chayeh El b’rov chasdo, baruch adei ad shem t’hilato.",
-          "type": "chatimah"
-        },
-        {
-          "en": "Great is the living God, worthy of praise, beyond the reach of time. One, and there is no oneness like Yours: hidden, and endless in Your unity.",
-          "folio": 62,
-          "phys": 65,
-          "type": "english"
-        },
-        {
-          "en": "You have no bodily form and are not a body; nothing can measure Your holiness. Before all that was created, first, with no beginning to Your beginning.",
-          "folio": 62,
-          "phys": 65,
-          "type": "english"
-        },
-        {
-          "en": "You are Sovereign of the world, showing every creature Your greatness and Your reign. You poured out the gift of prophecy upon the people of Your treasure and Your splendor.",
-          "folio": 62,
-          "phys": 65,
-          "type": "english"
-        },
-        {
-          "en": "None arose in Israel like Moses again, a prophet who beheld Your very likeness. A Torah of truth You gave Your people, through Your prophet, the trusted one of Your house.",
-          "folio": 62,
-          "phys": 65,
-          "type": "english"
-        },
-        {
-          "en": "God will never exchange or alter that teaching for any other. You watch and know our secrets, seeing the end of a thing in its beginning.",
-          "folio": 62,
-          "phys": 65,
-          "type": "english"
-        },
-        {
-          "en": "Kindness answers the one who acts with kindness, and harm returns to the one who does harm.",
-          "folio": 62,
-          "phys": 65,
-          "type": "english"
-        },
-        {
-          "en": "At the end of days a world redeemed will come, for those who wait for Your deliverance.",
-          "folio": 62,
-          "phys": 65,
-          "type": "english"
-        },
-        {
-          "en": "God gives life to all / revives the dead, in the fullness of divine love; blessed forever is the Name of that praise.",
-          "folio": 62,
-          "footnote": [
-            {
-              "em": [
-                {
-                  "t": "Yigdal"
-                }
-              ]
-            },
-            {
-              "t": " "
-            },
-            {
-              "t": "sets the Rambam’s thirteen principles of faith"
-            },
-            {
-              "t": " "
-            },
-            {
-              "t": "(Maimonides, Commentary on the Mishnah, Sanhedrin 10"
-            },
-            {
-              "t": ":"
-            },
-            {
-              "t": "1) as a poem, one line for each. It is attributed to Daniel ben Judah of Rome, in the fourteenth century."
-            }
-          ],
-          "phys": 65,
-          "type": "english"
-        }
-      ],
-      "caption": "A closing song: Maimonides’ thirteen principles of faith.",
-      "folios": [
-        61,
-        62
-      ],
-      "group": null,
-      "id": "concluding.yigdal@shabbat-maariv",
-      "name": "Yigdal",
-      "section": 3
-    },
-    {
-      "blocks": [
-        {
-          "folio": 63,
-          "phys": 66,
           "text": [
             {
               "t": "In synagogue Kiddush is said here; at home, before the meal. Genesis 1"
@@ -5693,18 +4914,18 @@
         },
         {
           "bare": "ויהיערב ויהיבקר יום הששי",
-          "folio": 63,
+          "folio": 53,
           "he": "וַֽיְהִי־עֶ֥רֶב וַֽיְהִי־בֹ֖קֶר י֥וֹם הַשִּׁשִּֽׁי׃",
           "label": "At home, begin here",
-          "phys": 66,
+          "phys": 56,
           "tr": "Vay’hi erev vay’hi voker, yom hashishi.",
           "type": "trope",
           "verse": "At home, begin here"
         },
         {
           "en": "And there was evening, and there was morning: the sixth day.",
-          "folio": 63,
-          "phys": 66,
+          "folio": 53,
+          "phys": 56,
           "translates": [
             1
           ],
@@ -5712,33 +4933,33 @@
         },
         {
           "bare": "ויכלו השמים והארץ וכלצבאם",
-          "folio": 63,
+          "folio": 53,
           "he": "וַיְכֻלּ֛וּ הַשָּׁמַ֥יִם וְהָאָ֖רֶץ וְכׇל־צְבָאָֽם׃",
           "label": "Vayechulu",
-          "phys": 66,
+          "phys": 56,
           "tr": "Vay’chulu hashamayim v’ha’aretz v’chol tz’va’am.",
           "type": "trope",
           "verse": "Vayechulu"
         },
         {
           "bare": "ויכל אלהים ביום השביעי מלאכתו אשר עשה וישבת ביום השביעי מכלמלאכתו אשר עשה",
-          "folio": 63,
+          "folio": 53,
           "he": "וַיְכַ֤ל אֱלֹהִים֙ בַּיּ֣וֹם הַשְּׁבִיעִ֔י מְלַאכְתּ֖וֹ אֲשֶׁ֣ר עָשָׂ֑ה וַיִּשְׁבֹּת֙ בַּיּ֣וֹם הַשְּׁבִיעִ֔י מִכׇּל־מְלַאכְתּ֖וֹ אֲשֶׁ֥ר עָשָֽׂה׃",
-          "phys": 66,
+          "phys": 56,
           "tr": "Vay’chal Elohim bayom hash’vi’i m’lachto asher asa, vayishbot bayom hash’vi’i mikol m’lachto asher asa.",
           "type": "trope"
         },
         {
           "bare": "ויברך אלהים אתיום השביעי ויקדש אתו כי בו שבת מכלמלאכתו אשרברא אלהים לעשות",
-          "folio": 63,
+          "folio": 53,
           "he": "וַיְבָ֤רֶךְ אֱלֹהִים֙ אֶת־י֣וֹם הַשְּׁבִיעִ֔י וַיְקַדֵּ֖שׁ אֹת֑וֹ כִּ֣י ב֤וֹ שָׁבַת֙ מִכׇּל־מְלַאכְתּ֔וֹ אֲשֶׁר־בָּרָ֥א אֱלֹהִ֖ים לַעֲשֽׂוֹת׃",
-          "phys": 66,
+          "phys": 56,
           "tr": "Vay’varech Elohim et yom hash’vi’i vay’kadesh oto, ki vo shavat mikol m’lachto asher bara Elohim la’asot.",
           "type": "trope"
         },
         {
           "en": "The heavens and the earth were finished, and all their vast array. On the seventh day God completed the work that had been made, and rested on the seventh day from all the work. And God blessed the seventh day and made it holy, because on it God rested from all the work of creation.",
-          "folio": 63,
+          "folio": 53,
           "footnote": [
             {
               "t": "The Vayechulu verses are said three times on Friday night"
@@ -5798,10 +5019,22 @@
               "t": ":"
             },
             {
-              "t": "10)."
+              "t": "10). On the first nights of Pesach, Kiddush is traditionally said only at the Seder, not in synagogue"
+            },
+            {
+              "t": " "
+            },
+            {
+              "t": "(Orach Chayim 487"
+            },
+            {
+              "t": ":"
+            },
+            {
+              "t": "2)."
             }
           ],
-          "phys": 66,
+          "phys": 56,
           "translates": [
             3,
             4,
@@ -5810,11 +5043,11 @@
           "type": "english"
         },
         {
-          "folio": 63,
-          "phys": 66,
+          "folio": 53,
+          "phys": 56,
           "text": [
             {
-              "t": "On a festival, turn to p."
+              "t": "On a festival day, but not its intermediate days, turn to p."
             },
             {
               "t": " "
@@ -5833,18 +5066,18 @@
         },
         {
           "bare": "ברוך אתה יי אלהינו מלך העולם, בורא פרי הגפן.",
-          "folio": 63,
+          "folio": 53,
           "he": "בָּרוּךְ אַתָּה יְיָ אֱלֹהֵינוּ מֶלֶךְ הָעוֹלָם, בּוֹרֵא פְּרִי הַגָּפֶן.",
-          "label": "Blessing over the wine",
-          "phys": 66,
+          "label": "In synagogue, begin here",
+          "phys": 56,
           "tr": "Baruch ata Adonai, Eloheinu melech ha’olam, borei p’ri hagafen.",
           "type": "stanza",
-          "verse": "Blessing over the wine"
+          "verse": "In synagogue, begin here"
         },
         {
           "en": "Blessed are You, Eternal our God, Source of the universe, Creator of the fruit of the vine.",
-          "folio": 63,
-          "phys": 66,
+          "folio": 53,
+          "phys": 56,
           "translates": [
             8
           ],
@@ -5852,18 +5085,18 @@
         },
         {
           "bare": "ברוך אתה יי, אלהינו מלך העולם, אשר קדשנו במצותיו ורצה בנו, ושבת קדשו באהבה וברצון הנחילנו, זכרון למעשה בראשית.",
-          "folio": 64,
+          "folio": 54,
           "he": "בָּרוּךְ אַתָּה יְיָ, אֱלֹהֵינוּ מֶלֶךְ הָעוֹלָם, אֲשֶׁר קִדְּשָׁנוּ בְּמִצְוֹתָיו וְרָצָה בָנוּ, וְשַׁבַּת קָדְשׁוֹ בְּאַהֲבָה וּבְרָצוֹן הִנְחִילָנוּ, זִכָּרוֹן לְמַעֲשֵׂה בְרֵאשִׁית.",
           "label": "Sanctifying the day",
-          "phys": 67,
+          "phys": 57,
           "tr": "Baruch ata Adonai, Eloheinu melech ha’olam, asher kid’shanu b’mitzvotav v’ratza vanu, v’Shabbat kodsho b’ahava uvratzon hinchilanu, zikaron l’ma’aseh v’reshit.",
           "type": "stanza",
           "verse": "Sanctifying the day"
         },
         {
           "en": "Blessed are You, Eternal our God, Source of the universe: You have made us holy with Your mitzvot and taken delight in us. In love and favor You have given us Your holy Shabbat as an inheritance, a remembrance of the work of creation.",
-          "folio": 64,
-          "phys": 67,
+          "folio": 54,
+          "phys": 57,
           "translates": [
             10
           ],
@@ -5871,16 +5104,16 @@
         },
         {
           "bare": "כי הוא יום תחלה למקראי קדש, זכר ליציאת מצרים.",
-          "folio": 64,
+          "folio": 54,
           "he": "כִּי הוּא יוֹם תְּחִלָּה לְמִקְרָאֵי קֹדֶשׁ, זֵכֶר לִיצִיאַת מִצְרָיִם.",
-          "phys": 67,
+          "phys": 57,
           "tr": "Ki hu yom t’chila l’mikra’ei kodesh, zecher litzi’at Mitzrayim.",
           "type": "stanza"
         },
         {
           "en": "It is the first of our sacred days, a remembrance of the going-out from Egypt.",
-          "folio": 64,
-          "phys": 67,
+          "folio": 54,
+          "phys": 57,
           "translates": [
             12
           ],
@@ -5888,25 +5121,25 @@
         },
         {
           "bare": "כי בנו בחרת ואותנו קדשת מכל העמים, ושבת קדשך באהבה וברצון הנחלתנו.",
-          "folio": 64,
+          "folio": 54,
           "he": "כִּי בָנוּ בָחַרְתָּ וְאוֹתָנוּ קִדַּשְׁתָּ מִכָּל הָעַמִּים, וְשַׁבַּת קָדְשְׁךָ בְּאַהֲבָה וּבְרָצוֹן הִנְחַלְתָּנוּ.",
-          "phys": 67,
+          "phys": 57,
           "tr": "Ki vanu vacharta v’otanu kidashta mikol ha’amim, v’Shabbat kodsh’cha b’ahava uvratzon hinchaltanu.",
           "type": "stanza"
         },
         {
           "bare": "ברוך אתה יי, מקדש השבת.",
-          "folio": 64,
+          "folio": 54,
           "gold": true,
           "he": "בָּרוּךְ אַתָּה יְיָ, מְקַדֵּשׁ הַשַּׁבָּת.",
-          "phys": 67,
+          "phys": 57,
           "tr": "Baruch ata Adonai, m’kadesh haShabbat.",
           "type": "chatimah"
         },
         {
           "en": "You chose us from among all peoples and made us holy, and in love and favor You have given us Your holy Shabbat. Blessed are You, Eternal One, who makes Shabbat holy.",
-          "folio": 64,
-          "phys": 67,
+          "folio": 54,
+          "phys": 57,
           "translates": [
             14,
             15
@@ -5914,33 +5147,828 @@
           "type": "english"
         },
         {
+          "folio": 54,
+          "phys": 57,
+          "text": [
+            {
+              "t": "In synagogue we continue with Aleinu, p."
+            },
+            {
+              "t": " "
+            },
+            {
+              "t": "55"
+            },
+            {
+              "t": "."
+            }
+          ],
+          "type": "rubric"
+        },
+        {
           "bare": "ברוך אתה יי אלהינו מלך העולם, המוציא לחם מן הארץ.",
-          "folio": 64,
+          "folio": 54,
           "he": "בָּרוּךְ אַתָּה יְיָ אֱלֹהֵינוּ מֶלֶךְ הָעוֹלָם, הַמּוֹצִיא לֶחֶם מִן הָאָרֶץ.",
-          "label": "Blessing over the bread",
-          "phys": 67,
+          "label": "Blessing over the bread · at the table",
+          "phys": 57,
           "tr": "Baruch ata Adonai, Eloheinu melech ha’olam, hamotzi lechem min ha’aretz.",
           "type": "stanza",
-          "verse": "Blessing over the bread"
+          "verse": "Blessing over the bread · at the table"
         },
         {
           "en": "Blessed are You, Eternal our God, Source of the universe, who brings forth bread from the earth.",
-          "folio": 64,
-          "phys": 67,
+          "folio": 54,
+          "phys": 57,
           "translates": [
-            17
+            18
           ],
           "type": "english"
         }
       ],
       "caption": "The blessing over wine that declares Shabbat holy.",
       "folios": [
-        63,
-        64
+        53,
+        54
       ],
       "group": null,
       "id": "seasonal.kiddush@shabbat-maariv",
       "name": "Kiddush",
+      "section": 3
+    },
+    {
+      "blocks": [
+        {
+          "bare": "עלינו לשבח לאדון הכל לתת גדלה ליוצר בראשית שלא עשנו כגויי הארצות ולא שמנו כמשפחות האדמה שלא שם חלקנו כהם וגורלנו ככל המונם.",
+          "folio": 55,
+          "he": "עָלֵינוּ לְשַׁבֵּחַ לַאֲדוֹן הַכֹּל לָתֵת גְּדֻלָּה לְיוֹצֵר בְּרֵאשִׁית שֶׁלֹּא עָשָׂנוּ כְּגוֹיֵי הָאֲרָצוֹת וְלֹא שָׂמָנוּ כְּמִשְׁפְּחוֹת הָאֲדָמָה שֶׁלֹּא שָׂם חֶלְקֵנוּ כָּהֶם וְגוֹרָלֵנוּ כְּכָל הֲמוֹנָם.",
+          "phys": 58,
+          "tr": "Aleinu l’shabeach la’adon hakol, latet g’dula l’yotzer b’reshit, shelo asanu k’goyei ha’aratzot, v’lo samanu k’mishp’chot ha’adama; shelo sam chelkeinu kahem, v’goraleinu k’chol hamonam.",
+          "type": "stanza"
+        },
+        {
+          "bare": "ואנחנו כורעים ומשתחוים ומודים לפני מלך מלכי המלכים הקדוש ברוך הוא.",
+          "folio": 55,
+          "he": "וַאֲנַחְנוּ כּוֹרְעִים וּמִשְׁתַּחֲוִים וּמוֹדִים לִפְנֵי מֶלֶךְ מַלְכֵי הַמְּלָכִים הַקָּדוֹשׁ בָּרוּךְ הוּא.",
+          "phys": 58,
+          "tr": "Va’anachnu °kor’im umishtachavim umodim, lifnei melech malchei ham’lachim, haKadosh baruch hu.",
+          "type": "stanza"
+        },
+        {
+          "en": "It is upon us to praise the Source of all, and to declare the greatness of the One who formed creation: we who were not made like the nations of the lands, nor set like the families of the earth; whose portion is not theirs, whose lot is our own. And so we °bend, and bow, and give thanks before what is beyond every power, the Holy One of blessing.",
+          "folio": 55,
+          "footnote": [
+            {
+              "t": "The small circle"
+            },
+            {
+              "t": " "
+            },
+            {
+              "t": "(°) marks a customary bow."
+            },
+            {
+              "t": " "
+            },
+            {
+              "strong": [
+                {
+                  "t": "After Aleinu"
+                }
+              ]
+            },
+            {
+              "t": " "
+            },
+            {
+              "t": "we add Psalm"
+            },
+            {
+              "t": " 27 from Rosh Chodesh Elul through Sukkot"
+            },
+            {
+              "t": " "
+            },
+            {
+              "t": "(p."
+            },
+            {
+              "t": " "
+            },
+            {
+              "t": "75"
+            },
+            {
+              "t": ")."
+            }
+          ],
+          "phys": 58,
+          "translates": [
+            0,
+            1
+          ],
+          "type": "english"
+        },
+        {
+          "bare": "שהוא נוטה שמים ויוסד ארץ, ומושב יקרו בשמים ממעל, ושכינת עזו בגבהי מרומים. הוא אלהינו אין עוד, אמת מלכנו אפס זולתו, ככתוב בתורתו: וידעת היום והשבת אל לבבך, כי יי הוא האלהים בשמים ממעל ועל הארץ מתחת, אין עוד.",
+          "folio": 55,
+          "he": "שֶׁהוּא נוֹטֶה שָׁמַיִם וְיוֹסֵד אָרֶץ, וּמוֹשַׁב יְקָרוֹ בַּשָּׁמַיִם מִמַּעַל, וּשְׁכִינַת עֻזּוֹ בְּגָבְהֵי מְרוֹמִים. הוּא אֱלֹהֵינוּ אֵין עוֹד, אֱמֶת מַלְכֵּנוּ אֶפֶס זוּלָתוֹ, כַּכָּתוּב בְּתוֹרָתוֹ: וְיָדַעְתָּ הַיּוֹם וַהֲשֵׁבֹתָ אֶל לְבָבֶךָ, כִּי יְיָ הוּא הָאֱלֹהִים בַּשָּׁמַיִם מִמַּעַל וְעַל הָאָרֶץ מִתָּחַת, אֵין עוֹד.",
+          "phys": 58,
+          "tr": "Shehu noteh shamayim v’yosed aretz, umoshav y’karo bashamayim mima’al, ushchinat uzo b’govhei m’romim. Hu Eloheinu ein od, emet malkeinu efes zulato, kakatuv b’torato: v’yada’ta hayom vahashevota el l’vavecha, ki Adonai hu ha’Elohim bashamayim mima’al v’al ha’aretz mitachat, ein od.",
+          "type": "stanza"
+        },
+        {
+          "en": "The heavens stretched wide, the earth set on its foundations, glory and strength filling the highest heights: this is our God; there is no other. As it is written in the Torah: Know this day and take it to heart, that the Eternal is God in the heavens above and on the earth below; there is no other.",
+          "folio": 55,
+          "phys": 58,
+          "translates": [
+            3
+          ],
+          "type": "english"
+        },
+        {
+          "bare": "על כן נקוה לך יי אלהינו, לראות מהרה בתפארת עזך, להעביר גלולים מן הארץ, והאלילים כרות יכרתון, לתקן עולם במלכות שדי. וכל בני בשר יקראו בשמך, להפנות אליך כל רשעי ארץ.",
+          "folio": 56,
+          "he": "עַל כֵּן נְקַוֶּה לְךָ יְיָ אֱלֹהֵינוּ, לִרְאוֹת מְהֵרָה בְּתִפְאֶרֶת עֻזֶּךָ, לְהַעֲבִיר גִּלּוּלִים מִן הָאָרֶץ, וְהָאֱלִילִים כָּרוֹת יִכָּרֵתוּן, לְתַקֵּן עוֹלָם בְּמַלְכוּת שַׁדַּי. וְכָל בְּנֵי בָשָׂר יִקְרְאוּ בִשְׁמֶךָ, לְהַפְנוֹת אֵלֶיךָ כָּל רִשְׁעֵי אָרֶץ.",
+          "phys": 59,
+          "tr": "Al ken n’kaveh l’cha Adonai Eloheinu, lir’ot m’hera b’tif’eret uzecha, l’ha’avir gilulim min ha’aretz, v’ha’elilim karot yikaretun, l’taken olam b’malchut Shaddai. V’chol b’nei vasar yikr’u vishmecha, l’hafnot eilecha kol rish’ei aretz.",
+          "type": "stanza"
+        },
+        {
+          "bare": "יכירו וידעו כל יושבי תבל, כי לך תכרע כל ברך, תשבע כל לשון. לפניך יי אלהינו יכרעו ויפלו, ולכבוד שמך יקר יתנו, ויקבלו כלם את על מלכותך, ותמלך עליהם מהרה לעולם ועד. כי המלכות שלך היא, ולעולמי עד תמלוך בכבוד, ככתוב בתורתך: יי ימלך לעלם ועד.",
+          "folio": 56,
+          "he": "יַכִּירוּ וְיֵדְעוּ כָּל יוֹשְׁבֵי תֵבֵל, כִּי לְךָ תִכְרַע כָּל בֶּרֶךְ, תִּשָּׁבַע כָּל לָשׁוֹן. לְפָנֶיךָ יְיָ אֱלֹהֵינוּ יִכְרְעוּ וְיִפֹּלוּ, וְלִכְבוֹד שִׁמְךָ יְקָר יִתֵּנוּ, וִיקַבְּלוּ כֻלָּם אֶת עֹל מַלְכוּתֶךָ, וְתִמְלֹךְ עֲלֵיהֶם מְהֵרָה לְעוֹלָם וָעֶד. כִּי הַמַּלְכוּת שֶׁלְּךָ הִיא, וּלְעוֹלְמֵי עַד תִּמְלוֹךְ בְּכָבוֹד, כַּכָּתוּב בְּתוֹרָתֶךָ: יְיָ יִמְלֹךְ לְעֹלָם וָעֶד.",
+          "phys": 59,
+          "tr": "Yakiru v’yed’u kol yosh’vei tevel, ki l’cha tichra kol berech, tishava kol lashon. L’fanecha Adonai Eloheinu yichr’u v’yipolu, v’lichvod shimcha y’kar yitenu, vikab’lu chulam et ol malchutecha, v’timloch aleihem m’hera l’olam va’ed. Ki hamalchut shel’cha hi, ul’olmei ad timloch b’chavod, kakatuv b’toratecha: Adonai yimloch l’olam va’ed.",
+          "type": "stanza"
+        },
+        {
+          "bare": "ונאמר: והיה יי למלך על כל הארץ,",
+          "folio": 56,
+          "gold": true,
+          "he": "וְנֶאֱמַר: וְהָיָה יְיָ לְמֶלֶךְ עַל כָּל הָאָרֶץ,",
+          "phys": 59,
+          "tr": "V’ne’emar: v’haya Adonai l’melech al kol ha’aretz,",
+          "type": "chatimah"
+        },
+        {
+          "bare": "ביום ההוא יהיה יי אחד ושמו אחד.",
+          "folio": 56,
+          "gold": true,
+          "he": "בַּיּוֹם הַהוּא יִהְיֶה יְיָ אֶחָד וּשְׁמוֹ אֶחָד.",
+          "phys": 59,
+          "tr": "bayom hahu yihyeh Adonai echad ushmo echad.",
+          "type": "chatimah"
+        },
+        {
+          "en": "And so we hope in You, Eternal our God: soon to see the splendor of Your strength, when every idol and false god is swept from the earth, and the world is repaired under the reign of Shaddai. All who live will call on Your Name, and earth’s wrongdoers will turn back to You. Let the world come to know that every knee bends and every tongue swears true before You. Before You, Eternal our God, may all bow low, honor Your Name, and take on together the obligations of Your covenant, soon and always. All is Yours, and forever You endure in glory, as it is written in Your Torah: The Eternal will reign forever and ever. And it is said: the Eternal shall be sovereign over all the earth; on that day the Eternal shall be One, and the Name One.",
+          "folio": 56,
+          "footnote": [
+            {
+              "t": "The line the censors struck,"
+            },
+            {
+              "t": " "
+            },
+            {
+              "em": [
+                {
+                  "t": "shehem mishtachavim l’hevel varik"
+                }
+              ]
+            },
+            {
+              "t": ","
+            },
+            {
+              "t": " "
+            },
+            {
+              "t": "“for they bow to emptiness and void,” is not printed here."
+            }
+          ],
+          "phys": 59,
+          "translates": [
+            5,
+            6,
+            7,
+            8
+          ],
+          "type": "english"
+        }
+      ],
+      "caption": "A closing prayer: the hope for a repaired world.",
+      "folios": [
+        55,
+        56
+      ],
+      "group": null,
+      "id": "concluding.aleinu@shabbat-maariv",
+      "name": "Aleinu",
+      "section": 3
+    },
+    {
+      "blocks": [
+        {
+          "bare": "יתגדל ויתקדש שמה רבא. אמן. בעלמא דיברא כרעותה וימליך מלכותה בחייכון וביומיכון ובחיי דכלבית ישראל בעגלא ובזמן קריב ואמרו אמן.",
+          "folio": 57,
+          "he": "יִתְגַּדַּל וְיִתְקַדַּשׁ שְׁמֵהּ רַבָּא. אָמֵן. בְּעָלְמָא דִּי־בְרָא כִרְעוּתֵהּ וְיַמְלִיךְ מַלְכוּתֵהּ בְּחַיֵּיכוֹן וּבְיוֹמֵיכוֹן וּבְחַיֵּי דְכָל־בֵּית יִשְׂרָאֵל בַּעֲגָלָא וּבִזְמַן קָרִיב וְאִמְרוּ אָמֵן.",
+          "label": "Mourners",
+          "phys": 60,
+          "tr": "Yitgadal v’yitkadash sh’meh raba. Amen. B’alma di v’ra chir’uteh, v’yamlich malchuteh b’chayeichon uvyomeichon uvchayei d’chol beit Yisra’el, ba’agala uvizman kariv, v’imru: Amen.",
+          "type": "stanza",
+          "verse": "Mourners"
+        },
+        {
+          "bare": "יהא שמה רבא מברך לעלם ולעלמי עלמיא.",
+          "folio": 57,
+          "he": "יְהֵא שְׁמֵהּ רַבָּא מְבָרַךְ לְעָלַם וּלְעָלְמֵי עָלְמַיָּא.",
+          "label": "All",
+          "phys": 60,
+          "tr": "Y’he sh’meh raba m’varach l’alam ul’almei almaya.",
+          "type": "stanza",
+          "verse": "All"
+        },
+        {
+          "bare": "יתברך וישתבח ויתפאר ויתרומם ויתנשא ויתהדר ויתעלה ויתהלל שמה דקודשא בריך הוא לעלא מןכלברכתא ושירתא תשבחתא ונחמתא דאמירן בעלמא ואמרו אמן.",
+          "folio": 57,
+          "footnote": [
+            {
+              "t": "From Rosh Hashanah through Yom Kippur, say"
+            },
+            {
+              "t": " "
+            },
+            {
+              "em": [
+                {
+                  "t": "l’eila ul’eila mikol"
+                }
+              ]
+            },
+            {
+              "t": ","
+            },
+            {
+              "t": " "
+            },
+            {
+              "t": "לְעֵלָּא וּלְעֵלָּא מִכָּל"
+            },
+            {
+              "t": ","
+            },
+            {
+              "t": " "
+            },
+            {
+              "t": "“far, far beyond.”"
+            }
+          ],
+          "he": "יִתְבָּרַךְ וְיִשְׁתַּבַּח וְיִתְפָּאַר וְיִתְרוֹמַם וְיִתְנַשֵּׂא וְיִתְהַדָּר וְיִתְעַלֶּה וְיִתְהַלָּל שְׁמֵהּ דְקוּדְשָׁא בְּרִיךְ הוּא לְעֵלָּא מִן־כָּל־בִּרְכָתָא וְשִׁירָתָא תֻּשְׁבְּחָתָא וְנֶחָמָתָא דַּאֲמִירָן בְּעָלְמָא וְאִמְרוּ אָמֵן.",
+          "label": "Mourners",
+          "phys": 60,
+          "tr": "Yitbarach v’yishtabach v’yitpa’ar v’yitromam v’yitnase v’yit’hadar v’yit’aleh v’yit’halal sh’meh d’kudsha b’rich hu, l’eila min kol birchata v’shirata, tushb’chata v’nechamata da’amiran b’alma, v’imru: Amen.",
+          "type": "stanza",
+          "verse": "Mourners"
+        },
+        {
+          "bare": "יהא שלמא רבא מן שמיא, וחיים עלינו ועל כל ישראל, ואמרו אמן.",
+          "folio": 58,
+          "he": "יְהֵא שְׁלָמָא רַבָּא מִן שְׁמַיָּא, וְחַיִּים עָלֵינוּ וְעַל כָּל יִשְׂרָאֵל, וְאִמְרוּ אָמֵן.",
+          "label": "Mourners",
+          "phys": 61,
+          "tr": "Y’he sh’lama raba min sh’maya, v’chayim aleinu v’al kol Yisra’el, v’imru: Amen.",
+          "type": "stanza",
+          "verse": "Mourners"
+        },
+        {
+          "bare": "עושה שלום במרומיו, הוא יעשה שלום עלינו, ועל כל ישראל, ועל כל יושבי תבל, ואמרו אמן.",
+          "folio": 58,
+          "footnote": [
+            {
+              "t": "From Rosh Hashanah through Yom Kippur, say"
+            },
+            {
+              "t": " "
+            },
+            {
+              "em": [
+                {
+                  "t": "Oseh haShalom"
+                }
+              ]
+            },
+            {
+              "t": ","
+            },
+            {
+              "t": " "
+            },
+            {
+              "t": "עוֹשֶׂה הַשָּׁלוֹם"
+            },
+            {
+              "t": ","
+            },
+            {
+              "t": " "
+            },
+            {
+              "t": "“who makes the peace.”"
+            }
+          ],
+          "he": "עוֹשֶׂה שָׁלוֹם בִּמְרוֹמָיו, הוּא יַעֲשֶׂה שָׁלוֹם עָלֵינוּ, וְעַל כָּל יִשְׂרָאֵל, וְעַל כָּל יוֹשְׁבֵי תֵבֵל, וְאִמְרוּ אָמֵן.",
+          "phys": 61,
+          "tr": "°Oseh shalom bimromav, hu ya’aseh shalom aleinu, v’al kol Yisra’el, v’al kol yosh’vei tevel, v’imru: Amen.",
+          "type": "stanza"
+        },
+        {
+          "en": "May the great Name be made great and holy in the world that was created by divine will. May a world made whole take hold in your lifetime and in your days and in the life of all the house of Israel, swiftly and soon, and say: Amen.",
+          "folio": 58,
+          "phys": 61,
+          "translates": [
+            0
+          ],
+          "type": "english"
+        },
+        {
+          "en": "May the great Name be blessed forever and to all eternity. Blessed and praised, glorified and exalted, raised and honored, uplifted and celebrated be the Name of the Holy One of blessing, far beyond any blessing or song, any praise or consolation that can be spoken in the world, and say: Amen.",
+          "folio": 58,
+          "phys": 61,
+          "translates": [
+            1,
+            2
+          ],
+          "type": "english"
+        },
+        {
+          "en": "May great peace from heaven, and life, be upon us and upon all Israel, and say: Amen. °May the One who makes peace in the high places make peace for us, for all Israel, and for all who dwell on earth, and say: Amen.",
+          "folio": 58,
+          "footnote": [
+            {
+              "t": "The Kaddish does not mention death. It is a prayer of praise, in Aramaic, the everyday language of those who first said it"
+            },
+            {
+              "t": " "
+            },
+            {
+              "t": "(Tosafot on Berakhot 3a). This book adds"
+            },
+            {
+              "t": " "
+            },
+            {
+              "em": [
+                {
+                  "t": "v’al kol yosh’vei tevel"
+                }
+              ]
+            },
+            {
+              "t": ","
+            },
+            {
+              "t": " "
+            },
+            {
+              "t": "“and upon all who dwell on earth,” to its closing prayer for peace."
+            }
+          ],
+          "phys": 61,
+          "translates": [
+            3,
+            4
+          ],
+          "type": "english"
+        }
+      ],
+      "caption": "A prayer of praise, said by those in mourning.",
+      "folios": [
+        57,
+        58
+      ],
+      "group": null,
+      "id": "concluding.mourners-kaddish@shabbat-maariv",
+      "name": "Mourner’s Kaddish",
+      "section": 3
+    },
+    {
+      "blocks": [
+        {
+          "folio": 59,
+          "phys": 62,
+          "text": [
+            {
+              "t": "In many homes on Friday night, parents rest their hands on their children’s heads and say these words."
+            }
+          ],
+          "type": "rubric"
+        },
+        {
+          "bare": "ישמך/ישימך אלהים כשרה רבקה לאה רחל בלהה וזלפה, כאפרים וכמנשה.",
+          "folio": 59,
+          "he": "יְשִׂמְךָ/יְשִׂימֵךְ אֱלֹהִים כְּשָׂרָה רִבְקָה לֵאָה רָחֵל בִּלְהָה וְזִלְפָּה, כְּאֶפְרַיִם וְכִמְנַשֶּׁה.",
+          "phys": 62,
+          "tr": "Y’simcha/Y’simech Elohim k’Sara, Rivka, Le’a, Rachel, Bilha v’Zilpa, k’Efrayim v’chiM’nashe.",
+          "type": "stanza"
+        },
+        {
+          "en": "May God make you like Sarah, Rebecca, Leah, Rachel, Bilhah and Zilpah, like Ephraim and Manasseh.",
+          "folio": 59,
+          "phys": 62,
+          "translates": [
+            1
+          ],
+          "type": "english"
+        },
+        {
+          "bare": "יברכך יי וישמרך",
+          "folio": 59,
+          "gold": true,
+          "he": "יְבָרֶכְךָ֥ יְיָ֖ וְיִשְׁמְרֶֽךָ׃",
+          "phys": 62,
+          "tr": "Y’varech’cha Adonai v’yishm’recha.",
+          "type": "trope"
+        },
+        {
+          "bare": "יאר יי  פניו אליך ויחנך",
+          "folio": 59,
+          "gold": true,
+          "he": "יָאֵ֨ר יְיָ֧ ׀ פָּנָ֛יו אֵלֶ֖יךָ וִֽיחֻנֶּֽךָּ׃",
+          "phys": 62,
+          "tr": "Ya’er Adonai panav eilecha vichuneka.",
+          "type": "trope"
+        },
+        {
+          "bare": "ישא יי  פניו אליך וישם לך שלום",
+          "folio": 59,
+          "gold": true,
+          "he": "יִשָּׂ֨א יְיָ֤ ׀ פָּנָיו֙ אֵלֶ֔יךָ וְיָשֵׂ֥ם לְךָ֖ שָׁלֽוֹם׃",
+          "phys": 62,
+          "tr": "Yisa Adonai panav eilecha v’yasem l’cha shalom.",
+          "type": "trope"
+        },
+        {
+          "en": "May the Eternal bless you and keep you.\nMay the Holy One’s face shine upon you and be gracious to you.\nMay HaShem’s face turn toward you and grant you peace.",
+          "folio": 59,
+          "footnote": [
+            {
+              "t": "These words are Numbers 6"
+            },
+            {
+              "t": ":"
+            },
+            {
+              "t": "24–26. For most of Jewish history the kohanim, the priests, said them over the people, as Aaron and his sons were commanded"
+            },
+            {
+              "t": " "
+            },
+            {
+              "t": "(Numbers 6"
+            },
+            {
+              "t": ":"
+            },
+            {
+              "t": "23). In many traditional communities they still do."
+            }
+          ],
+          "phys": 62,
+          "translates": [
+            3,
+            4,
+            5
+          ],
+          "type": "english"
+        },
+        {
+          "folio": 60,
+          "phys": 63,
+          "text": [
+            {
+              "t": "In 1979, in a burial cave at Ketef Hinnom outside the walls of Jerusalem’s Old City, archaeologists found two tiny silver scrolls, rolled tight to be worn as amulets. Some twenty-six centuries later, we still bless one another with words found on that silver."
+            }
+          ],
+          "type": "rubric"
+        }
+      ],
+      "caption": "The blessing of the priests, from the Torah.",
+      "folios": [
+        59,
+        60
+      ],
+      "group": null,
+      "id": "concluding.priestly-blessing@shabbat-maariv",
+      "name": "Birkat Kohanim",
+      "section": 3
+    },
+    {
+      "blocks": [
+        {
+          "bare": "אדון עולם אשר מלך, בטרם כל יציר נברא. לעת נעשה בחפצו כל, אזי מלך שמו נקרא.",
+          "folio": 61,
+          "he": "אֲדוֹן עוֹלָם אֲשֶׁר מָלַךְ, בְּטֶרֶם כָּל יְצִיר נִבְרָא. לְעֵת נַעֲשָׂה בְחֶפְצוֹ כֹּל, אֲזַי מֶלֶךְ שְׁמוֹ נִקְרָא.",
+          "phys": 64,
+          "tr": "Adon olam asher malach, b’terem kol y’tzir nivra. L’et na’asa v’cheftzo kol, azai melech sh’mo nikra.",
+          "type": "stanza"
+        },
+        {
+          "bare": "ואחרי ככלות הכל, לבדו ימלך נורא. והוא היה והוא הוה, והוא יהיה בתפארה.",
+          "folio": 61,
+          "he": "וְאַחֲרֵי כִּכְלוֹת הַכֹּל, לְבַדּוֹ יִמְלֹךְ נוֹרָא. וְהוּא הָיָה וְהוּא הֹוֶה, וְהוּא יִהְיֶה בְּתִפְאָרָה.",
+          "phys": 64,
+          "tr": "V’acharei kichlot hakol, l’vado yimloch nora. V’hu haya v’hu hoveh, v’hu yihyeh b’tif’ara.",
+          "type": "stanza"
+        },
+        {
+          "bare": "והוא אחד ואין שני, להמשיל לו להחבירה. בלי ראשית בלי תכלית, ולו העז והמשרה.",
+          "folio": 61,
+          "he": "וְהוּא אֶחָד וְאֵין שֵׁנִי, לְהַמְשִׁיל לוֹ לְהַחְבִּירָה. בְּלִי רֵאשִׁית בְּלִי תַכְלִית, וְלוֹ הָעֹז וְהַמִּשְׂרָה.",
+          "phys": 64,
+          "tr": "V’hu echad v’ein sheni, l’hamshil lo l’hachbira. B’li reshit b’li tachlit, v’lo ha’oz v’hamisra.",
+          "type": "stanza"
+        },
+        {
+          "bare": "והוא אלי וחי גואלי, וצור חבלי בעת צרה. והוא נסי ומנוס לי, מנת כוסי ביום אקרא.",
+          "folio": 61,
+          "he": "וְהוּא אֵלִי וְחַי גּוֹאֲלִי, וְצוּר חֶבְלִי בְּעֵת צָרָה. וְהוּא נִסִּי וּמָנוֹס לִי, מְנָת כּוֹסִי בְּיוֹם אֶקְרָא.",
+          "phys": 64,
+          "tr": "V’hu Eli v’chai go’ali, v’tzur chevli b’et tzara. V’hu nisi umanos li, m’nat kosi b’yom ekra.",
+          "type": "stanza"
+        },
+        {
+          "bare": "בידו אפקיד רוחי, בעת אישן ואעירה. ועם רוחי גויתי, יי לי ולא אירא.",
+          "folio": 61,
+          "he": "בְּיָדוֹ אַפְקִיד רוּחִי, בְּעֵת אִישַׁן וְאָעִירָה. וְעִם רוּחִי גְּוִיָּתִי, יְיָ לִי וְלֹא אִירָא.",
+          "phys": 64,
+          "tr": "B’yado afkid ruchi, b’et ishan v’a’ira. V’im ruchi g’viyati, Adonai li v’lo ira.",
+          "type": "chatimah"
+        },
+        {
+          "en": "Eternal One of all, who was before any form was created; when all was made by Your will, then was Your Name made known. And after all has ceased to be, You alone endure, beyond all awe. You were, You are, You will be in glory.",
+          "folio": 62,
+          "phys": 65,
+          "translates": [
+            0,
+            1
+          ],
+          "type": "english"
+        },
+        {
+          "en": "You are One; there is no second to compare or set beside You. Without beginning, without end: Yours is the strength, and Yours all that is. You are my God, my living Redeemer, my Rock in time of trouble; my banner, my refuge, the portion of my cup on the day I call.",
+          "folio": 62,
+          "phys": 65,
+          "translates": [
+            2,
+            3
+          ],
+          "type": "english"
+        },
+        {
+          "en": "Into Your hand I entrust my spirit, when I sleep and when I wake; and with my spirit, my body too. The Eternal is with me; I will not fear.",
+          "folio": 62,
+          "footnote": [
+            {
+              "em": [
+                {
+                  "t": "Adon Olam"
+                }
+              ]
+            },
+            {
+              "t": " "
+            },
+            {
+              "t": "is sung to many melodies. It is often credited to Solomon ibn Gabirol of eleventh-century Spain, but its author is unknown."
+            }
+          ],
+          "phys": 65,
+          "translates": [
+            4
+          ],
+          "type": "english"
+        },
+        {
+          "folio": 62,
+          "phys": 65,
+          "text": [
+            {
+              "t": "The last stanza echoes Psalm 31"
+            },
+            {
+              "t": ":"
+            },
+            {
+              "t": " "
+            },
+            {
+              "t": "“Into Your hand I entrust my spirit.” The Talmud names that verse as one to say before sleep."
+            }
+          ],
+          "type": "rubric"
+        }
+      ],
+      "caption": "A closing song of trust.",
+      "folios": [
+        61,
+        62
+      ],
+      "group": null,
+      "id": "concluding.adon-olam@shabbat-maariv",
+      "name": "Adon Olam",
+      "section": 3
+    },
+    {
+      "blocks": [
+        {
+          "bare": "יגדל אלהים חי וישתבח, נמצא ואין עת אל מציאותו.",
+          "folio": 63,
+          "he": "יִגְדַּל אֱלֹהִים חַי וְיִשְׁתַּבַּח, נִמְצָא וְאֵין עֵת אֶל מְצִיאוּתוֹ.",
+          "phys": 66,
+          "tr": "Yigdal Elohim chai v’yishtabach, nimtza v’ein et el m’tzi’uto.",
+          "type": "stanza"
+        },
+        {
+          "bare": "אחד ואין יחיד כיחודו, נעלם וגם אין סוף לאחדותו.",
+          "folio": 63,
+          "he": "אֶחָד וְאֵין יָחִיד כְּיִחוּדוֹ, נֶעְלָם וְגַם אֵין סוֹף לְאַחְדוּתוֹ.",
+          "phys": 66,
+          "tr": "Echad v’ein yachid k’yichudo, ne’elam v’gam ein sof l’achduto.",
+          "type": "stanza"
+        },
+        {
+          "bare": "אין לו דמות הגוף ואינו גוף, לא נערך אליו קדשתו.",
+          "folio": 63,
+          "he": "אֵין לוֹ דְמוּת הַגּוּף וְאֵינוֹ גוּף, לֹא נַעֲרֹךְ אֵלָיו קְדֻשָּׁתוֹ.",
+          "phys": 66,
+          "tr": "Ein lo d’mut haguf v’eino guf, lo na’aroch elav k’dushato.",
+          "type": "stanza"
+        },
+        {
+          "bare": "קדמון לכל דבר אשר נברא, ראשון ואין ראשית לראשיתו.",
+          "folio": 63,
+          "he": "קַדְמוֹן לְכָל דָּבָר אֲשֶׁר נִבְרָא, רִאשׁוֹן וְאֵין רֵאשִׁית לְרֵאשִׁיתוֹ.",
+          "phys": 66,
+          "tr": "Kadmon l’chol davar asher nivra, rishon v’ein reshit l’reshito.",
+          "type": "stanza"
+        },
+        {
+          "bare": "הנו אדון עולם לכל נוצר, יורה גדלתו ומלכותו.",
+          "folio": 63,
+          "he": "הִנּוֹ אֲדוֹן עוֹלָם לְכָל נוֹצָר, יוֹרֶה גְדֻלָּתוֹ וּמַלְכוּתוֹ.",
+          "phys": 66,
+          "tr": "Hino adon olam l’chol notzar, yoreh g’dulato umalchuto.",
+          "type": "stanza"
+        },
+        {
+          "bare": "שפע נבואתו נתנו, אל אנשי סגלתו ותפארתו.",
+          "folio": 63,
+          "he": "שֶׁפַע נְבוּאָתוֹ נְתָנוֹ, אֶל אַנְשֵׁי סְגֻלָּתוֹ וְתִפְאַרְתּוֹ.",
+          "phys": 66,
+          "tr": "Shefa n’vu’ato n’tano, el anshei s’gulato v’tif’arto.",
+          "type": "stanza"
+        },
+        {
+          "bare": "לא קם בישראל כמשה עוד, נביא ומביט את תמונתו.",
+          "folio": 63,
+          "he": "לֹא קָם בְּיִשְׂרָאֵל כְּמֹשֶׁה עוֹד, נָבִיא וּמַבִּיט אֶת תְּמוּנָתוֹ.",
+          "phys": 66,
+          "tr": "Lo kam b’Yisra’el k’Moshe od, navi umabit et t’munato.",
+          "type": "stanza"
+        },
+        {
+          "bare": "תורת אמת נתן לעמו אל, על יד נביאו נאמן ביתו.",
+          "folio": 63,
+          "he": "תּוֹרַת אֱמֶת נָתַן לְעַמּוֹ אֵל, עַל יַד נְבִיאוֹ נֶאֱמַן בֵּיתוֹ.",
+          "phys": 66,
+          "tr": "Torat emet natan l’amo El, al yad n’vi’o ne’eman beito.",
+          "type": "stanza"
+        },
+        {
+          "bare": "לא יחליף האל ולא ימיר דתו, לעולמים לזולתו.",
+          "folio": 63,
+          "he": "לֹא יַחֲלִיף הָאֵל וְלֹא יָמִיר דָּתוֹ, לְעוֹלָמִים לְזוּלָתוֹ.",
+          "phys": 66,
+          "tr": "Lo yachalif ha’El v’lo yamir dato, l’olamim l’zulato.",
+          "type": "stanza"
+        },
+        {
+          "bare": "צופה ויודע סתרינו, מביט לסוף דבר בקדמותו.",
+          "folio": 63,
+          "he": "צוֹפֶה וְיוֹדֵעַ סְתָרֵינוּ, מַבִּיט לְסוֹף דָּבָר בְּקַדְמוּתוֹ.",
+          "phys": 66,
+          "tr": "Tzofeh v’yode’a s’tareinu, mabit l’sof davar b’kadmuto.",
+          "type": "stanza"
+        },
+        {
+          "bare": "גומל לאיש חסד כמפעלו, נותן לרשע רע כרשעתו.",
+          "folio": 63,
+          "he": "גּוֹמֵל לְאִישׁ חֶסֶד כְּמִפְעָלוֹ, נוֹתֵן לְרָשָׁע רַע כְּרִשְׁעָתוֹ.",
+          "phys": 66,
+          "tr": "Gomel l’ish chesed k’mif’alo, noten l’rasha ra k’rish’ato.",
+          "type": "stanza"
+        },
+        {
+          "bare": "ישלח לקץ הימין משיחנו, לפדות מחכי קץ ישועתו.",
+          "folio": 63,
+          "he": "יִשְׁלַח לְקֵץ הַיָּמִין מְשִׁיחֵנוּ, לִפְדּוֹת מְחַכֵּי קֵץ יְשׁוּעָתוֹ.",
+          "phys": 66,
+          "tr": "Yishlach l’ketz hayamin m’shicheinu, lifdot m’chakei ketz y’shu’ato.",
+          "type": "stanza"
+        },
+        {
+          "bare": "מתים יחיה אל ברב חסדו, ברוך עדי עד שם תהלתו.",
+          "folio": 63,
+          "he": "מֵתִים יְחַיֶּה אֵל בְּרֹב חַסְדּוֹ, בָּרוּךְ עֲדֵי עַד שֵׁם תְּהִלָּתוֹ.",
+          "phys": 66,
+          "tr": "Meitim y’chayeh El b’rov chasdo, baruch adei ad shem t’hilato.",
+          "type": "chatimah"
+        },
+        {
+          "en": "Great is the living God, worthy of praise, beyond the reach of time. One, and there is no oneness like Yours: hidden, and endless in Your unity.",
+          "folio": 64,
+          "phys": 67,
+          "type": "english"
+        },
+        {
+          "en": "You have no bodily form and are not a body; nothing can measure Your holiness. Before all that was created, first, with no beginning to Your beginning.",
+          "folio": 64,
+          "phys": 67,
+          "type": "english"
+        },
+        {
+          "en": "You are Sovereign of the world, showing every creature Your greatness and Your reign. You poured out the gift of prophecy upon the people of Your treasure and Your splendor.",
+          "folio": 64,
+          "phys": 67,
+          "type": "english"
+        },
+        {
+          "en": "None arose in Israel like Moses again, a prophet who beheld Your very likeness. A Torah of truth You gave Your people, through Your prophet, the trusted one of Your house.",
+          "folio": 64,
+          "phys": 67,
+          "type": "english"
+        },
+        {
+          "en": "God will never exchange or alter that teaching for any other. You watch and know our secrets, seeing the end of a thing in its beginning.",
+          "folio": 64,
+          "phys": 67,
+          "type": "english"
+        },
+        {
+          "en": "Kindness answers the one who acts with kindness, and harm returns to the one who does harm.",
+          "folio": 64,
+          "phys": 67,
+          "type": "english"
+        },
+        {
+          "en": "At the end of days a world redeemed will come, for those who wait for Your deliverance.",
+          "folio": 64,
+          "phys": 67,
+          "type": "english"
+        },
+        {
+          "en": "God gives life to all / revives the dead, in the fullness of divine love; blessed forever is the Name of that praise.",
+          "folio": 64,
+          "footnote": [
+            {
+              "em": [
+                {
+                  "t": "Yigdal"
+                }
+              ]
+            },
+            {
+              "t": " "
+            },
+            {
+              "t": "sets the Rambam’s thirteen principles of faith"
+            },
+            {
+              "t": " "
+            },
+            {
+              "t": "(Maimonides, Commentary on the Mishnah, Sanhedrin 10"
+            },
+            {
+              "t": ":"
+            },
+            {
+              "t": "1) as a poem, one line for each. It is attributed to Daniel ben Judah of Rome, in the fourteenth century."
+            }
+          ],
+          "phys": 67,
+          "type": "english"
+        }
+      ],
+      "caption": "A closing song: Maimonides’ thirteen principles of faith.",
+      "folios": [
+        63,
+        64
+      ],
+      "group": null,
+      "id": "concluding.yigdal@shabbat-maariv",
+      "name": "Yigdal",
       "section": 3
     },
     {
@@ -6165,7 +6193,7 @@
           "folio": 68,
           "he": "זָכְרֵנוּ יְיָ אֱלֹהֵינוּ בּוֹ לְטוֹבָה, וּפָקְדֵנוּ בוֹ לִבְרָכָה, וְהוֹשִׁיעֵנוּ בוֹ לְחַיִּים. וּבִדְבַר יְשׁוּעָה וְרַחֲמִים חוּס וְחָנֵּנוּ, וְרַחֵם עָלֵינוּ וְהוֹשִׁיעֵנוּ, כִּי אֵלֶיךָ עֵינֵינוּ, כִּי אֵל מֶלֶךְ חַנּוּן וְרַחוּם אָתָּה.",
           "phys": 71,
-          "tr": "Zochreinu Adonai Eloheinu bo l’tova, ufokdeinu vo livracha, v’hoshi’einu vo l’chayim. Uvidvar y’shu’a v’rachamim chus v’chaneinu, v’rachem aleinu v’hoshi’einu, ki eilecha eineinu, ki El melech chanun v’rachum ata.",
+          "tr": "Zochreinu Adonai Eloheinu bo l’tova, ufokdeinu vo livracha, v’hoshi’einu vo l’chayim. Uvidvar y’shu’a v’rachamim chus v’choneinu, v’rachem aleinu v’hoshi’einu, ki eilecha eineinu, ki El melech chanun v’rachum ata.",
           "type": "stanza"
         },
         {
@@ -6200,7 +6228,7 @@
           "folio": 68,
           "he": "אֵל קָרוֹב לְכָל קֹרְאָיו, פְּנֵה אֶל עֲבָדֶיךָ וְחָנֵּנוּ. שְׁפֹךְ רוּחֲךָ עָלֵינוּ, וְתֶחֱזֶינָה עֵינֵינוּ בְּשׁוּבְךָ לְצִיּוֹן בְּרַחֲמִים.",
           "phys": 71,
-          "tr": "El karov l’chol kor’av, p’neh el avadecha v’chaneinu. Sh’foch ruchacha aleinu, v’techezena eineinu b’shuvcha l’Tziyon b’rachamim.",
+          "tr": "El karov l’chol kor’av, p’neh el avadecha v’choneinu. Sh’foch ruchacha aleinu, v’techezena eineinu b’shuvcha l’Tziyon b’rachamim.",
           "type": "stanza"
         },
         {
@@ -6577,7 +6605,7 @@
               "t": " "
             },
             {
-              "t": "63"
+              "t": "53"
             },
             {
               "t": ". Return here for the wine."
@@ -6681,13 +6709,31 @@
           "phys": 77,
           "text": [
             {
-              "t": "For Shehecheyanu after Festival Kiddush, see p."
+              "t": "On the first night, add Shehecheyanu, p."
             },
             {
               "t": " "
             },
             {
               "t": "79"
+            },
+            {
+              "t": ". Then bread, p."
+            },
+            {
+              "t": " "
+            },
+            {
+              "t": "54"
+            },
+            {
+              "t": ", or Aleinu, p."
+            },
+            {
+              "t": " "
+            },
+            {
+              "t": "55"
             },
             {
               "t": "."
@@ -6773,7 +6819,7 @@
           "type": "stanza"
         },
         {
-          "en": "Of David. The Eternal is my light and my rescue: whom should I fear? The Eternal is the stronghold of my life: whom should I dread? When evildoers close in on me to devour my flesh, my foes and my enemies, it is they who stumble and fall. Though an army encamp against me, my heart will not fear; though war rise up against me, even then I trust.",
+          "en": "Of David. The Eternal is my light and my rescue: whom should I fear? The Eternal is the stronghold of my life: whom should I dread? When evildoers, my foes and my enemies, close in on me to devour my flesh, it is they who stumble and fall. Though an army encamp against me, my heart will not fear; though war rise up against me, even then I trust.",
           "folio": 75,
           "phys": 78,
           "translates": [
@@ -7030,7 +7076,7 @@
           "folio": 78,
           "he": "זָכְרֵנוּ יְיָ אֱלֹהֵינוּ בּוֹ לְטוֹבָה, וּפָקְדֵנוּ בוֹ לִבְרָכָה, וְהוֹשִׁיעֵנוּ בוֹ לְחַיִּים. וּבִדְבַר יְשׁוּעָה וְרַחֲמִים חוּס וְחָנֵּנוּ, וְרַחֵם עָלֵינוּ וְהוֹשִׁיעֵנוּ, כִּי אֵלֶיךָ עֵינֵינוּ, כִּי אֵל מֶלֶךְ חַנּוּן וְרַחוּם אָתָּה.",
           "phys": 81,
-          "tr": "Zochreinu Adonai Eloheinu bo l’tova, ufokdeinu vo livracha, v’hoshi’einu vo l’chayim. Uvidvar y’shu’a v’rachamim chus v’chaneinu, v’rachem aleinu v’hoshi’einu, ki eilecha eineinu, ki El melech chanun v’rachum ata.",
+          "tr": "Zochreinu Adonai Eloheinu bo l’tova, ufokdeinu vo livracha, v’hoshi’einu vo l’chayim. Uvidvar y’shu’a v’rachamim chus v’choneinu, v’rachem aleinu v’hoshi’einu, ki eilecha eineinu, ki El melech chanun v’rachum ata.",
           "type": "stanza"
         },
         {
@@ -7162,24 +7208,12 @@
     {
       "blocks": [
         {
-          "folio": 79,
-          "phys": 82,
-          "text": [
-            {
-              "t": "For the opening nights of festivals and for new beginnings."
-            }
-          ],
-          "type": "rubric"
-        },
-        {
           "bare": "ברוך אתה יי אלהינו מלך העולם, שהחינו וקימנו והגיענו לזמן הזה.",
           "folio": 79,
           "he": "בָּרוּךְ אַתָּה יְיָ אֱלֹהֵינוּ מֶלֶךְ הָעוֹלָם, שֶׁהֶחֱיָנוּ וְקִיְּמָנוּ וְהִגִּיעָנוּ לַזְּמַן הַזֶּה.",
-          "label": "the blessing",
           "phys": 82,
           "tr": "Baruch ata Adonai, Eloheinu melech ha’olam, shehecheyanu v’kiy’manu v’higi’anu laz’man hazeh.",
-          "type": "stanza",
-          "verse": "the blessing"
+          "type": "stanza"
         },
         {
           "en": "Blessed are You, Eternal our God, Source of the universe, who has kept us alive, sustained us, and brought us to this moment.",
@@ -7213,12 +7247,12 @@
           ],
           "phys": 82,
           "translates": [
-            1
+            0
           ],
           "type": "english"
         }
       ],
-      "caption": "The blessing for festivals and first times.",
+      "caption": "The blessing for festivals and new things.",
       "folios": [
         79
       ],

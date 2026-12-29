@@ -3,7 +3,7 @@
 // ===================== EMET V’EMUNAH → MI CHAMOCHA =====================
 #startprayer("Emet v’Emunah", "אֱמֶת וֶאֱמוּנָה", sec: "Sh’ma & Its Blessings", id: "shma.emet-vemunah@shabbat-maariv")
 #fit(0.88)[
-#stanza("Emet v’emunah kol zot v’kayam aleinu, ki hu Adonai Eloheinu v’ein zulato, va’anachnu Yisra’el amo. Hapodeinu miyad m’lachim malkeinu, hago’aleinu mikaf kol he’aritzim.",
+#stanza("Emet v’emuna kol zot v’kayam aleinu, ki hu Adonai Eloheinu v’ein zulato, va’anachnu Yisra’el amo. Hapodeinu miyad m’lachim, malkeinu hago’aleinu mikaf kol he’aritzim.",
   "אֱמֶת וֶאֱמוּנָה כָּל־זֹאת וְקַיָּם עָלֵינוּ כִּי הוּא יְיָ אֱלֹהֵינוּ וְאֵין זוּלָתוֹ וַאֲנַחְנוּ יִשְׂרָאֵל עַמּוֹ. הַפּוֹדֵנוּ מִיַּד מְלָכִים מַלְכֵּנוּ הַגּוֹאֲלֵנוּ מִכַּף כָּל־הֶעָרִיצִים.")
 #stanza("Ha’oseh g’dolot ad ein cheker, v’nifla’ot ad ein mispar. Hasam nafsheinu bachayim, v’lo natan lamot ragleinu. Ha’oseh lanu nisim b’Far’o, otot umoftim b’admat b’nei Cham, vayotze et amo Yisra’el mitocham l’cherut olam.",
   "הָעֹשֶׂה גְדוֹלוֹת עַד־אֵין חֵקֶר וְנִפְלָאוֹת עַד־אֵין מִסְפָּר. הַשָּׂם נַפְשֵׁנוּ בַּחַיִּים וְלֹא־נָתַן לַמּוֹט רַגְלֵנוּ. הָעֹשֶׂה לָּנוּ נִסִּים בְּפַרְעֹה, אוֹתוֹת וּמוֹפְתִים בְּאַדְמַת בְּנֵי חָם, וַיּוֹצֵא אֶת־עַמּוֹ יִשְׂרָאֵל מִתּוֹכָם לְחֵרוּת עוֹלָם.")
@@ -57,9 +57,9 @@
 // Adapted: the v'haser-satan clause is not printed; malkeinu → shomreinu (Daniel, 2026-07-08). Logged in DECISIONS-LOG.
 #startprayer("Hashkivenu", "הַשְׁכִּיבֵנוּ", sec: "Sh’ma & Its Blessings", newpage: true, id: "shma.hashkivenu@shabbat-maariv")
 #fit(0.86)[
-#stanza("Hashkivenu Adonai Eloheinu l’shalom, v’ha’amideinu shomreinu l’chayim, ufros aleinu sukat sh’lomecha, v’tak’neinu b’etza tova mil’fanecha, v’hoshi’einu l’ma’an sh’mecha.",
+#stanza("Hashkivenu Adonai Eloheinu l’shalom, v’ha’amideinu shom’reinu l’chayim, ufros aleinu sukat sh’lomecha, v’tak’neinu b’etza tova mil’fanecha, v’hoshi’einu l’ma’an sh’mecha.",
   "הַשְׁכִּיבֵנוּ יְיָ אֱלֹהֵינוּ לְשָׁלוֹם, וְהַעֲמִידֵנוּ שׁוֹמְרֵנוּ לְחַיִּים, וּפְרוֹשׂ עָלֵינוּ סֻכַּת שְׁלוֹמֶךָ, וְתַקְּנֵנוּ בְּעֵצָה טוֹבָה מִלְּפָנֶיךָ, וְהוֹשִׁיעֵנוּ לְמַעַן שְׁמֶךָ.")
-#stanza("V’hagen ba’adeinu, v’haser me’aleinu oyev, dever v’cherev, v’ra’av v’yagon, uvtzel k’nafecha tastireinu, ki El shomreinu umatzileinu ata, ki El melech chanun v’rachum ata.",
+#stanza("V’hagen ba’adeinu, v’haser me’aleinu oyev, dever v’cherev, v’ra’av v’yagon, uvtzel k’nafecha tastireinu, ki El shom’reinu umatzileinu ata, ki El melech chanun v’rachum ata.",
   "וְהָגֵן בַּעֲדֵנוּ, וְהָסֵר מֵעָלֵינוּ אוֹיֵב, דֶּבֶר וְחֶרֶב, וְרָעָב וְיָגוֹן, וּבְצֵל כְּנָפֶיךָ תַּסְתִּירֵנוּ, כִּי אֵל שׁוֹמְרֵנוּ וּמַצִּילֵנוּ אָתָּה, כִּי אֵל מֶלֶךְ חַנּוּן וְרַחוּם אָתָּה.")
 #keeptail[
 #stanza("Ushmor tzeteinu uvo’einu l’chayim ulshalom me’ata v’ad olam. Ufros aleinu sukat sh’lomecha.",
@@ -94,5 +94,5 @@
 
 // ===================== CHATZI KADDISH =====================
 #import "chatzi-kaddish.typ": chatzi-kaddish
-#chatzi-kaddish(sec: "Sh’ma & Its Blessings", id: "shma.chatzi-kaddish@shabbat-maariv", note-key: "tendays-leila-chatzi",
+#chatzi-kaddish(sec: "Sh’ma & Its Blessings", id: "shma.chatzi-kaddish@shabbat-maariv", note-key: "tendays-leila-chatzi", gold-answers: true, k: 0.88, gap: 6pt,
   [Here the Chatzi Kaddish, the Half Kaddish, closes the Sh’ma and its blessings. Tosafot on Berakhot 3a describes the custom of saying Kaddish after a lesson. The Talmud says the world is sustained by the Kedushah said with the daily portion of study and by the response #emph[y’he sh’meh raba] said after a lesson (Sotah 49a).])
