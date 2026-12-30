@@ -106,7 +106,8 @@
     eng-break: false,
     eng-fit: none,
     numbers: true,
-    loose-close: false) = [
+    loose-close: false,
+    you-throughout: false) = [
 #startprayer("Yigdal", "יִגְדַּל", sec: sec, newpage: true, id: id)
 #let YG-S = (
 stanza("Yigdal Elohim chai v’yishtabach, nimtza v’ein et el m’tzi’uto.",
@@ -141,13 +142,13 @@ eng(translates: _tp(id, (1, 2), (1, 2)), opening + " One, and there is no onenes
 eng(translates: _tp(id, (3, 4), (3, 4)), "You have no bodily form and are not a body; nothing can measure Your holiness. Before all that was created, first, with no beginning to Your beginning."),
 eng(translates: _tp(id, (5, 6), (5, 6)), "You are Sovereign of the world, showing every creature Your greatness and Your reign. You poured out the gift of prophecy upon the people of Your treasure and Your splendor."),
 eng(translates: _tp(id, (7, 8), (7, 8)), "None arose in Israel like Moses again, a prophet who beheld Your very likeness. A Torah of truth You gave Your people, through Your prophet, the trusted one of Your house."),
-{ let s = "God will never exchange or alter that teaching for any other. You watch and know our secrets, seeing the end of a thing in its beginning."
+{ let s = (if you-throughout { "You" } else { "God" }) + " will never exchange or alter that teaching for any other. You watch and know our secrets, seeing the end of a thing in its beginning."
   if note-a == none { eng(translates: _tp(id, (9, 10), (9, 10)), s) } else { engn(translates: _tp(id, (9, 10), (9, 10)), s, note-a) } },
 eng(translates: _tp(id, 11, 11), if loose-close { "Kindness answers the one who acts with kindness, and harm returns to the one who does harm." } else { "You reward the good according to their deeds, and repay the wicked their evil according to their wickedness." }),  // SH-38: rendered plainly, as the Hebrew has it
 { let s = if loose-close { "At the end of days a world redeemed will come, for those who wait for Your deliverance." } else { "At the end of days You will send our messiah, to redeem those who wait for the end of Your deliverance." }  // SH-38: rendered plainly, as the Hebrew has it
   if note-b == none { eng(translates: _tp(id, 12, 12), s) } else { engn(translates: _tp(id, 12, 12), s, note-b) } },
 )
-#let YG-EN = engn(translates: _tp(id, 13, 13), if loose-close { "God gives life to all / revives the dead, in the fullness of divine love; blessed forever is the Name of that praise." } else { "God will revive the dead, in the fullness of divine love; blessed forever is the Name of that praise." },
+#let YG-EN = engn(translates: _tp(id, 13, 13), if you-throughout { "You give life to all / revive the dead, in the fullness of Your love; blessed forever is Your praised Name." } else if loose-close { "God gives life to all / revives the dead, in the fullness of divine love; blessed forever is the Name of that praise." } else { "God will revive the dead, in the fullness of divine love; blessed forever is the Name of that praise." },
   [#emph[Yigdal] sets the Rambam’s thirteen principles of faith (Maimonides, Commentary on the Mishnah, Sanhedrin 10:1) as a poem, one line for each. It is attributed to Daniel ben Judah of Rome, in the fourteenth century.])
 #if compact [
 // English runs group the verses 1–2 · 3–4 · 5–6 · 7–8 · 9–10 · 11 · 12 · 13 (seal);

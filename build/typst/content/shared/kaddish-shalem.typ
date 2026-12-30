@@ -60,7 +60,7 @@
   #if leila-foot [
   #answers(on: gold-answers)[#stanza(label: _ll, "Yitbarach v’yishtabach v’yitpa’ar v’yitromam v’yitnase v’yit’hadar v’yit’aleh v’yit’halal sh’meh d’kudsha b’rich hu, l’eila min kol birchata v’shirata, tushb’chata v’nechamata da’amiran b’alma, v’imru: Amen.",
     "יִתְבָּרַךְ וְיִשְׁתַּבַּח וְיִתְפָּאַר וְיִתְרוֹמַם וְיִתְנַשֵּׂא וְיִתְהַדָּר וְיִתְעַלֶּה וְיִתְהַלָּל שְׁמֵהּ דְקוּדְשָׁא בְּרִיךְ הוּא לְעֵלָּא מִן־כָּל־בִּרְכָתָא וְשִׁירָתָא תֻּשְׁבְּחָתָא וְנֶחָמָתָא דַּאֲמִירָן בְּעָלְמָא וְאִמְרוּ אָמֵן.",
-    note: tendays-leila-note("לְעֵלָּא וּלְעֵלָּא מִכָּל", oseh: "עוֹשֶׂה הַשָּׁלוֹם"), note-at: ("l’eila", "לְעֵלָּא", "tendays-leila-shalem"),
+    note: tendays-leila-note("לְעֵלָּא וּלְעֵלָּא מִכָּל", oseh: (if gold-answers and tail-over { none } else { "עוֹשֶׂה הַשָּׁלוֹם" })), note-at: ("l’eila", "לְעֵלָּא", "tendays-leila-shalem"),
     rows: if gold-answers { ((2, 3, 3, 4, 5, 2, 2, 2), (2, 3, 3, 4, 3, 2, 2, 2)) } else { none })]
   ] else [
   #seasonmark[Ten Days: l’eila ul’eila, see p. #folio-of("ten-days-leila")]
@@ -102,7 +102,9 @@
     "עֹשֶׂה הַשָּׁלוֹם בִּמְרוֹמָיו, הוּא יַעֲשֶׂה שָׁלוֹם עָלֵינוּ, וְעַל כָּל יִשְׂרָאֵל, וְעַל כָּל יוֹשְׁבֵי תֵבֵל, וְאִמְרוּ אָמֵן.")
   ] else [
   #answers(on: gold-answers)[#goldline(bow-oseh() + "Oseh shalom bimromav, hu ya’aseh shalom aleinu, v’al kol Yisra’el, v’al kol yosh’vei tevel, v’imru: Amen.",
-    "עוֹשֶׂה שָׁלוֹם בִּמְרוֹמָיו, הוּא יַעֲשֶׂה שָׁלוֹם עָלֵינוּ, וְעַל כָּל יִשְׂרָאֵל, וְעַל כָּל יוֹשְׁבֵי תֵבֵל, וְאִמְרוּ אָמֵן.", rows: ((3, 4, 3, 4, 2), (3, 4, 3, 4, 2)))]
+    "עוֹשֶׂה שָׁלוֹם בִּמְרוֹמָיו, הוּא יַעֲשֶׂה שָׁלוֹם עָלֵינוּ, וְעַל כָּל יִשְׂרָאֵל, וְעַל כָּל יוֹשְׁבֵי תֵבֵל, וְאִמְרוּ אָמֵן.", rows: ((3, 4, 3, 4, 2), (3, 4, 3, 4, 2)),
+    note: if gold-answers and tail-over { tendays-oseh-note() } else { none },
+    note-at: ("Oseh shalom", "עוֹשֶׂה שָׁלוֹם", "tendays-oseh-shalem"))]
   ]
 }
 #let _E4 = context engn-near(translates: (5, 6), "May great peace from heaven, and life, be upon us and upon all Israel, and say: Amen. " + bow-oseh() + "May the One who makes " + (if ss-edition.get().at("kaddish-doubled", default: false) { "the " } else { "" }) + "peace in the high places make peace for us, for all Israel, and for all who dwell on earth, and say: Amen.",

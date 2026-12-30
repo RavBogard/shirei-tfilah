@@ -2015,6 +2015,7 @@
   if i == none { [#s#mark] } else { [#s.slice(0, i + sub.len())#mark#s.slice(i + sub.len())] }
 }
 #let tendays-leila-note(he, oseh: none) = if oseh == none [From Rosh Hashanah through Yom Kippur, say #emph[l’eila ul’eila mikol], #hb(he, size: 10.5pt), #box[“far, far beyond.”]] else [From Rosh Hashanah through Yom Kippur, say #emph[l’eila ul’eila mikol], #hb(he, size: 10.5pt), “far, far beyond,” and at the end #emph[Oseh haShalom], #hb(oseh, size: 10.5pt), “who makes the peace.”]
+#let tendays-oseh-note(size: 10.5pt) = [From Rosh Hashanah through Yom Kippur, say #emph[Oseh haShalom], #hb("עוֹשֶׂה הַשָּׁלוֹם", size: size), #box[“who makes the peace.”]]
 #let tendays-melech-note(he, say: false) = [From Rosh Hashanah through Yom Kippur, #if say [say] else [this line ends] #emph[haMelech hakadosh], #hb(he, size: 10.5pt), “the holy Sovereign.”]
 #let labeltab(s) = block(above: 0pt, below: 0pt, sticky: true, box(fill: GOLDD, inset: (x: 7pt, y: 3.6pt),
   text(size: 8.5pt, tracking: 1.2pt, weight: "bold", fill: PARCH)[#upper(s)]))
@@ -2048,7 +2049,7 @@
   block(breakable:LPMODE, sticky: label != none and not LPMODE, {
     if LPMODE { lp-label(label, cue, cond, note: label-note); if label-cue != none { block(width: 100%, sticky: true, above: 0pt, below: 12pt, align(right, text(size: 17pt)[#label-cue])) } }
     else if label-cue != none { block(width: 100%, above: 5pt, below: 12pt, grid(columns: (auto, 1fr), align: (left + bottom, right + bottom),
-      { eyebrowsm(label); if label-note != none { footnote(label-note) } }, text(size: 10.5pt, style: "italic", fill: MUT)[#label-cue])) } else if label-tab and label != none { labeltab(label); v(1pt) } else if verses != none and label != none { block(width: 100%, align(center, eyebrowsm(label))); v(1pt); align(center, line(length: 18%, stroke: 0.8pt + GOLD)); v(3pt) }
+      { eyebrowsm(label); if label-note != none { footnote(label-note) } }, text(size: 10.5pt, style: "italic", fill: MUT, overhang: false)[#label-cue])) } else if label-tab and label != none { labeltab(label); v(1pt) } else if verses != none and label != none { block(width: 100%, align(center, eyebrowsm(label))); v(1pt); align(center, line(length: 18%, stroke: 0.8pt + GOLD)); v(3pt) }
     else if label!=none or cue!=none { eyebrowcue(label, cue, cond: cond); if label-note != none { footnote(label-note) }; v(2pt) }
     if LPMODE {
       lp-stream(
@@ -2211,8 +2212,8 @@
 #let dorn() = if LPMODE { none } else { align(center, line(length: 18%, stroke: 0.8pt + GOLD)) }
 
 // ---------------- gold marks the seal (Daniel, 2026-11-11) ----------------------
-#let goldline(translit, hebrew, rows: none, ..args) = context {
-  if ss-edition.get().at("gold-seals-only", default: false) { stanza(translit, hebrew, rows: rows) }
+#let goldline(translit, hebrew, rows: none, note: none, note-at: none, ..args) = context {
+  if ss-edition.get().at("gold-seals-only", default: false) { stanza(translit, hebrew, rows: rows, note: note, note-at: note-at) }
   else { chatimah(translit, hebrew, ..args) }
 }
 

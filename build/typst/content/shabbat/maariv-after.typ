@@ -9,7 +9,7 @@
   "הָעֹשֶׂה גְדוֹלוֹת עַד־אֵין חֵקֶר וְנִפְלָאוֹת עַד־אֵין מִסְפָּר. הַשָּׂם נַפְשֵׁנוּ בַּחַיִּים וְלֹא־נָתַן לַמּוֹט רַגְלֵנוּ. הָעֹשֶׂה לָּנוּ נִסִּים בְּפַרְעֹה, אוֹתוֹת וּמוֹפְתִים בְּאַדְמַת בְּנֵי חָם, וַיּוֹצֵא אֶת־עַמּוֹ יִשְׂרָאֵל מִתּוֹכָם לְחֵרוּת עוֹלָם.")
 #stanza("Hama’avir banav bein gizrei yam suf. V’ra’u vanav g’vurato, shib’chu v’hodu lishmo, umalchuto v’ratzon kib’lu aleihem. Moshe uMiryam uvnei Yisra’el l’cha anu shira b’simcha raba, v’amru chulam:",
   "הַמַּעֲבִיר בָּנָיו בֵּין גִּזְרֵי יַם סוּף. וְרָאוּ בָנָיו גְּבוּרָתוֹ, שִׁבְּחוּ וְהוֹדוּ לִשְׁמוֹ, וּמַלְכוּתוֹ בְרָצוֹן קִבְּלוּ עֲלֵיהֶם. מֹשֶׁה וּמִרְיָם וּבְנֵי יִשְׂרָאֵל לְךָ עָנוּ שִׁירָה בְּשִׂמְחָה רַבָּה, וְאָמְרוּ כֻלָּם:")
-#eng("All this we hold true and faithful, binding upon us: there are no gods other than HaShem above us, and we are Your people. May we be redeemed from the hand of kings; may we be freed from the grasp of every tyrant.")
+#eng("All this we hold true and faithful, binding upon us: there are no gods other than You above us, and we are Your people. May we be redeemed from the hand of kings; may we be freed from the grasp of every tyrant.")
 #eng("You do great things beyond all searching, wonders beyond number. Keep our souls among the living, and do not let our feet give way. In Egypt You worked signs and wonders for us before Pharaoh and led Your people Israel out into lasting freedom.")
 #eng(translates: 3, "You led us through the parted sea. Beholding Your power, we praised and gave thanks, and willingly took Your sovereignty upon ourselves. Moses and Miriam and the children of Israel sang to You in great joy, and all of them said:")
 #submark("Mi Chamocha", id: "shma.mi-chamocha@shabbat-maariv")
@@ -58,14 +58,14 @@
 #startprayer("Hashkivenu", "הַשְׁכִּיבֵנוּ", sec: "Sh’ma & Its Blessings", newpage: true, id: "shma.hashkivenu@shabbat-maariv")
 #fit(0.86)[
 #stanza("Hashkivenu Adonai Eloheinu l’shalom, v’ha’amideinu shom’reinu l’chayim, ufros aleinu sukat sh’lomecha, v’tak’neinu b’etza tova mil’fanecha, v’hoshi’einu l’ma’an sh’mecha.",
-  "הַשְׁכִּיבֵנוּ יְיָ אֱלֹהֵינוּ לְשָׁלוֹם, וְהַעֲמִידֵנוּ שׁוֹמְרֵנוּ לְחַיִּים, וּפְרוֹשׂ עָלֵינוּ סֻכַּת שְׁלוֹמֶךָ, וְתַקְּנֵנוּ בְּעֵצָה טוֹבָה מִלְּפָנֶיךָ, וְהוֹשִׁיעֵנוּ לְמַעַן שְׁמֶךָ.")
+  "הַשְׁכִּיבֵנוּ יְיָ אֱלֹהֵינוּ לְשָׁלוֹם, וְהַעֲמִידֵנוּ שׁוֹמְרֵנוּ לְחַיִּים, וּפְרוֹשׂ עָלֵינוּ סֻכַּת שְׁלוֹמֶךָ, וְתַקְּנֵנוּ בְּעֵצָה טוֹבָה מִלְּפָנֶיךָ, וְהוֹשִׁיעֵנוּ לְמַעַן שְׁמֶךָ.", rows: ((4, 3, 4, 4, 3), (4, 3, 4, 4, 3)))
 #stanza("V’hagen ba’adeinu, v’haser me’aleinu oyev, dever v’cherev, v’ra’av v’yagon, uvtzel k’nafecha tastireinu, ki El shom’reinu umatzileinu ata, ki El melech chanun v’rachum ata.",
-  "וְהָגֵן בַּעֲדֵנוּ, וְהָסֵר מֵעָלֵינוּ אוֹיֵב, דֶּבֶר וְחֶרֶב, וְרָעָב וְיָגוֹן, וּבְצֵל כְּנָפֶיךָ תַּסְתִּירֵנוּ, כִּי אֵל שׁוֹמְרֵנוּ וּמַצִּילֵנוּ אָתָּה, כִּי אֵל מֶלֶךְ חַנּוּן וְרַחוּם אָתָּה.")
+  "וְהָגֵן בַּעֲדֵנוּ, וְהָסֵר מֵעָלֵינוּ אוֹיֵב, דֶּבֶר וְחֶרֶב, וְרָעָב וְיָגוֹן, וּבְצֵל כְּנָפֶיךָ תַּסְתִּירֵנוּ, כִּי אֵל שׁוֹמְרֵנוּ וּמַצִּילֵנוּ אָתָּה, כִּי אֵל מֶלֶךְ חַנּוּן וְרַחוּם אָתָּה.", rows: ((5, 4, 3, 5, 6), (5, 4, 3, 5, 6)))
 #keeptail[
 #stanza("Ushmor tzeteinu uvo’einu l’chayim ulshalom me’ata v’ad olam. Ufros aleinu sukat sh’lomecha.",
-  "וּשְׁמוֹר צֵאתֵנוּ וּבוֹאֵנוּ לְחַיִּים וּלְשָׁלוֹם מֵעַתָּה וְעַד עוֹלָם. וּפְרוֹשׂ עָלֵינוּ סֻכַּת שְׁלוֹמֶךָ.")
+  "וּשְׁמוֹר צֵאתֵנוּ וּבוֹאֵנוּ לְחַיִּים וּלְשָׁלוֹם מֵעַתָּה וְעַד עוֹלָם. וּפְרוֹשׂ עָלֵינוּ סֻכַּת שְׁלוֹמֶךָ.", rows: ((3, 5, 4), (3, 5, 4)))
 #chatimah("Baruch ata Adonai, hapores sukat shalom aleinu v’al kol amo Yisra’el v’al Yerushalayim.",
-  "בָּרוּךְ אַתָּה יְיָ, הַפּוֹרֵשׂ סֻכַּת שָׁלוֹם עָלֵינוּ וְעַל כָּל עַמּוֹ יִשְׂרָאֵל וְעַל יְרוּשָׁלָיִם.")
+  "בָּרוּךְ אַתָּה יְיָ, הַפּוֹרֵשׂ סֻכַּת שָׁלוֹם עָלֵינוּ וְעַל כָּל עַמּוֹ יִשְׂרָאֵל וְעַל יְרוּשָׁלָיִם.", rows: ((3, 4, 4, 2), (3, 4, 4, 2)))
 ]
 #eng(translates: 1, "Let us lie down in peace, Eternal our God. Our Guardian, raise us up to life. Spread over us Your shelter of peace; set us right with good counsel, and help us for the sake of Your Name.")
 #eng(translates: 2, "Shield us: turn away from us the enemy, plague and sword, famine and grief. Hide us in the shadow of Your wings, for You are the One who guards and rescues us: God, gracious and compassionate.")
