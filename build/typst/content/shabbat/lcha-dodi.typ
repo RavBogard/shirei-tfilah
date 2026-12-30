@@ -51,7 +51,7 @@
   label-cue: "We rise and turn toward the door to welcome Shabbat.",
   label-note: [Solomon Alkabetz of Tzfat wrote L’cha Dodi in the 1500s. The first Hebrew letters of verses 1–8 spell his name, Shlomo HaLevi. The picture of Shabbat as a bride is older. The Talmud tells of Rabbi Yannai, who would dress for Shabbat and call out, “Come, bride! Come, bride!” (Shabbat 119a).])
 #eng(translates: 10, "°Come in peace, crown of your beloved, in gladness and in joyful song, among the faithful of a treasured people. Come, bride; come, bride; come, bride: Shabbat, the queen.")
-#if LPMODE { v(14pt) } else { v(1fr) }
+#if LPMODE { pagebreak(weak: true) } else { v(1fr) }   // large print: the cue turns with the words it opens
 #dorn()
 #v(5pt)
 #rubric("When mourners in the week of shiva come in, the kahal says to them:",
