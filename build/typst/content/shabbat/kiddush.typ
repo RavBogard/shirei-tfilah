@@ -28,12 +28,14 @@
 #v(3pt)
 #ts("Vay’chulu hashamayim v’ha’aretz v’chol tz’va’am.",
   "וַיְכֻלּ֛וּ הַשָּׁמַ֥יִם וְהָאָ֖רֶץ וְכׇל־צְבָאָֽם׃", rows: ((3, 2), (3, 1)), label: "Vayechulu")
+#if not LPMODE { v(4pt) }
 #ts("Vay’chal Elohim bayom hash’vi’i m’lachto asher asa, vayishbot bayom hash’vi’i mikol m’lachto asher asa.",
   "וַיְכַ֤ל אֱלֹהִים֙ בַּיּ֣וֹם הַשְּׁבִיעִ֔י מְלַאכְתּ֖וֹ אֲשֶׁ֣ר עָשָׂ֑ה וַיִּשְׁבֹּת֙ בַּיּ֣וֹם הַשְּׁבִיעִ֔י מִכׇּל־מְלַאכְתּ֖וֹ אֲשֶׁ֥ר עָשָֽׂה׃", rows: ((4, 3, 3, 4), (4, 3, 3, 3)))
+#if not LPMODE { v(4pt) }
 #ts("Vay’varech Elohim et yom hash’vi’i vay’kadesh oto, ki vo shavat mikol m’lachto asher bara Elohim la’asot.",
   "וַיְבָ֤רֶךְ אֱלֹהִים֙ אֶת־י֣וֹם הַשְּׁבִיעִ֔י וַיְקַדֵּ֖שׁ אֹת֑וֹ כִּ֣י ב֤וֹ שָׁבַת֙ מִכׇּל־מְלַאכְתּ֔וֹ אֲשֶׁר־בָּרָ֥א אֱלֹהִ֖ים לַעֲשֽׂוֹת׃", rows: ((5, 2, 5, 4), (4, 2, 4, 3)))
 #engn(translates: (2, 4), "The heavens and the earth were finished, and all their vast array. On the seventh day God completed the work that had been made, and rested on the seventh day from all the work. And God blessed the seventh day and made it holy, because on it God rested from all the work of creation.",
-  [The Vayechulu verses are said three times on Friday night: in the Amidah, after it, and here over the cup. Kiddush means “sanctification.” The Sages, the rabbis of the Talmud, taught that Shabbat is to be remembered over wine (Pesachim 106a). The blessing gives the Torah’s two reasons for Shabbat, creation (Exodus 20:11) and the Exodus (Deuteronomy 5:15). Traditionally the cup is lifted, and some look at the Shabbat candles as the blessing begins (Shulchan Arukh, Orach Chayim 271:10). On the first nights of Pesach, Kiddush is traditionally said only at the Seder, not in synagogue (Orach Chayim 487:2).])
+  [The Vayechulu verses are said three times on Friday night: in the Amidah, after it, and at home over the cup. Kiddush means “sanctification.” The Sages, the rabbis of the Talmud, taught that Shabbat is to be remembered over wine (Pesachim 106a). The blessing gives the Torah’s two reasons for Shabbat, creation (Exodus 20:11) and the Exodus (Deuteronomy 5:15). Traditionally the cup is lifted, and some look at the Shabbat candles as the blessing begins (Shulchan Arukh, Orach Chayim 271:10). On the first nights of Pesach, Kiddush is traditionally said only at the Seder, not in synagogue (Orach Chayim 487:2).])
 
 // ===================== BOREI P’RI HAGAFEN =====================
 // R-0803-458(2): mark re-seated onto the line it governs (was a standalone gutter call).

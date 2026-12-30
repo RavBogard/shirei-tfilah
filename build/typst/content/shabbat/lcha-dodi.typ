@@ -54,8 +54,8 @@
 #if LPMODE { pagebreak(weak: true) } else { v(1fr) }   // large print: the cue turns with the words it opens
 #dorn()
 #v(5pt)
-#rubric("When mourners in the week of shiva come in, the kahal says to them:",
-  display: text(size: if LPMODE {17pt} else {10.5pt}, fill: MUT)[When mourners in the week of shiva come in, \ the kahal says to them:])
+#rubric("When mourners in the week of shiva come in, the kahal, the congregation, says to them:",
+  display: text(size: if LPMODE {17pt} else {10.5pt}, fill: MUT)[When mourners in the week of shiva come in, \ the kahal, the congregation, says to them:])
 #v(6pt)
 #dline("HaMakom y’nachem etchem b’toch sh’ar avelei Tziyon viYrushalayim.",
   "הַמָּקוֹם יְנַחֵם אֶתְכֶם בְּתוֹךְ שְׁאָר אֲבֵלֵי צִיּוֹן וִירוּשָׁלָיִם.", size: if LPMODE {28pt} else {17pt}, trsize: if LPMODE {19pt} else {12pt},

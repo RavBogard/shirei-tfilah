@@ -303,8 +303,8 @@ v(1fr)
                       kiddush-id: "seasonal.kiddush@shabbat-maariv", under: false) = {
 pagebreak(weak: true)
 let _inst = () => {
-conditional([On a festival that falls on Shabbat, this is the Kiddush over wine:], rule: not under, quiet: under)
-conditional(if under [Begin with Vayechulu on p. #folio-of(kiddush-id). Return here for the wine.] else [Begin with Vayechulu, as in the Shabbat Kiddush #h(3.5pt);(p. #h(3.5pt)#folio-of(kiddush-id)).], rule: not under, quiet: under)
+conditional(if under [On a festival that falls on Shabbat, this is the Kiddush over wine.] else [On a festival that falls on Shabbat, this is the Kiddush over wine:], rule: not under, quiet: under)
+conditional(if under [In synagogue, begin here. At home, begin on p. #folio-of(kiddush-id) and return here for the wine.] else [Begin with Vayechulu, as in the Shabbat Kiddush #h(3.5pt);(p. #h(3.5pt)#folio-of(kiddush-id)).], rule: not under, quiet: under)
 }
 if not under { _inst() }
 startprayer("Festival Kiddush", "קִדּוּשׁ לְשַׁבָּת וְיוֹם טוֹב", sec: sec, id: id)
@@ -343,7 +343,7 @@ stanza("Baruch ata Adonai, Eloheinu melech ha’olam, she’asa nisim l’imotei
   "בָּרוּךְ אַתָּה יְיָ אֱלֹהֵינוּ מֶלֶךְ הָעוֹלָם, שֶׁעָשָׂה נִסִּים לְאִמּוֹתֵינוּ וַאֲבוֹתֵינוּ בַּיָּמִים הָהֵם בַּזְּמַן הַזֶּה.")
 eng(translates: 1, "Blessed are You, Eternal our God, Source of the universe, who calls us toward holiness as we kindle the lights of Hanukkah.")
 eng(translates: 2, "Blessed are You, Eternal our God, Source of the universe, who worked wonders for our ancestors in those days, at this season.")
-backreturn([On the first night, add the Shehecheyanu, p. #folio-of("seasonal.shehecheyanu@shabbat-maariv").])
+backreturn([On the first night, add Shehecheyanu, p. #folio-of("seasonal.shehecheyanu@shabbat-maariv").])
 }
 
 // ============================================================

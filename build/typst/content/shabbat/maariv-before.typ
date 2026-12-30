@@ -14,7 +14,7 @@
   "בָּרוּךְ יְיָ הַמְבֹרָךְ לְעוֹלָם וָעֶד.", label: "All",
   display: ([#text(fill: if LPMODE { TRINK } else { GOLDD }, weight: "bold")[°Baruch Adonai ham’vorach l’olam va’ed.]], [#text(fill: if LPMODE { TWID } else { GOLDD }, weight: "bold")[°בָּרוּךְ יְיָ הַמְבֹרָךְ לְעוֹלָם וָעֶד.]]))
 #dcenter[#engn(translates: 2, "°Blessed is the Eternal, Source of blessing, now and forever.",
-  [The shaliach tzibur calls and the kahal (congregation) answers. The small circle (°) marks a customary bow. Bar’chu is one of the prayers that need a minyan of ten (Mishnah Megillah 4:3). The Talmud derives the rule from the verse “I will be made holy among the people of Israel” (Leviticus 22:32; Megillah 23b).])]
+  [The shaliach tzibur calls and the kahal answers. The small circle (°) marks a customary bow. Bar’chu is one of the prayers that need a minyan of ten (Mishnah Megillah 4:3). The Talmud derives the rule from the verse “I will be made holy among the people of Israel” (Leviticus 22:32; Megillah 23b).])]
 #v(6pt)
 #rubric("The shaliach tzibur repeats the answer.", display: text(size: 10.5pt, fill: MUT)[The shaliach tzibur repeats the answer.])
 #v(20pt)

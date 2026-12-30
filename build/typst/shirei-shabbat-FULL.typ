@@ -93,7 +93,7 @@
   bare: true)
 #include "content/shabbat/maariv-before.typ"
 #import "content/shared/maariv-shma.typ": maariv-shma
-#fit(0.97, maariv-shma(jps: true, quiet-note: true, hide-markers: true, second-par-note: false, gold-close: true,
+#fit(0.97, maariv-shma(third-label: "The third paragraph · Tzitzit", jps: true, quiet-note: true, hide-markers: true, second-par-note: false, gold-close: true,
   shma-size: 20.5pt, pair-spacing: 7pt, head-lift: 6pt, split-second: true, second-air: true,
   drought-note: [The passage speaks to a whole people. It is not a verdict on any one person’s suffering.],
   air: true,
@@ -168,7 +168,7 @@
 ]
 #fit(0.93, gap: 7pt, yigdal(sec: "Concluding", id: "concluding.yigdal@shabbat-maariv",
   opening: "Great is the living God, worthy of praise, beyond the reach of time.",
-  eng-break: true, numbers: false, eng-fit: (1.075, 11pt), loose-close: true))
+  eng-break: true, numbers: false, eng-fit: (1.075, 11pt), loose-close: true, you-throughout: true))
 
 // ================= BACK MATTER =================
 #pagebreak(weak:true)

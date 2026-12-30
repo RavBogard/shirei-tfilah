@@ -194,10 +194,11 @@
 #dorn()
 #if LPMODE { v(14pt) } else { v(1fr) }
 #stanza("°Oseh shalom bimromav, hu ya’aseh shalom aleinu, v’al kol Yisra’el, v’al kol yosh’vei tevel, v’imru: Amen.",
-  "עוֹשֶׂה שָׁלוֹם בִּמְרוֹמָיו, הוּא יַעֲשֶׂה שָׁלוֹם עָלֵינוּ, וְעַל כָּל יִשְׂרָאֵל, וְעַל כָּל יוֹשְׁבֵי תֵבֵל, וְאִמְרוּ אָמֵן.", rows: ((3, 4, 3, 6), (3, 4, 3, 6)))
+  "עוֹשֶׂה שָׁלוֹם בִּמְרוֹמָיו, הוּא יַעֲשֶׂה שָׁלוֹם עָלֵינוּ, וְעַל כָּל יִשְׂרָאֵל, וְעַל כָּל יוֹשְׁבֵי תֵבֵל, וְאִמְרוּ אָמֵן.", rows: ((3, 4, 3, 6), (3, 4, 3, 6)),
+  note: tendays-oseh-note(), note-at: ("Oseh shalom", "עוֹשֶׂה שָׁלוֹם", "tendays-oseh-amidah"))
 #engn(translates: 4, "°May the One who makes peace in the high places make peace for us, for all Israel, and for all who dwell on earth, and say: Amen.",
-  [The Amidah closes with the private prayer of one sage, Mar son of Ravina (Berakhot 17a). From Rosh Hashanah through Yom Kippur, say #emph[Oseh haShalom], #hb("עוֹשֶׂה הַשָּׁלוֹם", size: 9.5pt), “who makes the peace.”])
-#rubric([The shaliach tzibur resumes at Vayechulu, p. #folio-of("amidah.vayechulu@shabbat-maariv").])
+  [The Amidah closes with the private prayer of one sage, Mar son of Ravina (Berakhot 17a).])
+#rubric([We continue together at Vayechulu, p. #folio-of("amidah.vayechulu@shabbat-maariv").])
 ]
 
 

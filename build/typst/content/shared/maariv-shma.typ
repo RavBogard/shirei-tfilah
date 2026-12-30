@@ -12,6 +12,7 @@
 // The English blocks are bound once below and emitted in one of two orders; the default
 // (false) reproduces today's grouped layout byte-for-byte for the Shabbat callers — WAVE-M1.
 #let maariv-shma(
+  third-label: "The third paragraph",
   sec: "Sh’ma & Its Blessings",
   shma-id: "shma.the-shma@shabbat-maariv",
   vahavta-id: "shma.vahavta-tzitzit@shabbat-maariv",
@@ -154,7 +155,7 @@
 // print on the page before, above its own heading. Daniel, on folio 8: "why is the first line
 // of vayomer on the previous page, literally above the 'the third paragraph' header? this is a
 // bug." Moving the label makes the heading and the line it heads one sticky block.
-#ts("Vayomer Adonai el Moshe lemor:", "וַיֹּ֥אמֶר יְיָ֖ אֶל־מֹשֶׁ֥ה לֵּאמֹֽר׃", rows: if ph { ((5,),(4,)) }, label:"The third paragraph")
+#ts("Vayomer Adonai el Moshe lemor:", "וַיֹּ֥אמֶר יְיָ֖ אֶל־מֹשֶׁ֥ה לֵּאמֹֽר׃", rows: if ph { ((5,),(4,)) }, label: third-label)
 #ts("Daber el b’nei Yisra’el v’amarta alehem, v’asu lahem tzitzit al kanfei vig’deihem l’dorotam, v’natnu al tzitzit hakanaf p’til t’chelet.",
   "דַּבֵּ֞ר אֶל־בְּנֵ֤י יִשְׂרָאֵל֙ וְאָמַרְתָּ֣ אֲלֵהֶ֔ם וְעָשׂ֨וּ לָהֶ֥ם צִיצִ֛ת עַל־כַּנְפֵ֥י בִגְדֵיהֶ֖ם לְדֹרֹתָ֑ם וְנָ֥תְנ֛וּ עַל־צִיצִ֥ת הַכָּנָ֖ף פְּתִ֥יל תְּכֵֽלֶת׃", rows: if ph { ((4,2,3,4,4,2),(3,2,3,3,3,2)) })
 #(if air { v(4pt) })
