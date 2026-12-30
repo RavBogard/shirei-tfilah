@@ -86,7 +86,7 @@
   v(2pt)
   [#text(font:"Ezra SIL", lang:"he", dir:rtl, fill:TWID, size:if LPMODE {32pt} else {shma-size})[#SHMA_HE]#SHMA_RIT.at(1)]
   v(7pt)
-  [#text(size:if LPMODE {TRSIZE} else {11pt}, style:TRSTYLE, fill:if LPMODE {TRINK} else {rgb("#4a4a52")})[#SHMA_TR]#SHMA_RIT.at(0)]
+  [#text(size:if LPMODE {TRSIZE} else {11pt}, style:TRSTYLE, fill:if LPMODE {TRINK} else {TRGRAY})[#SHMA_TR]#SHMA_RIT.at(0)]
   v(3pt)
   // — the enlarged ayin and dalet are three inches above this marker, not a page away
   // in the third paragraph’s footnote, where it used to hide.

@@ -83,16 +83,18 @@
 }
 
 // ---------------- palette (two colors: indigo + gold on parchment) ----------
-#let INK=if LPMODE {rgb("#000000")} else {rgb("#1b1b24")}
+#let BLACKINK = sys.inputs.at("blackink", default:"0") == "1" and not LPMODE
+#let INK=if LPMODE {rgb("#000000")} else if BLACKINK {cmyk(0%,0%,0%,100%)} else {rgb("#1b1b24")}
 #let TWI=if LPMODE {rgb("#000000")} else {rgb("#2c3566")}
 #let TWID=if LPMODE {rgb("#000000")} else {rgb("#222a54")}
 #let GOLD=if LPMODE {rgb("#000000")} else {rgb("#bd8a2e")}
 #let GOLDD=if LPMODE {rgb("#000000")} else {rgb("#6f4f0f")}
 #let PARCH=if LPMODE or STANDMODE {rgb("#ffffff")} else {rgb("#fbf7ef")}
-#let MUT=if LPMODE {rgb("#000000")} else {rgb("#59564f")}
-#let FAINT=if LPMODE {rgb("#000000")} else {rgb("#7a7263")}
-#let TRINK=if LPMODE {rgb("#000000")} else {rgb("#4a4a52")}    // transliteration gray
-#let ENGINK=if LPMODE {rgb("#000000")} else {rgb("#2e2c26")}   // English near-black
+#let MUT=if LPMODE {rgb("#000000")} else if BLACKINK {cmyk(0%,0%,0%,80%)} else {rgb("#59564f")}
+#let FAINT=if LPMODE {rgb("#000000")} else if BLACKINK {cmyk(0%,0%,0%,70%)} else {rgb("#7a7263")}
+#let TRINK=if LPMODE {rgb("#000000")} else if BLACKINK {cmyk(0%,0%,0%,85%)} else {rgb("#4a4a52")}    // transliteration gray
+#let TRGRAY=if BLACKINK {cmyk(0%,0%,0%,85%)} else {rgb("#4a4a52")}   // the same gray, for the helpers that set it outside the large-print profile
+#let ENGINK=if LPMODE {rgb("#000000")} else if BLACKINK {cmyk(0%,0%,0%,100%)} else {rgb("#2e2c26")}   // English near-black
 
 // ---------------- LP-2 type scale (D-1, ruled 2026-08-30) -------------------
 #let HBSIZE=if LPMODE {26pt} else {14.5pt}
@@ -1037,7 +1039,7 @@
       for (i, r) in rows.enumerate() {
         if i > 0 { linebreak() }
         eyebrowsm(r.at(0)); h(4pt)
-        text(size: if LPMODE {TRSIZE} else {9pt}, style: "italic", fill: rgb("#4a4a52"))[#r.at(1)]
+        text(size: if LPMODE {TRSIZE} else {9pt}, style: "italic", fill: TRGRAY)[#r.at(1)]
         if i == 0 [#footnote(note)#std.label(key)]
       } },
     { set par(leading: 0.62em)
@@ -1168,14 +1170,14 @@
     } else {
     let _rows = if rows != none { rowgrid(tr, he, rows,
       (t, last) => [#text(size:11pt, style:"italic", weight: if plain { "regular" } else { "semibold" },
-        fill: if plain { rgb("#4a4a52") } else { INK })[#t]#if last [#_rm.at(0)#condmark(condnote)]],
+        fill: if plain { TRGRAY } else { INK })[#t]#if last [#_rm.at(0)#condmark(condnote)]],
       (h, last) => text(font:"David Libre", lang:"he", dir:rtl, fill:TWID,
         weight: if plain { "regular" } else { "medium" }, size:14.5pt)[#h#if last { _rm.at(1) }],
       "he-leading", (1fr, 1.05fr)) }
     let _wrapped = grid(columns:(1fr,1.05fr), column-gutter:18pt, align:(left+top,right+top),
       [#set par(leading:0.8em); #_rm.at(0)#condmark(condnote)#text(size:11pt, style:"italic",
          weight: if plain { "regular" } else { "semibold" },
-         fill: if plain { rgb("#4a4a52") } else { INK })[#_tr]],
+         fill: if plain { TRGRAY } else { INK })[#_tr]],
       [#_hel("he-leading", [#_rm.at(1)#text(font:"David Libre", lang:"he", dir:rtl, fill:TWID,
          weight: if plain { "regular" } else { "medium" }, size:14.5pt)[#_he]])])
     if rows == none { _wrapped } else { context if ss-edition.get().at("sung-lines", default: false) { _rows } else { _wrapped } }
@@ -1268,7 +1270,7 @@
     block(breakable: false, width: 100%, above: 0pt, below: gap,
       grid(columns: (1fr, 1.05fr), column-gutter: 18pt, align: (left + top, right + top),
         [#if i == 0 and ritmark != none { ritmark }#text(size: size-tr, style: "italic",
-            fill: if isgold { GOLDD } else { rgb("#4a4a52") },
+            fill: if isgold { GOLDD } else { TRGRAY },
             weight: if isgold { "semibold" } else { "regular" })[#ctr]],
         [#hb(che, size: size-he, fill: if isgold { GOLDD } else { TWID },
             weight: if isgold { 500 } else { "regular" })]))
@@ -1964,8 +1966,8 @@
 // it cannot be turned on book-wide without a human deciding what belongs in each group.
 
 // ---------------- body helpers (identical to pre-merge book.typ) ----------------
-#let rubric(s, display: none)={
-  feed-mark((type:"rubric", text:s))
+#let rubric(s, display: none, note: none)={
+  feed-mark(if note == none { (type:"rubric", text:s) } else { (type:"rubric", text:[#s#footnote(note)]) })
   block(width:100%, align(center, text(size:if LPMODE {17pt} else {10pt}, style:if LPMODE {"normal"} else {"italic"}, fill:INK)[#if display == none or LPMODE { s } else { display }]))
 }
 
@@ -2081,7 +2083,7 @@
       assert(acro == none and tr2 == none, message: "stanza(rows:) takes no acro: or tr2:")
       let at = note != none and note-at != none
       rowgrid(tr, he, rows,
-        (t, last) => [#text(size:11pt, style:"italic", fill:rgb("#4a4a52"))[#if at and t.contains(note-at.at(0)) { _noteat(t, note-at.at(0), _nfoot(note, note-at.at(2))) } else { t }#if last and note != none and not at { footnote(note) }]#if last [#_rm.at(0)#_cn]],
+        (t, last) => [#text(size:11pt, style:"italic", fill:TRGRAY)[#if at and t.contains(note-at.at(0)) { _noteat(t, note-at.at(0), _nfoot(note, note-at.at(2))) } else { t }#if last and note != none and not at { footnote(note) }]#if last [#_rm.at(0)#_cn]],
         (h, last) => hb(if at and h.contains(note-at.at(1)) { _noteat(h, note-at.at(1), _nref(note-at.at(2))) } else if last and not at and (note != none or condnote != none or ritual != none) { [#h#_hemark()] } else { h },
           fill: if gold { GOLDD } else { TWID }, weight: if gold or sung { 500 } else { "regular" }),
         "he-leading", cols)
@@ -2093,9 +2095,9 @@
          text(font:"David Libre", lang:"he", dir:rtl, size:9.5pt, fill:MUT)[#acro]
          h(5pt)
        }
-       #if tr2 == none { text(size:11pt, style:"italic", fill:rgb("#4a4a52"))[#if note != none and note-at != none { _noteat(_tr, note-at.at(0), _nfoot(note, note-at.at(2))) } else [#_tr#if note != none { footnote(note) }]] } else {
-         eyebrowsm(fork.at(0)); linebreak(); text(size:11pt, style:"italic", fill:rgb("#4a4a52"))[#tr]
-         v(3pt); eyebrowsm(fork.at(1)); linebreak(); text(size:11pt, style:"italic", fill:rgb("#4a4a52"))[#tr2]
+       #if tr2 == none { text(size:11pt, style:"italic", fill:TRGRAY)[#if note != none and note-at != none { _noteat(_tr, note-at.at(0), _nfoot(note, note-at.at(2))) } else [#_tr#if note != none { footnote(note) }]] } else {
+         eyebrowsm(fork.at(0)); linebreak(); text(size:11pt, style:"italic", fill:TRGRAY)[#tr]
+         v(3pt); eyebrowsm(fork.at(1)); linebreak(); text(size:11pt, style:"italic", fill:TRGRAY)[#tr2]
        }#context { if ss-edition.get().at("notes-both-columns", default: false) [#_rm.at(0)#_cn] }],
       // recording since the convergence marks were built. Gold Hebrew sets at 500 —
       // DavidLibre-Medium, the same weight chatimah() already uses — so the nine gilded
@@ -2130,12 +2132,12 @@
     } else {
     let _rows = if rows != none {
       rowgrid(tr, he, rows,
-        (t, last) => [#text(size:11pt, style:"italic", fill:rgb("#4a4a52"))[#t]#if last [#_rm.at(0)#condmark(condnote)]],
+        (t, last) => [#text(size:11pt, style:"italic", fill:TRGRAY)[#t]#if last [#_rm.at(0)#condmark(condnote)]],
         (h, last) => [#hbt(h)#if last and (ritual != none or condnote != none) { _hemark() }],
         "trope-leading", (1fr, 1.05fr))
     }
     let _wrapped = grid(columns:(1fr,1.05fr), column-gutter:18pt, align:(left+top,right+top),
-      [#set par(leading:0.8em); #_rm.at(0)#condmark(condnote)#text(size:11pt, style:"italic", fill:rgb("#4a4a52"))[#tr]],
+      [#set par(leading:0.8em); #_rm.at(0)#condmark(condnote)#text(size:11pt, style:"italic", fill:TRGRAY)[#tr]],
       [#_hel("trope-leading", [#_rm.at(1)#hbt(he)])])
     if rows == none { _wrapped } else { context if ss-edition.get().at("sung-lines", default: false) { _rows } else { _wrapped } }
     }

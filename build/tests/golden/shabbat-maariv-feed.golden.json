@@ -2414,7 +2414,7 @@
           "folio": 26,
           "footnote": [
             {
-              "t": "The leader calls and the kahal"
+              "t": "The shaliach tzibur calls and the kahal"
             },
             {
               "t": " "
@@ -5161,6 +5161,50 @@
             },
             {
               "t": "."
+            },
+            {
+              "footnote": [
+                {
+                  "strong": [
+                    {
+                      "t": "Before Aleinu"
+                    }
+                  ]
+                },
+                {
+                  "t": " "
+                },
+                {
+                  "t": "we may turn to p."
+                },
+                {
+                  "t": " "
+                },
+                {
+                  "t": "80"
+                },
+                {
+                  "t": " "
+                },
+                {
+                  "t": "for Mi Shebeirach, the prayer for healing. From the second night of Pesach until the night before Shavuot begins we count the Omer"
+                },
+                {
+                  "t": " "
+                },
+                {
+                  "t": "(p."
+                },
+                {
+                  "t": " "
+                },
+                {
+                  "t": "66"
+                },
+                {
+                  "t": ")."
+                }
+              ]
             }
           ],
           "type": "rubric"

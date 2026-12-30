@@ -212,7 +212,7 @@ eng(translates: _tp(id, 11, 11), if loose-close { "Kindness answers the one who 
     } else {
     grid(columns:(1fr,1.05fr), column-gutter:18pt, align:(left+top,right+top),
       [#set par(leading:0.72em)
-       #text(size:10.5pt, style:"italic", fill:rgb("#4a4a52"))[#tr]\
+       #text(size:10.5pt, style:"italic", fill:TRGRAY)[#tr]\
        #text(size:10.5pt, fill:rgb("#2e2c26"))[#en#if note != none { footnote(note) }]],
       [#text(font:"David Libre", lang:"he", dir:rtl, fill:TWID, size:13.5pt)[#he]])
     }

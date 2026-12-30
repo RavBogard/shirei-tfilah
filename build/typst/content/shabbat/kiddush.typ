@@ -67,7 +67,9 @@
 #eng(translates: (8, 9), "You chose us from among all peoples and made us holy, and in love and favor You have given us Your holy Shabbat. Blessed are You, Eternal One, who makes Shabbat holy.")
 
 // ===================== HAMOTZI =====================
-#rubric(display: [In synagogue we continue with Aleinu, p. #folio-of("concluding.aleinu@shabbat-maariv").#footnote([*Before Aleinu* we may turn to p. #folio-of("concluding.mi-shebeirach-healing@shabbat-maariv") for Mi Shebeirach, the prayer for healing. From the second night of Pesach until the night before Shavuot begins we count the Omer (p. #folio-of("seasonal.counting-the-omer@shabbat-maariv")).])], [In synagogue we continue with Aleinu, p. #folio-of("concluding.aleinu@shabbat-maariv").])
+#let _before-aleinu = [*Before Aleinu* we may turn to p. #folio-of("concluding.mi-shebeirach-healing@shabbat-maariv") for Mi Shebeirach, the prayer for healing. From the second night of Pesach until the night before Shavuot begins we count the Omer (p. #folio-of("seasonal.counting-the-omer@shabbat-maariv")).]
+#rubric(note: _before-aleinu, display: [In synagogue we continue with Aleinu, p. #folio-of("concluding.aleinu@shabbat-maariv").#footnote(_before-aleinu)], [In synagogue we continue with Aleinu, p. #folio-of("concluding.aleinu@shabbat-maariv").])
+#if LPMODE { lp-direction(_before-aleinu) }   // large print sets the plain rubric, so the turns are printed here
 #if not LPMODE { v(3pt) }
 #xref-anchor("seasonal.hamotzi@shabbat-maariv")
 #stanza("Baruch ata Adonai, Eloheinu melech ha’olam, hamotzi lechem min ha’aretz.",
